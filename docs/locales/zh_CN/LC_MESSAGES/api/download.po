@@ -1,0 +1,251 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 21:01+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/download.md:1
+msgid "`berliner.download`"
+msgstr "`berliner.download`"
+
+#: ../../api/download.md:3
+msgid ""
+"`berliner.download` provides independent online downloaders for PARSEC "
+"and MIST models. It does not import or modify the offline track, EEP, or "
+"isochrone stages; each function returns an `astropy.table.Table` for "
+"direct use or saving."
+msgstr ""
+"`berliner.download` 提供独立的 PARSEC 和 MIST 在线下载器。它不导入也不修改离线 track、EEP "
+"或等龄线阶段；每个函数都返回 `astropy.table.Table`，可直接使用或保存。"
+
+#: ../../api/download.md:25
+msgid "Notes:"
+msgstr "说明："
+
+#: ../../api/download.md:27
+msgid ""
+"PARSEC downloads use the CMD form at `https://stev.oapd.inaf.it/cgi-"
+"bin/cmd`; the CMD server can take over a minute per single isochrone "
+"request."
+msgstr ""
+"PARSEC 下载使用 `https://stev.oapd.inaf.it/cgi-bin/cmd` 的 CMD 表单；CMD "
+"服务器处理一次单等龄线请求可能超过一分钟。"
+
+#: ../../api/download.md:30
+msgid ""
+"If the CMD TLS certificate chain cannot be verified by the local CA "
+"store, pass `ssl_verify=False` explicitly."
+msgstr "如果本地 CA 证书库无法验证 CMD 的 TLS 证书链，请显式传入 `ssl_verify=False`。"
+
+#: ../../api/download.md:32
+msgid ""
+"MIST downloads post to the official interpolator forms at "
+"`https://mist.science/interp_isos.html` and "
+"`https://mist.science/interp_tracks.html`."
+msgstr ""
+"MIST 下载会提交到官方插值表单 `https://mist.science/interp_isos.html` 和 "
+"`https://mist.science/interp_tracks.html`。"
+
+#: berliner.download:1 of
+msgid "Online web downloaders for PARSEC and MIST models."
+msgstr "PARSEC 与 MIST 模型的在线网页下载器。"
+
+#: berliner.download._http.WebDownloadError:1 of
+msgid "Raised when a remote form submission or download fails."
+msgstr "远程表单提交或下载失败时抛出。"
+
+#: berliner.download.mist.get_mist_isochrone:1 of
+msgid "Download one MIST isochrone table from mist.science."
+msgstr "从 mist.science 下载一个 MIST 等龄线表。"
+
+#: ../../api/download.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.download.mist.get_mist_isochrone:3 of
+msgid "Logarithmic age in years (``log10(age/yr)``)."
+msgstr "以年为单位年龄的对数（``log10(age/yr)``）。"
+
+#: berliner.download.mist.get_mist_isochrone:5
+#: berliner.download.mist.get_mist_track:5 of
+msgid "Initial ``[Fe/H]``."
+msgstr "初始 ``[Fe/H]``。"
+
+#: berliner.download.mist.get_mist_isochrone:7
+#: berliner.download.mist.get_mist_track:7 of
+msgid ""
+"Initial ``[alpha/Fe]``; allowed values are ``-0.2``, ``0.0``, ``0.2``, "
+"``0.4``, and ``0.6`` (or codes ``m2``/``p0``/...)."
+msgstr ""
+"初始 ``[alpha/Fe]``；允许取值为 ``-0.2``、``0.0``、``0.2``、``0.4``、``0.6``（或代码 "
+"``m2``/``p0``/...）。"
+
+#: berliner.download.mist.get_mist_isochrone:10 of
+msgid ""
+"Initial rotation ``v/vcrit``; use ``0.4`` or ``0.0`` (or "
+"``vvcrit0.4``/``vvcrit0.0``)."
+msgstr "初始自转 ``v/vcrit``；使用 ``0.4`` 或 ``0.0``（或 ``vvcrit0.4``/``vvcrit0.0``）。"
+
+#: berliner.download.mist.get_mist_isochrone:13 of
+msgid "Extinction ``Av`` applied by the MIST interpolator."
+msgstr "由 MIST 插值器施加的消光 ``Av``。"
+
+#: berliner.download.mist.get_mist_isochrone:15
+#: berliner.download.mist.get_mist_track:14 of
+msgid "MIST version: ``MIST1``/``1.2`` or ``MIST2``/``2.5``."
+msgstr "MIST 版本：``MIST1``/``1.2`` 或 ``MIST2``/``2.5``。"
+
+#: berliner.download.mist.get_mist_isochrone:17 of
+msgid ""
+"``\"theory\"`` for theoretical quantities or ``\"photometry\"`` for "
+"synthetic photometry."
+msgstr "``\"theory\"`` 表示理论量，``\"photometry\"`` 表示合成测光。"
+
+#: berliner.download.mist.get_mist_isochrone:20
+#: berliner.download.mist.get_mist_track:18 of
+msgid "Photometric system option used when ``output_option=\"photometry\"``."
+msgstr "当 ``output_option=\"photometry\"`` 时使用的测光系统选项。"
+
+#: berliner.download.mist.get_mist_isochrone:22
+#: berliner.download.mist.get_mist_track:20 of
+msgid "HTTP timeout in seconds."
+msgstr "HTTP 超时时间（秒）。"
+
+#: berliner.download.mist.get_mist_isochrone:24
+#: berliner.download.mist.get_mist_track:22 of
+msgid "Whether to verify TLS certificates."
+msgstr "是否验证 TLS 证书。"
+
+#: ../../api/download.md
+msgid "Returns"
+msgstr "返回"
+
+#: berliner.download.mist.get_mist_isochrone:27 of
+msgid "Parsed MIST isochrone with header metadata in ``table.meta``."
+msgstr "解析后的 MIST 等龄线表，header 元数据保存在 ``table.meta`` 中。"
+
+#: ../../api/download.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.download.mist.get_mist_isochrone:29
+#: berliner.download.mist.get_mist_track:27
+#: berliner.download.parsec.get_parsec_isochrone:29 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~astropy.table.table.Table\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~astropy.table.table.Table\\``"
+
+#: ../../api/download.md
+msgid "Raises"
+msgstr "异常"
+
+#: berliner.download.mist.get_mist_isochrone:31
+#: berliner.download.mist.get_mist_track:29 of
+msgid "If the request or ZIP/table parsing fails."
+msgstr "请求失败、ZIP 解析失败或表解析失败时抛出。"
+
+#: berliner.download.mist.get_mist_isochrone:32
+#: berliner.download.mist.get_mist_track:30 of
+msgid "If a requested MIST option is unsupported."
+msgstr "请求的 MIST 选项不受支持时抛出。"
+
+#: berliner.download.mist.get_mist_track:1 of
+msgid "Download one MIST EEP evolutionary track from mist.science."
+msgstr "从 mist.science 下载一条 MIST EEP 演化轨迹。"
+
+#: berliner.download.mist.get_mist_track:3 of
+msgid "Initial mass in solar masses."
+msgstr "初始质量，单位为太阳质量。"
+
+#: berliner.download.mist.get_mist_track:10 of
+msgid "Initial rotation ``v/vcrit``; use ``0.4`` or ``0.0``."
+msgstr "初始自转 ``v/vcrit``；使用 ``0.4`` 或 ``0.0``。"
+
+#: berliner.download.mist.get_mist_track:12 of
+msgid "Extinction ``Av`` applied when requesting synthetic photometry."
+msgstr "请求合成测光时施加的消光 ``Av``。"
+
+#: berliner.download.mist.get_mist_track:16 of
+msgid "``\"theory\"`` or ``\"photometry\"``."
+msgstr "``\"theory\"`` 或 ``\"photometry\"``。"
+
+#: berliner.download.mist.get_mist_track:25 of
+msgid "Parsed MIST EEP track with header metadata in ``table.meta``."
+msgstr "解析后的 MIST EEP 轨迹表，header 元数据保存在 ``table.meta`` 中。"
+
+#: berliner.download.parsec.get_parsec_isochrone:1 of
+msgid "Download one isochrone table from the PARSEC CMD web interface."
+msgstr "从 PARSEC CMD 网页接口下载一个等龄线表。"
+
+#: berliner.download.parsec.get_parsec_isochrone:3 of
+msgid "Logarithmic age in years."
+msgstr "以年为单位年龄的对数。"
+
+#: berliner.download.parsec.get_parsec_isochrone:5 of
+msgid "Initial metallicity ``Z`` used when ``mh`` is ``None``."
+msgstr "当 ``mh`` 为 ``None`` 时使用的初始金属丰度 ``Z``。"
+
+#: berliner.download.parsec.get_parsec_isochrone:7 of
+msgid ""
+"Initial ``[M/H]``; when given, CMD is requested to use this instead of "
+"``z``."
+msgstr "初始 ``[M/H]``；提供时请求 CMD 使用该值而不是 ``z``。"
+
+#: berliner.download.parsec.get_parsec_isochrone:10 of
+msgid ""
+"Photometric system shorthand (for example ``\"2mass_spitzer\"``) or a "
+"full option value from the CMD form."
+msgstr "测光系统简称（例如 ``\"2mass_spitzer\"``）或 CMD 表单中的完整选项值。"
+
+#: berliner.download.parsec.get_parsec_isochrone:13 of
+msgid "IMF shorthand (for example ``\"salpeter\"``) or a full option value."
+msgstr "IMF 简称（例如 ``\"salpeter\"``）或完整选项值。"
+
+#: berliner.download.parsec.get_parsec_isochrone:15 of
+msgid "PARSEC track set option, defaulting to ``\"parsec_CAF09_v2.0\"``."
+msgstr "PARSEC 轨迹集选项，默认为 ``\"parsec_CAF09_v2.0\"``。"
+
+#: berliner.download.parsec.get_parsec_isochrone:17 of
+msgid "COLIBRI option; ``\"no\"`` keeps pure PARSEC tracks."
+msgstr "COLIBRI 选项；``\"no\"`` 表示保持纯 PARSEC 轨迹。"
+
+#: berliner.download.parsec.get_parsec_isochrone:19 of
+msgid "HTTP timeout in seconds. CMD jobs can take more than a minute."
+msgstr "HTTP 超时时间（秒）。CMD 任务可能需要超过一分钟。"
+
+#: berliner.download.parsec.get_parsec_isochrone:21 of
+msgid ""
+"Whether to verify TLS certificates. Set to ``False`` if the CMD server's "
+"certificate chain cannot be verified by the local CA store."
+msgstr "是否验证 TLS 证书。如果本地 CA 证书库无法验证 CMD 服务器的证书链，可设为 ``False``。"
+
+#: berliner.download.parsec.get_parsec_isochrone:24 of
+msgid "Additional raw CMD form fields to override."
+msgstr "需要覆盖的额外原始 CMD 表单字段。"
+
+#: berliner.download.parsec.get_parsec_isochrone:27 of
+msgid "Parsed isochrone table with CMD metadata in ``table.meta``."
+msgstr "解析后的等龄线表，CMD 元数据保存在 ``table.meta`` 中。"
+
+#: berliner.download.parsec.get_parsec_isochrone:31 of
+msgid "If the request, response, or table parsing fails."
+msgstr "请求、响应或表解析失败时抛出。"
+
+#: berliner.download.parsec.get_parsec_isochrone:32 of
+msgid "If a requested option is not present in the CMD form."
+msgstr "请求的选项不在 CMD 表单中时抛出。"
+

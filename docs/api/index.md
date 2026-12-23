@@ -9,6 +9,7 @@ adapters
 isochrones
 physics
 sampling
+download
 observables
 legacy
 ```
