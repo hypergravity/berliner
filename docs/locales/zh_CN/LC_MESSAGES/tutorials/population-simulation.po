@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-24 00:14+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,55 +19,75 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../tutorials/population-simulation.md:1
+#: ../../tutorials/population-simulation.md:8
 msgid "Tutorial: population simulation"
 msgstr "教程：星族仿真"
 
-#: ../../tutorials/population-simulation.md:3
+#: ../../tutorials/population-simulation.md:11
+msgid ""
+"This page is an executable MyST Markdown notebook. To keep the build fast "
+"and self-contained, it uses synthetic EEP tracks; replace them with "
+"`load_mist_track_set` or `load_parsec_track_set_fits` for real model grids."
+msgstr ""
+"本页是一个可执行的 MyST Markdown notebook。为保持构建快速且自包含，这里使用合成 EEP 演化轨迹；处理真实模型网格时请替换为 "
+"`load_mist_track_set` 或 `load_parsec_track_set_fits`。"
+
+#: ../../tutorials/population-simulation.md:16
 msgid "1. Draw stellar masses from an IMF"
 msgstr "1. 从 IMF 中抽取恒星质量"
 
-#: ../../tutorials/population-simulation.md:17
-msgid "Other IMFs are available through `available_imfs()`:"
-msgstr "其他 IMF 可通过 `available_imfs()` 获取："
+#: ../../tutorials/population-simulation.md:39
+msgid ""
+"Other IMFs are available through `available_imfs()`. Here is the sampled "
+"initial mass distribution:"
+msgstr "其他 IMF 可通过 `available_imfs()` 获取。下面是抽样得到的初始质量分布："
 
-#: ../../tutorials/population-simulation.md:25
+#: ../../tutorials/population-simulation.md:54
 msgid "2. Build an isochrone at the population age"
 msgstr "2. 在星族年龄处构建等龄线"
 
-#: ../../tutorials/population-simulation.md:38
+#: ../../tutorials/population-simulation.md:56
+msgid ""
+"For a real model grid, load tracks with `load_mist_track_set` or "
+"`load_parsec_track_set_fits` and call `synthesize_isochrone`. For this self-"
+"contained tutorial we construct a small synthetic track set:"
+msgstr ""
+"对于真实模型网格，可用 `load_mist_track_set` 或 `load_parsec_track_set_fits` 加载演化轨迹并调用 "
+"`synthesize_isochrone`。在本自包含教程中，我们构建一个小型合成演化轨迹集合："
+
+#: ../../tutorials/population-simulation.md:91
 msgid ""
 "The result is a dictionary of arrays, one entry per column, sampled along "
 "the EEP contour. The default `eep_contour` mode keeps narrow phases such as "
 "the main-sequence hook."
 msgstr "结果是一个数组字典，每列对应一个条目，沿 EEP 等值线采样。默认的 `eep_contour` 模式会保留主序钩等狭窄阶段。"
 
-#: ../../tutorials/population-simulation.md:42
+#: ../../tutorials/population-simulation.md:111
 msgid "3. Weight isochrone points by the IMF"
 msgstr "3. 按 IMF 对等龄线点加权"
 
-#: ../../tutorials/population-simulation.md:44
+#: ../../tutorials/population-simulation.md:113
 msgid ""
 "Each isochrone point corresponds to a small initial-mass interval along the "
 "contour. Weighting by the IMF turns the contour into a discrete mass "
 "distribution:"
 msgstr "每个等龄线点对应沿等值线的一小段初始质量区间。按 IMF 加权可将等值线转化为离散的质量分布："
 
-#: ../../tutorials/population-simulation.md:52
+#: ../../tutorials/population-simulation.md:136
 msgid "This is the classical isochrone-integration route for large populations."
 msgstr "这是针对大星族的经典等龄线积分路线。"
 
-#: ../../tutorials/population-simulation.md:54
+#: ../../tutorials/population-simulation.md:138
 msgid "4. Resolved populations (planned photometric stage)"
 msgstr "4. 分辨星族 (计划中的测光阶段)"
 
-#: ../../tutorials/population-simulation.md:56
+#: ../../tutorials/population-simulation.md:140
 msgid ""
 "For a resolved population catalog, each drawn mass is mapped through the "
 "single-star forward model:"
 msgstr "对于分辨星族星表，每个抽取的质量都通过单星正向模型进行映射："
 
-#: ../../tutorials/population-simulation.md:63
+#: ../../tutorials/population-simulation.md:147
 #, python-brace-format
 msgid ""
 "The photometric stage is planned in `berliner.observables`; see "

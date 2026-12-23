@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -10,6 +11,15 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+# Notebook kernels launched by myst-nb must also see the src-layout package
+# when the documentation is built directly from a checkout.
+_existing_pythonpath = os.environ.get("PYTHONPATH", "")
+os.environ["PYTHONPATH"] = (
+    str(SRC)
+    if not _existing_pythonpath
+    else str(SRC) + os.pathsep + _existing_pythonpath
+)
+
 project = "berliner"
 author = "Bo Zhang"
 copyright = "2026, Bo Zhang"
@@ -17,7 +27,7 @@ release = "0.1.0"
 version = "0.1"
 
 extensions = [
-    "myst_parser",
+    "myst_nb",
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
@@ -26,7 +36,7 @@ extensions = [
 ]
 
 source_suffix = {
-    ".md": "markdown",
+    ".md": "myst-nb",
     ".rst": "restructuredtext",
 }
 master_doc = "index"
@@ -48,6 +58,12 @@ myst_enable_extensions = [
     "tasklist",
 ]
 myst_heading_anchors = 3
+
+# Tutorials are executable MyST Markdown notebooks. Outputs are cached inside
+# the build directory and are not committed to the repository.
+nb_execution_mode = "cache"
+nb_execution_in_temp = False
+nb_execution_timeout = 120
 
 html_theme = "furo"
 html_title = "berliner"

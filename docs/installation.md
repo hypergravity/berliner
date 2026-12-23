@@ -30,8 +30,11 @@ plot = ["matplotlib==3.11.1"]
 docs = [
   "sphinx==9.2.0",
   "myst-parser==5.2.1",
+  "myst-nb==1.4.0",
   "furo==2025.12.19",
   "sphinx-autodoc-typehints==3.17.13",
+  "sphinx-intl==2.4.0",
+  "matplotlib==3.11.1",
 ]
 ```
 
@@ -43,6 +46,9 @@ sphinx-build -b html docs docs/_build/html
 ```
 
 Open `docs/_build/html/index.html` in a browser.
+
+Tutorial pages are executable MyST Markdown notebooks; `myst-nb` runs their
+code cells during the build and caches the outputs under `docs/_build/`.
 
 ## Build translated documentation
 
@@ -73,5 +79,5 @@ pytest -q
 ```
 
 The active test suite covers interpolation, EEP coordinates, model adapters,
-isochrone synthesis, IMF, samplers, and the archived legacy compatibility
-layer.
+isochrone synthesis, IMF, samplers, online downloaders, and the archived
+legacy compatibility layer.

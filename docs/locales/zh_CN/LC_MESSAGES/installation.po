@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:59+0800\n"
+"POT-Creation-Date: 2026-12-24 00:16+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -51,46 +51,54 @@ msgstr "如需运行测试和构建文档："
 msgid "Optional extras:"
 msgstr "可选附加组件："
 
-#: ../../installation.md:38
+#: ../../installation.md:41
 msgid "Build documentation locally"
 msgstr "在本地构建文档"
 
-#: ../../installation.md:45
+#: ../../installation.md:48
 msgid "Open `docs/_build/html/index.html` in a browser."
 msgstr "在浏览器中打开 `docs/_build/html/index.html`。"
 
-#: ../../installation.md:47
+#: ../../installation.md:50
+msgid ""
+"Tutorial pages are executable MyST Markdown notebooks; `myst-nb` runs their "
+"code cells during the build and caches the outputs under `docs/_build/`."
+msgstr ""
+"教程页面是可执行的 MyST Markdown notebook；`myst-nb` 会在构建时运行其中的代码单元，并将输出缓存到 "
+"`docs/_build/` 下。"
+
+#: ../../installation.md:53
 msgid "Build translated documentation"
 msgstr "构建翻译文档"
 
-#: ../../installation.md:49
+#: ../../installation.md:55
 msgid ""
 "English is the source language. Simplified Chinese translations live in "
 "`docs/locales/zh_CN/LC_MESSAGES/*.po`."
 msgstr "英文是源语言。简体中文翻译位于 `docs/locales/zh_CN/LC_MESSAGES/*.po`。"
 
-#: ../../installation.md:52
+#: ../../installation.md:58
 msgid "Build English and Chinese versions:"
 msgstr "分别构建英文和中文版本："
 
-#: ../../installation.md:59
+#: ../../installation.md:65
 msgid "Update translation catalogs after editing English docs:"
 msgstr "修改英文文档后更新翻译目录："
 
-#: ../../installation.md:66
+#: ../../installation.md:72
 msgid ""
-"Then edit the `.po` files. Sphinx automatically compiles `.po` to `.mo` "
-"when building with `-D language=zh_CN`."
+"Then edit the `.po` files. Sphinx automatically compiles `.po` to `.mo` when"
+" building with `-D language=zh_CN`."
 msgstr "然后编辑 `.po` 文件。使用 `-D language=zh_CN` 构建时，Sphinx 会自动把 `.po` 编译为 `.mo`。"
 
-#: ../../installation.md:69
+#: ../../installation.md:75
 msgid "Test the package"
 msgstr "测试软件包"
 
-#: ../../installation.md:75
+#: ../../installation.md:81
 msgid ""
-"The active test suite covers interpolation, EEP coordinates, model "
-"adapters, isochrone synthesis, IMF, samplers, and the archived legacy "
-"compatibility layer."
-msgstr "当前启用的测试套件覆盖插值、EEP 坐标、模型适配器、等龄线合成、IMF、采样器以及归档的旧版兼容层。"
+"The active test suite covers interpolation, EEP coordinates, model adapters,"
+" isochrone synthesis, IMF, samplers, online downloaders, and the archived "
+"legacy compatibility layer."
+msgstr "当前启用的测试套件覆盖插值、EEP 坐标、模型适配器、等龄线合成、IMF、采样器、在线下载器以及归档的旧版兼容层。"
 
