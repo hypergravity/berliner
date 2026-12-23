@@ -39,6 +39,7 @@ docs = [
   "myst-parser==5.2.1",
   "furo==2025.12.19",
   "sphinx-autodoc-typehints==3.17.13",
+  "sphinx-intl==2.4.0",
 ]
 
 [tool.setuptools]

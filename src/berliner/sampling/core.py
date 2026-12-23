@@ -179,5 +179,5 @@ class Sampler(ABC):
         *,
         rng: np.random.Generator | int | None = None,
     ) -> SampleResult:
-        """Draw ``n_samples`` samples and return a :class:`SampleResult`."""
+        """Draw ``n_samples`` samples and return a ``SampleResult``."""
         raise NotImplementedError

@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../tutorials/model-comparison.md:1
+msgid "Tutorial: comparing MIST and PARSEC isochrones"
+msgstr "教程：对比 MIST 与 PARSEC 等龄线"
+
+#: ../../tutorials/model-comparison.md:3
+msgid ""
+"berliner normalizes MIST and PARSEC tracks onto a common interface so "
+"that isochrones at the same age and composition can be compared directly."
+msgstr "berliner 将 MIST 和 PARSEC 演化轨迹归一化到统一接口，从而可以直接比较相同年龄和成分下的等龄线。"
+
+#: ../../tutorials/model-comparison.md:6
+msgid "Available model versions"
+msgstr "可用的模型版本"
+
+#: ../../tutorials/model-comparison.md:8
+msgid "EEP definitions are versioned per model:"
+msgstr "EEP 定义按模型进行版本管理："
+
+#: ../../tutorials/model-comparison.md:10
+msgid "Model"
+msgstr "模型"
+
+#: ../../tutorials/model-comparison.md:10
+msgid "Version"
+msgstr "版本"
+
+#: ../../tutorials/model-comparison.md:10
+msgid "Spec"
+msgstr "规格"
+
+#: ../../tutorials/model-comparison.md:12
+#: ../../tutorials/model-comparison.md:13
+msgid "MIST"
+msgstr "MIST"
+
+#: ../../tutorials/model-comparison.md:12
+msgid "1.2"
+msgstr "1.2"
+
+#: ../../tutorials/model-comparison.md:12
+msgid "`MIST_V12_SPEC`"
+msgstr "`MIST_V12_SPEC`"
+
+#: ../../tutorials/model-comparison.md:13
+msgid "2.5"
+msgstr "2.5"
+
+#: ../../tutorials/model-comparison.md:13
+msgid "`MIST_V25_SPEC`"
+msgstr "`MIST_V25_SPEC`"
+
+#: ../../tutorials/model-comparison.md:14
+#: ../../tutorials/model-comparison.md:15
+msgid "PARSEC"
+msgstr "PARSEC"
+
+#: ../../tutorials/model-comparison.md:14
+msgid "1.2s"
+msgstr "1.2s"
+
+#: ../../tutorials/model-comparison.md:14
+msgid "`PARSEC_V12S_SPEC`"
+msgstr "`PARSEC_V12S_SPEC`"
+
+#: ../../tutorials/model-comparison.md:15
+msgid "2.0"
+msgstr "2.0"
+
+#: ../../tutorials/model-comparison.md:15
+msgid "`PARSEC_V20_SPEC`"
+msgstr "`PARSEC_V20_SPEC`"
+
+#: ../../tutorials/model-comparison.md:17
+msgid "Synthesizing and plotting"
+msgstr "合成与绘图"
+
+#: ../../tutorials/model-comparison.md:19
+msgid ""
+"Load each model's EEP tracks with `load_mist_track_set` or "
+"`load_parsec_track_set_fits`."
+msgstr "使用 `load_mist_track_set` 或 `load_parsec_track_set_fits` 加载各模型的 EEP 演化轨迹。"
+
+#: ../../tutorials/model-comparison.md:21
+msgid "Call `synthesize_isochrone` at the same target `log_age`."
+msgstr "在相同的目标 `log_age` 下调用 `synthesize_isochrone`。"
+
+#: ../../tutorials/model-comparison.md:22
+msgid "Plot the resulting temperature–luminosity loci on the same axes."
+msgstr "将得到的温度–光度轨迹绘制在同一坐标轴上。"
+
+#: ../../tutorials/model-comparison.md:24
+msgid ""
+"The repository script `scripts/compare_isochrones.py` performs this "
+"comparison for `logAge=9, feh=0, afe=0, v/vcrit=0`, and the generated "
+"figure is `benchmark/results/isochrone_logage9_feh0_4models.png`."
+msgstr ""
+"仓库脚本 `scripts/compare_isochrones.py` 针对 `logAge=9, feh=0, afe=0, "
+"v/vcrit=0` 执行此对比，生成的图为 "
+"`benchmark/results/isochrone_logage9_feh0_4models.png`。"
+
+#: ../../tutorials/model-comparison.md:28
+msgid "What to look for"
+msgstr "关注要点"
+
+#: ../../tutorials/model-comparison.md:30
+msgid ""
+"MIST v2.5 and MIST v1.2 share the same anchor scheme, so differences come"
+" from the underlying evolution models rather than the coordinate "
+"definition."
+msgstr "MIST v2.5 与 MIST v1.2 采用相同的锚点方案，因此差异来自底层的演化模型，而非坐标定义。"
+
+#: ../../tutorials/model-comparison.md:32
+msgid ""
+"PARSEC v2.0 tracks are stitched from TAB + non-rotating HB and resampled "
+"onto MIST-style EEPs."
+msgstr "PARSEC v2.0 演化轨迹由 TAB + 非旋转 HB 拼接而成，并重采样到 MIST 风格的 EEP 上。"
+
+#: ../../tutorials/model-comparison.md:34
+msgid ""
+"PARSEC v1.2s uses a degraded spacing metric because central structure "
+"columns are absent from parts of the data."
+msgstr "PARSEC v1.2s 使用降级间距度量，因为部分数据缺少中心结构列。"
+
+#: ../../tutorials/model-comparison.md:37
+#, python-brace-format
+msgid ""
+"See {doc}`../concepts/eep-coordinates` and {doc}`../concepts/isochrones` "
+"for details on the EEP construction."
+msgstr ""
+"EEP 构建的详细信息参见 {doc}`../concepts/eep-coordinates` 和 "
+"{doc}`../concepts/isochrones`。"
+

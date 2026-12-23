@@ -1,0 +1,123 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../benchmarks/model-comparison.md:1
+msgid "Model comparison"
+msgstr "模型对比"
+
+#: ../../benchmarks/model-comparison.md:3
+msgid "Four-model isochrone comparison"
+msgstr "四模型等龄线对比"
+
+#: ../../benchmarks/model-comparison.md:5
+msgid "At `logAge=9, feh=0, afe=0, v/vcrit=0`:"
+msgstr "在 `logAge=9, feh=0, afe=0, v/vcrit=0` 处："
+
+#: ../../benchmarks/model-comparison.md:7
+msgid "Model"
+msgstr "模型"
+
+#: ../../benchmarks/model-comparison.md:7
+msgid "Version"
+msgstr "版本"
+
+#: ../../benchmarks/model-comparison.md:7
+msgid "Notes"
+msgstr "说明"
+
+#: ../../benchmarks/model-comparison.md:9
+#: ../../benchmarks/model-comparison.md:10
+msgid "MIST"
+msgstr "MIST"
+
+#: ../../benchmarks/model-comparison.md:9
+msgid "1.2"
+msgstr "1.2"
+
+#: ../../benchmarks/model-comparison.md:9
+msgid "MIST anchors and metric"
+msgstr "MIST 锚点与度量"
+
+#: ../../benchmarks/model-comparison.md:10
+msgid "2.5"
+msgstr "2.5"
+
+#: ../../benchmarks/model-comparison.md:10
+msgid "reference implementation of MIST EEP"
+msgstr "MIST EEP 的参考实现"
+
+#: ../../benchmarks/model-comparison.md:11
+#: ../../benchmarks/model-comparison.md:12
+msgid "PARSEC"
+msgstr "PARSEC"
+
+#: ../../benchmarks/model-comparison.md:11
+msgid "1.2s"
+msgstr "1.2s"
+
+#: ../../benchmarks/model-comparison.md:11
+msgid "degraded metric without central structure columns"
+msgstr "缺少中心结构列时使用降级度量"
+
+#: ../../benchmarks/model-comparison.md:12
+msgid "2.0"
+msgstr "2.0"
+
+#: ../../benchmarks/model-comparison.md:12
+msgid "stitched TAB + non-rotating HB, resampled to MIST-style EEP"
+msgstr "拼接 TAB + 非旋转 HB，重采样为 MIST 风格 EEP"
+
+#: ../../benchmarks/model-comparison.md:14
+msgid "Figure: `benchmark/results/isochrone_logage9_feh0_4models.png`."
+msgstr "图：`benchmark/results/isochrone_logage9_feh0_4models.png`。"
+
+#: ../../benchmarks/model-comparison.md:16
+msgid "Notes on the comparison"
+msgstr "对比说明"
+
+#: ../../benchmarks/model-comparison.md:18
+msgid ""
+"The common EEP range is `1–808`. MIST tracks extend to post-AGB/WD "
+"indices (`1409–1721`), while current PARSEC output stops at `TPAGB`."
+msgstr ""
+"公共 EEP 范围为 `1–808`。MIST 演化轨迹延伸到 post-AGB/WD 索引 (`1409–1721`)，而当前 PARSEC "
+"输出止于 `TPAGB`。"
+
+#: ../../benchmarks/model-comparison.md:20
+msgid ""
+"PARSEC v2.0 tracks for low-mass stars are stitched from the TAB file and "
+"a horizontal-branch track interpolated at `M_TRGB` from the non-rotating "
+"HB grid."
+msgstr ""
+"PARSEC v2.0 的低质量恒星演化轨迹由 TAB 文件与一条水平分支轨迹拼接而成，该水平分支轨迹是在非旋转 HB 网格上按 `M_TRGB`"
+" 插值得到的。"
+
+#: ../../benchmarks/model-comparison.md:23
+msgid ""
+"Very low mass PARSEC tracks (0.09–0.7 Msun) are kept as raw FITS because "
+"they do not reach the RGB tip."
+msgstr "极低质量的 PARSEC 演化轨迹 (0.09–0.7 Msun) 保留为原始 FITS，因为它们未到达 RGB 顶端。"
+
+#: ../../benchmarks/model-comparison.md:26
+#, python-brace-format
+msgid "See {doc}`../concepts/eep-coordinates` for the construction details."
+msgstr "构建细节参见 {doc}`../concepts/eep-coordinates`。"
+

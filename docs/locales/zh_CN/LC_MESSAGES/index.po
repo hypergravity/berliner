@@ -1,0 +1,60 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../index.md:8
+msgid "Getting started"
+msgstr "快速开始"
+
+#: ../../index.md:16
+msgid "Concepts and scenarios"
+msgstr "概念与场景"
+
+#: ../../index.md:32
+msgid "Tutorials"
+msgstr "教程"
+
+#: ../../index.md:39
+msgid "Benchmarks and validation"
+msgstr "基准测试与验证"
+
+#: ../../index.md:46
+msgid "API reference"
+msgstr "API 参考"
+
+#: ../../index.md:53
+msgid "Development"
+msgstr "开发"
+
+#: ../../index.md:1
+msgid "berliner"
+msgstr "berliner"
+
+#: ../../index.md:3
+msgid ""
+"**berliner** is a stellar model interpolation and population-modeling "
+"toolkit. It provides model-version-aware EEP coordinates, fast multi-"
+"dimensional interpolators, isochrone synthesis, IMF utilities, and "
+"standardized samplers, with a clean path toward single-star and stellar-"
+"population forward modeling."
+msgstr ""
+"**berliner** 是一个恒星模型插值与星族建模工具包。它提供能感知模型版本的 EEP 坐标、快速多维插值器、等龄线合成、IMF "
+"工具以及标准化采样器，并为单星与星族正向建模提供清晰的实现路径。"
+

@@ -1,0 +1,249 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/sampling.md:1
+msgid "Sampling"
+msgstr "采样"
+
+#: ../../concepts/sampling.md:3
+msgid "Standardized sampler interface"
+msgstr "标准化采样器接口"
+
+#: ../../concepts/sampling.md:5
+msgid "Every sampler in `berliner.sampling` implements:"
+msgstr "`berliner.sampling` 中的每个采样器都实现："
+
+#: ../../concepts/sampling.md:11
+msgid "and returns a `SampleResult`:"
+msgstr "并返回一个 `SampleResult`："
+
+#: ../../concepts/sampling.md:13
+msgid "Field"
+msgstr "字段"
+
+#: ../../concepts/sampling.md:13
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../concepts/sampling.md:15
+msgid "`samples`"
+msgstr "`samples`"
+
+#: ../../concepts/sampling.md:15
+msgid "array of shape `(n_samples, n_dim)`"
+msgstr "形状为 `(n_samples, n_dim)` 的数组"
+
+#: ../../concepts/sampling.md:16
+msgid "`log_prob`"
+msgstr "`log_prob`"
+
+#: ../../concepts/sampling.md:16
+msgid "log density (when available)"
+msgstr "对数密度（可用时）"
+
+#: ../../concepts/sampling.md:17
+msgid "`weights`"
+msgstr "`weights`"
+
+#: ../../concepts/sampling.md:17
+msgid "importance / posterior weights (optional)"
+msgstr "重要性 / 后验权重（可选）"
+
+#: ../../concepts/sampling.md:18
+msgid "`diagnostics`"
+msgstr "`diagnostics`"
+
+#: ../../concepts/sampling.md:18
+msgid "acceptance rate, ESS, autocorrelation, ..."
+msgstr "接受率、ESS、自相关等"
+
+#: ../../concepts/sampling.md:19
+msgid "`meta`"
+msgstr "`meta`"
+
+#: ../../concepts/sampling.md:19
+msgid "sampler-specific metadata"
+msgstr "采样器特定的元数据"
+
+#: ../../concepts/sampling.md:21
+msgid ""
+"`SampleResult` also provides `ess()`, `mean()`, `covariance()`, and "
+"`resample()`."
+msgstr "`SampleResult` 还提供 `ess()`、`mean()`、`covariance()` 和 `resample()`。"
+
+#: ../../concepts/sampling.md:24
+msgid "Available samplers"
+msgstr "可用采样器"
+
+#: ../../concepts/sampling.md:26
+msgid "Sampler"
+msgstr "采样器"
+
+#: ../../concepts/sampling.md:26
+msgid "Type"
+msgstr "类型"
+
+#: ../../concepts/sampling.md:26
+msgid "Best for"
+msgstr "适用场景"
+
+#: ../../concepts/sampling.md:28
+msgid "`InverseCDFSampler`"
+msgstr "`InverseCDFSampler`"
+
+#: ../../concepts/sampling.md:28
+msgid "direct"
+msgstr "直接"
+
+#: ../../concepts/sampling.md:28
+msgid "1D or factorized distributions with a cheap CDF"
+msgstr "CDF 计算代价低的 1D 或可分解分布"
+
+#: ../../concepts/sampling.md:29
+msgid "`RejectionSampler`"
+msgstr "`RejectionSampler`"
+
+#: ../../concepts/sampling.md:29
+msgid "exact"
+msgstr "精确"
+
+#: ../../concepts/sampling.md:29
+msgid "bounded-support densities with a tight envelope"
+msgstr "具有紧致包络的有界支撑密度"
+
+#: ../../concepts/sampling.md:30
+msgid "`ImportanceSampler`"
+msgstr "`ImportanceSampler`"
+
+#: ../../concepts/sampling.md:30
+msgid "weighted"
+msgstr "加权"
+
+#: ../../concepts/sampling.md:30
+msgid "moderate dimension, good proposal"
+msgstr "中等维度、良好提议分布"
+
+#: ../../concepts/sampling.md:31
+msgid "`MetropolisHastingsSampler`"
+msgstr "`MetropolisHastingsSampler`"
+
+#: ../../concepts/sampling.md:31
+msgid "MCMC"
+msgstr "MCMC"
+
+#: ../../concepts/sampling.md:31
+msgid "general unimodal posteriors"
+msgstr "一般单峰后验"
+
+#: ../../concepts/sampling.md:32
+msgid "`EmceeSampler`"
+msgstr "`EmceeSampler`"
+
+#: ../../concepts/sampling.md:32
+msgid "ensemble MCMC"
+msgstr "系综 MCMC"
+
+#: ../../concepts/sampling.md:32
+msgid "unimodal, correlated posteriors; good with many walkers"
+msgstr "单峰、相关的后验；适合使用大量 walker"
+
+#: ../../concepts/sampling.md:33
+msgid "`DynestySampler`"
+msgstr "`DynestySampler`"
+
+#: ../../concepts/sampling.md:33
+msgid "nested"
+msgstr "嵌套"
+
+#: ../../concepts/sampling.md:33
+msgid "evidence and multimodal posteriors"
+msgstr "证据与多峰后验"
+
+#: ../../concepts/sampling.md:35
+msgid "Proposals: `GaussianProposal`, `UniformProposal`."
+msgstr "提议分布：`GaussianProposal`、`UniformProposal`。"
+
+#: ../../concepts/sampling.md:37
+msgid "Benchmark findings"
+msgstr "基准测试结果"
+
+#: ../../concepts/sampling.md:39
+msgid "Two benchmarks are included in `benchmark/results/sampler_latest.md`:"
+msgstr "`benchmark/results/sampler_latest.md` 中包含两个基准测试："
+
+#: ../../concepts/sampling.md:41
+msgid "a 4D standard Gaussian (unimodal, known moments);"
+msgstr "4D 标准高斯分布（单峰，矩已知）；"
+
+#: ../../concepts/sampling.md:42
+msgid "the Multinest `eggbox` function (13 equal-height modes)."
+msgstr "Multinest 的 `eggbox` 函数（13 个等高模态）。"
+
+#: ../../concepts/sampling.md:44
+msgid "Summary of the ranking (see the report for the full table):"
+msgstr "排名摘要（完整表格见报告）："
+
+#: ../../concepts/sampling.md:46
+msgid "Exact / quasi-exact samplers are fast and accurate on the Gaussian."
+msgstr "精确 / 准精确采样器在高斯分布上既快又准确。"
+
+#: ../../concepts/sampling.md:47
+msgid ""
+"`DynestySampler` is the most reliable general choice for multimodal "
+"posteriors such as eggbox."
+msgstr "对于 eggbox 这类多峰后验，`DynestySampler` 是最可靠的通用选择。"
+
+#: ../../concepts/sampling.md:49
+msgid ""
+"`EmceeSampler` performs well on eggbox in the benchmark because walkers "
+"are initialized uniformly across the domain and the modes are symmetric "
+"and equal weight. Stretch moves can cross between modes, but this is a "
+"property of the initialization and geometry, not a general guarantee for "
+"multimodal inference. For strongly separated or unequal modes, use a "
+"nested sampler or a mixture-model parameterization."
+msgstr ""
+"`EmceeSampler` 在基准测试的 eggbox 上表现良好，因为 walker "
+"在整个定义域上均匀初始化，且各模态对称、权重相等。拉伸移动可以在模态之间跨越，但这是初始化和几何结构的性质，并非多峰推断的一般保证。对于强烈分离或权重不等的模态，应使用嵌套采样器或混合模型参数化。"
+
+#: ../../concepts/sampling.md:56
+msgid "Relationship to the rest of berliner"
+msgstr "与 berliner 其余部分的关系"
+
+#: ../../concepts/sampling.md:58
+msgid "The sampling layer is used in two places:"
+msgstr "采样层用于两个地方："
+
+#: ../../concepts/sampling.md:60
+msgid "drawing from physical distributions (IMF, population parameters);"
+msgstr "从物理分布（IMF、星族参数）中抽样；"
+
+#: ../../concepts/sampling.md:61
+msgid ""
+"posterior inference over stellar or population parameters, where the "
+"forward model is `(age, mass, metallicity) -> observation` or an "
+"isochrone fit. Because `SampleResult` is uniform across samplers, a "
+"fitting pipeline can swap `emcee` and `dynesty` without rewriting "
+"downstream code."
+msgstr ""
+"对恒星或星族参数进行后验推断，其中正向模型为 `(age, mass, metallicity) -> observation` "
+"或等龄线拟合。由于 `SampleResult` 在各采样器之间保持一致，拟合流程可以在不重写下游代码的情况下替换 `emcee` 和 "
+"`dynesty`。"
+

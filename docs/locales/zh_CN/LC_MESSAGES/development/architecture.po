@@ -1,0 +1,103 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../development/architecture.md:1
+msgid "Architecture"
+msgstr "架构"
+
+#: ../../development/architecture.md:3
+msgid "Package layout"
+msgstr "包布局"
+
+#: ../../development/architecture.md:18
+msgid ""
+"The source uses the `src` layout so that the installed package is always "
+"tested, never the repository directory by accident, and so that packaging"
+" does not pick up data or scratch files from the project root."
+msgstr "源码采用 `src` 布局，以确保测试的始终是已安装的软件包，而不会意外测试仓库目录，同时避免打包时误收项目根目录下的数据或临时文件。"
+
+#: ../../development/architecture.md:22
+msgid "Layering rules"
+msgstr "分层规则"
+
+#: ../../development/architecture.md:24
+msgid ""
+"`coordinates` and `interpolation` do not import model adapters. They "
+"define the math and the coordinate conventions."
+msgstr "`coordinates` 和 `interpolation` 不导入模型适配器，它们定义数学方法与坐标约定。"
+
+#: ../../development/architecture.md:26
+msgid ""
+"`adapters` translate each model's native file format into canonical track"
+" arrays and apply the appropriate EEP spec."
+msgstr "`adapters` 将各模型的原生文件格式转换为规范的演化轨迹数组，并应用相应的 EEP 规范。"
+
+#: ../../development/architecture.md:28
+msgid ""
+"`isochrones`, `physics`, `observables`, and `sampling` build on those "
+"lower layers. They never parse native model files directly."
+msgstr ""
+"`isochrones`、`physics`、`observables` 和 `sampling` "
+"构建在这些底层之上，它们从不直接解析原生模型文件。"
+
+#: ../../development/architecture.md:30
+msgid ""
+"`legacy` is self-contained and imports only `berliner.interpolation` as a"
+" compatibility dependency. Importing `berliner` does not import `legacy`."
+msgstr ""
+"`legacy` 是自包含的，仅将 `berliner.interpolation` 作为兼容性依赖导入。导入 `berliner` 不会导入 "
+"`legacy`。"
+
+#: ../../development/architecture.md:33
+msgid "Why versioned EEP specs"
+msgstr "为何使用带版本的 EEP 规范"
+
+#: ../../development/architecture.md:35
+msgid ""
+"MIST and PARSEC differ in both anchor locations and in which columns are "
+"available for measuring evolutionary distance. A single hard-coded EEP "
+"definition would either reject valid data or silently produce wrong "
+"spacing. `EEPSpec` makes the model and version explicit, and lets a "
+"degraded metric be requested rather than inferred."
+msgstr ""
+"MIST 与 PARSEC 在锚点位置以及可用于度量演化距离的列上均存在差异。单一硬编码的 EEP "
+"定义要么会拒绝有效数据，要么会静默产生错误的间距。`EEPSpec` 使模型与版本显式化，并允许显式请求降级度量，而非依赖推断。"
+
+#: ../../development/architecture.md:41
+msgid "Data flow"
+msgstr "数据流"
+
+#: ../../development/architecture.md:53
+msgid "Testing"
+msgstr "测试"
+
+#: ../../development/architecture.md:55
+msgid "Tests are organized by module under `tests/`:"
+msgstr "测试按模块组织在 `tests/` 下："
+
+#: ../../development/architecture.md:68
+msgid ""
+"`pytest` is configured with `testpaths = [\"tests\"]` so archived "
+"`_test.py` files under `src/berliner/legacy/` are not collected."
+msgstr ""
+"`pytest` 配置了 `testpaths = [\"tests\"]`，因此不会收集 `src/berliner/legacy/` 下归档的"
+" `_test.py` 文件。"
+

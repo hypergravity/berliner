@@ -1,0 +1,90 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/physics.md:1
+msgid "`berliner.physics`"
+msgstr "`berliner.physics`"
+
+#: berliner.physics:1 of
+msgid "Astrophysical ingredients (IMF, population priors, ...)."
+msgstr "天体物理要素（IMF、星族先验等）。"
+
+#: berliner.physics.imf.available_imfs:1 of
+msgid "Return canonical names of the built-in IMFs."
+msgstr "返回内置 IMF 的规范名称。"
+
+#: ../../api/physics.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.physics.imf.available_imfs:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+
+#: berliner.physics.imf.imf:1 of
+msgid "Evaluate an IMF shape ``xi(m) = dN/dm``."
+msgstr "计算 IMF 形状 ``xi(m) = dN/dm``。"
+
+#: ../../api/physics.md berliner.physics.imf.imf_cdf
+#: berliner.physics.imf.imf_pdf of
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.physics.imf.imf:4 of
+msgid "Stellar mass (or array of masses) in solar masses."
+msgstr "恒星质量（或质量数组），单位为太阳质量。"
+
+#: berliner.physics.imf.imf:6 of
+msgid "IMF name or alias, e.g. ``\"salpeter\"``, ``\"kroupa\"``, ``\"chabrier\"``, ``\"broken_power_law\"``, ``\"lognormal\"``."
+msgstr "IMF 名称或别名，例如 ``\"salpeter\"``、``\"kroupa\"``、``\"chabrier\"``、``\"broken_power_law\"``、``\"lognormal\"``。"
+
+#: berliner.physics.imf.imf:9 of
+msgid "If True, rescale the shape so that ``xi(1 M_sun) == 1``."
+msgstr "若为 True，则重新缩放形状使 ``xi(1 M_sun) == 1``。"
+
+#: berliner.physics.imf.imf:11 of
+msgid "Model-specific parameters, e.g. ``alpha``, ``breaks``, ``alphas``, ``m_c``, ``sigma``."
+msgstr "模型特定参数，例如 ``alpha``、``breaks``、``alphas``、``m_c``、``sigma``。"
+
+#: berliner.physics.imf.imf_cdf:1 of
+msgid "Cumulative IMF probability up to ``mass`` over ``[mmin, mmax]``."
+msgstr "在 ``[mmin, mmax]`` 上到 ``mass`` 为止的累积 IMF 概率。"
+
+#: berliner.physics.imf.imf_pdf:1 of
+msgid "Normalised IMF probability density ``xi(m) / integral xi dm``."
+msgstr "归一化的 IMF 概率密度 ``xi(m) / integral xi dm``。"
+
+#: berliner.physics.imf.integrate_imf:1 of
+msgid "Integrate ``xi(m) dm`` over ``[mmin, mmax]``."
+msgstr "在 ``[mmin, mmax]`` 上对 ``xi(m) dm`` 积分。"
+
+#: berliner.physics.imf.integrate_imf:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+
+#: berliner.physics.imf.sample_imf:1 of
+msgid "Draw ``n`` stellar masses from an IMF over ``[mmin, mmax]``."
+msgstr "在 ``[mmin, mmax]`` 上从 IMF 中抽取 ``n`` 个恒星质量。"
+
+#: berliner.physics.imf.sample_imf:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
+

@@ -1,0 +1,114 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../quickstart.md:1
+msgid "Quickstart"
+msgstr "快速开始"
+
+#: ../../quickstart.md:3
+msgid "Interpolate a regular grid"
+msgstr "对规则网格进行插值"
+
+#: ../../quickstart.md:5
+msgid "`berliner.interpolation` uses a uniform shape contract:"
+msgstr "`berliner.interpolation` 采用统一的形状约定："
+
+#: ../../quickstart.md:7
+#, python-brace-format
+msgid "`axes = (axis_0, ..., axis_{D-1})`, each a strictly increasing 1D array;"
+msgstr "`axes = (axis_0, ..., axis_{D-1})`，其中每个轴都是严格递增的 1D 数组；"
+
+#: ../../quickstart.md:8
+#, python-brace-format
+msgid "`values.shape == (N_0, ..., N_{D-1}) + value_shape`;"
+msgstr "`values.shape == (N_0, ..., N_{D-1}) + value_shape`；"
+
+#: ../../quickstart.md:9
+msgid "`points.shape == (..., D)`;"
+msgstr "`points.shape == (..., D)`；"
+
+#: ../../quickstart.md:10
+msgid "output shape is `points.shape[:-1] + value_shape`."
+msgstr "输出形状为 `points.shape[:-1] + value_shape`。"
+
+#: ../../quickstart.md:30
+msgid "For flat scatter-style inputs:"
+msgstr "对于扁平的散点式输入："
+
+#: ../../quickstart.md:39
+msgid "Sample from an IMF"
+msgstr "从 IMF 中采样"
+
+#: ../../quickstart.md:53
+msgid ""
+"Supported built-in IMFs include `salpeter1955`, `kroupa2001`, "
+"`chabrier2003`, `broken_power_law`, and `lognormal`."
+msgstr ""
+"内置支持的 IMF 包括 "
+"`salpeter1955`、`kroupa2001`、`chabrier2003`、`broken_power_law` 和 "
+"`lognormal`。"
+
+#: ../../quickstart.md:56
+msgid "Synthesize an isochrone"
+msgstr "合成等龄线"
+
+#: ../../quickstart.md:69
+msgid ""
+"The default synthesis mode is `eep_contour`, following the isochrone "
+"construction idea of Dotter (2016): for each EEP step, interpolate the "
+"target age in initial mass across tracks, then interpolate stellar "
+"properties at that mass. This preserves rapid phases such as the "
+"IAMS–TAMS hook better than sampling only one point per track."
+msgstr ""
+"默认合成模式为 `eep_contour`，遵循 Dotter (2016) 的等龄线构建思路：对每个 EEP "
+"步，先在演化轨迹之间按初始质量插值得到目标年龄，再在该质量处插值恒星性质。与每条演化轨迹仅采样一个点相比，这种方式能更好地保留 IAMS–TAMS"
+" 钩等快速演化阶段。"
+
+#: ../../quickstart.md:75
+msgid "Where to go next"
+msgstr "接下来去哪里"
+
+#: ../../quickstart.md:77
+#, python-brace-format
+msgid ""
+"{doc}`concepts/single-star-forward`: `(age, mass, metallicity) -> "
+"observation`"
+msgstr ""
+"{doc}`concepts/single-star-forward`：`(age, mass, metallicity) -> "
+"observation`"
+
+#: ../../quickstart.md:78
+#, python-brace-format
+msgid ""
+"{doc}`concepts/population-simulation`: IMF + population parameters + N "
+"stars"
+msgstr "{doc}`concepts/population-simulation`：IMF + 星族参数 + N 颗恒星"
+
+#: ../../quickstart.md:79
+#, python-brace-format
+msgid "{doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions"
+msgstr "{doc}`concepts/eep-coordinates`：MIST/PARSEC EEP 约定与版本"
+
+#: ../../quickstart.md:80
+#, python-brace-format
+msgid "{doc}`api/index`: full API reference"
+msgstr "{doc}`api/index`：完整 API 参考"
+

@@ -1,0 +1,227 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/population-simulation.md:1
+msgid "Population simulation"
+msgstr "星族仿真"
+
+#: ../../concepts/population-simulation.md:3
+msgid "The scenario"
+msgstr "场景"
+
+#: ../../concepts/population-simulation.md:5
+msgid ""
+"Given an IMF, population parameters, and a number of stars, simulate a "
+"stellar population:"
+msgstr "给定 IMF、星族参数和恒星数量，仿真一个恒星族："
+
+#: ../../concepts/population-simulation.md:12
+msgid ""
+"The population can be returned as a resolved star catalog, and summarized"
+" as a colour-magnitude diagram, luminosity function, or integrated "
+"spectrum."
+msgstr "星族可以作为可分辨恒星目录返回，也可以汇总为色-星等图、光度函数或积分光谱。"
+
+#: ../../concepts/population-simulation.md:15
+msgid "Two equivalent routes"
+msgstr "两条等价路径"
+
+#: ../../concepts/population-simulation.md:17
+msgid ""
+"berliner supports two ways to build a population, and they share the same"
+" underlying EEP and track machinery."
+msgstr "berliner 支持两种构建星族的方式，它们共享相同的底层 EEP 与演化轨迹机制。"
+
+#: ../../concepts/population-simulation.md:20
+msgid "Route A: star-by-star sampling"
+msgstr "路径 A：逐星采样"
+
+#: ../../concepts/population-simulation.md:22
+msgid "Draw `N_stars` initial masses from an IMF (`berliner.physics.imf`)."
+msgstr "从 IMF（`berliner.physics.imf`）中抽取 `N_stars` 个初始质量。"
+
+#: ../../concepts/population-simulation.md:23
+msgid ""
+"For each star, evaluate the single-star forward model at `(age, mass, "
+"metallicity, ...)`."
+msgstr "对每颗恒星，在 `(age, mass, metallicity, ...)` 处评估单星正向模型。"
+
+#: ../../concepts/population-simulation.md:25
+msgid "Return a catalog of observables."
+msgstr "返回可观测量的目录。"
+
+#: ../../concepts/population-simulation.md:27
+#, python-brace-format
+msgid ""
+"This route naturally supports discrete populations, small N, arbitrary "
+"prior distributions, and selection effects. It depends on the single-star"
+" forward model ({doc}`single-star-forward`) and on efficient batch "
+"interpolation."
+msgstr ""
+"该路径天然支持离散星族、小 N、任意先验分布以及选择效应。它依赖于单星正向模型（{doc}`single-star-"
+"forward`）和高效的批量插值。"
+
+#: ../../concepts/population-simulation.md:31
+msgid "Route B: isochrone integration"
+msgstr "路径 B：等龄线积分"
+
+#: ../../concepts/population-simulation.md:33
+#, python-brace-format
+msgid ""
+"Synthesize an isochrone at the target age and metallicity "
+"({doc}`isochrones`)."
+msgstr "在目标年龄和金属丰度处合成等龄线（{doc}`isochrones`）。"
+
+#: ../../concepts/population-simulation.md:35
+msgid "Attach IMF weights along the isochrone."
+msgstr "沿等龄线附加 IMF 权重。"
+
+#: ../../concepts/population-simulation.md:36
+msgid "Integrate or sample along the contour."
+msgstr "沿等值线积分或采样。"
+
+#: ../../concepts/population-simulation.md:38
+msgid ""
+"This route is the standard choice for large N and for comparing with "
+"classical simple stellar population synthesis. `eep_contour` synthesis "
+"resolves rapid phases, so IMF weighting along the contour remains well "
+"behaved."
+msgstr ""
+"该路径是大 N 以及与经典简单星族合成进行比较时的标准选择。`eep_contour` 合成能够分辨快速演化阶段，因此沿等值线的 IMF "
+"加权保持良好性质。"
+
+#: ../../concepts/population-simulation.md:42
+msgid "What is implemented today"
+msgstr "当前已实现的内容"
+
+#: ../../concepts/population-simulation.md:44
+msgid "Component"
+msgstr "组件"
+
+#: ../../concepts/population-simulation.md:44
+msgid "Module"
+msgstr "模块"
+
+#: ../../concepts/population-simulation.md:44
+msgid "Status"
+msgstr "状态"
+
+#: ../../concepts/population-simulation.md:46
+msgid "IMF evaluation, integration, CDF, sampling"
+msgstr "IMF 求值、积分、CDF、采样"
+
+#: ../../concepts/population-simulation.md:46
+msgid "`berliner.physics`"
+msgstr "`berliner.physics`"
+
+#: ../../concepts/population-simulation.md:46
+#: ../../concepts/population-simulation.md:47
+#: ../../concepts/population-simulation.md:48
+msgid "implemented"
+msgstr "已实现"
+
+#: ../../concepts/population-simulation.md:47
+msgid "Track loading (MIST and PARSEC EEP FITS)"
+msgstr "演化轨迹加载（MIST 与 PARSEC EEP FITS）"
+
+#: ../../concepts/population-simulation.md:47
+msgid "`berliner.isochrones.loaders`"
+msgstr "`berliner.isochrones.loaders`"
+
+#: ../../concepts/population-simulation.md:48
+msgid "Isochrone synthesis"
+msgstr "等龄线合成"
+
+#: ../../concepts/population-simulation.md:48
+msgid "`berliner.isochrones.synthesis`"
+msgstr "`berliner.isochrones.synthesis`"
+
+#: ../../concepts/population-simulation.md:49
+msgid "Single-star photometric forward model"
+msgstr "单星测光正向模型"
+
+#: ../../concepts/population-simulation.md:49
+msgid "`berliner.observables`"
+msgstr "`berliner.observables`"
+
+#: ../../concepts/population-simulation.md:49
+#: ../../concepts/population-simulation.md:50
+#: ../../concepts/population-simulation.md:51
+msgid "planned"
+msgstr "计划中"
+
+#: ../../concepts/population-simulation.md:50
+msgid "Population generator facade"
+msgstr "星族生成器门面"
+
+#: ../../concepts/population-simulation.md:50
+#: ../../concepts/population-simulation.md:51
+msgid "future module"
+msgstr "未来模块"
+
+#: ../../concepts/population-simulation.md:51
+msgid "Selection / completeness / extinction layers"
+msgstr "选择 / 完备性 / 消光层"
+
+#: ../../concepts/population-simulation.md:53
+msgid ""
+"The IMF layer is already sufficient to draw initial masses. The missing "
+"piece for resolved populations is the photometric stage: bolometric "
+"corrections and filter integration. The structure of this scenario is "
+"fixed, but the observables layer is deliberately deferred until BC tables"
+" are available."
+msgstr ""
+"IMF 层已足以抽取初始质量。可分辨星族所缺少的部分是测光阶段：热改正与滤光片积分。该场景的结构已经确定，但可观测层被有意推迟，直到 BC "
+"表可用为止。"
+
+#: ../../concepts/population-simulation.md:58
+msgid "Sketch of the intended API"
+msgstr "预期 API 概览"
+
+#: ../../concepts/population-simulation.md:80
+msgid "For an IMF-weighted isochrone, the intended flow is:"
+msgstr "对于 IMF 加权的等龄线，预期流程为："
+
+#: ../../concepts/population-simulation.md:87
+msgid "Sampling and inference"
+msgstr "采样与推断"
+
+#: ../../concepts/population-simulation.md:89
+#, python-brace-format
+msgid ""
+"The sampling layer ({doc}`sampling`) is relevant to population work in "
+"two ways:"
+msgstr "采样层（{doc}`sampling`）在两个方面与星族工作相关："
+
+#: ../../concepts/population-simulation.md:92
+msgid "drawing masses or other parameters from arbitrary distributions;"
+msgstr "从任意分布中抽取质量或其他参数；"
+
+#: ../../concepts/population-simulation.md:93
+msgid ""
+"fitting population parameters (age, metallicity, IMF slope, ...) to "
+"observed photometry, where degeneracies and multiple modes are common. "
+"`SampleResult` standardizes the output of `emcee`, `dynesty`, and the "
+"built-in samplers so downstream code can treat them uniformly."
+msgstr ""
+"将星族参数（年龄、金属丰度、IMF 斜率等）拟合到观测测光数据，其中简并和多峰很常见。`SampleResult` 统一了 "
+"`emcee`、`dynesty` 以及内置采样器的输出，使下游代码可以一致地处理它们。"
+

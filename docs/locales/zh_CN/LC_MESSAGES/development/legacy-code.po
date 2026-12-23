@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../development/legacy-code.md:1
+msgid "Legacy code and migration"
+msgstr "旧版代码与迁移"
+
+#: ../../development/legacy-code.md:3
+msgid "Location"
+msgstr "位置"
+
+#: ../../development/legacy-code.md:5
+msgid ""
+"The v1 runtime code lives in `src/berliner/legacy/`. It was copied "
+"without data files, PDFs, and caches. Absolute imports were rewritten to "
+"`berliner.legacy.*`, and `legacy/__init__.py` intentionally does not "
+"import the submodules."
+msgstr ""
+"v1 运行时代码位于 `src/berliner/legacy/`。复制时未包含数据文件、PDF 和缓存。绝对导入已改写为 "
+"`berliner.legacy.*`，且 `legacy/__init__.py` 有意不导入各子模块。"
+
+#: ../../development/legacy-code.md:10
+msgid "Removing the `regli` dependency"
+msgstr "移除 `regli` 依赖"
+
+#: ../../development/legacy-code.md:12
+msgid ""
+"The v1 code depended on an external `regli` package for grid "
+"interpolation and indexing. That functionality overlaps with "
+"`berliner.interpolation`, so the dependency was removed:"
+msgstr "v1 代码依赖外部 `regli` 包进行网格插值与索引。该功能与 `berliner.interpolation` 重叠，因此已移除该依赖："
+
+#: ../../development/legacy-code.md:16
+msgid ""
+"`legacy/interpolate/_grid.py` provides local `bisect_interval` and "
+"`grid_index_2d` helpers."
+msgstr ""
+"`legacy/interpolate/_grid.py` 提供本地的 `bisect_interval` 和 `grid_index_2d` "
+"辅助函数。"
+
+#: ../../development/legacy-code.md:18
+msgid ""
+"`legacy/interpolate/rgi.py` is now a compatibility wrapper over "
+"`berliner.interpolation` classes (`RegularGridInterpolator`, "
+"`PchipGridInterpolator`, `CubicHermiteGridInterpolator`, ...)."
+msgstr ""
+"`legacy/interpolate/rgi.py` 现在是基于 `berliner.interpolation` "
+"类（`RegularGridInterpolator`、`PchipGridInterpolator`、`CubicHermiteGridInterpolator`"
+" 等）的兼容性封装。"
+
+#: ../../development/legacy-code.md:21
+msgid ""
+"`legacy/grid/_track_set.py` uses `RegularGridInterpolator` for cross-"
+"track interpolation."
+msgstr "`legacy/grid/_track_set.py` 使用 `RegularGridInterpolator` 进行跨演化轨迹插值。"
+
+#: ../../development/legacy-code.md:23
+msgid "`legacy/deprecated/_isochrone_set.py` uses `grid_index_2d`."
+msgstr "`legacy/deprecated/_isochrone_set.py` 使用 `grid_index_2d`。"
+
+#: ../../development/legacy-code.md:24
+msgid "`legacy/mist/bc/_bc.py` uses `RegularGridInterpolator`."
+msgstr "`legacy/mist/bc/_bc.py` 使用 `RegularGridInterpolator`。"
+
+#: ../../development/legacy-code.md:26
+msgid "`regli` features that are not used by legacy code were not migrated."
+msgstr "旧版代码未使用的 `regli` 功能未迁移。"
+
+#: ../../development/legacy-code.md:28
+msgid "`joblib` remains a regular dependency because legacy code imports it."
+msgstr "由于旧版代码会导入 `joblib`，它仍是常规依赖。"
+
+#: ../../development/legacy-code.md:30
+msgid "Legacy test coverage"
+msgstr "旧版代码测试覆盖"
+
+#: ../../development/legacy-code.md:32
+msgid "`tests/legacy/test_legacy_interpolation.py` checks:"
+msgstr "`tests/legacy/test_legacy_interpolation.py` 检查："
+
+#: ../../development/legacy-code.md:34
+msgid "the `RGI` wrapper reproduces expected values on a regular grid;"
+msgstr "`RGI` 封装在规则网格上能复现预期值；"
+
+#: ../../development/legacy-code.md:35
+msgid "`TrackSet` interpolation works through the new interpolator."
+msgstr "`TrackSet` 插值可通过新的插值器正常工作。"
+
+#: ../../development/legacy-code.md:37
+msgid "Practical notes"
+msgstr "实用说明"
+
+#: ../../development/legacy-code.md:39
+msgid "Importing `berliner` never imports `berliner.legacy`."
+msgstr "导入 `berliner` 永远不会导入 `berliner.legacy`。"
+
+#: ../../development/legacy-code.md:40
+msgid ""
+"Legacy code is reference material; new features belong in the top-level "
+"packages."
+msgstr "旧版代码仅作参考材料；新功能应放在顶层包中。"
+
+#: ../../development/legacy-code.md:42
+msgid ""
+"The archived files are not guaranteed to match the new API and are not "
+"covered by the main test suite beyond the compatibility tests above."
+msgstr "归档文件不保证与新 API 一致，除上述兼容性测试外，不在主测试套件的覆盖范围内。"
+

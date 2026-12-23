@@ -1,0 +1,124 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/coordinates.md:1
+msgid "`berliner.coordinates`"
+msgstr "`berliner.coordinates`"
+
+#: berliner.coordinates:1 of
+msgid "Coordinate definition and transformation utilities."
+msgstr "坐标定义与变换工具。"
+
+#: berliner.coordinates.eep.EEPMetricConfig:1 of
+msgid "MIST-style secondary-EEP spacing metric weights."
+msgstr "MIST 风格的次级 EEP 间距度量权重。"
+
+#: ../../api/coordinates.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.coordinates.eep.EEPSpec:1 of
+msgid "EEP convention for one model family/version."
+msgstr "单个模型族/版本的 EEP 约定。"
+
+#: berliner.coordinates.eep.compute_metric_distance:1 of
+msgid "Cumulative MIST-style distance along a track."
+msgstr "沿演化轨迹的 MIST 风格累积距离。"
+
+#: berliner.coordinates.eep.compute_metric_distance:3 of
+msgid "Terms whose scale is zero are skipped, which lets conventions without central temperature/density columns reuse the same metric code."
+msgstr "尺度为零的项会被跳过，从而让没有中心温度/密度列的约定也能复用同一套度量代码。"
+
+#: ../../api/coordinates.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.coordinates.eep.compute_metric_distance:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
+
+#: berliner.coordinates.eep.detect_hb_events:1 of
+msgid "Detect anchors on a PARSEC HB track (starts at ZAHB)."
+msgstr "检测 PARSEC HB 演化轨迹上的锚点（从 ZAHB 开始）。"
+
+#: berliner.coordinates.eep.detect_hb_events:3
+#: berliner.coordinates.eep.detect_primary_events:6
+#: berliner.coordinates.eep.events_from_header_anchors:7 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`int\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`int\\`\\]`"
+
+#: berliner.coordinates.eep.detect_primary_events:1 of
+msgid "Detect MIST-style primary events on a single continuous track."
+msgstr "在单条连续演化轨迹上检测 MIST 风格的主事件。"
+
+#: berliner.coordinates.eep.detect_primary_events:3 of
+msgid "Returns zero-based row indices.  Events that cannot be detected are set to ``-1`` so callers can decide whether to truncate or use an external anchor."
+msgstr "返回从零开始的行索引。无法检测到的事件设为 ``-1``，以便调用方决定是截断还是使用外部锚点。"
+
+#: berliner.coordinates.eep.events_from_header_anchors:1 of
+msgid "Map MIST header EEP positions to zero-based primary event rows."
+msgstr "将 MIST 头部 EEP 位置映射为从零开始的主事件行。"
+
+#: berliner.coordinates.eep.events_from_header_anchors:3 of
+msgid "MIST track headers list anchors in ``STRICT_ORDER`` order and truncate the list when a track stops early (e.g. four anchors for VLMS tracks, eight for high-mass tracks)."
+msgstr "MIST 演化轨迹头部按 ``STRICT_ORDER`` 顺序列出锚点，并在演化轨迹提前终止时截断该列表（例如 VLMS 演化轨迹有四个锚点，高质量演化轨迹有八个）。"
+
+#: berliner.coordinates.eep.get_eep_spec:1 of
+msgid "Return a versioned EEP convention by name or alias."
+msgstr "按名称或别名返回带版本的 EEP 约定。"
+
+#: berliner.coordinates.eep.get_eep_spec:3
+#: berliner.coordinates.eep.get_mist_spec:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
+
+#: berliner.coordinates.eep.get_mist_spec:1 of
+msgid "Return the MIST EEP convention for a version string (e.g. ``\"1.2\"``)."
+msgstr "返回版本字符串（例如 ``\"1.2\"``）对应的 MIST EEP 约定。"
+
+#: berliner.coordinates.eep.parse_mist_header_anchors:1 of
+msgid "Parse the 1-based anchor list from a MIST ``# EEPs:`` header line."
+msgstr "从 MIST ``# EEPs:`` 头部行解析从 1 开始的锚点列表。"
+
+#: berliner.coordinates.eep.parse_mist_header_anchors:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`int\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`int\\`\\]`"
+
+#: berliner.coordinates.eep.resample_to_eep:1 of
+msgid "Resample track columns onto integer EEP coordinates."
+msgstr "将演化轨迹各列重采样到整数 EEP 坐标上。"
+
+#: berliner.coordinates.eep.resample_to_eep:3 of
+msgid "Segments are defined by consecutive available primary anchors.  Within each segment the secondary spacing metric fixes the fractional EEP coordinate, and all columns are interpolated linearly onto integer EEPs, matching the native MIST ``make_eep`` convention."
+msgstr "各分段由相邻的可用主锚点定义。在每个分段内，次级间距度量确定分数 EEP 坐标，所有列都线性插值到整数 EEP 上，与原生 MIST ``make_eep`` 约定一致。"
+
+#: berliner.coordinates.eep.resample_to_eep:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+
+#: berliner.coordinates.eep.validate_primary_events:1 of
+msgid "Return physical-consistency warnings for a set of primary anchors."
+msgstr "返回一组主锚点的物理一致性警告。"
+
+#: berliner.coordinates.eep.validate_primary_events:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+

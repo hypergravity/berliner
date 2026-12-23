@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../benchmarks/samplers.md:1
+msgid "Sampler benchmark"
+msgstr "采样器基准测试"
+
+#: ../../benchmarks/samplers.md:3
+msgid "Targets"
+msgstr "目标"
+
+#: ../../benchmarks/samplers.md:5
+msgid "**4D standard Gaussian** — unimodal with known mean and covariance."
+msgstr "**4D 标准高斯** — 单峰，均值和协方差已知。"
+
+#: ../../benchmarks/samplers.md:6
+msgid "**Multinest eggbox** — 13 equal-height modes on a bounded domain."
+msgstr "**Multinest eggbox** — 有界区域上的 13 个等高模态。"
+
+#: ../../benchmarks/samplers.md:8
+msgid ""
+"Each sampler is scored on accuracy of the posterior moments, effective "
+"sample size / acceptance, runtime, and robustness. The report contains "
+"the full scoring table with star ratings."
+msgstr "每个采样器按后验矩的精度、有效样本量/接受率、运行时间和鲁棒性评分。报告包含带星级评定的完整评分表。"
+
+#: ../../benchmarks/samplers.md:12
+msgid "Summary"
+msgstr "摘要"
+
+#: ../../benchmarks/samplers.md:14
+msgid "The details are in `benchmark/results/sampler_latest.md`."
+msgstr "详细信息见 `benchmark/results/sampler_latest.md`。"
+
+#: ../../benchmarks/samplers.md:16
+msgid ""
+"On the Gaussian, exact and importance-based samplers are fastest; MCMC "
+"samplers are accurate but pay autocorrelation cost."
+msgstr "在高斯目标上，精确采样器和基于重要性采样的采样器最快；MCMC 采样器精度高，但需付出自相关代价。"
+
+#: ../../benchmarks/samplers.md:18
+msgid "On eggbox, `DynestySampler` is the most reliable general choice."
+msgstr "在 eggbox 上，`DynestySampler` 是最可靠的通用选择。"
+
+#: ../../benchmarks/samplers.md:19
+msgid ""
+"`EmceeSampler` also performs well on eggbox because walkers are "
+"initialized uniformly and the modes are symmetric and equal height. Treat"
+" this as a property of the benchmark geometry, not a general multimodal "
+"guarantee; for unequal or isolated modes prefer nested sampling or a "
+"mixture model."
+msgstr ""
+"`EmceeSampler` 在 eggbox 上表现也很好，因为 walker "
+"是均匀初始化的，且各模态对称等高。应将其视为该基准几何结构的特性，而非通用的多模态保证；对于不等高或孤立的模态，建议使用嵌套采样或混合模型。"
+
+#: ../../benchmarks/samplers.md:24
+msgid "Posterior figures:"
+msgstr "后验图："
+
+#: ../../benchmarks/samplers.md:26
+msgid "`benchmark/results/sampler_gaussian_posterior.png`"
+msgstr "`benchmark/results/sampler_gaussian_posterior.png`"
+
+#: ../../benchmarks/samplers.md:27
+msgid "`benchmark/results/sampler_eggbox_posterior.png`"
+msgstr "`benchmark/results/sampler_eggbox_posterior.png`"
+
+#: ../../benchmarks/samplers.md:29
+msgid "Reproduce"
+msgstr "复现"
+
+#: ../../benchmarks/samplers.md:35
+msgid "Requires the optional sampling dependencies:"
+msgstr "需要可选的采样依赖："
+

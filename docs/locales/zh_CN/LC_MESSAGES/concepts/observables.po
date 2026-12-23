@@ -1,0 +1,125 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/observables.md:1
+msgid "Observables"
+msgstr "观测量"
+
+#: ../../concepts/observables.md:3
+msgid "What belongs here"
+msgstr "这里包含什么"
+
+#: ../../concepts/observables.md:5
+msgid ""
+"`berliner.observables` is the transformation layer from stellar surface "
+"properties to observations:"
+msgstr "`berliner.observables` 是从恒星表面性质到观测量的转换层："
+
+#: ../../concepts/observables.md:8
+msgid ""
+"bolometric corrections (BC) as functions of `Teff`, `log g`, `[Fe/H]`, "
+"and extinction;"
+msgstr "作为 `Teff`、`log g`、`[Fe/H]` 和消光函数的热改正（BC）；"
+
+#: ../../concepts/observables.md:10
+msgid "filter bandpass integration;"
+msgstr "滤光片带通积分；"
+
+#: ../../concepts/observables.md:11
+msgid "synthetic magnitudes and colours;"
+msgstr "合成星等和颜色；"
+
+#: ../../concepts/observables.md:12
+msgid ""
+"observed-frame quantities (reddening, distance modulus, apparent "
+"magnitudes)."
+msgstr "观测系量（红化、距离模数、视星等）。"
+
+#: ../../concepts/observables.md:15
+msgid "Status"
+msgstr "状态"
+
+#: ../../concepts/observables.md:17
+msgid ""
+"The package is currently a placeholder. The interfaces and data files for"
+" bolometric corrections are not yet included. This page defines the "
+"intended structure so that the single-star and population scenarios have "
+"a stable target."
+msgstr "该包目前只是占位符。热改正的接口和数据文件尚未包含。本页定义了预期的结构，以便单星和星族场景有一个稳定的目标。"
+
+#: ../../concepts/observables.md:22
+msgid "Planned design"
+msgstr "计划中的设计"
+
+#: ../../concepts/observables.md:33
+msgid "The layer should be built around a small set of composable pieces:"
+msgstr "该层应围绕一小组可组合的组件构建："
+
+#: ../../concepts/observables.md:35
+msgid ""
+"**BC grid**: a `RegularGridInterpolator` over `(Teff, log g, Fe/H)` "
+"storing BC per band. This reuses the existing interpolation layer "
+"directly."
+msgstr ""
+"**BC 网格**：一个定义在 `(Teff, log g, Fe/H)` 上的 `RegularGridInterpolator`，按波段存储 "
+"BC。这直接复用了现有的插值层。"
+
+#: ../../concepts/observables.md:37
+msgid "**Band set**: a named collection of filters."
+msgstr "**波段集**：一组有名称的滤光片集合。"
+
+#: ../../concepts/observables.md:38
+msgid "**Photometry function**: maps a table of surface properties to magnitudes."
+msgstr "**测光函数**：将表面性质表映射为星等。"
+
+#: ../../concepts/observables.md:39
+msgid ""
+"**Forward-model facade**: `forward_star(age, mass, metallicity, ...)` "
+"combining EEP lookup, track interpolation, and photometry."
+msgstr "**正向建模门面**：`forward_star(age, mass, metallicity, ...)`，组合了 EEP 查找、轨迹插值和测光。"
+
+#: ../../concepts/observables.md:42
+#, python-brace-format
+msgid ""
+"The single-star forward model is documented separately in {doc}`single-"
+"star-forward`."
+msgstr "单星正向模型在 {doc}`single-star-forward` 中单独说明。"
+
+#: ../../concepts/observables.md:45
+msgid "Integration with the rest of the package"
+msgstr "与包内其余部分的集成"
+
+#: ../../concepts/observables.md:47
+msgid ""
+"BC grids are multi-dimensional regular grids with multiple observables "
+"(one per band), which fits the trailing `value_shape` contract of "
+"`berliner.interpolation`."
+msgstr ""
+"BC 网格是带多个观测量（每个波段一个）的多维规则网格，符合 `berliner.interpolation` 的末尾 `value_shape`"
+" 约定。"
+
+#: ../../concepts/observables.md:50
+msgid ""
+"The same photometry function can be applied to a synthesized isochrone or"
+" to a sampled stellar population, guaranteeing consistency between the "
+"isochrone and resolved routes."
+msgstr "同一个测光函数既可应用于合成的等龄线，也可应用于采样的恒星族，从而保证等龄线路径与分辨路径之间的一致性。"
+

@@ -32,6 +32,12 @@ source_suffix = {
 master_doc = "index"
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
+# Internationalization: English is the source language; translations live in
+# docs/locales/<lang>/LC_MESSAGES/*.po and are managed with sphinx-intl.
+language = "en"
+locale_dirs = ["locales/"]
+gettext_compact = False
+
 myst_enable_extensions = [
     "amsmath",
     "colon_fence",

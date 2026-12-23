@@ -1,0 +1,159 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/physics-imf.md:1
+msgid "IMF and population ingredients"
+msgstr "初始质量函数与星族组成要素"
+
+#: ../../concepts/physics-imf.md:3
+msgid "Initial mass function"
+msgstr "初始质量函数"
+
+#: ../../concepts/physics-imf.md:5
+msgid "`berliner.physics` provides a small IMF toolkit:"
+msgstr "`berliner.physics` 提供了一套小型 IMF 工具集："
+
+#: ../../concepts/physics-imf.md:7
+msgid "`imf(mass, kind=...)`: differential number density;"
+msgstr "`imf(mass, kind=...)`：微分数量密度；"
+
+#: ../../concepts/physics-imf.md:8
+msgid "`imf_pdf(mass, kind=...)`: probability density;"
+msgstr "`imf_pdf(mass, kind=...)`：概率密度；"
+
+#: ../../concepts/physics-imf.md:9
+msgid "`imf_cdf(mass, kind=...)`: cumulative distribution;"
+msgstr "`imf_cdf(mass, kind=...)`：累积分布；"
+
+#: ../../concepts/physics-imf.md:10
+msgid "`integrate_imf(mmin, mmax, kind=...)`: number or mass fraction;"
+msgstr "`integrate_imf(mmin, mmax, kind=...)`：数量分数或质量分数；"
+
+#: ../../concepts/physics-imf.md:11
+msgid "`sample_imf(n, mmin, mmax, kind=..., seed=...)`: draw masses;"
+msgstr "`sample_imf(n, mmin, mmax, kind=..., seed=...)`：抽取质量；"
+
+#: ../../concepts/physics-imf.md:12
+msgid "`available_imfs()`: list supported names."
+msgstr "`available_imfs()`：列出支持的名称。"
+
+#: ../../concepts/physics-imf.md:14
+msgid "Supported forms:"
+msgstr "支持的形式："
+
+#: ../../concepts/physics-imf.md:16
+msgid "Name"
+msgstr "名称"
+
+#: ../../concepts/physics-imf.md:16
+msgid "Form"
+msgstr "形式"
+
+#: ../../concepts/physics-imf.md:18
+msgid "`salpeter1955` (`salpeter55`)"
+msgstr "`salpeter1955` (`salpeter55`)"
+
+#: ../../concepts/physics-imf.md:18
+msgid "single power law, slope -2.35"
+msgstr "单一幂律，斜率 -2.35"
+
+#: ../../concepts/physics-imf.md:19
+msgid "`kroupa2001`"
+msgstr "`kroupa2001`"
+
+#: ../../concepts/physics-imf.md:19
+msgid "broken power law, canonical 0.1 / 0.5 / 1.0 Msun breaks"
+msgstr "分段幂律，标准拐点为 0.1 / 0.5 / 1.0 Msun"
+
+#: ../../concepts/physics-imf.md:20
+msgid "`chabrier2003`"
+msgstr "`chabrier2003`"
+
+#: ../../concepts/physics-imf.md:20
+msgid "log-normal below 1 Msun, power law above"
+msgstr "1 Msun 以下为对数正态分布，以上为幂律"
+
+#: ../../concepts/physics-imf.md:21
+msgid "`broken_power_law`"
+msgstr "`broken_power_law`"
+
+#: ../../concepts/physics-imf.md:21
+msgid "user-specified slopes and breaks"
+msgstr "用户指定的斜率与拐点"
+
+#: ../../concepts/physics-imf.md:22
+msgid "`lognormal`"
+msgstr "`lognormal`"
+
+#: ../../concepts/physics-imf.md:22
+msgid "single log-normal"
+msgstr "单一对数正态分布"
+
+#: ../../concepts/physics-imf.md:24
+msgid ""
+"Each function accepts `normalize=True` by default so that units are "
+"explicit: the density is normalized over the integration interval."
+msgstr "每个函数默认接受 `normalize=True`，使单位明确：密度在积分区间上归一化。"
+
+#: ../../concepts/physics-imf.md:27
+msgid "Sampling masses"
+msgstr "质量采样"
+
+#: ../../concepts/physics-imf.md:35
+msgid ""
+"Sampling uses an inverse-CDF construction on a fine grid, which is fast "
+"and deterministic given `seed`. For distributions where the CDF is "
+"expensive, the generic `InverseCDFSampler` in `berliner.sampling` "
+"provides the same interface for arbitrary densities."
+msgstr ""
+"采样在细网格上采用逆 CDF 构造，速度快，且在给定 `seed` 时是确定性的。对于 CDF "
+"计算代价较高的分布，`berliner.sampling` 中的通用 `InverseCDFSampler` 为任意密度提供相同的接口。"
+
+#: ../../concepts/physics-imf.md:40
+msgid "Role in the wider framework"
+msgstr "在整体框架中的作用"
+
+#: ../../concepts/physics-imf.md:42
+msgid "The IMF is the bridge between a population and its stellar content:"
+msgstr "IMF 是星族与其恒星内容之间的桥梁："
+
+#: ../../concepts/physics-imf.md:44
+msgid "in resolved population simulation, it supplies the initial mass draws;"
+msgstr "在可分辨星族仿真中，它提供初始质量抽样；"
+
+#: ../../concepts/physics-imf.md:45
+msgid "in isochrone weighting, it supplies the weight per isochrone point;"
+msgstr "在等龄线加权中，它提供每个等龄线点的权重；"
+
+#: ../../concepts/physics-imf.md:46
+msgid "in inference, its parameters can be part of the fitted parameter vector."
+msgstr "在推断中，其参数可以作为拟合参数向量的一部分。"
+
+#: ../../concepts/physics-imf.md:48
+#, python-brace-format
+msgid ""
+"Bolometric corrections and filter bandpasses are the remaining "
+"ingredients needed for photometric population outputs; they belong to the"
+" planned `berliner.observables` layer ({doc}`observables`)."
+msgstr ""
+"热改正和滤光片通带是测光星族输出所需的其余要素；它们属于计划中的 `berliner.observables` "
+"层（{doc}`observables`）。"
+

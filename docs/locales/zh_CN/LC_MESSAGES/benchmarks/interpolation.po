@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../benchmarks/interpolation.md:1
+msgid "Interpolation benchmark"
+msgstr "插值基准测试"
+
+#: ../../benchmarks/interpolation.md:3
+msgid "Setup"
+msgstr "设置"
+
+#: ../../benchmarks/interpolation.md:5
+msgid "Realistic 4D and 5D MIST-scale grids, arbitrary non-uniform spacing."
+msgstr "真实的 4D 和 5D MIST 规模网格，任意非均匀间距。"
+
+#: ../../benchmarks/interpolation.md:6
+msgid "10 observables per grid point, all interpolated together."
+msgstr "每个网格点 10 个观测量，全部一起插值。"
+
+#: ../../benchmarks/interpolation.md:7
+msgid "Single-threaded runs."
+msgstr "单线程运行。"
+
+#: ../../benchmarks/interpolation.md:8
+msgid ""
+"Compared methods: berliner linear (NumPy, uniform, rectified, Numba, "
+"float32), berliner nonlinear (PCHIP, cubic Hermite, cubic spline, Akima, "
+"nearest), and SciPy `RegularGridInterpolator` linear/cubic."
+msgstr ""
+"对比的方法：berliner 线性 (NumPy, uniform, rectified, Numba, float32)、berliner "
+"非线性 (PCHIP, cubic Hermite, cubic spline, Akima, nearest)，以及 SciPy "
+"`RegularGridInterpolator` 线性/三次插值。"
+
+#: ../../benchmarks/interpolation.md:12
+msgid "Results"
+msgstr "结果"
+
+#: ../../benchmarks/interpolation.md:14
+msgid ""
+"The full table is in `benchmark/results/regular_grid_latest.md`. Key "
+"points:"
+msgstr "完整表格见 `benchmark/results/regular_grid_latest.md`。要点："
+
+#: ../../benchmarks/interpolation.md:16
+msgid ""
+"`NumbaRegularGridInterpolator` is the fastest general linear path and "
+"outperforms SciPy by a wide margin in batch mode."
+msgstr "`NumbaRegularGridInterpolator` 是最快的通用线性路径，在批量模式下大幅优于 SciPy。"
+
+#: ../../benchmarks/interpolation.md:18
+msgid ""
+"`PchipGridInterpolator` is roughly 20–25x slower than the Numba linear "
+"path in batch, but shape-preserving and accurate; construction cost is "
+"negligible."
+msgstr "`PchipGridInterpolator` 在批量模式下比 Numba 线性路径慢约 20–25 倍，但能保持形状且精度高；构建开销可忽略不计。"
+
+#: ../../benchmarks/interpolation.md:20
+msgid ""
+"`CubicHermiteGridInterpolator` sits between the two in both speed and "
+"accuracy."
+msgstr "`CubicHermiteGridInterpolator` 在速度和精度上都介于两者之间。"
+
+#: ../../benchmarks/interpolation.md:22
+msgid ""
+"The float32 Numba variant is only about 1.02x faster on the tested "
+"workload, so float64 remains the default."
+msgstr "在测试负载下，float32 的 Numba 变体仅快约 1.02 倍，因此 float64 仍为默认值。"
+
+#: ../../benchmarks/interpolation.md:25
+msgid "Recommendations"
+msgstr "建议"
+
+#: ../../benchmarks/interpolation.md:27
+msgid "Priority"
+msgstr "优先级"
+
+#: ../../benchmarks/interpolation.md:27
+msgid "Class"
+msgstr "类"
+
+#: ../../benchmarks/interpolation.md:29
+msgid "Default high performance"
+msgstr "默认高性能"
+
+#: ../../benchmarks/interpolation.md:29
+msgid "`NumbaRegularGridInterpolator`"
+msgstr "`NumbaRegularGridInterpolator`"
+
+#: ../../benchmarks/interpolation.md:30
+msgid "Accuracy first"
+msgstr "精度优先"
+
+#: ../../benchmarks/interpolation.md:30
+msgid "`PchipGridInterpolator`"
+msgstr "`PchipGridInterpolator`"
+
+#: ../../benchmarks/interpolation.md:31
+msgid "Speed/accuracy balance"
+msgstr "速度/精度平衡"
+
+#: ../../benchmarks/interpolation.md:31
+msgid "`CubicHermiteGridInterpolator`"
+msgstr "`CubicHermiteGridInterpolator`"
+
+#: ../../benchmarks/interpolation.md:33
+msgid "Reproduce"
+msgstr "复现"
+

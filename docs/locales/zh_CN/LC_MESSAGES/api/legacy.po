@@ -1,0 +1,64 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/legacy.md:1
+msgid "`berliner.legacy`"
+msgstr "`berliner.legacy`"
+
+#: berliner.legacy:1 of
+msgid "Archived berliner v1 code (from the former ``berliner-v1`` package)."
+msgstr "归档的 berliner v1 代码（来自原 ``berliner-v1`` 包）。"
+
+#: berliner.legacy:3 of
+msgid "This subtree is kept for reference only and is not imported by the active ``berliner`` API.  Absolute imports have been rewritten to ``berliner.legacy.*``; legacy dependencies and data files are not part of the new package's required dependencies."
+msgstr "该子树仅作参考保留，不会被当前 ``berliner`` API 导入。绝对导入已改写为 ``berliner.legacy.*``；旧版依赖和数据文件不属于新包的必需依赖。"
+
+#: berliner.legacy.grid._track_set.TrackSet.interps:1 of
+msgid "interplate tracks at multiple points"
+msgstr "在多个点处对演化轨迹进行插值"
+
+#: ../../api/legacy.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.legacy.grid._track_set.TrackSet.interp:4
+#: berliner.legacy.grid._track_set.TrackSet.interps:4 of
+msgid "initial mass, [Fe/H], EEP"
+msgstr "初始质量、[Fe/H]、EEP"
+
+#: berliner.legacy.grid._track_set.TrackSet.interp:1
+#: berliner.legacy.grid._track_set.TrackSet.interp_mma:1 of
+msgid "interplate tracks at a single point"
+msgstr "在单个点处对演化轨迹进行插值"
+
+#: berliner.legacy.grid._track_set.TrackSet.interp_mma:4 of
+msgid "initial mass, [Fe/H], logAge"
+msgstr "初始质量、[Fe/H]、logAge"
+
+#: berliner.legacy.grid._track_set.TrackSet.get_a_track:1 of
+msgid "return the closest isochrone"
+msgstr "返回最接近的等龄线"
+
+#: ../../api/legacy.md:16
+#, python-brace-format
+msgid "See {doc}`../concepts/legacy` for context."
+msgstr "背景说明参见 {doc}`../concepts/legacy`。"
+

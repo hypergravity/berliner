@@ -1,0 +1,117 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../tutorials/single-star-forward.md:1
+msgid "Tutorial: single-star forward modeling"
+msgstr "教程：单星正向建模"
+
+#: ../../tutorials/single-star-forward.md:3
+msgid ""
+"This tutorial walks through the pieces that constitute the scenario "
+"`(age, mass, metallicity) -> observation`. The photometric stage is not "
+"yet implemented, so the walkthrough stops at surface properties and shows"
+" how the remaining layer plugs in."
+msgstr ""
+"本教程逐步介绍构成场景 `(age, mass, metallicity) -> observation` "
+"的各个部分。测光阶段尚未实现，因此讲解止于表面性质，并展示剩余层如何接入。"
+
+#: ../../tutorials/single-star-forward.md:8
+msgid "1. Interpolate a track grid"
+msgstr "1. 对演化轨迹网格进行插值"
+
+#: ../../tutorials/single-star-forward.md:10
+msgid ""
+"Load or construct a three-dimensional grid over `(log_mass, metallicity, "
+"eep)` with multiple observables:"
+msgstr "加载或构建一个以 `(log_mass, metallicity, eep)` 为维度的三维网格，包含多个观测量："
+
+#: ../../tutorials/single-star-forward.md:32
+msgid ""
+"At this point `interp(points)` returns all observables for an array of "
+"parameter triples."
+msgstr "此时 `interp(points)` 会为参数三元组数组返回所有观测量。"
+
+#: ../../tutorials/single-star-forward.md:35
+msgid "2. Find the EEP for a target age"
+msgstr "2. 查找目标年龄对应的 EEP"
+
+#: ../../tutorials/single-star-forward.md:37
+msgid ""
+"For a single star, `(age, mass, metallicity)` determines a point on a "
+"track. The track's `age(eep)` relation is monotonic, so the EEP can be "
+"found by inverting the relation along `eep`:"
+msgstr ""
+"对于单颗恒星，`(age, mass, metallicity)` 确定了演化轨迹上的一个点。轨迹的 `age(eep)` "
+"关系是单调的，因此可以沿 `eep` 反演该关系来求得 EEP："
+
+#: ../../tutorials/single-star-forward.md:45
+msgid ""
+"In practice one interpolates between neighboring tracks first (in mass "
+"and metallicity) and then inverts `age(eep)` along the resulting track "
+"slice. The isochrone synthesizer already performs the inverse operation "
+"(mass for a given age at each EEP), and the single-star helper will "
+"expose the transposed operation."
+msgstr ""
+"实际做法是先 (在质量和金属丰度方向上) 在相邻演化轨迹之间插值，然后沿得到的轨迹切片反演 `age(eep)`。等龄线合成器已经执行了逆操作 "
+"(在每个 EEP 处求给定年龄对应的质量)，单星辅助函数将提供转置后的操作。"
+
+#: ../../tutorials/single-star-forward.md:51
+msgid "3. Evaluate surface properties"
+msgstr "3. 计算表面性质"
+
+#: ../../tutorials/single-star-forward.md:58
+msgid "4. Photometry (planned)"
+msgstr "4. 测光 (计划中)"
+
+#: ../../tutorials/single-star-forward.md:60
+msgid ""
+"Once `berliner.observables` provides bolometric corrections, the "
+"remaining step is:"
+msgstr "一旦 `berliner.observables` 提供热改正，剩余步骤为："
+
+#: ../../tutorials/single-star-forward.md:69
+msgid ""
+"The bolometric correction lookup is itself a regular-grid interpolation "
+"with one trailing value per band, so it uses the same interpolator "
+"family."
+msgstr "热改正查找本身就是一个规则网格插值，每个波段对应一个末尾值，因此使用同一插值器系列。"
+
+#: ../../tutorials/single-star-forward.md:72
+msgid "What exists today"
+msgstr "当前已有的内容"
+
+#: ../../tutorials/single-star-forward.md:74
+msgid "track grid interpolation: `berliner.interpolation`"
+msgstr "演化轨迹网格插值：`berliner.interpolation`"
+
+#: ../../tutorials/single-star-forward.md:75
+msgid "versioned EEP coordinates: `berliner.coordinates`"
+msgstr "带版本的 EEP 坐标：`berliner.coordinates`"
+
+#: ../../tutorials/single-star-forward.md:76
+msgid "track reading for MIST and PARSEC: `berliner.adapters`"
+msgstr "MIST 和 PARSEC 的演化轨迹读取：`berliner.adapters`"
+
+#: ../../tutorials/single-star-forward.md:77
+#, python-brace-format
+msgid "photometry / BCs: planned, see {doc}`../concepts/observables`"
+msgstr "测光 / 热改正：计划中，参见 {doc}`../concepts/observables`"
+

@@ -1,0 +1,183 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:59+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/sampling.md:1
+msgid "`berliner.sampling`"
+msgstr "`berliner.sampling`"
+
+#: berliner.sampling:1 of
+msgid "Standardized samplers, proposals and sample containers."
+msgstr "标准化的采样器、提议分布与样本容器。"
+
+#: berliner.sampling.dynesty_adapter.DynestySampler:1 of
+msgid "Nested sampler backed by ``dynesty`` (static nested sampling)."
+msgstr "由 ``dynesty`` 支持的嵌套采样器（静态嵌套采样）。"
+
+#: ../../api/sampling.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.sampling.core.Sampler.sample:1
+#: berliner.sampling.dynesty_adapter.DynestySampler.sample:1
+#: berliner.sampling.emcee_adapter.EmceeSampler.sample:1
+#: berliner.sampling.importance.ImportanceSampler.sample:1
+#: berliner.sampling.inverse_cdf.InverseCDFSampler.sample:1
+#: berliner.sampling.metropolis.MetropolisHastingsSampler.sample:1
+#: berliner.sampling.rejection.RejectionSampler.sample:1 of
+msgid "Draw ``n_samples`` samples and return a ``SampleResult``."
+msgstr "抽取 ``n_samples`` 个样本并返回 ``SampleResult``。"
+
+#: ../../api/sampling.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.sampling.core.SampleResult.resample:3
+#: berliner.sampling.core.Sampler.sample:3
+#: berliner.sampling.dynesty_adapter.DynestySampler.sample:3
+#: berliner.sampling.emcee_adapter.EmceeSampler.sample:3
+#: berliner.sampling.importance.ImportanceSampler.sample:3
+#: berliner.sampling.inverse_cdf.InverseCDFSampler.sample:3
+#: berliner.sampling.metropolis.MetropolisHastingsSampler.sample:3
+#: berliner.sampling.rejection.RejectionSampler.sample:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.sampling.core.SampleResult\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.sampling.core.SampleResult\\``"
+
+#: berliner.sampling.emcee_adapter.EmceeSampler:1 of
+msgid "Affine-invariant ensemble sampler backed by ``emcee``."
+msgstr "由 ``emcee`` 支持的仿射不变集成采样器。"
+
+#: berliner.sampling.proposals.GaussianProposal:1 of
+msgid "Multivariate Gaussian proposal."
+msgstr "多元高斯提议分布。"
+
+#: berliner.sampling.core.SampleResult.covariance:1
+#: berliner.sampling.core.SampleResult.mean:1
+#: berliner.sampling.core.eval_log_prob:3
+#: berliner.sampling.core.systematic_resample:3
+#: berliner.sampling.proposals.GaussianProposal.logpdf:1
+#: berliner.sampling.proposals.GaussianProposal.sample:1
+#: berliner.sampling.proposals.Proposal.logpdf:1
+#: berliner.sampling.proposals.Proposal.sample:1
+#: berliner.sampling.proposals.UniformProposal.logpdf:1
+#: berliner.sampling.proposals.UniformProposal.sample:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
+
+#: berliner.sampling.importance.ImportanceSampler:1 of
+msgid "Simple importance sampler with a fixed proposal distribution."
+msgstr "使用固定提议分布的简单重要性采样器。"
+
+#: berliner.sampling.inverse_cdf.InverseCDFSampler:1 of
+msgid "Sample a 1D distribution using a tabulated inverse CDF."
+msgstr "使用表格化的逆 CDF 对一维分布进行采样。"
+
+#: berliner.sampling.inverse_cdf.InverseCDFSampler:3 of
+msgid ""
+"Suitable for IMF, age, metallicity, extinction and other univariate "
+"generative priors.  For a multivariate target use one of the posterior "
+"samplers instead."
+msgstr "适用于 IMF、年龄、金属丰度、消光等单变量生成先验。对于多变量目标，请改用后验采样器之一。"
+
+#: berliner.sampling.inverse_cdf.InverseCDFSampler.from_imf:1
+#: berliner.sampling.inverse_cdf.InverseCDFSampler.from_pdf:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.sampling.inverse\\_cdf.InverseCDFSampler\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.sampling.inverse\\_cdf.InverseCDFSampler\\``"
+
+#: berliner.sampling.metropolis.MetropolisHastingsSampler:1 of
+msgid "Metropolis-Hastings sampler with random-walk Gaussian proposals."
+msgstr "使用随机游走高斯提议的 Metropolis-Hastings 采样器。"
+
+#: berliner.sampling.rejection.RejectionSampler:1 of
+msgid "Accept-reject sampler using an explicit proposal and log-envelope."
+msgstr "使用显式提议分布和对数包络的接受-拒绝采样器。"
+
+#: berliner.sampling.rejection.RejectionSampler:3 of
+msgid ""
+"The envelope must satisfy ``log_prob(x) - log_q(x) <= log_envelope`` for "
+"all ``x`` in the support of the proposal."
+msgstr "对于提议分布支撑集内的所有 ``x``，包络必须满足 ``log_prob(x) - log_q(x) <= log_envelope``。"
+
+#: berliner.sampling.core.SampleResult:1 of
+msgid "Standard container returned by all samplers."
+msgstr "所有采样器返回的标准容器。"
+
+#: berliner.sampling.core.SampleResult:3 of
+msgid "Fields:"
+msgstr "字段："
+
+#: berliner.sampling.core.SampleResult:5 of
+msgid "``samples``: posterior samples with shape ``(n_samples, n_dim)``."
+msgstr "``samples``：后验样本，形状为 ``(n_samples, n_dim)``。"
+
+#: berliner.sampling.core.SampleResult:6 of
+msgid "``log_prob``: optional target log density evaluated at each sample."
+msgstr "``log_prob``：可选的、在每个样本处计算的目标对数密度。"
+
+#: berliner.sampling.core.SampleResult:7 of
+msgid ""
+"``weights``: optional normalised importance weights with shape "
+"``(n_samples,)``; ``None`` means all samples carry equal weight."
+msgstr "``weights``：可选的归一化重要性权重，形状为 ``(n_samples,)``；``None`` 表示所有样本权重相等。"
+
+#: berliner.sampling.core.SampleResult:9 of
+msgid "``diagnostics``: sampler-specific scalar/diagnostic information."
+msgstr "``diagnostics``：采样器特定的标量/诊断信息。"
+
+#: berliner.sampling.core.SampleResult:10 of
+msgid "``meta``: additional metadata (sampler name, configuration, ...)."
+msgstr "``meta``：附加元数据（采样器名称、配置等）。"
+
+#: berliner.sampling.core.SampleResult.ess:1 of
+msgid "Kish effective sample size (equal-weight samples return n_samples)."
+msgstr "Kish 有效样本量（等权重样本返回 n_samples）。"
+
+#: berliner.sampling.core.SampleResult.ess:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+
+#: berliner.sampling.core.SampleResult.resample:1 of
+msgid "Return equal-weight samples (with replacement if weighted)."
+msgstr "返回等权重样本（若带权重则有放回重采样）。"
+
+#: berliner.sampling.core.Sampler:1 of
+msgid "Abstract base class for all berliner samplers."
+msgstr "所有 berliner 采样器的抽象基类。"
+
+#: berliner.sampling.proposals.UniformProposal:1 of
+msgid "Uniform proposal on an axis-aligned box."
+msgstr "轴对齐盒上的均匀提议分布。"
+
+#: berliner.sampling.core.as_rng:1 of
+msgid "Convert common RNG specifications into ``np.random.Generator``."
+msgstr "将常见 RNG 规格转换为 ``np.random.Generator``。"
+
+#: berliner.sampling.core.as_rng:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.random.\\_generator.Generator\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.random.\\_generator.Generator\\``"
+
+#: berliner.sampling.core.eval_log_prob:1 of
+msgid "Evaluate a log-probability callable on a ``(n, d)`` point array."
+msgstr "在 ``(n, d)`` 点数组上计算对数概率可调用对象。"
+
+#: berliner.sampling.core.systematic_resample:1 of
+msgid "Draw ``n_samples`` indices by systematic resampling."
+msgstr "通过系统重采样抽取 ``n_samples`` 个索引。"
+

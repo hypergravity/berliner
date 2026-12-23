@@ -1,0 +1,226 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/interpolation.md:1
+msgid "Interpolation"
+msgstr "插值"
+
+#: ../../concepts/interpolation.md:3
+msgid "Shape contract"
+msgstr "形状约定"
+
+#: ../../concepts/interpolation.md:5
+msgid ""
+"All grid interpolators in `berliner.interpolation` share the same "
+"interface and data layout:"
+msgstr "`berliner.interpolation` 中的所有网格插值器共享相同的接口和数据布局："
+
+#: ../../concepts/interpolation.md:15
+msgid ""
+"The trailing `value_shape` lets a single grid store many observables at "
+"once (for example 10 magnitudes) and interpolate them together."
+msgstr "末尾的 `value_shape` 使单个网格能够同时存储多个观测量（例如 10 个星等）并将它们一起插值。"
+
+#: ../../concepts/interpolation.md:18
+msgid "Flat scatter input is accepted through a constructor classmethod:"
+msgstr "扁平散点输入可通过构造函数类方法接受："
+
+#: ../../concepts/interpolation.md:27
+msgid ""
+"This is the natural entry point after concatenating track tables into one"
+" array."
+msgstr "这是将轨迹表拼接成一个数组之后的自然入口。"
+
+#: ../../concepts/interpolation.md:30
+msgid "Implementations"
+msgstr "实现"
+
+#: ../../concepts/interpolation.md:32
+msgid "Class"
+msgstr "类"
+
+#: ../../concepts/interpolation.md:32
+msgid "Method"
+msgstr "方法"
+
+#: ../../concepts/interpolation.md:32
+msgid "Notes"
+msgstr "说明"
+
+#: ../../concepts/interpolation.md:34
+msgid "`RegularGridInterpolator`"
+msgstr "`RegularGridInterpolator`"
+
+#: ../../concepts/interpolation.md:34 ../../concepts/interpolation.md:35
+#: ../../concepts/interpolation.md:36 ../../concepts/interpolation.md:37
+#: ../../concepts/interpolation.md:38
+msgid "linear"
+msgstr "线性"
+
+#: ../../concepts/interpolation.md:34
+msgid "pure NumPy reference / SciPy-compatible"
+msgstr "纯 NumPy 参考实现 / 兼容 SciPy"
+
+#: ../../concepts/interpolation.md:35
+msgid "`UniformGridInterpolator`"
+msgstr "`UniformGridInterpolator`"
+
+#: ../../concepts/interpolation.md:35
+msgid "optimized uniform spacing"
+msgstr "针对均匀间距优化"
+
+#: ../../concepts/interpolation.md:36
+msgid "`RectifiedGridInterpolator`"
+msgstr "`RectifiedGridInterpolator`"
+
+#: ../../concepts/interpolation.md:36
+msgid "rectified index space"
+msgstr "校正后的索引空间"
+
+#: ../../concepts/interpolation.md:37
+msgid "`NumbaRegularGridInterpolator`"
+msgstr "`NumbaRegularGridInterpolator`"
+
+#: ../../concepts/interpolation.md:37
+msgid "Numba-compiled, default high-performance path"
+msgstr "Numba 编译，默认高性能路径"
+
+#: ../../concepts/interpolation.md:38
+msgid "`NumbaRegularGridInterpolatorFloat32`"
+msgstr "`NumbaRegularGridInterpolatorFloat32`"
+
+#: ../../concepts/interpolation.md:38
+msgid "float32 variant"
+msgstr "float32 变体"
+
+#: ../../concepts/interpolation.md:39
+msgid "`NearestGridInterpolator`"
+msgstr "`NearestGridInterpolator`"
+
+#: ../../concepts/interpolation.md:39
+msgid "nearest"
+msgstr "最近邻"
+
+#: ../../concepts/interpolation.md:39
+msgid "fast but discontinuous"
+msgstr "快速但不连续"
+
+#: ../../concepts/interpolation.md:40
+msgid "`PchipGridInterpolator`"
+msgstr "`PchipGridInterpolator`"
+
+#: ../../concepts/interpolation.md:40
+msgid "PCHIP"
+msgstr "PCHIP"
+
+#: ../../concepts/interpolation.md:40
+msgid "shape-preserving nonlinear, accuracy-first"
+msgstr "保形非线性，精度优先"
+
+#: ../../concepts/interpolation.md:41
+msgid "`CubicHermiteGridInterpolator`"
+msgstr "`CubicHermiteGridInterpolator`"
+
+#: ../../concepts/interpolation.md:41
+msgid "cubic Hermite"
+msgstr "三次 Hermite"
+
+#: ../../concepts/interpolation.md:41
+msgid "speed/accuracy compromise"
+msgstr "速度/精度折中"
+
+#: ../../concepts/interpolation.md:42
+msgid "`CubicSplineGridInterpolator`"
+msgstr "`CubicSplineGridInterpolator`"
+
+#: ../../concepts/interpolation.md:42
+msgid "cubic spline"
+msgstr "三次样条"
+
+#: ../../concepts/interpolation.md:42
+msgid "smooth, global support"
+msgstr "平滑，全局支撑"
+
+#: ../../concepts/interpolation.md:43
+msgid "`AkimaGridInterpolator`"
+msgstr "`AkimaGridInterpolator`"
+
+#: ../../concepts/interpolation.md:43
+msgid "Akima"
+msgstr "Akima"
+
+#: ../../concepts/interpolation.md:43
+msgid "piecewise cubic, robust to local outliers"
+msgstr "分段三次，对局部离群值稳健"
+
+#: ../../concepts/interpolation.md:45
+msgid ""
+"All interpolators accept a `nan_policy` for missing grid values and "
+"`bounds_error` / `fill_value` for out-of-bounds queries."
+msgstr "所有插值器都接受用于处理缺失网格值的 `nan_policy`，以及用于越界查询的 `bounds_error` / `fill_value`。"
+
+#: ../../concepts/interpolation.md:48
+msgid "Recommended choices"
+msgstr "推荐选择"
+
+#: ../../concepts/interpolation.md:50
+msgid "Based on the benchmark in `benchmark/results/regular_grid_latest.md`:"
+msgstr "基于 `benchmark/results/regular_grid_latest.md` 中的基准测试："
+
+#: ../../concepts/interpolation.md:52
+msgid ""
+"**Default high-performance path**: `NumbaRegularGridInterpolator` "
+"(`berliner_linear_numba`)."
+msgstr "**默认高性能路径**：`NumbaRegularGridInterpolator`（`berliner_linear_numba`）。"
+
+#: ../../concepts/interpolation.md:54
+msgid ""
+"**Accuracy-first**: `PchipGridInterpolator` — shape-preserving, about "
+"20–25x slower in batch than the linear Numba path, but still microseconds"
+" per point for small batches and essentially zero construction cost."
+msgstr ""
+"**精度优先**：`PchipGridInterpolator` —— 保形，批量处理时比线性 Numba 路径慢约 20–25 "
+"倍，但对于小批量仍为每点微秒级，且构建成本几乎为零。"
+
+#: ../../concepts/interpolation.md:57
+msgid "**Speed/accuracy compromise**: `CubicHermiteGridInterpolator`."
+msgstr "**速度/精度折中**：`CubicHermiteGridInterpolator`。"
+
+#: ../../concepts/interpolation.md:59
+msgid ""
+"The float32 variant provides only about a 1.02x speedup on the tested "
+"workload, so float64 remains the default."
+msgstr "在测试负载上，float32 变体仅带来约 1.02 倍的加速，因此 float64 仍为默认。"
+
+#: ../../concepts/interpolation.md:62
+msgid "Benchmarks"
+msgstr "基准测试"
+
+#: ../../concepts/interpolation.md:64
+#, python-brace-format
+msgid ""
+"The interpolation benchmark uses realistic 4D/5D MIST-scale grids with "
+"ten observables, single-threaded, and compares berliner implementations "
+"with SciPy interpolators. See {doc}`../benchmarks/interpolation`."
+msgstr ""
+"插值基准测试使用真实的 4D/5D MIST 规模网格，包含十个观测量，单线程运行，并将 berliner 的实现与 SciPy "
+"插值器进行比较。参见 {doc}`../benchmarks/interpolation`。"
+

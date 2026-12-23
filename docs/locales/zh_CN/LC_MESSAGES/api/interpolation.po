@@ -1,0 +1,151 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/interpolation.md:1
+msgid "`berliner.interpolation`"
+msgstr "`berliner.interpolation`"
+
+#: berliner.interpolation:1 of
+msgid "插值内核与网格插值器。"
+msgstr "插值内核与网格插值器。"
+
+#: berliner.interpolation.akima_grid.AkimaGridInterpolator:1 of
+msgid "tensor-product Akima 分段三次插值器。"
+msgstr "tensor-product Akima 分段三次插值器。"
+
+#: berliner.interpolation.akima_grid.AkimaGridInterpolator:3 of
+msgid "Akima 斜率使用局部 6 点 stencil（对应原网格偏移 [-2, -1, 0, 1, 2, 3]）， 在维度上顺序降维；对长度小于 4 的轴退化为线性插值。"
+msgstr "Akima 斜率使用局部 6 点 stencil（对应原网格偏移 [-2, -1, 0, 1, 2, 3]）， 在维度上顺序降维；对长度小于 4 的轴退化为线性插值。"
+
+#: ../../api/interpolation.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.interpolation.cubic_hermite_grid.CubicHermiteGridInterpolator:1 of
+msgid "基于局部 4 点 stencil 的 C1 三次 Hermite 插值器。"
+msgstr "基于局部 4 点 stencil 的 C1 三次 Hermite 插值器。"
+
+#: berliner.interpolation.cubic_hermite_grid.CubicHermiteGridInterpolator:3 of
+msgid "斜率使用中心差分，边界处使用单侧差分；与 PCHIP 相比不保单调性， 可能出现过冲，但计算量相同，适合作为“非保形三次插值”的对照方案。"
+msgstr "斜率使用中心差分，边界处使用单侧差分；与 PCHIP 相比不保单调性， 可能出现过冲，但计算量相同，适合作为“非保形三次插值”的对照方案。"
+
+#: berliner.interpolation.cubic_spline_grid.CubicSplineGridInterpolator:1 of
+msgid "在分数 index 坐标上执行 cubic B-spline 插值。"
+msgstr "在分数 index 坐标上执行 cubic B-spline 插值。"
+
+#: berliner.interpolation.cubic_spline_grid.CubicSplineGridInterpolator:3 of
+msgid "该实现对应 ``scipy.ndimage.map_coordinates(order=3)`` 的快路径：构造时 预先计算 spline coefficients，查询时只做 index 坐标映射与查表。注意它 与 SciPy ``RegularGridInterpolator(method='cubic')`` 在非均匀物理轴上的 定义不完全相同：这里是 index-space spline，而不是物理坐标下的全局 tensor-product spline。"
+msgstr "该实现对应 ``scipy.ndimage.map_coordinates(order=3)`` 的快路径：构造时 预先计算 spline coefficients，查询时只做 index 坐标映射与查表。注意它 与 SciPy ``RegularGridInterpolator(method='cubic')`` 在非均匀物理轴上的 定义不完全相同：这里是 index-space spline，而不是物理坐标下的全局 tensor-product spline。"
+
+#: berliner.interpolation.cubic_spline_grid.CubicSplineGridInterpolator:9 of
+msgid "缺失值方面，全局 spline 的系数会受 NaN 影响，无法像局部线性/PCHIP 那样 在查询点局部忽略缺失值；因此 ``nan_policy='ignore'`` 会直接拒绝含 NaN 的输入。需要缺失值容错时请使用 ``PchipGridInterpolator`` 或 ``CubicHermiteGridInterpolator``。"
+msgstr "缺失值方面，全局 spline 的系数会受 NaN 影响，无法像局部线性/PCHIP 那样 在查询点局部忽略缺失值；因此 ``nan_policy='ignore'`` 会直接拒绝含 NaN 的输入。需要缺失值容错时请使用 ``PchipGridInterpolator`` 或 ``CubicHermiteGridInterpolator``。"
+
+#: berliner.interpolation.nearest_grid.NearestGridInterpolator:1 of
+msgid "规则网格最近邻插值器。"
+msgstr "规则网格最近邻插值器。"
+
+#: berliner.interpolation.numba_grid.NumbaRegularGridInterpolator:1 of
+msgid "Numba 加速的规则网格线性插值器。"
+msgstr "Numba 加速的规则网格线性插值器。"
+
+#: berliner.interpolation.numba_grid_float32.NumbaRegularGridInterpolatorFloat32:1
+#: of
+msgid "float32 存储与计算的 Numba 线性网格插值器。"
+msgstr "float32 存储与计算的 Numba 线性网格插值器。"
+
+#: berliner.interpolation.numba_grid_float32.NumbaRegularGridInterpolatorFloat32:3
+#: of
+msgid "该版本把 axes、values、points 和输出都转为 float32，以降低内存占用并 提升高维 dense grid 的随机访存吞吐。代价是相对 float64 的舍入误差； 如果对数值精度敏感，请使用 ``NumbaRegularGridInterpolator``。"
+msgstr "该版本把 axes、values、points 和输出都转为 float32，以降低内存占用并 提升高维 dense grid 的随机访存吞吐。代价是相对 float64 的舍入误差； 如果对数值精度敏感，请使用 ``NumbaRegularGridInterpolator``。"
+
+#: berliner.interpolation.pchip_grid.PchipGridInterpolator:1 of
+msgid "tensor-product PCHIP 插值器。"
+msgstr "tensor-product PCHIP 插值器。"
+
+#: berliner.interpolation.pchip_grid.PchipGridInterpolator:3 of
+msgid "与 ``scipy.interpolate.PchipInterpolator`` 的斜率规则一致，但只在查询点 附近的 4^ndim 局部 stencil 上计算，因而不会像 SciPy 的 ``RegularGridInterpolator(method='pchip')`` 那样在 25M 级网格上构造 全量中间数组。``nan_policy`` 支持 ``propagate`` / ``ignore`` / ``raise``； ``ignore`` 在局部 stencil 含 NaN 时退化为有限角点上的线性插值。"
+msgstr "与 ``scipy.interpolate.PchipInterpolator`` 的斜率规则一致，但只在查询点 附近的 4^ndim 局部 stencil 上计算，因而不会像 SciPy 的 ``RegularGridInterpolator(method='pchip')`` 那样在 25M 级网格上构造 全量中间数组。``nan_policy`` 支持 ``propagate`` / ``ignore`` / ``raise``； ``ignore`` 在局部 stencil 含 NaN 时退化为有限角点上的线性插值。"
+
+#: berliner.interpolation.rectified_grid.RectifiedGridInterpolator:1 of
+msgid "Linear interpolator on monotonic but not necessarily uniform axes."
+msgstr "单调但不一定均匀的轴上的线性插值器。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator:1 of
+msgid "Multilinear interpolator on a dense regular grid."
+msgstr "稠密规则网格上的多线性插值器。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator:4 of
+msgid "Monotonic one-dimensional axis arrays, one per interpolation dimension."
+msgstr "单调的一维轴数组，每个插值维度对应一个。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator:6 of
+msgid "Grid values with shape ``(len(axis0), len(axis1), ..., *value_shape)``."
+msgstr "网格值，形状为 ``(len(axis0), len(axis1), ..., *value_shape)``。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator:8 of
+msgid "If ``True``, querying outside the grid raises ``ValueError``. Otherwise out-of-bounds rows are filled with ``fill_value``."
+msgstr "若为 ``True``，查询网格范围之外会抛出 ``ValueError``。否则越界行用 ``fill_value`` 填充。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator:11 of
+msgid "Value used for out-of-bounds rows when ``bounds_error`` is ``False``."
+msgstr "当 ``bounds_error`` 为 ``False`` 时用于越界行的值。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator.evaluate:1 of
+msgid "Interpolate values at query points."
+msgstr "在查询点处插值。"
+
+#: berliner.interpolation.regular_grid.RegularGridInterpolator.evaluate:4 of
+msgid "Array with shape ``(..., n_dim)``."
+msgstr "形状为 ``(..., n_dim)`` 的数组。"
+
+#: ../../api/interpolation.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.interpolation.curve.blend_curves:3
+#: berliner.interpolation.curve.cumulative_curve_length:3
+#: berliner.interpolation.curve.curve_segment_length:3
+#: berliner.interpolation.curve.resample_curve_by_length:3
+#: berliner.interpolation.regular_grid.RegularGridInterpolator.evaluate:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ \\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ \\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
+
+#: berliner.interpolation.uniform_grid.UniformGridInterpolator:1 of
+msgid "Linear interpolator on evenly spaced axes."
+msgstr "等间距轴上的线性插值器。"
+
+#: berliner.interpolation.curve.blend_curves:1 of
+msgid "Blend multiple curves after resampling them on normalized arc length."
+msgstr "在归一化弧长上重采样多条曲线后进行混合。"
+
+#: berliner.interpolation.curve.curve_segment_length:1 of
+msgid "Return per-segment lengths along a polyline."
+msgstr "返回折线各段的长度。"
+
+#: berliner.interpolation.curve.cumulative_curve_length:1 of
+msgid "Return cumulative arc length along a polyline."
+msgstr "返回沿折线的累积弧长。"
+
+#: berliner.interpolation.curve.resample_curve_by_length:1 of
+msgid "Resample a curve against normalized cumulative arc length."
+msgstr "按归一化累积弧长对曲线重采样。"
+

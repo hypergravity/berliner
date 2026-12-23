@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../benchmarks/index.md:1
+msgid "Benchmarks and validation"
+msgstr "基准测试与验证"
+
+#: ../../benchmarks/index.md:11
+msgid "Benchmark artifacts live in `benchmark/results/`:"
+msgstr "基准测试产物位于 `benchmark/results/`："
+
+#: ../../benchmarks/index.md:13
+msgid "File"
+msgstr "文件"
+
+#: ../../benchmarks/index.md:13
+msgid "Content"
+msgstr "内容"
+
+#: ../../benchmarks/index.md:15
+msgid "`regular_grid_latest.md`"
+msgstr "`regular_grid_latest.md`"
+
+#: ../../benchmarks/index.md:15
+msgid "interpolator timings and accuracy, 4D/5D MIST-scale grids, 10 observables"
+msgstr "插值器耗时与精度，4D/5D MIST 规模网格，10 个观测量"
+
+#: ../../benchmarks/index.md:16
+msgid "`regular_grid_latest.json`"
+msgstr "`regular_grid_latest.json`"
+
+#: ../../benchmarks/index.md:16
+msgid "raw interpolation benchmark numbers"
+msgstr "原始插值基准测试数据"
+
+#: ../../benchmarks/index.md:17
+msgid "`sampler_latest.md`"
+msgstr "`sampler_latest.md`"
+
+#: ../../benchmarks/index.md:17
+msgid "sampler benchmark report, scoring, and star ratings"
+msgstr "采样器基准测试报告、评分与星级评定"
+
+#: ../../benchmarks/index.md:18
+msgid "`sampler_latest.json`"
+msgstr "`sampler_latest.json`"
+
+#: ../../benchmarks/index.md:18
+msgid "raw sampler benchmark numbers"
+msgstr "原始采样器基准测试数据"
+
+#: ../../benchmarks/index.md:19
+msgid "`sampler_gaussian_posterior.png`"
+msgstr "`sampler_gaussian_posterior.png`"
+
+#: ../../benchmarks/index.md:19
+msgid "4D Gaussian posterior samples"
+msgstr "4D 高斯后验样本"
+
+#: ../../benchmarks/index.md:20
+msgid "`sampler_eggbox_posterior.png`"
+msgstr "`sampler_eggbox_posterior.png`"
+
+#: ../../benchmarks/index.md:20
+msgid "eggbox posterior samples"
+msgstr "eggbox 后验样本"
+
+#: ../../benchmarks/index.md:21
+msgid "`isochrone_logage9_feh0_4models.png`"
+msgstr "`isochrone_logage9_feh0_4models.png`"
+
+#: ../../benchmarks/index.md:21
+msgid "four-model isochrone comparison"
+msgstr "四模型等龄线对比"
+

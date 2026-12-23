@@ -1,0 +1,119 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/legacy.md:1
+msgid "Legacy code"
+msgstr "旧版代码"
+
+#: ../../concepts/legacy.md:3
+msgid "What is in `berliner.legacy`"
+msgstr "`berliner.legacy` 中包含什么"
+
+#: ../../concepts/legacy.md:5
+msgid ""
+"`berliner.legacy` archives the v1 runtime code. It is kept for reference "
+"and compatibility, not as the primary API."
+msgstr "`berliner.legacy` 归档了 v1 运行时代码。它仅为参考和兼容性而保留，并非主要 API。"
+
+#: ../../concepts/legacy.md:8
+msgid "It is never imported automatically when `import berliner` runs."
+msgstr "运行 `import berliner` 时，它永远不会被自动导入。"
+
+#: ../../concepts/legacy.md:9
+msgid "Its absolute imports are rewritten to `berliner.legacy.*`."
+msgstr "其绝对导入被重写为 `berliner.legacy.*`。"
+
+#: ../../concepts/legacy.md:10
+msgid ""
+"It no longer depends on the external `regli` package; interpolation goes "
+"through `berliner.interpolation` (`RGI`, `TrackSet` cross-track "
+"interpolation, bolometric correction grids)."
+msgstr ""
+"它不再依赖外部 `regli` 包；插值通过 `berliner.interpolation` 完成（`RGI`、`TrackSet` "
+"跨轨迹插值、热改正网格）。"
+
+#: ../../concepts/legacy.md:13
+msgid "`joblib` remains a runtime dependency because the legacy code uses it."
+msgstr "`joblib` 仍是运行时依赖，因为旧版代码使用了它。"
+
+#: ../../concepts/legacy.md:15
+msgid "Compatibility layer"
+msgstr "兼容层"
+
+#: ../../concepts/legacy.md:17
+msgid "Legacy piece"
+msgstr "旧版组件"
+
+#: ../../concepts/legacy.md:17
+msgid "Current replacement"
+msgstr "当前替代方案"
+
+#: ../../concepts/legacy.md:19
+msgid "`legacy.interpolate.rgi.RGI`"
+msgstr "`legacy.interpolate.rgi.RGI`"
+
+#: ../../concepts/legacy.md:19
+msgid "thin wrapper over `berliner.interpolation` grid classes"
+msgstr "对 `berliner.interpolation` 网格类的薄封装"
+
+#: ../../concepts/legacy.md:20
+msgid "`legacy.interpolate._grid`"
+msgstr "`legacy.interpolate._grid`"
+
+#: ../../concepts/legacy.md:20
+msgid "`bisect_interval`, `grid_index_2d` local helpers"
+msgstr "`bisect_interval`、`grid_index_2d` 局部辅助函数"
+
+#: ../../concepts/legacy.md:21
+msgid "`legacy.grid._track_set.TrackSet`"
+msgstr "`legacy.grid._track_set.TrackSet`"
+
+#: ../../concepts/legacy.md:21
+msgid "cross-track bilinear interpolation already uses `RegularGridInterpolator`"
+msgstr "跨轨迹双线性插值已使用 `RegularGridInterpolator`"
+
+#: ../../concepts/legacy.md:22
+msgid "`legacy.mist.bc`"
+msgstr "`legacy.mist.bc`"
+
+#: ../../concepts/legacy.md:22
+msgid "BC grid interpolation through `RegularGridInterpolator`"
+msgstr "通过 `RegularGridInterpolator` 进行 BC 网格插值"
+
+#: ../../concepts/legacy.md:24
+msgid "When to use it"
+msgstr "何时使用"
+
+#: ../../concepts/legacy.md:26
+msgid ""
+"Use `berliner.legacy` only to reproduce old results or to consult v1 "
+"algorithms. New work should use `berliner.coordinates`, "
+"`berliner.adapters`, `berliner.isochrones`, and `berliner.physics`."
+msgstr ""
+"仅在复现旧结果或查阅 v1 算法时使用 `berliner.legacy`。新工作应使用 "
+"`berliner.coordinates`、`berliner.adapters`、`berliner.isochrones` 和 "
+"`berliner.physics`。"
+
+#: ../../concepts/legacy.md:30
+#, python-brace-format
+msgid "See {doc}`../development/legacy-code` for the migration details."
+msgstr "迁移细节参见 {doc}`../development/legacy-code`。"
+

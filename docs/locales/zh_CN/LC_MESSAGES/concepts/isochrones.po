@@ -1,0 +1,161 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../concepts/isochrones.md:1
+msgid "Isochrone synthesis"
+msgstr "等龄线合成"
+
+#: ../../concepts/isochrones.md:3
+msgid "From tracks to an isochrone"
+msgstr "从演化轨迹到等龄线"
+
+#: ../../concepts/isochrones.md:5
+msgid ""
+"An isochrone is the locus of stars with the same age and chemical "
+"composition but different initial masses. In berliner it is built from "
+"canonical EEP tracks:"
+msgstr "等龄线是年龄和化学组成相同但初始质量不同的恒星所构成的轨迹。在 berliner 中，它由规范 EEP 轨迹构建："
+
+#: ../../concepts/isochrones.md:9
+msgid ""
+"Load tracks for the relevant metallicity grid (`load_mist_track_set`, "
+"`load_parsec_track_set_fits`)."
+msgstr "加载相关金属丰度网格的轨迹（`load_mist_track_set`、`load_parsec_track_set_fits`）。"
+
+#: ../../concepts/isochrones.md:11
+msgid "For a target age, follow the EEP contour across the track grid."
+msgstr "对于目标年龄，沿轨迹网格追踪 EEP 等值线。"
+
+#: ../../concepts/isochrones.md:12
+msgid ""
+"At each EEP step, interpolate the initial mass that reaches the target "
+"age."
+msgstr "在每个 EEP 步上，插值出达到目标年龄的初始质量。"
+
+#: ../../concepts/isochrones.md:13
+msgid "Interpolate all properties at that mass and EEP."
+msgstr "在该质量和 EEP 处插值所有属性。"
+
+#: ../../concepts/isochrones.md:15
+msgid "`eep_contour` versus track sampling"
+msgstr "`eep_contour` 与轨迹采样对比"
+
+#: ../../concepts/isochrones.md:17
+msgid ""
+"The default `method=\"eep_contour\"` follows the construction idea of "
+"Dotter (2016): instead of taking one point per track, it walks through "
+"EEP steps and finds where the target age intersects the mass–age relation"
+" on each EEP step. This resolves rapid phases such as the IAMS–TAMS hook "
+"and avoids straight-line segments between widely spaced track points."
+msgstr ""
+"默认的 `method=\"eep_contour\"` 遵循 Dotter (2016) "
+"的构建思路：它不采用每条轨迹取一个点的方式，而是遍历各个 EEP 步，找出目标年龄在每个 EEP 步上与质量–年龄关系的交点。这样可以分辨 "
+"IAMS–TAMS 钩子等快速演化阶段，并避免在间距较大的轨迹点之间出现直线段。"
+
+#: ../../concepts/isochrones.md:23
+msgid ""
+"The older `method=\"track\"` keeps one sampled point per track and is "
+"retained for comparison. It produces visibly worse isochrones between "
+"IAMS and TAMS in all models except MIST v2.5, because the mass–age "
+"relation changes quickly there."
+msgstr ""
+"较旧的 `method=\"track\"` 每条轨迹保留一个采样点，仅为对比而保留。除 MIST v2.5 外，它在所有模型中于 IAMS 和 "
+"TAMS 之间产生的等龄线都明显更差，因为该处的质量–年龄关系变化很快。"
+
+#: ../../concepts/isochrones.md:28
+msgid "Track loading"
+msgstr "轨迹加载"
+
+#: ../../concepts/isochrones.md:30
+msgid "Loader"
+msgstr "加载器"
+
+#: ../../concepts/isochrones.md:30
+msgid "Input"
+msgstr "输入"
+
+#: ../../concepts/isochrones.md:32
+msgid "`load_mist_track_set`"
+msgstr "`load_mist_track_set`"
+
+#: ../../concepts/isochrones.md:32
+msgid "MIST `.track.eep` file, directory, `.tar`, `.txz`"
+msgstr "MIST `.track.eep` 文件、目录、`.tar`、`.txz`"
+
+#: ../../concepts/isochrones.md:33
+msgid "`load_parsec_track_set_fits`"
+msgstr "`load_parsec_track_set_fits`"
+
+#: ../../concepts/isochrones.md:33
+msgid "berliner PARSEC EEP FITS files"
+msgstr "berliner PARSEC EEP FITS 文件"
+
+#: ../../concepts/isochrones.md:35
+msgid ""
+"Both return a `TrackSet` of canonical `Track` objects with a common set "
+"of columns, including `initial_mass`, `eep`, `age`, `log_Teff`, `log_g`, "
+"and `log_L`."
+msgstr ""
+"两者都返回由规范 `Track` 对象组成的 `TrackSet`，具有一组公共列，包括 "
+"`initial_mass`、`eep`、`age`、`log_Teff`、`log_g` 和 `log_L`。"
+
+#: ../../concepts/isochrones.md:39
+msgid "Model comparison"
+msgstr "模型比较"
+
+#: ../../concepts/isochrones.md:41
+msgid "A four-model comparison at `logAge=9, feh=0, afe=0, v/vcrit=0` compares:"
+msgstr "在 `logAge=9, feh=0, afe=0, v/vcrit=0` 处的四模型比较对比了："
+
+#: ../../concepts/isochrones.md:43
+msgid "MIST v1.2"
+msgstr "MIST v1.2"
+
+#: ../../concepts/isochrones.md:44
+msgid "MIST v2.5"
+msgstr "MIST v2.5"
+
+#: ../../concepts/isochrones.md:45
+msgid "PARSEC v1.2s"
+msgstr "PARSEC v1.2s"
+
+#: ../../concepts/isochrones.md:46
+msgid "PARSEC v2.0"
+msgstr "PARSEC v2.0"
+
+#: ../../concepts/isochrones.md:48
+msgid ""
+"The generated figure is "
+"`benchmark/results/isochrone_logage9_feh0_4models.png`. The v1.2s PARSEC "
+"track layout and the MIST post-AGB EEP range differ, so the comparison is"
+" only meaningful on the shared EEP interval; this is why the versioned "
+"EEP specs exist."
+msgstr ""
+"生成的图为 `benchmark/results/isochrone_logage9_feh0_4models.png`。v1.2s PARSEC"
+" 的轨迹布局与 MIST 的后 AGB EEP 区间不同，因此比较仅在共享的 EEP 区间上有意义；这正是存在带版本 EEP 规范的原因。"
+
+#: ../../concepts/isochrones.md:53
+#, python-brace-format
+msgid ""
+"See {doc}`../api/isochrones` for the API and {doc}`../benchmarks/index` "
+"for validation figures."
+msgstr "API 参见 {doc}`../api/isochrones`，验证图参见 {doc}`../benchmarks/index`。"
+

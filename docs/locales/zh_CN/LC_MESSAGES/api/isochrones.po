@@ -1,0 +1,86 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/isochrones.md:1
+msgid "`berliner.isochrones`"
+msgstr "`berliner.isochrones`"
+
+#: berliner.isochrones:1 of
+msgid "Isochrone synthesis from MIST/PARSEC EEP tracks."
+msgstr "基于 MIST/PARSEC EEP 演化轨迹的等龄线合成。"
+
+#: berliner.isochrones.types.Track:1 of
+msgid "One EEP-resampled stellar evolutionary track."
+msgstr "一条经 EEP 重采样的恒星演化轨迹。"
+
+#: ../../api/isochrones.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.isochrones.types.TrackSet:1 of
+msgid "A collection of tracks sharing the same model/physics parameters."
+msgstr "共享相同模型/物理参数的一组演化轨迹。"
+
+#: berliner.isochrones.loaders.load_mist_track_set:1 of
+msgid "Load MIST ``.track.eep`` files from a tar, directory or single file."
+msgstr "从 tar 包、目录或单个文件加载 MIST ``.track.eep`` 文件。"
+
+#: ../../api/isochrones.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.isochrones.loaders.load_mist_track_set:3
+#: berliner.isochrones.loaders.load_parsec_track_set_fits:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.isochrones.types.TrackSet\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.isochrones.types.TrackSet\\``"
+
+#: berliner.isochrones.loaders.load_parsec_track_set_fits:1 of
+msgid "Load flattened PARSEC EEP-track FITS produced by the PARSEC adapter."
+msgstr "加载由 PARSEC 适配器生成的扁平化 PARSEC EEP 演化轨迹 FITS 文件。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:1 of
+msgid "Build an isochrone at one age from a set of EEP tracks."
+msgstr "从一组 EEP 演化轨迹构建单个年龄的等龄线。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:3 of
+msgid "The default ``eep_contour`` method traces the target-age contour on the ``(initial_mass, EEP)`` surface: for each EEP step it interpolates in initial mass between tracks whose ages bracket the target.  This preserves the fast post-MS phases (e.g. the hook from IAMS through TAMS and the RGB) that a one-point-per-track crossing would connect with a straight line."
+msgstr "默认的 ``eep_contour`` 方法在 ``(initial_mass, EEP)`` 曲面上追踪目标年龄等值线：对每个 EEP 步，在年龄跨越目标值的演化轨迹之间按初始质量插值。这样可以保留快速的后主序阶段（例如从 IAMS 经 TAMS 到 RGB 的钩状结构），而每条演化轨迹取一点的交叉方式会用直线连接这些阶段。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:9 of
+msgid "``method=\"track\"`` is the simpler one-point-per-track crossing, useful for small test sets that do not share a dense EEP grid."
+msgstr "``method=\"track\"`` 是更简单的每条演化轨迹取一点的交叉方式，适用于不共享稠密 EEP 网格的小型测试集。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:12 of
+msgid "``eep_range`` optionally restricts the EEP interval (e.g. ``(1, 808)`` for the pre-TPAGB coverage shared by MIST and PARSEC)."
+msgstr "``eep_range`` 可选地限制 EEP 区间（例如 ``(1, 808)`` 表示 MIST 与 PARSEC 共享的 TPAGB 之前覆盖范围）。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:15 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+
+#: berliner.isochrones.synthesis.synthesize_isochrones:1 of
+msgid "Convenience helper to synthesize several ages."
+msgstr "用于合成多个年龄的便捷辅助函数。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrones:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+

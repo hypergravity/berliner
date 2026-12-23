@@ -1,0 +1,112 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/adapters.md:1
+msgid "`berliner.adapters`"
+msgstr "`berliner.adapters`"
+
+#: berliner.adapters:1 of
+msgid "Model-family readers and data adapters."
+msgstr "模型族读取器与数据适配器。"
+
+#: berliner.adapters.mist.MistTrack:1 of
+msgid "One MIST ``.track.eep`` file with parsed header metadata."
+msgstr "一个 MIST ``.track.eep`` 文件及其解析后的头部元数据。"
+
+#: ../../api/adapters.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.adapters.parsec.ParsecHBGrid:1 of
+msgid "Non-rotating PARSEC HB grid resampled onto an HB-local EEP grid."
+msgstr "重采样到 HB 局部 EEP 网格上的非旋转 PARSEC HB 网格。"
+
+#: ../../api/adapters.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.adapters.parsec.ParsecHBGrid.interpolate_at_mass:1
+#: berliner.adapters.parsec.build_eep_track:9
+#: berliner.adapters.parsec.read_parsec_columns:3
+#: berliner.adapters.parsec.read_parsec_table_file:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+
+#: berliner.adapters.parsec.build_eep_track:1 of
+msgid "Build one MIST-style EEP track from a PARSEC TAB track."
+msgstr "从一条 PARSEC TAB 演化轨迹构建一条 MIST 风格的 EEP 演化轨迹。"
+
+#: berliner.adapters.parsec.build_eep_track:3 of
+msgid "Current output runs from EEP 1 through the TPAGB anchor (808).  For low-mass tracks ending at RGBTip, the shared non-rotating HB track is interpolated at M_TRGB and attached; the 26-EEP RGBTip->ZACHeB interval is linearly bridged because PARSEC interrupts the track during the helium flash."
+msgstr "当前输出从 EEP 1 延伸到 TPAGB 锚点（808）。对于终止于 RGBTip 的低质量演化轨迹，会在 M_TRGB 处对共享的非旋转 HB 演化轨迹进行插值并拼接；由于 PARSEC 在氦闪期间中断了演化轨迹，26 个 EEP 的 RGBTip->ZACHeB 区间采用线性桥接。"
+
+#: berliner.adapters.parsec.load_parsec_rotation_grid:1 of
+msgid "Load TAB and HB columns from a directory or a PARSEC zip file."
+msgstr "从目录或 PARSEC zip 文件中加载 TAB 和 HB 列。"
+
+#: berliner.adapters.parsec.load_parsec_rotation_grid:3 of
+msgid "Returns ``(tab_tracks, hb_tracks)`` keyed by filename."
+msgstr "返回以文件名为键的 ``(tab_tracks, hb_tracks)``。"
+
+#: berliner.adapters.parsec.load_parsec_rotation_grid:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\, \\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\, \\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+
+#: berliner.adapters.parsec.parse_parsec_filename:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.parsec.ParsecFileInfo\\` \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.parsec.ParsecFileInfo\\` \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+
+#: berliner.adapters.parsec.parsec_spec_from_version:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
+
+#: berliner.adapters.parsec.process_parsec_z_grid:1 of
+msgid "Process PARSEC grids for one metallicity."
+msgstr "处理单个金属丰度的 PARSEC 网格。"
+
+#: berliner.adapters.parsec.process_parsec_z_grid:3 of
+msgid "``parsec_dir`` may be a directory of ``VAR_ROT*.zip``/extracted rotation grids (PARSEC v2.0), or a single grid directory/zip (PARSEC v1.2s)."
+msgstr "``parsec_dir`` 可以是包含 ``VAR_ROT*.zip``/已解压旋转网格的目录（PARSEC v2.0），也可以是单个网格目录/zip 文件（PARSEC v1.2s）。"
+
+#: berliner.adapters.parsec.process_parsec_z_grid:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`object\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`object\\`\\]`"
+
+#: berliner.adapters.mist.read_mist_eep_track:1 of
+msgid "Read a MIST ``.track.eep`` file and parse its EEP header anchors."
+msgstr "读取 MIST ``.track.eep`` 文件并解析其 EEP 头部锚点。"
+
+#: berliner.adapters.mist.read_mist_eep_track:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.mist.MistTrack\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.mist.MistTrack\\``"
+
+#: berliner.adapters.parsec.read_parsec_columns:1 of
+msgid "Read a PARSEC TAB/HB/DAT file into a dict of column arrays."
+msgstr "将 PARSEC TAB/HB/DAT 文件读入列数组字典。"
+
+#: berliner.adapters.mist.validate_mist_track:1 of
+msgid "Re-run physical anchor validation for a parsed MIST track."
+msgstr "对已解析的 MIST 演化轨迹重新执行物理锚点校验。"
+
+#: berliner.adapters.mist.validate_mist_track:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+
