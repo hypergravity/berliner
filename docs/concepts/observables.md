@@ -40,7 +40,7 @@ The layer should be built around a small set of composable pieces:
    combining EEP lookup, track interpolation, and photometry.
 
 The single-star forward model is documented separately in
-{doc}`single-star-forward`.
+{doc}`../scenarios/single-star-forward`.
 
 ## Integration with the rest of the package
 

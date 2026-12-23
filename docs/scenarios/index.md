@@ -4,6 +4,15 @@ berliner is organized around four scenarios. The first two are the
 science-facing directions; the other two are the machinery that makes them
 trustworthy and fast.
 
+```{toctree}
+:maxdepth: 2
+
+single-star-forward
+population-simulation
+isochrone-synthesis
+data-repair
+```
+
 ## 1. Single-star forward modeling
 
 Map a star's intrinsic parameters directly to its observable properties:
@@ -42,7 +51,8 @@ star-by-star sampling and isochrone-contour integration. See
 Tracks from MIST and PARSEC are different in format, EEP conventions, and
 treatment of post-MS phases. berliner normalizes them into one track
 representation and synthesizes isochrones with a Dotter (2016)-style
-`eep_contour` algorithm. See {doc}`isochrones`.
+`eep_contour` algorithm. See {doc}`isochrone-synthesis` for the user-facing
+workflow and {doc}`../concepts/isochrones` for the underlying construction.
 
 ## 4. EEP coordinate auditing and data repair
 
@@ -56,13 +66,18 @@ inspectable objects:
 - PARSEC TAB/HB stitching into a MIST-like single grid;
 - explicit validation and warnings when data does not match assumptions.
 
-See {doc}`eep-coordinates` and {doc}`../development/data-pipeline`.
+See {doc}`data-repair`, {doc}`../concepts/eep-coordinates`, and
+{doc}`../development/data-pipeline`.
 
 ## How the pieces connect
 
 ```text
+online model services
+    -> download        -> Astropy tables (independent path)
+
 tracks (MIST / PARSEC)
     -> adapters        -> canonical tracks with EEP
+    -> repair          -> auditable corrections and repair reports (planned)
     -> coordinates     -> EEP definitions, metric, resampling
     -> interpolation   -> fast multi-dimensional grid evaluation
     -> isochrones      -> isochrone synthesis

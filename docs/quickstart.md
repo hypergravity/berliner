@@ -74,7 +74,8 @@ sampling only one point per track.
 
 ## Where to go next
 
-- {doc}`concepts/single-star-forward`: `(age, mass, metallicity) -> observation`
-- {doc}`concepts/population-simulation`: IMF + population parameters + N stars
+- {doc}`scenarios/index`: overview of the four user scenarios
+- {doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`
+- {doc}`scenarios/population-simulation`: IMF + population parameters + N stars
 - {doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions
 - {doc}`api/index`: full API reference

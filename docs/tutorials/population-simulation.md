@@ -61,5 +61,5 @@ single-star forward model:
 ```
 
 The photometric stage is planned in `berliner.observables`; see
-{doc}`../concepts/single-star-forward` and
-{doc}`../concepts/population-simulation`.
+{doc}`../scenarios/single-star-forward` and
+{doc}`../scenarios/population-simulation`.

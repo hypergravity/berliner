@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../scenarios/isochrone-synthesis.md:1
+msgid "Isochrone synthesis and model comparison"
+msgstr "等龄线合成与模型比较"
+
+#: ../../scenarios/isochrone-synthesis.md:3
+msgid "The scenario"
+msgstr "场景"
+
+#: ../../scenarios/isochrone-synthesis.md:5
+msgid ""
+"Given stellar evolution tracks, a target age, and a chemical composition, "
+"produce the corresponding isochrone and compare models on the same EEP "
+"footing:"
+msgstr "给定恒星演化轨迹、目标年龄和化学成分，生成对应的等龄线，并在同一 EEP 基准上比较模型："
+
+#: ../../scenarios/isochrone-synthesis.md:15
+msgid ""
+"Tracks from MIST and PARSEC differ in file format, EEP conventions, and "
+"treatment of post-MS phases. The goal is to normalize them into one track "
+"representation so that isochrones at the same age and composition can be "
+"compared directly."
+msgstr ""
+"MIST 和 PARSEC 的演化轨迹在文件格式、EEP "
+"约定以及主序后阶段的处理上各不相同。目标是将它们归一化为统一的轨迹表示，使相同年龄和成分的等龄线可以直接比较。"
+
+#: ../../scenarios/isochrone-synthesis.md:20
+msgid "How it works"
+msgstr "工作方式"
+
+#: ../../scenarios/isochrone-synthesis.md:22
+msgid "Load EEP tracks with the model-specific loader."
+msgstr "使用模型专用的加载器读取 EEP 演化轨迹。"
+
+#: ../../scenarios/isochrone-synthesis.md:23
+msgid "Follow the EEP contour across the track grid at the target age."
+msgstr "在目标年龄处沿轨迹网格追踪 EEP 等值线。"
+
+#: ../../scenarios/isochrone-synthesis.md:24
+msgid "At each EEP step, interpolate the initial mass that reaches the target age."
+msgstr "在每个 EEP 步上，插值得到达到目标年龄的初始质量。"
+
+#: ../../scenarios/isochrone-synthesis.md:25
+msgid "Interpolate all stellar properties at that mass and EEP."
+msgstr "在该质量和 EEP 处插值所有恒星性质。"
+
+#: ../../scenarios/isochrone-synthesis.md:27
+msgid ""
+"The default `method=\"eep_contour\"` follows the construction idea of Dotter"
+" (2016), resolving rapid phases such as the IAMS–TAMS hook."
+msgstr "默认的 `method=\"eep_contour\"` 遵循 Dotter (2016) 的构建思路，能够分辨 IAMS–TAMS 钩等快速演化阶段。"
+
+#: ../../scenarios/isochrone-synthesis.md:30
+msgid "What is implemented today"
+msgstr "当前已实现的内容"
+
+#: ../../scenarios/isochrone-synthesis.md:32
+msgid "Component"
+msgstr "组件"
+
+#: ../../scenarios/isochrone-synthesis.md:32
+msgid "Module"
+msgstr "模块"
+
+#: ../../scenarios/isochrone-synthesis.md:32
+msgid "Status"
+msgstr "状态"
+
+#: ../../scenarios/isochrone-synthesis.md:34
+msgid "Track reading and canonicalization"
+msgstr "演化轨迹读取与规范化"
+
+#: ../../scenarios/isochrone-synthesis.md:34
+msgid "`berliner.adapters`"
+msgstr "`berliner.adapters`"
+
+#: ../../scenarios/isochrone-synthesis.md:34
+msgid "implemented for MIST and PARSEC"
+msgstr "已针对 MIST 和 PARSEC 实现"
+
+#: ../../scenarios/isochrone-synthesis.md:35
+msgid "Versioned EEP definitions"
+msgstr "带版本的 EEP 定义"
+
+#: ../../scenarios/isochrone-synthesis.md:35
+msgid "`berliner.coordinates`"
+msgstr "`berliner.coordinates`"
+
+#: ../../scenarios/isochrone-synthesis.md:35
+msgid "implemented for MIST 1.2/2.5 and PARSEC 1.2s/2.0"
+msgstr "已针对 MIST 1.2/2.5 和 PARSEC 1.2s/2.0 实现"
+
+#: ../../scenarios/isochrone-synthesis.md:36
+msgid "Isochrone synthesis"
+msgstr "等龄线合成"
+
+#: ../../scenarios/isochrone-synthesis.md:36
+msgid "`berliner.isochrones.synthesis`"
+msgstr "`berliner.isochrones.synthesis`"
+
+#: ../../scenarios/isochrone-synthesis.md:36
+msgid "implemented, default `eep_contour`"
+msgstr "已实现，默认 `eep_contour`"
+
+#: ../../scenarios/isochrone-synthesis.md:37
+msgid "Four-model comparison"
+msgstr "四模型比较"
+
+#: ../../scenarios/isochrone-synthesis.md:37
+msgid "`scripts/compare_isochrones.py`"
+msgstr "`scripts/compare_isochrones.py`"
+
+#: ../../scenarios/isochrone-synthesis.md:37
+msgid "implemented; figure in `benchmark/results/`"
+msgstr "已实现；图位于 `benchmark/results/`"
+
+#: ../../scenarios/isochrone-synthesis.md:38
+msgid "Track / isochrone repair"
+msgstr "演化轨迹 / 等龄线修复"
+
+#: ../../scenarios/isochrone-synthesis.md:38
+msgid "`berliner.repair`"
+msgstr "`berliner.repair`"
+
+#: ../../scenarios/isochrone-synthesis.md:38
+msgid "planned"
+msgstr "计划中"
+
+#: ../../scenarios/isochrone-synthesis.md:40
+msgid "Related pages"
+msgstr "相关页面"
+
+#: ../../scenarios/isochrone-synthesis.md:42
+#, python-brace-format
+msgid "{doc}`../concepts/isochrones`: isochrone construction and model comparison"
+msgstr "{doc}`../concepts/isochrones`：等龄线构建与模型比较"
+
+#: ../../scenarios/isochrone-synthesis.md:43
+#, python-brace-format
+msgid "{doc}`../concepts/eep-coordinates`: EEP conventions and versions"
+msgstr "{doc}`../concepts/eep-coordinates`：EEP 约定与版本"
+
+#: ../../scenarios/isochrone-synthesis.md:44
+#, python-brace-format
+msgid "{doc}`../tutorials/model-comparison`: step-by-step comparison tutorial"
+msgstr "{doc}`../tutorials/model-comparison`：分步比较教程"
+
+#: ../../scenarios/isochrone-synthesis.md:45
+#, python-brace-format
+msgid "{doc}`../benchmarks/model-comparison`: validation figure and caveats"
+msgstr "{doc}`../benchmarks/model-comparison`：验证图与注意事项"
+
+#: ../../scenarios/isochrone-synthesis.md:46
+#, python-brace-format
+msgid "{doc}`../api/isochrones`: API reference"
+msgstr "{doc}`../api/isochrones`：API 参考"
+

@@ -14,19 +14,17 @@ quickstart
 ```
 
 ```{toctree}
-:caption: Concepts and scenarios
+:caption: Scenarios
 :maxdepth: 2
 
-concepts/scenarios
-concepts/single-star-forward
-concepts/population-simulation
-concepts/eep-coordinates
-concepts/interpolation
-concepts/isochrones
-concepts/physics-imf
-concepts/sampling
-concepts/observables
-concepts/legacy
+scenarios/index
+```
+
+```{toctree}
+:caption: Concepts
+:maxdepth: 2
+
+concepts/index
 ```
 
 ```{toctree}

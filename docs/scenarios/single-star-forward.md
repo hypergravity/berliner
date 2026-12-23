@@ -102,7 +102,8 @@ the existing modules: load tracks, interpolate properties over
 
 ## Related pages
 
-- {doc}`eep-coordinates`
-- {doc}`interpolation`
-- {doc}`observables`
+- {doc}`../tutorials/single-star-forward`: step-by-step tutorial
+- {doc}`../concepts/eep-coordinates`
+- {doc}`../concepts/interpolation`
+- {doc}`../concepts/observables`
 - {doc}`population-simulation`

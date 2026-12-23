@@ -31,7 +31,7 @@ model ({doc}`single-star-forward`) and on efficient batch interpolation.
 ### Route B: isochrone integration
 
 1. Synthesize an isochrone at the target age and metallicity
-   ({doc}`isochrones`).
+   ({doc}`../concepts/isochrones`).
 2. Attach IMF weights along the isochrone.
 3. Integrate or sample along the contour.
 
@@ -86,11 +86,19 @@ weights = ...  # IMF weight per isochrone point
 
 ## Sampling and inference
 
-The sampling layer ({doc}`sampling`) is relevant to population work in two
-ways:
+The sampling layer ({doc}`../concepts/sampling`) is relevant to population
+work in two ways:
 
 - drawing masses or other parameters from arbitrary distributions;
 - fitting population parameters (age, metallicity, IMF slope, ...) to
   observed photometry, where degeneracies and multiple modes are common.
   `SampleResult` standardizes the output of `emcee`, `dynesty`, and the
   built-in samplers so downstream code can treat them uniformly.
+
+## Related pages
+
+- {doc}`../tutorials/population-simulation`: step-by-step tutorial
+- {doc}`single-star-forward`: single-star forward model used by Route A
+- {doc}`../concepts/isochrones`: isochrone construction used by Route B
+- {doc}`../concepts/physics-imf`: IMF definitions and sampling
+- {doc}`../concepts/sampling`: standardized samplers

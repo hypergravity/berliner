@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-23 23:46+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -24,22 +24,26 @@ msgid "Getting started"
 msgstr "快速开始"
 
 #: ../../index.md:16
-msgid "Concepts and scenarios"
-msgstr "概念与场景"
+msgid "Scenarios"
+msgstr "场景"
 
-#: ../../index.md:32
+#: ../../index.md:23
+msgid "Concepts"
+msgstr "概念"
+
+#: ../../index.md:30
 msgid "Tutorials"
 msgstr "教程"
 
-#: ../../index.md:39
+#: ../../index.md:37
 msgid "Benchmarks and validation"
 msgstr "基准测试与验证"
 
-#: ../../index.md:46
+#: ../../index.md:44
 msgid "API reference"
 msgstr "API 参考"
 
-#: ../../index.md:53
+#: ../../index.md:51
 msgid "Development"
 msgstr "开发"
 
@@ -57,4 +61,7 @@ msgid ""
 msgstr ""
 "**berliner** 是一个恒星模型插值与星族建模工具包。它提供能感知模型版本的 EEP 坐标、快速多维插值器、等龄线合成、IMF "
 "工具以及标准化采样器，并为单星与星族正向建模提供清晰的实现路径。"
+
+#~ msgid "Concepts and scenarios"
+#~ msgstr "概念与场景"
 

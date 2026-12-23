@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/repair.md:1
+msgid "`berliner.repair`"
+msgstr "`berliner.repair`"
+
+#: berliner.repair:1 of
+msgid "Track and isochrone repair toolkit."
+msgstr "演化轨迹与等龄线修复工具包。"
+
+#: berliner.repair:3 of
+msgid "This package is reserved for corrective track/isochrone processing:"
+msgstr "该包预留用于校正性的演化轨迹/等龄线处理："
+
+#: berliner.repair:5 of
+msgid "model-agnostic track repairs (duplicates, NaNs, monotonicity, age resets)"
+msgstr "与模型无关的演化轨迹修复（重复点、NaN、单调性、年龄重置）"
+
+#: berliner.repair:6 of
+msgid "model-agnostic isochrone repairs"
+msgstr "与模型无关的等龄线修复"
+
+#: berliner.repair:7 of
+msgid "model-specific repair rules for MIST and PARSEC"
+msgstr "针对 MIST 和 PARSEC 的模型专用修复规则"
+
+#: berliner.repair:8 of
+msgid "structured repair reports and provenance metadata"
+msgstr "结构化的修复报告与溯源元数据"
+
+#: berliner.repair:10 of
+msgid ""
+"Adapters parse native model files, ``coordinates`` computes EEP geometry, "
+"and ``diagnostics`` performs read-only audits; repair lives here so "
+"corrective transformations stay explicit and auditable."
+msgstr ""
+"适配器解析原生模型文件，``coordinates`` 计算 EEP 几何，``diagnostics`` "
+"执行只读审计；修复逻辑放在这里，使校正变换保持显式且可审计。"
+
+#: ../../api/repair.md:11
+#, python-brace-format
+msgid ""
+"This module is a planned placeholder for corrective track and isochrone "
+"processing. See {doc}`../scenarios/data-repair` for the intended scope and "
+"{doc}`../development/data-pipeline` for current PARSEC/MIST handling."
+msgstr ""
+"该模块是用于校正性演化轨迹和等龄线处理的计划占位符。预期范围见 {doc}`../scenarios/data-repair`，当前 "
+"PARSEC/MIST 处理方式见 {doc}`../development/data-pipeline`。"
+

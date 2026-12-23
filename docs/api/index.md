@@ -10,6 +10,7 @@ isochrones
 physics
 sampling
 download
+repair
 observables
 legacy
 ```

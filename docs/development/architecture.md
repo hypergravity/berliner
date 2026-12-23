@@ -7,11 +7,13 @@ src/berliner/
   interpolation/   multi-dimensional grid interpolators and curve utilities
   coordinates/     versioned EEP definitions, event detection, resampling
   adapters/        model-specific readers (MIST, PARSEC) and track stitching
+  repair/          track / isochrone repair and repair reports (planned)
   isochrones/      canonical Track/TrackSet, loaders, isochrone synthesis
   physics/         IMF and other astrophysical ingredients
   sampling/        standardized samplers, proposals, SampleResult
+  download/        independent online PARSEC and MIST downloaders
   observables/     photometric layer (planned)
-  diagnostics/     analysis helpers (planned)
+  diagnostics/     read-only analysis helpers (planned)
   legacy/          archived v1 code, isolated from the new API
 ```
 
@@ -27,7 +29,12 @@ not pick up data or scratch files from the project root.
    arrays and apply the appropriate EEP spec.
 3. `isochrones`, `physics`, `observables`, and `sampling` build on those
    lower layers. They never parse native model files directly.
-4. `legacy` is self-contained and imports only `berliner.interpolation` as a
+4. `repair` holds corrective track and isochrone operations with structured
+   reports and provenance. Adapters parse native files, `coordinates` computes
+   EEP geometry, and `diagnostics` performs read-only audits.
+5. `download` is an independent online path: it returns Astropy tables and is
+   not coupled to the offline adapter or isochrone stages.
+6. `legacy` is self-contained and imports only `berliner.interpolation` as a
    compatibility dependency. Importing `berliner` does not import `legacy`.
 
 ## Why versioned EEP specs
@@ -45,6 +52,7 @@ native files
    |  adapters
    v
 canonical tracks (mass, eep, age, log_Teff, log_g, ...)
+   |  repair (explicit corrections and reports)
    |  isochrones / observables
    v
 isochrones, single-star forward models, populations
@@ -62,6 +70,7 @@ tests/
   isochrones/
   physics/
   sampling/
+  download/
   legacy/
 ```
 
