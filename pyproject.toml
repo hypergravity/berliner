@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "berliner"
+version = "0.1.0"
+description = "Next-generation stellar model interpolation toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Cham" },
+]
+dependencies = [
+  "numpy==2.5.2",
+  "numba==0.68.1",
+  "scipy==1.18.0",
+  "astropy==8.0.1",
+  "joblib==1.5.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[project.optional-dependencies]
+test = [
+  "pytest==9.1.1",
+]
+plot = [
+  "matplotlib==3.11.1",
+]
+sampling = [
+  "emcee==3.1.6",
+  "dynesty==2.1.5",
+]
+docs = [
+  "sphinx==9.2.0",
+  "myst-parser==5.2.1",
+  "furo==2025.12.19",
+  "sphinx-autodoc-typehints==3.17.13",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

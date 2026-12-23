@@ -1,0 +1,179 @@
+import numpy as np
+import pytest
+
+from berliner.coordinates.eep import (
+    MIST_ANCHOR_INDEX,
+    MIST_V12_SPEC,
+    MIST_V25_SPEC,
+    PARSEC_V12S_SPEC,
+    PARSEC_V20_SPEC,
+    compute_metric_distance,
+    detect_primary_events,
+    events_from_header_anchors,
+    get_eep_spec,
+    parse_mist_header_anchors,
+    resample_to_eep,
+    validate_primary_events,
+)
+
+
+def test_metric_distance_monotonic():
+    columns = {
+        "LOG_TE": np.linspace(3.8, 3.6, 10),
+        "LOG_L": np.linspace(0.0, 1.0, 10),
+        "AGE": np.linspace(1.0e6, 1.0e9, 10),
+        "LOG_TC": np.linspace(7.0, 7.5, 10),
+        "LOG_RHC": np.linspace(1.0, 2.0, 10),
+        "XH1_CEN": np.linspace(0.7, 0.0, 10),
+    }
+    dist = compute_metric_distance(columns)
+    assert dist[0] == 0.0
+    assert np.all(np.diff(dist) > 0)
+
+
+def test_resample_to_eep_endpoints():
+    n = 6
+    columns = {
+        "LOG_TE": np.linspace(3.8, 3.5, n),
+        "LOG_L": np.linspace(0.0, 2.0, n),
+        "AGE": np.geomspace(1.0e6, 1.0e10, n),
+        "LOG_TC": np.linspace(7.0, 7.8, n),
+        "LOG_RHC": np.linspace(1.0, 3.0, n),
+        "XH1_CEN": np.linspace(0.7, 0.0, n),
+        "XHE4_CEN": np.linspace(0.27, 0.99, n),
+        "RSTAR": np.linspace(1.0e11, 5.0e11, n),
+        "MASS": np.ones(n),
+    }
+    events = {
+        "PreMS": 0,
+        "ZAMS": 2,
+        "IAMS": 3,
+        "TAMS": 4,
+        "RGBTip": 5,
+    }
+    out = resample_to_eep(columns, events)
+    assert out["eep"][0] == 1
+    assert out["eep"][-1] == MIST_ANCHOR_INDEX["RGBTip"]
+    assert out["LOG_TE"][0] == columns["LOG_TE"][0]
+    assert np.isclose(out["LOG_TE"][-1], columns["LOG_TE"][-1])
+    assert np.all(np.diff(out["eep"]) > 0)
+
+
+def test_detect_primary_events_smoke():
+    n = 30
+    columns = {
+        "LOG_TE": np.concatenate(
+            [np.linspace(3.6, 3.8, 10), np.linspace(3.8, 3.5, 20)]
+        ),
+        "LOG_L": np.concatenate(
+            [np.linspace(-0.5, 0.5, 10), np.linspace(0.5, 3.5, 20)]
+        ),
+        "AGE": np.geomspace(1.0e5, 1.0e10, n),
+        "LOG_TC": np.concatenate(
+            [np.linspace(5.5, 7.2, 10), np.linspace(7.2, 7.8, 20)]
+        ),
+        "LOG_RHC": np.linspace(0.0, 5.0, n),
+        "XH1_CEN": np.concatenate(
+            [np.linspace(0.71, 0.71, 5), np.linspace(0.71, 0.0, 15), np.zeros(10)]
+        ),
+        "XHE4_CEN": np.concatenate(
+            [np.linspace(0.27, 0.98, 20), np.linspace(0.98, 0.99, 10)]
+        ),
+        "MASS": np.ones(n),
+        "RSTAR": np.geomspace(1.0e11, 5.0e11, n),
+    }
+    events = detect_primary_events(columns)
+    assert events["PreMS"] >= 0
+    assert events["ZAMS"] >= events["PreMS"]
+    assert events["IAMS"] >= events["ZAMS"]
+    assert events["TAMS"] >= events["IAMS"]
+    assert events["RGBTip"] >= events["TAMS"]
+
+
+def test_eep_spec_registry_versions():
+    assert get_eep_spec("mist_v1.2") is MIST_V12_SPEC
+    assert get_eep_spec("mist_v2.5") is MIST_V25_SPEC
+    assert get_eep_spec("parsec_v1.2s") is PARSEC_V12S_SPEC
+    assert get_eep_spec("parsec_v2.0") is PARSEC_V20_SPEC
+    assert MIST_V12_SPEC.anchors["WDCS"] == 1710
+    assert MIST_V25_SPEC.anchors["END"] == 1721
+    assert PARSEC_V12S_SPEC.metric.tc_scale == 0.0
+    assert PARSEC_V12S_SPEC.metric.rhoc_scale == 0.0
+    with pytest.raises(KeyError):
+        get_eep_spec("mist_v9.9")
+
+
+def test_parsec_v12s_degraded_metric_without_central_columns():
+    columns = {
+        "LOG_TE": np.linspace(3.8, 3.5, 12),
+        "LOG_L": np.linspace(-0.5, 3.0, 12),
+        "AGE": np.concatenate([[0.0], np.geomspace(1.0, 1.0e10, 11)]),
+        "H_CEN": np.linspace(0.71, 0.0, 12),
+    }
+    dist = compute_metric_distance(columns, spec=PARSEC_V12S_SPEC)
+    assert np.all(np.isfinite(dist))
+    assert np.all(np.diff(dist) >= 0)
+    with pytest.raises(KeyError):
+        compute_metric_distance(columns, spec=PARSEC_V20_SPEC)
+
+
+def test_resample_parsec_v12s_spec():
+    n = 10
+    columns = {
+        "MASS": np.linspace(1.0, 0.99, n),
+        "AGE": np.concatenate([[0.0], np.geomspace(1.0e3, 1.0e10, n - 1)]),
+        "LOG_L": np.linspace(-0.5, 3.0, n),
+        "LOG_TE": np.linspace(3.8, 3.5, n),
+        "LOG_R": np.full(n, 11.7),
+        "H_CEN": np.linspace(0.71, 0.0, n),
+        "HE_CEN": np.linspace(0.27, 0.986, n),
+        "M_CORE_HE": np.linspace(0.0, 0.47, n),
+        "M_CORE_C": np.zeros(n),
+    }
+    events = {
+        "PreMS": 0,
+        "ZAMS": 2,
+        "IAMS": 4,
+        "TAMS": 6,
+        "RGBTip": 9,
+    }
+    out = resample_to_eep(columns, events, spec=PARSEC_V12S_SPEC)
+    assert out["eep"][0] == 1
+    assert out["eep"][-1] == PARSEC_V12S_SPEC.anchors["RGBTip"]
+    assert len(out["eep"]) == PARSEC_V12S_SPEC.anchors["RGBTip"]
+    assert all(np.all(np.isfinite(v)) for v in out.values())
+
+
+def test_mist_header_anchor_mapping():
+    line = "# EEPs:        1     202     353     454     605     631     707     808    1409    1420    1721"
+    anchors = parse_mist_header_anchors(line)
+    assert anchors == [1, 202, 353, 454, 605, 631, 707, 808, 1409, 1420, 1721]
+    events = events_from_header_anchors(anchors)
+    assert events["PreMS"] == 0
+    assert events["IAMS"] == 352
+    assert events["PostAGB"] == 1408
+    assert events["WDCS"] == 1419
+    assert events["END"] == 1720
+
+    vlms = events_from_header_anchors([1, 202, 353, 454])
+    assert vlms["TAMS"] == 453
+    assert vlms["RGBTip"] == -1
+
+
+def test_validate_primary_events_detects_bad_tams():
+    columns = {
+        "center_h1": np.array([0.71, 0.35, 0.2, 0.0]),
+        "center_he4": np.array([0.27, 0.64, 0.98, 0.99]),
+    }
+    events = {
+        "PreMS": 0,
+        "ZAMS": 0,
+        "IAMS": 1,
+        "TAMS": 2,
+        "RGBTip": 3,
+        "ZACHeB": -1,
+        "TACHeB": -1,
+        "TPAGB": -1,
+    }
+    issues = validate_primary_events(columns, events, spec=PARSEC_V12S_SPEC)
+    assert any(issue.startswith("TAMS:") for issue in issues)

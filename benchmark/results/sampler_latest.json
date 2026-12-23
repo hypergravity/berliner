@@ -1,0 +1,468 @@
+{
+  "results": {
+    "gaussian": {
+      "target": "gaussian_4d",
+      "n_samples": 5000,
+      "records": [
+        {
+          "name": "rejection",
+          "class": "RejectionSampler",
+          "n_samples": 5000,
+          "time_s": 0.001855500042438507,
+          "time_runs_s": [
+            0.0022869035601615906,
+            0.001855500042438507,
+            0.0017466619610786438
+          ],
+          "time_per_sample_s": 3.711000084877014e-07,
+          "ess": 5000.0,
+          "acceptance_rate": 0.699462890625,
+          "n_eval": 8192,
+          "diagnostics": {
+            "proposed": 8192,
+            "accepted": 5730,
+            "acceptance_rate": 0.699462890625,
+            "n_eval": 8192
+          },
+          "metrics": {
+            "mean_err_rms": 0.01104205974031347,
+            "cov_rel_err": 0.028393508114835837,
+            "tv_2d": 0.11053258211700845
+          },
+          "meta": {
+            "sampler": "rejection",
+            "log_envelope": 0.3646431135879092
+          },
+          "samples_shape": [
+            5000,
+            4
+          ]
+        },
+        {
+          "name": "importance",
+          "class": "ImportanceSampler",
+          "n_samples": 5000,
+          "time_s": 0.001028396189212799,
+          "time_runs_s": [
+            0.001028396189212799,
+            0.0009709000587463379,
+            0.0011153966188430786
+          ],
+          "time_per_sample_s": 2.056792378425598e-07,
+          "ess": 4733.2604108781625,
+          "acceptance_rate": null,
+          "n_eval": 5000,
+          "diagnostics": {
+            "ess": 4733.2604108781625,
+            "effective_sample_size": 4733.2604108781625,
+            "max_weight": 0.0002863577936647274,
+            "n_eval": 5000
+          },
+          "metrics": {
+            "mean_err_rms": 0.01589459748469546,
+            "cov_rel_err": 0.0317674783954463,
+            "tv_2d": 0.10934282081368957
+          },
+          "meta": {
+            "sampler": "importance"
+          },
+          "samples_shape": [
+            5000,
+            4
+          ]
+        },
+        {
+          "name": "metropolis_hastings",
+          "class": "MetropolisHastingsSampler",
+          "n_samples": 5000,
+          "time_s": 0.10100948065519333,
+          "time_runs_s": [
+            0.10122206807136536,
+            0.09970080852508545,
+            0.10100948065519333
+          ],
+          "time_per_sample_s": 2.0201896131038666e-05,
+          "ess": 5000.0,
+          "acceptance_rate": 0.24066666666666667,
+          "n_eval": 6001,
+          "diagnostics": {
+            "acceptance_rate": 0.24066666666666667,
+            "burn_acceptance_rate": 0.266,
+            "n_eval": 6001,
+            "final_scale": 1.3964779364802542,
+            "burn_in": 1000,
+            "thin": 1
+          },
+          "metrics": {
+            "mean_err_rms": 0.056645802541515966,
+            "cov_rel_err": 0.07140176117402214,
+            "tv_2d": 0.27938528728166134
+          },
+          "meta": {
+            "sampler": "metropolis_hastings"
+          },
+          "samples_shape": [
+            5000,
+            4
+          ]
+        },
+        {
+          "name": "emcee",
+          "class": "EmceeSampler",
+          "n_samples": 5000,
+          "time_s": 0.26831330358982086,
+          "time_runs_s": [
+            1.0264364406466484,
+            0.26831330358982086,
+            0.2547221854329109
+          ],
+          "time_per_sample_s": 5.3662660717964175e-05,
+          "ess": 5000.0,
+          "acceptance_rate": 0.5927890528905289,
+          "n_eval": 13008,
+          "diagnostics": {
+            "acceptance_rate": 0.5927890528905289,
+            "acceptance_fraction": [
+              0.6100861008610086,
+              0.6211562115621156,
+              0.5830258302583026,
+              0.5854858548585485,
+              0.5977859778597786,
+              0.5891758917589176,
+              0.6088560885608856,
+              0.5793357933579336,
+              0.5375153751537516,
+              0.6027060270602707,
+              0.5633456334563346,
+              0.5990159901599016,
+              0.6125461254612546,
+              0.6051660516605166,
+              0.5867158671586716,
+              0.6027060270602707
+            ],
+            "n_walkers": 16,
+            "n_steps_after_burn": 313,
+            "burn_in": 500,
+            "thin": 1,
+            "n_eval": 13008
+          },
+          "metrics": {
+            "mean_err_rms": 0.05164121266567495,
+            "cov_rel_err": 0.15300699151647246,
+            "tv_2d": 0.19245611774069482
+          },
+          "meta": {
+            "sampler": "emcee"
+          },
+          "samples_shape": [
+            5000,
+            4
+          ]
+        },
+        {
+          "name": "dynesty",
+          "class": "DynestySampler",
+          "n_samples": 5000,
+          "time_s": 0.8040248081088066,
+          "time_runs_s": [
+            0.865442618727684,
+            0.7933760210871696,
+            0.8040248081088066
+          ],
+          "time_per_sample_s": 0.00016080496162176132,
+          "ess": 316.7836011288727,
+          "acceptance_rate": null,
+          "n_eval": 12981,
+          "diagnostics": {
+            "logz": -11.296915912424828,
+            "logzerr": 0.49070634669566954,
+            "raw_n_samples": 863,
+            "raw_ess": 316.7836011288727,
+            "ncall": 12981,
+            "n_eval": 12981,
+            "nlive": 100
+          },
+          "metrics": {
+            "mean_err_rms": 0.05670544710866478,
+            "cov_rel_err": 0.11543015880080405,
+            "tv_2d": 0.3677082872498922
+          },
+          "meta": {
+            "sampler": "dynesty"
+          },
+          "samples_shape": [
+            5000,
+            4
+          ]
+        }
+      ]
+    },
+    "eggbox": {
+      "target": "eggbox_2d",
+      "n_samples": 2000,
+      "records": [
+        {
+          "name": "rejection",
+          "class": "RejectionSampler",
+          "n_samples": 2000,
+          "time_s": 0.315917007625103,
+          "time_runs_s": [
+            0.30704735964536667,
+            0.315917007625103,
+            0.3278021365404129
+          ],
+          "time_per_sample_s": 0.0001579585038125515,
+          "ess": 2000.0,
+          "acceptance_rate": 0.0008441821948902027,
+          "n_eval": 2424832,
+          "diagnostics": {
+            "proposed": 2424832,
+            "accepted": 2047,
+            "acceptance_rate": 0.0008441821948902027,
+            "n_eval": 2424832
+          },
+          "metrics": {
+            "modes_found": 13.0,
+            "n_modes": 13.0,
+            "tv_mode_mass": 0.03503846153846126,
+            "max_log_prob": 242.99705712477734
+          },
+          "meta": {
+            "sampler": "rejection",
+            "log_envelope": 243.0
+          },
+          "samples_shape": [
+            2000,
+            2
+          ]
+        },
+        {
+          "name": "importance",
+          "class": "ImportanceSampler",
+          "n_samples": 2000,
+          "time_s": 0.0004487931728363037,
+          "time_runs_s": [
+            0.0005031898617744446,
+            0.000417560338973999,
+            0.0004487931728363037
+          ],
+          "time_per_sample_s": 2.2439658641815184e-07,
+          "ess": 2.2448015159375343,
+          "acceptance_rate": null,
+          "n_eval": 2000,
+          "diagnostics": {
+            "ess": 2.2448015159375343,
+            "effective_sample_size": 2.2448015159375343,
+            "max_weight": 0.5915179573069096,
+            "n_eval": 2000
+          },
+          "metrics": {
+            "modes_found": 4.0,
+            "n_modes": 13.0,
+            "tv_mode_mass": 0.7392057624237127,
+            "max_log_prob": 241.1891416152171
+          },
+          "meta": {
+            "sampler": "importance"
+          },
+          "samples_shape": [
+            2000,
+            2
+          ]
+        },
+        {
+          "name": "metropolis_hastings",
+          "class": "MetropolisHastingsSampler",
+          "n_samples": 2000,
+          "time_s": 0.08177074790000916,
+          "time_runs_s": [
+            0.08281293511390686,
+            0.08177074790000916,
+            0.08158983290195465
+          ],
+          "time_per_sample_s": 4.088537395000458e-05,
+          "ess": 2000.0,
+          "acceptance_rate": 0.050666666666666665,
+          "n_eval": 3001,
+          "diagnostics": {
+            "acceptance_rate": 0.050666666666666665,
+            "burn_acceptance_rate": 0.021,
+            "n_eval": 3001,
+            "final_scale": 0.017236392738360997,
+            "burn_in": 1000,
+            "thin": 1
+          },
+          "metrics": {
+            "modes_found": 1.0,
+            "n_modes": 13.0,
+            "tv_mode_mass": 0.9230769230769229,
+            "max_log_prob": 242.97416707239853
+          },
+          "meta": {
+            "sampler": "metropolis_hastings"
+          },
+          "samples_shape": [
+            2000,
+            2
+          ]
+        },
+        {
+          "name": "emcee",
+          "class": "EmceeSampler",
+          "n_samples": 2000,
+          "time_s": 0.21170539408922195,
+          "time_runs_s": [
+            0.21330012381076813,
+            0.21170539408922195,
+            0.19856920093297958
+          ],
+          "time_per_sample_s": 0.00010585269704461097,
+          "ess": 2000.0,
+          "acceptance_rate": 0.07271314387211367,
+          "n_eval": 18016,
+          "diagnostics": {
+            "acceptance_rate": 0.07271314387211367,
+            "acceptance_fraction": {
+              "shape": [
+                32
+              ],
+              "mean": 0.07271314387211367
+            },
+            "n_walkers": 32,
+            "n_steps_after_burn": 63,
+            "burn_in": 500,
+            "thin": 1,
+            "n_eval": 18016
+          },
+          "metrics": {
+            "modes_found": 13.0,
+            "n_modes": 13.0,
+            "tv_mode_mass": 0.16296153846153832,
+            "max_log_prob": 242.99773621641683
+          },
+          "meta": {
+            "sampler": "emcee"
+          },
+          "samples_shape": [
+            2000,
+            2
+          ]
+        },
+        {
+          "name": "dynesty",
+          "class": "DynestySampler",
+          "n_samples": 2000,
+          "time_s": 2.046108663082123,
+          "time_runs_s": [
+            2.046108663082123,
+            2.0448887571692467,
+            2.0892293453216553
+          ],
+          "time_per_sample_s": 0.0010230543315410613,
+          "ess": 447.3565787164254,
+          "acceptance_rate": null,
+          "n_eval": 23656,
+          "diagnostics": {
+            "logz": 236.0143747307106,
+            "logzerr": 0.36942020907490536,
+            "raw_n_samples": 1654,
+            "raw_ess": 447.3565787164254,
+            "ncall": 23656,
+            "n_eval": 23656,
+            "nlive": 200
+          },
+          "metrics": {
+            "modes_found": 11.0,
+            "n_modes": 13.0,
+            "tv_mode_mass": 0.30580769230769217,
+            "max_log_prob": 242.99927791029387
+          },
+          "meta": {
+            "sampler": "dynesty"
+          },
+          "samples_shape": [
+            2000,
+            2
+          ]
+        }
+      ]
+    },
+    "1d_prior": {
+      "target": "1d_standard_normal",
+      "n_samples": 20000,
+      "records": [
+        {
+          "name": "inverse_cdf",
+          "time_s": 0.0020939484238624573,
+          "time_per_sample_s": 1.0469742119312287e-07,
+          "mean_err": 0.012278233994762865,
+          "std": 1.0008160494949865
+        },
+        {
+          "name": "rejection",
+          "time_s": 0.0013881847262382507,
+          "time_per_sample_s": 6.940923631191254e-08,
+          "mean_err": 0.006040426374777592,
+          "std": 1.0001995555056282
+        }
+      ]
+    }
+  },
+  "summary": [
+    {
+      "name": "emcee",
+      "gaussian_score": 0.7653762498751765,
+      "eggbox_score": 0.8069016843086557,
+      "robustness": 0.85,
+      "overall": 0.7989111736735329,
+      "stars": 4,
+      "gauss_acc": 0.884717783721542,
+      "egg_acc": 0.9185192307692308,
+      "note": "solid default for non-differentiable multi-D posteriors; here benefits from broad walker initialisation, not a general multimodal guarantee"
+    },
+    {
+      "name": "rejection",
+      "gaussian_score": 0.9520733863487882,
+      "eggbox_score": 0.7653173475453275,
+      "robustness": 0.45,
+      "overall": 0.7769562935576463,
+      "stars": 4,
+      "gauss_acc": 0.9629868288532647,
+      "egg_acc": 0.9824807692307693,
+      "note": "exact independent; needs proposal/envelope; poor in high-D / tiny-volume posteriors"
+    },
+    {
+      "name": "dynesty",
+      "gaussian_score": 0.7235547218864024,
+      "eggbox_score": 0.6616788875345406,
+      "robustness": 0.95,
+      "overall": 0.7440934437683773,
+      "stars": 4,
+      "gauss_acc": 0.860540335770841,
+      "egg_acc": 0.770173076923077,
+      "note": "handles multimodal posteriors and returns evidence; needs enough live points and more likelihood calls"
+    },
+    {
+      "name": "importance",
+      "gaussian_score": 0.9799301247653714,
+      "eggbox_score": 0.49897029084400824,
+      "robustness": 0.25,
+      "overall": 0.641560166243752,
+      "stars": 3,
+      "gauss_acc": 0.9598602495307429,
+      "egg_acc": 0.2842432726342975,
+      "note": "fast and exact in low-D; ESS collapses for sharp multimodal eggbox"
+    },
+    {
+      "name": "metropolis_hastings",
+      "gaussian_score": 0.8173549011238654,
+      "eggbox_score": 0.26246661404513266,
+      "robustness": 0.7,
+      "overall": 0.5719286060675993,
+      "stars": 3,
+      "gauss_acc": 0.8936417149890779,
+      "egg_acc": 0.07692307692307701,
+      "note": "cheap per step; single-chain random walk misses multimodal eggbox"
+    }
+  ]
+}

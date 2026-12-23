@@ -1,0 +1,307 @@
+{
+  "results": [
+    {
+      "workload": "mist_nonrot_4d_scalar",
+      "case": "single",
+      "axis_labels": [
+        "mass",
+        "feh",
+        "afe",
+        "eep"
+      ],
+      "axis_sizes": [
+        171,
+        17,
+        5,
+        1721
+      ],
+      "value_dim": 1,
+      "n_query": 1,
+      "repeat": 250,
+      "seconds": {
+        "scipy_rgi_linear": 0.00013924038410186766,
+        "berliner_linear_numba": 1.0489821434020997e-05,
+        "berliner_linear_numba_f32": 6.063193082809448e-06,
+        "berliner_linear_rectified": 0.0001244388222694397,
+        "berliner_nearest": 8.122503757476806e-06,
+        "berliner_pchip": 9.783506393432616e-06,
+        "berliner_cubic_hermite": 7.76219367980957e-06,
+        "berliner_cubic_spline": 0.00011900404095649719,
+        "berliner_akima": 5.303686857223511e-05
+      },
+      "winner": "berliner_linear_numba_f32",
+      "grid_points": 25014735,
+      "value_bytes": 200117880,
+      "note": "Current local nonrot shape: mass x feh x afe x EEP = 171 x 17 x 5 x 1721."
+    },
+    {
+      "workload": "mist_nonrot_4d_scalar",
+      "case": "batch",
+      "axis_labels": [
+        "mass",
+        "feh",
+        "afe",
+        "eep"
+      ],
+      "axis_sizes": [
+        171,
+        17,
+        5,
+        1721
+      ],
+      "value_dim": 1,
+      "n_query": 8192,
+      "repeat": 8,
+      "seconds": {
+        "scipy_rgi_linear": 0.004586192779242992,
+        "berliner_linear_numba": 0.0028532836586236954,
+        "berliner_linear_numba_f32": 0.002651405520737171,
+        "berliner_linear_rectified": 0.0038520460948348045,
+        "berliner_nearest": 0.0015645567327737808,
+        "berliner_pchip": 0.06747185345739126,
+        "berliner_cubic_hermite": 0.05070177931338549,
+        "berliner_cubic_spline": 0.027476870454847813,
+        "berliner_akima": 0.4017980024218559
+      },
+      "winner": "berliner_nearest",
+      "grid_points": 25014735,
+      "value_bytes": 200117880,
+      "note": "Current local nonrot shape: mass x feh x afe x EEP = 171 x 17 x 5 x 1721."
+    },
+    {
+      "workload": "mist_nonrot_4d_vector10",
+      "case": "batch",
+      "axis_labels": [
+        "mass",
+        "feh",
+        "afe",
+        "eep"
+      ],
+      "axis_sizes": [
+        171,
+        17,
+        5,
+        1721
+      ],
+      "value_dim": 10,
+      "n_query": 2048,
+      "repeat": 3,
+      "seconds": {
+        "scipy_rgi_linear": 0.0026439353823661804,
+        "berliner_linear_numba": 0.0009177972873051962,
+        "berliner_linear_numba_f32": 0.0008600776394208273,
+        "berliner_linear_rectified": 0.004374151428540547,
+        "berliner_nearest": 0.0004003793001174927,
+        "berliner_pchip": 0.08897872020800908,
+        "berliner_cubic_hermite": 0.035856954753398895,
+        "berliner_cubic_spline": 0.09698784351348877,
+        "berliner_akima": 0.4896939968069394
+      },
+      "winner": "berliner_nearest",
+      "grid_points": 25014735,
+      "value_bytes": 2001178800,
+      "note": "10-observable batch case (e.g. 10 magnitudes) on the native nonrot grid."
+    },
+    {
+      "workload": "mist_rotlike_5d_scalar",
+      "case": "batch",
+      "axis_labels": [
+        "mass",
+        "feh",
+        "afe",
+        "rotation",
+        "eep"
+      ],
+      "axis_sizes": [
+        171,
+        17,
+        5,
+        2,
+        1721
+      ],
+      "value_dim": 1,
+      "n_query": 2048,
+      "repeat": 4,
+      "seconds": {
+        "scipy_rgi_linear": 0.0021365806460380554,
+        "berliner_linear_numba": 0.0017275158315896988,
+        "berliner_linear_numba_f32": 0.0021500475704669952,
+        "berliner_linear_rectified": 0.0018237736076116562,
+        "berliner_nearest": 0.0011361278593540192,
+        "berliner_pchip": 0.06251882202923298,
+        "berliner_cubic_hermite": 0.043753666803240776,
+        "berliner_cubic_spline": 0.026019902899861336,
+        "berliner_akima": 0.5231242906302214
+      },
+      "winner": "berliner_nearest",
+      "grid_points": 50029470,
+      "value_bytes": 400235760,
+      "note": "Rotation currently has one published local knot; this benchmark uses two knots to keep the 5D path honest."
+    }
+  ],
+  "build_results": {
+    "mist_nonrot_4d_scalar": {
+      "scipy_rgi_linear": 0.0008703470230102539,
+      "berliner_linear_numba": 0.0003692135214805603,
+      "berliner_linear_numba_f32": 0.04740605503320694,
+      "berliner_linear_rectified": 0.00012344121932983398,
+      "berliner_nearest": 6.429105997085571e-05,
+      "berliner_pchip": 9.597092866897583e-05,
+      "berliner_cubic_hermite": 6.280839443206787e-05,
+      "berliner_cubic_spline": 1.213751271367073,
+      "berliner_akima": 0.00015472620725631714
+    },
+    "mist_nonrot_4d_vector10": {
+      "scipy_rgi_linear": 0.00014670193195343018,
+      "berliner_linear_numba": 0.00010926276445388794,
+      "berliner_linear_numba_f32": 0.46209996938705444,
+      "berliner_linear_rectified": 8.740276098251343e-05,
+      "berliner_nearest": 4.735589027404785e-05,
+      "berliner_pchip": 4.442781209945679e-05,
+      "berliner_cubic_hermite": 4.1872262954711914e-05,
+      "berliner_cubic_spline": 16.439890161156654,
+      "berliner_akima": 0.00019343942403793335
+    },
+    "mist_rotlike_5d_scalar": {
+      "scipy_rgi_linear": 0.00010974705219268799,
+      "berliner_linear_numba": 8.55475664138794e-05,
+      "berliner_linear_numba_f32": 0.09371926635503769,
+      "berliner_linear_rectified": 9.988993406295776e-05,
+      "berliner_nearest": 4.075467586517334e-05,
+      "berliner_pchip": 4.046410322189331e-05,
+      "berliner_cubic_hermite": 4.5143067836761475e-05,
+      "berliner_cubic_spline": 3.641054779291153,
+      "berliner_akima": 0.00014241784811019897
+    }
+  },
+  "accuracy": {
+    "workload": "mist_nonrot_4d_analytic",
+    "axis_sizes": [
+      171,
+      17,
+      5,
+      1721
+    ],
+    "n_query": 4096,
+    "metrics": {
+      "scipy_rgi_linear": {
+        "rms": 0.16945319344020243,
+        "max_abs": 0.32222133083631466,
+        "relative_rms": 0.10043985043808779
+      },
+      "berliner_linear_numba": {
+        "rms": 0.16945319344020243,
+        "max_abs": 0.32222133083631466,
+        "relative_rms": 0.10043985043808779
+      },
+      "berliner_linear_numba_f32": {
+        "rms": 0.16945319641439177,
+        "max_abs": 0.32222114522768575,
+        "relative_rms": 0.10043985220097656
+      },
+      "berliner_linear_rectified": {
+        "rms": 0.16945319344020238,
+        "max_abs": 0.322221330836316,
+        "relative_rms": 0.10043985043808776
+      },
+      "berliner_nearest": {
+        "rms": 0.3922336343323798,
+        "max_abs": 1.2403781880336295,
+        "relative_rms": 0.2324883159138224
+      },
+      "berliner_pchip": {
+        "rms": 0.04421567975825818,
+        "max_abs": 0.12786312561181598,
+        "relative_rms": 0.02620792309532371
+      },
+      "berliner_cubic_hermite": {
+        "rms": 0.06975376780596519,
+        "max_abs": 0.1213154477508458,
+        "relative_rms": 0.041345092787505255
+      },
+      "berliner_cubic_spline": {
+        "rms": 0.14552773014438852,
+        "max_abs": 0.42556171348300165,
+        "relative_rms": 0.08625853047410896
+      },
+      "berliner_akima": {
+        "rms": 0.13677456057990275,
+        "max_abs": 0.24035935158620675,
+        "relative_rms": 0.08107027155689701
+      }
+    }
+  },
+  "missing_values": {
+    "grid_shape": [
+      171,
+      17,
+      5,
+      1721
+    ],
+    "nan_fraction_grid": 0.001005247507119304,
+    "n_nan_grid": 25146,
+    "n_query": 2048,
+    "metrics": {
+      "berliner_linear_numba": {
+        "propagate": {
+          "seconds": 0.0012129023671150208,
+          "nan_fraction": 0.01318359375
+        },
+        "ignore": {
+          "seconds": 0.0010762661695480347,
+          "nan_fraction": 0.0
+        }
+      },
+      "berliner_linear_numba_f32": {
+        "propagate": {
+          "seconds": 0.0007789209485054016,
+          "nan_fraction": 0.01318359375
+        },
+        "ignore": {
+          "seconds": 0.0025670230388641357,
+          "nan_fraction": 0.0
+        }
+      },
+      "berliner_nearest": {
+        "propagate": {
+          "seconds": 0.0014073550701141357,
+          "nan_fraction": 0.001953125
+        },
+        "ignore": {
+          "seconds": 0.0006642453372478485,
+          "nan_fraction": 0.0
+        }
+      },
+      "berliner_pchip": {
+        "propagate": {
+          "seconds": 0.021734770387411118,
+          "nan_fraction": 0.01318359375
+        },
+        "ignore": {
+          "seconds": 0.014703724533319473,
+          "nan_fraction": 0.0
+        }
+      },
+      "berliner_cubic_hermite": {
+        "propagate": {
+          "seconds": 0.010275956243276596,
+          "nan_fraction": 0.18701171875
+        },
+        "ignore": {
+          "seconds": 0.010843556374311447,
+          "nan_fraction": 0.0
+        }
+      },
+      "berliner_akima": {
+        "propagate": {
+          "seconds": 0.09721324220299721,
+          "nan_fraction": 0.58544921875
+        },
+        "ignore": {
+          "seconds": 0.0919901579618454,
+          "nan_fraction": 0.0
+        }
+      }
+    }
+  }
+}
