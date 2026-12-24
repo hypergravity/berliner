@@ -1,58 +1,72 @@
-## berliner
+# berliner
+
 Tools for stellar tracks & isochrones.
 
 What is berliner? See below↓
 ![](berliner.png)
 Picture from [https://restaurantguru.com/Oben2-Heidelberg](https://restaurantguru.com/Oben2-Heidelberg).
 
-## author
-Bo Zhang, [bozhang@nao.cas.cn](mailto:bozhang@nao.cas.cn)
+**berliner** is a stellar model interpolation and population-modeling toolkit.
+It provides versioned EEP coordinates, fast multi-dimensional interpolators,
+isochrone synthesis, bolometric-correction grids, IMF utilities, and
+standardized samplers for MIST and PARSEC stellar models.
 
-## home page
-- [https://github.com/hypergravity/berliner](https://github.com/hypergravity/berliner)
-- [https://pypi.org/project/berliner/](https://pypi.org/project/berliner/)
-- [https://berliner.readthedocs.io/](https://berliner.readthedocs.io/)
+- **Documentation**: [English](https://berliner.readthedocs.io/en/stable/) · [简体中文](https://berliner-zh-cn.readthedocs.io/zh-cn/stable/)
+- **Source code**: <https://github.com/hypergravity/berliner>
+- **Package**: <https://pypi.org/project/berliner/>
+- **Author**: Bo Zhang, <bozhang@nao.cas.cn>
 
 ## Installation
-```
-pip install git+https://github.com/hypergravity/berliner.git
+
+Requires Python 3.13 or newer.
+
+```bash
+pip install berliner
 ```
 
-## New in this rewrite
+Optional extras:
+
+```bash
+pip install "berliner[plot]"      # matplotlib
+pip install "berliner[sampling]"  # emcee, dynesty
+```
+
+From source:
+
+```bash
+git clone https://github.com/hypergravity/berliner.git
+cd berliner
+pip install -e .
+```
+
+For more detailed instructions, see the
+[installation guide](https://berliner.readthedocs.io/en/stable/installation.html).
+
+## Quick start
+
+```python
+import numpy as np
+from berliner.interpolation import NumbaRegularGridInterpolator
+
+age = np.linspace(8.0, 10.0, 11)
+feh = np.linspace(-2.0, 0.5, 6)
+interp = NumbaRegularGridInterpolator((age, feh), np.add.outer(age, feh))
+print(interp(np.array([[9.0, -1.0], [9.5, 0.0]])))
+```
+
+See the [documentation](https://berliner.readthedocs.io/en/stable/) for
+quickstart, tutorials, and API reference.
+
+## Features
+
 - multi-dimensional grid interpolators: linear, nearest, PCHIP, cubic Hermite, cubic spline, Akima, plus Numba-accelerated paths
 - versioned EEP coordinates for MIST 1.2 / 2.5 and PARSEC 1.2s / 2.0
 - MIST and PARSEC track adapters, including PARSEC TAB + HB stitching
 - isochrone synthesis with Dotter (2016)-style `eep_contour` sampling
+- bolometric-correction grids and interpolators for YBC and MIST
 - IMF utilities and standardized samplers (`emcee`, `dynesty`, and built-in samplers)
-- documentation: [berliner.readthedocs.io](https://berliner.readthedocs.io/), source in `docs/`
+- online downloaders for PARSEC CMD and MIST products, plus archived legacy v1 code under `berliner.legacy`
 
-## How to download isochrones from CMD 3.7
+## License
 
-last tested: 2022-11-09
-
-```python
-# import CMD
-from berliner.legacy.parsec import CMD
-# initialize it
-c = CMD()
-
-# Example 1: download one isochrone
-c.get_one_isochrone(
-    logage=9.0,     # log age
-    z=0.0152,       # if [M/H] is not set, z is used
-    mh=None,        # [M/H]
-    photsys_file='2mass_spitzer', # photometric system
-    )
-
-# Example 2: download a grid of isochrones
-# define your grid of logAge and [M/H] as tuple(lower, upper, step)
-grid_logage = (6, 10.2, 0.1)
-grid_mh = (-2.6, 0.5, 0.1)
-# download isochrones in parallel
-isoc_lgage, isoc_mhini, isoc_list_2mass_wise = c.get_isochrone_grid_mh(
-    grid_logage=grid_logage, grid_mh=grid_mh, photsys_file="2mass_spitzer_wise",
-    n_jobs=50, verbose=10)
-
-# More ... 
-c.help()            # take a look at the output, it may help you!
-```
+MIT, see [LICENSE](LICENSE).

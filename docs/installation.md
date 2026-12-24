@@ -2,10 +2,23 @@
 
 ## Requirements
 
-- Python >= 3.10
+- Python >= 3.13
 - NumPy, Numba, SciPy, Astropy, joblib
 
 The core runtime dependencies are pinned in `pyproject.toml`.
+
+## Install from PyPI
+
+```bash
+pip install berliner
+```
+
+Optional extras:
+
+```bash
+pip install "berliner[plot]"      # matplotlib
+pip install "berliner[sampling]"  # emcee, dynesty
+```
 
 ## Install from source
 
@@ -15,27 +28,11 @@ cd berliner
 pip install -e .
 ```
 
-For tests and documentation:
+For development and documentation:
 
 ```bash
 pip install -e ".[test]"
 pip install -e ".[docs]"
-```
-
-Optional extras:
-
-```toml
-sampling = ["emcee==3.1.6", "dynesty==2.1.5"]
-plot = ["matplotlib==3.11.1"]
-docs = [
-  "sphinx==9.2.0",
-  "myst-parser==5.2.1",
-  "myst-nb==1.4.0",
-  "furo==2025.12.19",
-  "sphinx-autodoc-typehints==3.17.13",
-  "sphinx-intl==2.4.0",
-  "matplotlib==3.11.1",
-]
 ```
 
 ## Build documentation locally
