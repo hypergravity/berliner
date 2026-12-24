@@ -12,6 +12,7 @@ from .curve import (
 from .nearest_grid import NearestGridInterpolator
 from .numba_grid import NumbaRegularGridInterpolator
 from .numba_grid_float32 import NumbaRegularGridInterpolatorFloat32
+from .patch_grid import Patch, PatchGridInterpolator, WeightPolicy
 from .pchip_grid import PchipGridInterpolator
 from .rectified_grid import RectifiedGridInterpolator
 from .regular_grid import RegularGridInterpolator
@@ -24,10 +25,13 @@ __all__ = [
     "NearestGridInterpolator",
     "NumbaRegularGridInterpolator",
     "NumbaRegularGridInterpolatorFloat32",
+    "Patch",
+    "PatchGridInterpolator",
     "PchipGridInterpolator",
     "RectifiedGridInterpolator",
     "RegularGridInterpolator",
     "UniformGridInterpolator",
+    "WeightPolicy",
     "blend_curves",
     "curve_segment_length",
     "cumulative_curve_length",
