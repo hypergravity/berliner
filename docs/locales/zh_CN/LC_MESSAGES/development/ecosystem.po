@@ -1,0 +1,754 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../development/ecosystem.md:1
+msgid "Ecosystem positioning and model support"
+msgstr "生态定位与模型支持"
+
+#: ../../development/ecosystem.md:3
+msgid ""
+"This page records the ecosystem survey behind berliner's roadmap: how "
+"existing tools overlap with berliner, where berliner is intentionally "
+"different, and which stellar evolution models are worth supporting next."
+msgstr ""
+"本页记录 berliner 路线图背后的生态调研：已有工具与 berliner 在哪些方面重叠、berliner "
+"有意在哪些方面保持不同，以及接下来值得支持哪些恒星演化模型。"
+
+#: ../../development/ecosystem.md:7
+msgid "Landscape"
+msgstr "生态全景"
+
+#: ../../development/ecosystem.md:9
+msgid "Most existing tools fall into one of three groups:"
+msgstr "现有工具大致分为三类："
+
+#: ../../development/ecosystem.md:11
+msgid ""
+"**Grid access and interpolation**: `StellarTracks.jl`, `isochrones`, "
+"`MADYS`, `jjmodel`, `ysoisochrone`."
+msgstr "**网格读取与插值**：`StellarTracks.jl`、`isochrones`、`MADYS`、`jjmodel`、`ysoisochrone`。"
+
+#: ../../development/ecosystem.md:13
+msgid ""
+"**Bayesian parameter inference**: `isochrones`, `brutus`, `LACHESIS`, "
+"`BASTA`, `MADYS`."
+msgstr "**贝叶斯参数推断**：`isochrones`、`brutus`、`LACHESIS`、`BASTA`、`MADYS`。"
+
+#: ../../development/ecosystem.md:15
+msgid "**Population synthesis**: `SPISEA`, `ProGeny`, `jjmodel`."
+msgstr "**星族合成**：`SPISEA`、`ProGeny`、`jjmodel`。"
+
+#: ../../development/ecosystem.md:17
+msgid "Tool"
+msgstr "工具"
+
+#: ../../development/ecosystem.md:17
+msgid "Language"
+msgstr "语言"
+
+#: ../../development/ecosystem.md:17
+msgid "Main purpose"
+msgstr "主要用途"
+
+#: ../../development/ecosystem.md:17
+msgid "Model grids"
+msgstr "模型网格"
+
+#: ../../development/ecosystem.md:19
+msgid "`isochrones`"
+msgstr "`isochrones`"
+
+#: ../../development/ecosystem.md:19 ../../development/ecosystem.md:20
+#: ../../development/ecosystem.md:22 ../../development/ecosystem.md:23
+#: ../../development/ecosystem.md:24 ../../development/ecosystem.md:25
+#: ../../development/ecosystem.md:28
+msgid "Python"
+msgstr "Python"
+
+#: ../../development/ecosystem.md:19
+msgid "MIST grid access + MCMC fitting"
+msgstr "MIST 网格读取 + MCMC 拟合"
+
+#: ../../development/ecosystem.md:19
+msgid "MIST (v2; v1 also had Dartmouth)"
+msgstr "MIST（v2；v1 也包含 Dartmouth）"
+
+#: ../../development/ecosystem.md:20
+msgid "`brutus`"
+msgstr "`brutus`"
+
+#: ../../development/ecosystem.md:20
+msgid "Photometry + astrometry inference, 3D dust"
+msgstr "测光 + 天体测量推断，三维尘埃"
+
+#: ../../development/ecosystem.md:20
+msgid "MIST v1.2"
+msgstr "MIST v1.2"
+
+#: ../../development/ecosystem.md:21
+msgid "`StellarTracks.jl`"
+msgstr "`StellarTracks.jl`"
+
+#: ../../development/ecosystem.md:21
+msgid "Julia"
+msgstr "Julia"
+
+#: ../../development/ecosystem.md:21
+msgid "Track/isochrone interpolation + BC"
+msgstr "演化轨迹/等龄线插值 + BC"
+
+#: ../../development/ecosystem.md:21
+msgid "PARSEC v1.2S, MIST v1.2/v2.5, BaSTI v1/v2"
+msgstr "PARSEC v1.2S, MIST v1.2/v2.5, BaSTI v1/v2"
+
+#: ../../development/ecosystem.md:22
+msgid "`LACHESIS`"
+msgstr "`LACHESIS`"
+
+#: ../../development/ecosystem.md:22
+msgid "Nested sampling + Bayesian model averaging"
+msgstr "嵌套采样 + 贝叶斯模型平均"
+
+#: ../../development/ecosystem.md:22
+msgid ""
+"MIST v2.5, PARSEC v1.25, Dartmouth, BaSTI, YaPSI (+ Geneva, STAREVOL, "
+"BHAC15 single-grid)"
+msgstr ""
+"MIST v2.5、PARSEC v1.25、Dartmouth、BaSTI、YaPSI（另有 Geneva、STAREVOL、BHAC15 "
+"单网格）"
+
+#: ../../development/ecosystem.md:23
+msgid "`MADYS`"
+msgstr "`MADYS`"
+
+#: ../../development/ecosystem.md:23
+msgid "Isochrone fitting for young/substellar objects"
+msgstr "年轻/亚恒星天体等龄线拟合"
+
+#: ../../development/ecosystem.md:23
+msgid "~24 models, ~222 grids, ~300 filters"
+msgstr "约 24 个模型、约 222 个网格、约 300 个滤光片"
+
+#: ../../development/ecosystem.md:24
+msgid "`SPISEA`"
+msgstr "`SPISEA`"
+
+#: ../../development/ecosystem.md:24
+msgid "Resolved/integrated cluster populations"
+msgstr "可分辨/积分星团星族"
+
+#: ../../development/ecosystem.md:24
+msgid "MIST, Geneva, PARSEC, COSMIC"
+msgstr "MIST, Geneva, PARSEC, COSMIC"
+
+#: ../../development/ecosystem.md:25
+msgid "`BASTA`"
+msgstr "`BASTA`"
+
+#: ../../development/ecosystem.md:25
+msgid "Asteroseismic + photometric inference"
+msgstr "星震学 + 测光推断"
+
+#: ../../development/ecosystem.md:25
+msgid "BaSTI, MIST, and others (HDF5)"
+msgstr "BaSTI、MIST 等（HDF5）"
+
+#: ../../development/ecosystem.md:26
+msgid "`jjmodel`"
+msgstr "`jjmodel`"
+
+#: ../../development/ecosystem.md:26
+msgid "C++/Python"
+msgstr "C++/Python"
+
+#: ../../development/ecosystem.md:26
+msgid "Milky Way CMD modelling"
+msgstr "银河系 CMD 建模"
+
+#: ../../development/ecosystem.md:26
+msgid "PARSEC, MIST, BaSTI"
+msgstr "PARSEC, MIST, BaSTI"
+
+#: ../../development/ecosystem.md:27
+msgid "`ProGeny`"
+msgstr "`ProGeny`"
+
+#: ../../development/ecosystem.md:27
+msgid "R"
+msgstr "R"
+
+#: ../../development/ecosystem.md:27
+msgid "Simple stellar population spectra"
+msgstr "简单星族光谱"
+
+#: ../../development/ecosystem.md:27
+msgid "MIST, PARSEC, BaSTI"
+msgstr "MIST, PARSEC, BaSTI"
+
+#: ../../development/ecosystem.md:28
+msgid "`ysoisochrone`"
+msgstr "`ysoisochrone`"
+
+#: ../../development/ecosystem.md:28
+msgid "Young-star isochrone fitting"
+msgstr "年轻恒星等龄线拟合"
+
+#: ../../development/ecosystem.md:28
+msgid "MIST, PARSEC, Feiden, Baraffe"
+msgstr "MIST, PARSEC, Feiden, Baraffe"
+
+#: ../../development/ecosystem.md:30
+msgid ""
+"`lachesis-grids`, the data package behind LACHESIS, already ships eight "
+"models on a common `([Fe/H], log age, EEP)` HDF5 layout. Its rebuild "
+"scripts document that Dartmouth, BaSTI, YaPSI, and PARSEC each needed a "
+"custom EEP-like coordinate before interpolation worked: native row "
+"indices were not homologous across ages, and YaPSI had to be anchored on "
+"central hydrogen. This is direct evidence that the coordinate-repair "
+"problem berliner targets is real, and that a harmonized isochrone cube "
+"alone is not a differentiator."
+msgstr ""
+"`lachesis-grids` 是 LACHESIS 背后的数据包，已在统一的 `([Fe/H], log age, EEP)` HDF5 "
+"布局下提供八个模型。它的重建脚本表明，Dartmouth、BaSTI、YaPSI 和 PARSEC 在插值可用之前都需要自定义的类 EEP "
+"坐标：原始行号在不同年龄之间不同源，YaPSI 还必须用中心氢锚定。这直接证明 berliner "
+"要解决的坐标修复问题是真实存在的，而仅有一个协调好的等龄线立方体并不构成差异化。"
+
+#: ../../development/ecosystem.md:38
+msgid "Comparison with LACHESIS"
+msgstr "与 LACHESIS 的对比"
+
+#: ../../development/ecosystem.md:40
+msgid ""
+"`lachesis-grids` ships eight models on a common `([Fe/H], log age, EEP)` "
+"layout. The MIST cube is `mist_v2.5_vvcrit0.4.h5`; its array has only "
+"`(n_feh, n_age, n_eep, n_cols)` axes, with `afe` and `vvcrit` stored as "
+"header attributes rather than interpolation axes. PARSEC is v1.25 (no "
+"v2.0 rotation), Geneva is non-rotating, and STAREVOL is the only grid "
+"with a rotation axis, which is excluded from Bayesian model averaging."
+msgstr ""
+"`lachesis-grids` 在统一的 `([Fe/H], log age, EEP)` 布局下提供八个模型。MIST cube 文件是 "
+"`mist_v2.5_vvcrit0.4.h5`；其数组只有 `(n_feh, n_age, n_eep, n_cols)` 四个轴，`afe` "
+"与 `vvcrit` 只作为 header 属性而非插值轴保存。PARSEC 是 v1.25（没有 v2.0 rotation），Geneva "
+"为非旋转网格，STAREVOL 是唯一带 rotation 轴的网格，且被排除在贝叶斯模型平均之外。"
+
+#: ../../development/ecosystem.md:46
+msgid ""
+"LACHESIS interpolates `log_age` continuously with a "
+"`RegularGridInterpolator` over `(feh, age, eep)`, so arbitrary age within"
+" the grid range is not a gap. The real gaps are native alpha and rotation"
+" axes, track-level synthesis, repair and provenance, and population "
+"simulation."
+msgstr ""
+"LACHESIS 用 `RegularGridInterpolator` 在 `(feh, age, eep)` 上连续插值 "
+"`log_age`，因此在网格范围内给出任意年龄并不是它的缺口。真正的缺口是原生的 α 与 rotation 轴、track "
+"级合成、修复与溯源，以及星族仿真。"
+
+#: ../../development/ecosystem.md:52
+msgid "Overlap and differentiation"
+msgstr "重叠与差异化"
+
+#: ../../development/ecosystem.md:54
+msgid "Where berliner overlaps with existing tools:"
+msgstr "berliner 与现有工具重叠的地方："
+
+#: ../../development/ecosystem.md:56
+msgid ""
+"Track and isochrone reading and interpolation: overlaps with "
+"`StellarTracks.jl`, `isochrones`, and `MADYS`."
+msgstr "演化轨迹与等龄线的读取和插值：与 `StellarTracks.jl`、`isochrones` 和 `MADYS` 重叠。"
+
+#: ../../development/ecosystem.md:58
+msgid ""
+"Isochrone synthesis: every grid tool does this; `eep_contour` follows the"
+" Dotter (2016) idea."
+msgstr "等龄线合成：所有网格工具都会做；`eep_contour` 遵循 Dotter (2016) 的思路。"
+
+#: ../../development/ecosystem.md:60
+msgid "IMF support: overlaps with `SPISEA` and `ProGeny`."
+msgstr "IMF 支持：与 `SPISEA` 和 `ProGeny` 重叠。"
+
+#: ../../development/ecosystem.md:61
+msgid ""
+"Fitting and sampling: overlaps with `isochrones`, `brutus`, `LACHESIS`, "
+"and `MADYS`. berliner does not yet provide priors or likelihoods."
+msgstr ""
+"拟合与采样：与 `isochrones`、`brutus`、`LACHESIS` 和 `MADYS` 重叠。berliner "
+"目前尚未提供先验或似然函数。"
+
+#: ../../development/ecosystem.md:64
+msgid ""
+"What berliner should be, and what existing tools do not expose as "
+"reusable products:"
+msgstr "berliner 应该成为什么，以及现有工具没有以可复用产品形式提供的内容："
+
+#: ../../development/ecosystem.md:67
+msgid ""
+"**Auditable repair and provenance.** Versioned EEP specifications "
+"(`EEPSpec`), an explicit `berliner.repair` module with structured "
+"reports, SHA256 checksums, and per-directory manifests. Existing tools "
+"either trust upstream grids or hide ad hoc fixes inside loaders or "
+"private scripts."
+msgstr ""
+"**可审计的修复与溯源。** 版本化 EEP 规范（`EEPSpec`）、显式的 `berliner.repair` "
+"模块及结构化报告、SHA256 校验和、逐目录 manifest。现有工具要么信任上游网格，要么把临时修补藏在读取器或私有脚本中。"
+
+#: ../../development/ecosystem.md:71
+msgid ""
+"**Versioned model contracts.** MIST v1.2/v2.5 and PARSEC v1.2s/v2.0 each "
+"have their own anchors, metric, and column conventions; header anchors "
+"are validated against physical events."
+msgstr ""
+"**版本化模型契约。** MIST v1.2/v2.5 与 PARSEC v1.2s/v2.0 各有自己的锚点、度量和列约定；header "
+"锚点会与物理事件进行校验。"
+
+#: ../../development/ecosystem.md:74
+msgid ""
+"**Batch performance.** Numba linear/PCHIP/Hermite paths, rectified index "
+"space, `nan_policy`, and multi-observable batches, benchmarked on real 4D"
+" and 5D grids."
+msgstr ""
+"**批量性能。** Numba 线性/PCHIP/Hermite 路径、校正后的索引空间、`nan_policy` 以及多 observable "
+"批量处理，并在真实 4D 和 5D 网格上 benchmark。"
+
+#: ../../development/ecosystem.md:77
+msgid ""
+"**Native model dimensions.** Keep each model's native parameter axes "
+"instead of flattening everything to `([Fe/H], log age, EEP)`: MIST v2.5 "
+"has `[Fe/H]` x `[alpha/Fe]` x `v/vcrit`, PARSEC v2.0 has `Z` x rotation, "
+"and other models carry helium or alpha axes."
+msgstr ""
+"**原生模型维度。** 保留每个模型的原生参数轴，而不是把所有模型压平成 `([Fe/H], log age, EEP)`：MIST v2.5 有"
+" `[Fe/H]` × `[alpha/Fe]` × `v/vcrit`，PARSEC v2.0 有 `Z` × "
+"rotation，其他模型还带有氦或 α 轴。"
+
+#: ../../development/ecosystem.md:81
+msgid ""
+"**Track-level synthesis and forward modeling.** `(age, mass, metallicity,"
+" alpha, rotation) -> observation` and resolved-population simulation from"
+" the same track-level core, rather than only interpolating precomputed "
+"isochrone cubes."
+msgstr ""
+"**track 级合成与正向建模。** 从同一套 track 级核心出发，支持 `(age, mass, metallicity, alpha, "
+"rotation) -> observation` 和可分辨星族仿真，而不是只对预计算的等龄线立方体插值。"
+
+#: ../../development/ecosystem.md:85
+msgid ""
+"**Multi-model support at track level.** Extending the LACHESIS five is "
+"valuable only if it is done in this framework (tracks + native axes + EEP"
+" spec + repair + validation), not as a second copy of `lachesis-grids`."
+msgstr ""
+"**track 级多模型支持。** 扩展 LACHESIS 的五个模型只有在框架内完成（track + 原生轴 + EEP 规范 + 修复 + "
+"验证）才有价值，而不是再复制一份 `lachesis-grids`。"
+
+#: ../../development/ecosystem.md:89
+msgid ""
+"Positioning: berliner is a **model-data and forward-modeling substrate** "
+"(validated, repaired, versioned grids with native model dimensions plus "
+"fast evaluation and population simulation). Inference tools are consumers"
+" of such a substrate, not competitors. If berliner merely duplicated a "
+"fitting application without a distinct data and repair story, the overlap"
+" criticism would be fair."
+msgstr ""
+"定位：berliner "
+"是**模型数据与正向建模的底座**（经过验证、修复、版本化的网格，带原生模型维度，加上快速求值和星族仿真）。推断工具是这类底座的使用方，而不是竞争对手。如果"
+" berliner 只是复制一个拟合应用而没有独特的数据与修复故事，那么关于重叠的批评就是合理的。"
+
+#: ../../development/ecosystem.md:95
+msgid "The five LACHESIS models"
+msgstr "LACHESIS 的五个模型"
+
+#: ../../development/ecosystem.md:97
+msgid "Model"
+msgstr "模型"
+
+#: ../../development/ecosystem.md:97
+msgid "Version"
+msgstr "版本"
+
+#: ../../development/ecosystem.md:97
+msgid "Tracks"
+msgstr "演化轨迹"
+
+#: ../../development/ecosystem.md:97
+msgid "Native EEP"
+msgstr "原生 EEP"
+
+#: ../../development/ecosystem.md:97
+msgid "Official isochrones"
+msgstr "官方等龄线"
+
+#: ../../development/ecosystem.md:97
+msgid "Status in berliner"
+msgstr "berliner 现状"
+
+#: ../../development/ecosystem.md:97
+msgid "Priority"
+msgstr "优先级"
+
+#: ../../development/ecosystem.md:99
+msgid "MIST"
+msgstr "MIST"
+
+#: ../../development/ecosystem.md:99
+msgid "v1.2, v2.5"
+msgstr "v1.2, v2.5"
+
+#: ../../development/ecosystem.md:99 ../../development/ecosystem.md:100
+#: ../../development/ecosystem.md:101 ../../development/ecosystem.md:102
+#: ../../development/ecosystem.md:103
+msgid "yes"
+msgstr "有"
+
+#: ../../development/ecosystem.md:99
+msgid "supported; alpha and rotation axes not yet exposed"
+msgstr "已支持；α 与 rotation 轴尚未暴露"
+
+#: ../../development/ecosystem.md:99
+msgid "keep"
+msgstr "保持"
+
+#: ../../development/ecosystem.md:100
+msgid "PARSEC"
+msgstr "PARSEC"
+
+#: ../../development/ecosystem.md:100
+msgid "v1.2s, v2.0"
+msgstr "v1.2s, v2.0"
+
+#: ../../development/ecosystem.md:100
+msgid "no (phase labels)"
+msgstr "无（阶段标签）"
+
+#: ../../development/ecosystem.md:100
+msgid "yes (CMD)"
+msgstr "有（CMD）"
+
+#: ../../development/ecosystem.md:100
+msgid "supported at Z=0.014; rotation axis and full Z sweep pending"
+msgstr "已支持 Z=0.014；rotation 轴与全 Z 扫描待补"
+
+#: ../../development/ecosystem.md:100 ../../development/ecosystem.md:101
+msgid "high"
+msgstr "高"
+
+#: ../../development/ecosystem.md:101
+msgid "Dartmouth (DSEP)"
+msgstr "Dartmouth (DSEP)"
+
+#: ../../development/ecosystem.md:101
+msgid "Dotter 2008"
+msgstr "Dotter 2008"
+
+#: ../../development/ecosystem.md:101
+msgid "EEP column, not homologous"
+msgstr "有 EEP 列，但不同源"
+
+#: ../../development/ecosystem.md:101
+msgid "yes (web generator)"
+msgstr "有（网页生成器）"
+
+#: ../../development/ecosystem.md:101 ../../development/ecosystem.md:102
+#: ../../development/ecosystem.md:103
+msgid "not supported"
+msgstr "未支持"
+
+#: ../../development/ecosystem.md:102
+msgid "BaSTI"
+msgstr "BaSTI"
+
+#: ../../development/ecosystem.md:102
+msgid "v2 (Hidalgo 2018)"
+msgstr "v2 (Hidalgo 2018)"
+
+#: ../../development/ecosystem.md:102
+msgid "no (mass-sorted key points)"
+msgstr "无（按质量排序的关键点）"
+
+#: ../../development/ecosystem.md:102
+msgid "yes (~2100 points)"
+msgstr "有（约 2100 个点）"
+
+#: ../../development/ecosystem.md:102 ../../development/ecosystem.md:103
+msgid "medium"
+msgstr "中"
+
+#: ../../development/ecosystem.md:103
+msgid "YaPSI"
+msgstr "YaPSI"
+
+#: ../../development/ecosystem.md:103
+msgid "Spada 2017"
+msgstr "Spada 2017"
+
+#: ../../development/ecosystem.md:103
+msgid "yes (FITS track bundles)"
+msgstr "有（FITS track 包）"
+
+#: ../../development/ecosystem.md:103
+msgid "no (rebuilt from tracks)"
+msgstr "无（从 track 重建）"
+
+#: ../../development/ecosystem.md:105
+msgid "Native parameter axes already present in the downloaded data:"
+msgstr "已下载数据中存在的原生参数轴："
+
+#: ../../development/ecosystem.md:107
+msgid ""
+"MIST v2.5: 168 track archives = 17 `[Fe/H]` x 5 `[alpha/Fe]` (-0.2 to "
+"+0.6) x 2 `v/vcrit` (0.0, 0.4); MIST v1.2: 30 archives = 15 `[Fe/H]` x 2 "
+"`v/vcrit`."
+msgstr ""
+"MIST v2.5：168 个 track 包 = 17 个 `[Fe/H]` × 5 个 `[alpha/Fe]`（-0.2 到 +0.6）× "
+"2 个 `v/vcrit`（0.0, 0.4）；MIST v1.2：30 个包 = 15 个 `[Fe/H]` × 2 个 `v/vcrit`。"
+
+#: ../../development/ecosystem.md:109
+msgid "PARSEC v2.0: 7 rotations (0.0, 0.3, 0.6, 0.8, 0.9, 0.95, 0.99) per Z."
+msgstr "PARSEC v2.0：每个 Z 有 7 个 rotation（0.0, 0.3, 0.6, 0.8, 0.9, 0.95, 0.99）。"
+
+#: ../../development/ecosystem.md:111
+msgid "Model notes:"
+msgstr "模型说明："
+
+#: ../../development/ecosystem.md:113
+msgid ""
+"**Dartmouth**: official isochrones expose an EEP column, but the lower "
+"main sequence has mass holes and the index is not homologous across ages."
+" Reconciling it needs either tracks or homologous resampling. Official "
+"isochrone files are large and released per photometric system, so start "
+"with one canonical system plus tracks."
+msgstr ""
+"**Dartmouth**：官方等龄线提供了 EEP 列，但低质量主序存在质量空洞，且该索引在不同年龄之间不同源。要协调它，需要 track "
+"或同源重采样。官方等龄线文件体积较大且按测光系统分别发布，建议从一个标准测光系统加 track 开始。"
+
+#: ../../development/ecosystem.md:118
+msgid ""
+"**BaSTI**: isochrones are sampled on about 2100 points with fixed key-"
+"point rows. The row index is not a phase coordinate, so a homologous "
+"metric or a track-based EEP is required. Tracks are available on the "
+"BaSTI-IAC site (`http://basti-iac.oa-abruzzo.inaf.it/`)."
+msgstr ""
+"**BaSTI**：等龄线在约 2100 个点上采样，关键点位于固定行。行号不是阶段坐标，因此需要同源度量或基于 track 的 EEP"
+"。BaSTI-IAC 站点（`http://basti-iac.oa-abruzzo.inaf.it/`）提供 track。"
+
+#: ../../development/ecosystem.md:122
+msgid ""
+"**YaPSI**: the raw FITS bundle stores tracks as Chebyshev coefficients "
+"per mass and exposes central hydrogen, so EEP can be computed from tracks"
+" the same way as for MIST and PARSEC. The original download URL was "
+"unreachable when checked on 2026-12-24; availability must be re-checked "
+"before scheduling work."
+msgstr ""
+"**YaPSI**：原始 FITS 包按质量以 Chebyshev 系数存储 track，并暴露中心氢，因此可以像 MIST 和 PARSEC "
+"一样从 track 计算 EEP。2026-12-24 检查时原始下载 URL 无法访问；排期前需要重新确认可用性。"
+
+#: ../../development/ecosystem.md:128
+msgid "Required infrastructure before adding models:"
+msgstr "增加模型前需要的基础设施："
+
+#: ../../development/ecosystem.md:130
+msgid ""
+"A native-axis model grid container: named axes (`feh`, `afe`, `vvcrit`, "
+"rotation, helium) with values, units, and provenance, where each cell "
+"holds a track set or isochrone grid."
+msgstr ""
+"原生轴模型网格容器：具名轴（`feh`、`afe`、`vvcrit`、rotation、helium）及其取值、单位和溯源，每个网格单元保存一个 "
+"track set 或等龄线网格。"
+
+#: ../../development/ecosystem.md:133
+msgid ""
+"An isochrone-grid canonical layer for models that ship isochrones without"
+" tracks."
+msgstr "面向只提供等龄线、不提供 track 的模型的统一等龄线网格层。"
+
+#: ../../development/ecosystem.md:135
+msgid "New versioned `EEPSpec` or coordinate entries per model and version."
+msgstr "为每个模型和版本增加版本化的 `EEPSpec` 或坐标条目。"
+
+#: ../../development/ecosystem.md:136
+msgid ""
+"`berliner.repair` with structured reports; migrate PARSEC HB stitching "
+"and homologous resampling rules there."
+msgstr "带结构化报告的 `berliner.repair`；把 PARSEC HB 拼接和同源重采样规则迁移进去。"
+
+#: ../../development/ecosystem.md:138
+msgid ""
+"Download scripts with manifests, checksums, and README per directory "
+"under `berliner-data/raw/<model>/<version>/`."
+msgstr "在 `berliner-data/raw/<model>/<version>/` 下提供下载脚本、manifest、校验和与 README。"
+
+#: ../../development/ecosystem.md:140
+msgid ""
+"A validation harness comparing synthesized isochrones against official "
+"isochrones, reporting coverage and residuals."
+msgstr "对比合成等龄线与官方等龄线的验证框架，报告覆盖率和残差。"
+
+#: ../../development/ecosystem.md:142
+msgid ""
+"A canonical filter and BC registry; photometric-system heterogeneity is "
+"the largest hidden cost of multi-model support."
+msgstr "统一的滤光片和 BC 注册表；测光系统异构性是多模型支持中最大的隐性成本。"
+
+#: ../../development/ecosystem.md:145
+msgid "Other mainstream models"
+msgstr "其他主流模型"
+
+#: ../../development/ecosystem.md:147
+msgid "Tier"
+msgstr "层级"
+
+#: ../../development/ecosystem.md:147
+msgid "Models"
+msgstr "模型"
+
+#: ../../development/ecosystem.md:147
+msgid "Rationale"
+msgstr "理由"
+
+#: ../../development/ecosystem.md:149
+msgid "1 (next beyond LACHESIS)"
+msgstr "1（LACHESIS 之后下一步）"
+
+#: ../../development/ecosystem.md:149
+msgid "Geneva/SYCLIST"
+msgstr "Geneva/SYCLIST"
+
+#: ../../development/ecosystem.md:149
+msgid "rotating massive stars; MIST/PARSEC are weak above ~15 Msun"
+msgstr "旋转大质量恒星；MIST/PARSEC 在约 15 Msun 以上较弱"
+
+#: ../../development/ecosystem.md:150
+msgid "2"
+msgstr "2"
+
+#: ../../development/ecosystem.md:150
+msgid "Yonsei-Yale (Y2), STAREVOL, GARSTEC"
+msgstr "Yonsei-Yale (Y2), STAREVOL, GARSTEC"
+
+#: ../../development/ecosystem.md:150
+msgid "widely used; STAREVOL adds rotation as a parameter"
+msgstr "使用广泛；STAREVOL 将旋转作为参数"
+
+#: ../../development/ecosystem.md:151 ../../development/ecosystem.md:152
+msgid "3 (separate track)"
+msgstr "3（独立分支）"
+
+#: ../../development/ecosystem.md:151
+msgid "BPASS"
+msgstr "BPASS"
+
+#: ../../development/ecosystem.md:151
+msgid "binary population synthesis, not single-star EEPs"
+msgstr "双星族合成，不是单星 EEP"
+
+#: ../../development/ecosystem.md:152
+msgid "Lyon/Baraffe (BHAC15), AMES-Cond/Dusty, BT-Settl, ATMO"
+msgstr "Lyon/Baraffe (BHAC15), AMES-Cond/Dusty, BT-Settl, ATMO"
+
+#: ../../development/ecosystem.md:152
+msgid "substellar/young, isochrone-only; different coordinate contract"
+msgstr "亚恒星/年轻，仅有等龄线；坐标契约不同"
+
+#: ../../development/ecosystem.md:154
+msgid ""
+"BPASS and substellar models should not be forced into the single-star EEP"
+" framework: BPASS requires binary evolution, and substellar grids are "
+"isochrone-only. They fit better as separate adapters under an isochrone-"
+"grid layer."
+msgstr ""
+"不应把 BPASS 和亚恒星模型强行纳入单星 EEP 框架：BPASS 需要双星演化，亚恒星网格只有等龄线。它们更适合作为等龄线网格层下的独立 "
+"adapter。"
+
+#: ../../development/ecosystem.md:159
+msgid "Recommended staging"
+msgstr "推荐分阶段路线"
+
+#: ../../development/ecosystem.md:161
+msgid ""
+"**Stage A: native-dimension grids for MIST and PARSEC.** Expose MIST v2.5"
+" `[alpha/Fe]` and `v/vcrit` axes (168 track archives already downloaded) "
+"and the PARSEC v2.0 rotation axis (7 rotation FITS already generated); "
+"finish the PARSEC metallicity sweep, move HB stitching into `repair`, "
+"validate against official isochrones, and implement repair reports and "
+"provenance."
+msgstr ""
+"**阶段 A：MIST 与 PARSEC 的原生维度网格。** 暴露 MIST v2.5 的 `[alpha/Fe]` 与 `v/vcrit` "
+"轴（168 个 track 包已下载）以及 PARSEC v2.0 的 rotation 轴（7 个 rotation FITS 已生成）；完成 "
+"PARSEC 全金属丰度扫描，把 HB 拼接移入 `repair`，用官方等龄线验证，并实现修复报告与溯源。"
+
+#: ../../development/ecosystem.md:166
+msgid ""
+"**Stage B: coverage for the remaining LACHESIS models.** Dartmouth, "
+"YaPSI, and BaSTI add coverage rather than a distinct capability; add them"
+" only if needed for comparison studies, with versioned coordinates and "
+"validation."
+msgstr ""
+"**阶段 B：补齐其余 LACHESIS 模型的覆盖。** Dartmouth、YaPSI 和 BaSTI "
+"增加的是覆盖面而非独特能力；仅在需要对比研究时加入，并带版本化坐标与验证。"
+
+#: ../../development/ecosystem.md:169
+msgid ""
+"**Stage C: more native axes and regimes.** Geneva/SYCLIST adds rotation "
+"and massive stars; Y2 and STAREVOL add further coverage; keep BPASS and "
+"substellar models as separate branches."
+msgstr ""
+"**阶段 C：更多原生轴与参数区间。** Geneva/SYCLIST 增加 rotation 与大质量恒星；Y2 与 STAREVOL "
+"增加覆盖；BPASS 和亚恒星模型保持为独立分支。"
+
+#: ../../development/ecosystem.md:173
+msgid "Non-goals"
+msgstr "非目标"
+
+#: ../../development/ecosystem.md:175
+msgid ""
+"Reimplementing nested sampling or Bayesian model averaging; consume "
+"`berliner.sampling` or external tools instead."
+msgstr "重新实现嵌套采样或贝叶斯模型平均；请使用 `berliner.sampling` 或外部工具。"
+
+#: ../../development/ecosystem.md:177
+msgid ""
+"Reproducing the full MADYS matrix of 222 grids and 300 filters for "
+"young/substellar objects."
+msgstr "复刻 MADYS 面向年轻/亚恒星天体的 222 个网格、300 个滤光片矩阵。"
+
+#: ../../development/ecosystem.md:179
+msgid ""
+"Treating a harmonized isochrone cube as the product; the product is the "
+"track-level repaired versioned dataset plus a fast forward-modeling "
+"engine."
+msgstr "把协调好的等龄线立方体当作产品；产品是 track 级、已修复、已版本化的数据集，加上快速正向建模引擎。"
+
+#~ msgid "supported; needs full sweep and validation"
+#~ msgstr "已支持；需要全网格处理与验证"
+
+#~ msgid "supported at Z=0.014; HB stitching still in adapter"
+#~ msgstr "已支持 Z=0.014；HB 拼接仍在 adapter 中"
+
+#~ msgid ""
+#~ "**Stage B: complete the LACHESIS five.**"
+#~ " Add Dartmouth, YaPSI, and BaSTI "
+#~ "adapters with versioned coordinates, "
+#~ "validation harness, and data manifests; "
+#~ "extend the five-model comparison figure."
+#~ msgstr ""
+#~ "**阶段 B：补齐 LACHESIS 五个模型。** 增加 "
+#~ "Dartmouth、YaPSI 和 BaSTI adapter，带版本化坐标、验证框架和数据 "
+#~ "manifest；扩展五模型对比图。"
+

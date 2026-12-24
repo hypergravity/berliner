@@ -1,11 +1,11 @@
 # berliner 研发完成度与路线图
 
-更新日期：2026-12-23
+更新日期：2026-12-24
 
 ## 1. 评分口径
 
 - 百分比表示**面向用户可用的工程完成度**，综合考虑 API、实现、测试、文档和端到端集成，不等同于物理精度。
-- 当前仓库规模：非 legacy 源码约 6,760 行，legacy 归档约 7,430 行，107 个测试通过，文档 39 页（中英文双语，39 个 `.po` 文件）。
+- 当前仓库规模：非 legacy 源码约 6,779 行，legacy 归档约 7,433 行，107 个测试通过，文档 41 页（中英文双语，44 个 `.po` 文件）。
 - 原 `berliner-v1` 目录已清理；其运行代码归档在新仓库 `src/berliner/legacy`。
 - 状态标记：
   - `可用`：已经有清晰入口、测试和基本文档
@@ -101,6 +101,8 @@
    - 等龄线网格插值、多金属丰度、IMF 加权、SFH、性能评估都尚未规划到代码层。
 7. **代码规范尚未完全落地**
    - 已建立类型注解/NumPy docstring/PEP8 规范，但已有少量函数尚未补注解，Ruff/类型检查还没有纳入自动门禁。
+8. **模型覆盖面与原生维度不足**
+   - 目前只正式支持 MIST 和 PARSEC，且 MIST v2.5 的 `[alpha/Fe]`/`v/vcrit` 与 PARSEC v2.0 的 rotation 尚未作为原生轴暴露；LACHESIS 其余模型和其他主流模型未接入，详细评估见第 7 节。
 
 ## 5. 未来蓝图
 
@@ -174,3 +176,62 @@
 2. 随后集中做 **Phase 1 的 observables + BC 预留实现 + `age -> EEP` + `forward_star`**
 3. 用真实 BC 数据跑通一个小示例，再进入 **Phase 2 population** 和 **Phase 3 数据完整性**
 4. 最后补齐 **Phase 4 诊断/拟合** 与 **Phase 5 性能基线**
+
+## 7. 生态定位与模型支持规划
+
+完整调研见 `docs/development/ecosystem.md`，原生维度网格设计见 `docs/development/native-dimensions.md`（均含英文源文档与中文翻译）。
+
+### 7.1 与现有工具的关系
+
+现有工具分三类：
+
+- 网格读取与插值：`StellarTracks.jl`、`isochrones`、`MADYS`、`jjmodel`、`ysoisochrone`
+- 参数推断：`isochrones`、`brutus`、`LACHESIS`、`BASTA`、`MADYS`
+- 星族合成：`SPISEA`、`ProGeny`、`jjmodel`
+
+重叠面：track/等龄线读取与插值、等龄线合成、IMF，以及未来若做拟合则与 `isochrones`、`brutus`、`LACHESIS`、`MADYS` 重叠。
+
+需要特别注意：`LACHESIS` 背后的 `lachesis-grids` 已在统一 `([Fe/H], log age, EEP)` HDF5 布局下提供 8 个模型（MIST v2.5、PARSEC v1.25、DSEP、BaSTI、YaPSI、Geneva、STAREVOL、BHAC15），并包含为 PARSEC、DSEP、BaSTI、YaPSI 重建类 EEP 坐标的脚本。因此“多模型统一等龄线立方体”本身不构成差异化。
+
+还需要注意：LACHESIS 用 `RegularGridInterpolator` 在 `(feh, age, eep)` 上连续插值 `log_age`，所以“任意年龄”不是独有优势。它的 MIST cube 是 `mist_v2.5_vvcrit0.4.h5`，数组只有 `(n_feh, n_age, n_eep, n_cols)` 四个轴，`afe`/`vvcrit` 只是 header 属性而不是插值轴；PARSEC 是 v1.25（没有 v2.0 rotation），Geneva 非旋转，只有 STAREVOL 有 rotation 轴且被排除在 BMA 之外。
+
+berliner 的差异化路线：
+
+1. **保持原生模型维度**：不把模型压平成 `([Fe/H], log age, EEP)`；MIST v2.5 保留 `[Fe/H]` × `[alpha/Fe]` × `v/vcrit`（168 个 track 包已下载），PARSEC v2.0 保留 `Z` × rotation（7 个 rotation FITS 已生成），其他模型保留 helium/alpha 轴；
+2. **track 级合成与正向建模**：`(age, mass, metallicity, alpha, rotation) -> observation` 与星族仿真，而不是只对预计算等龄线 cube 插值；
+3. **可审计修复与溯源**：版本化 `EEPSpec`、`berliner.repair` 报告、SHA256、manifest；
+4. **版本化模型契约**：MIST v1.2/v2.5、PARSEC v1.2s/v2.0 各有 anchors/metric/列约定并做物理校验；
+5. **批量高性能数值引擎**：Numba、PCHIP/Hermite、`nan_policy`、多 observable；
+6. **track 级多模型支持**：扩展模型只有在框架内保留原生维度才有价值，而不是再复制一份等龄线立方体。
+
+定位：模型数据与正向建模底座；不把嵌套采样或 BMA 拟合作为核心竞争点。
+
+### 7.2 模型支持优先级
+
+| 层级 | 模型 | 现状 | 说明 |
+| --- | --- | --- | --- |
+| 已完成 | MIST v1.2/v2.5 | 支持 | 需暴露 α/Fe、v/vcrit 原生轴；全金属丰度处理与官方等龄线回归 |
+| 已完成（部分） | PARSEC v1.2s/v2.0 | 支持 Z=0.014 | 需暴露 rotation 原生轴；补全 Z 扫描；HB 拼接迁移到 `repair` |
+| 阶段 B（LACHESIS） | Dartmouth (DSEP) | 未支持（raw 已下载） | 官方 `.iso` 有 EEP 列但低主序不同源；需要 track 或同源重采样 |
+| 阶段 B（LACHESIS） | YaPSI | 未支持（raw 不可得） | FITS track 包（Chebyshev + 中心氢）可像 MIST/PARSEC 一样从 track 定 EEP；2026-12-24 官网 404，仅有 LACHESIS 参考 cube |
+| 阶段 B（LACHESIS） | BaSTI v2 | 未支持（raw 已下载） | 官方等龄线约 2100 点、固定关键点行；无 EEP；BaSTI-IAC 站点提供 track 与 α 网格 |
+| 阶段 C | Geneva/SYCLIST | 未支持 | 旋转大质量恒星；MIST/PARSEC 在约 15 Msun 以上较弱 |
+| 阶段 C | Yonsei-Yale (Y2)、STAREVOL、GARSTEC | 未支持 | 使用广泛；STAREVOL 支持旋转参数 |
+| 独立分支 | BPASS | 未支持 | 双星族合成，不是单星 EEP |
+| 独立分支 | Lyon/Baraffe (BHAC15)、AMES-Cond/Dusty、BT-Settl、ATMO | 未支持 | 亚恒星/年轻，仅等龄线，需要不同坐标契约 |
+
+### 7.3 增加模型前的基础设施
+
+1. 原生维度网格容器：具名轴（`feh`、`afe`、`vvcrit`、rotation、helium）及取值、单位、溯源，每个单元保存 track set 或等龄线网格；
+2. 等龄线网格规范层（面向只发布等龄线、没有 track 的模型，如 BaSTI、DSEP 等龄线路径、亚恒星模型）；
+3. 每个模型/版本的 `EEPSpec` 或坐标条目；
+4. `berliner.repair` 结构化报告，迁移 PARSEC HB 拼接与同源重采样；
+5. 下载脚本 + manifest + checksum + README（`berliner-data/raw/<model>/<version>/`）；
+6. 合成等龄线 vs 官方等龄线验证框架；
+7. 统一滤光片/BC 注册表（多模型支持的最大隐性成本）。
+
+### 7.4 推荐分阶段路线
+
+- **阶段 A**：实现原生维度网格层，暴露 MIST v2.5 的 `[alpha/Fe]`、`v/vcrit` 轴和 PARSEC v2.0 的 rotation 轴；完成 PARSEC 全金属丰度扫描，把 HB 拼接迁入 `repair`，用官方等龄线验证，实现 repair report 与 provenance。
+- **阶段 B**：其余 LACHESIS 模型（Dartmouth、YaPSI、BaSTI）作为覆盖扩展，仅在需要对比研究时加入，带版本化坐标、验证框架、数据 manifest，并扩展多模型对比图。
+- **阶段 C**：Geneva/SYCLIST 增加 rotation 与大质量恒星，然后 Y2、STAREVOL；BPASS 与亚恒星模型保持独立分支。
