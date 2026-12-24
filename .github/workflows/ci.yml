@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: tests (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install package
+        run: python -m pip install -e ".[test,plot,sampling]"
+      - name: Run tests
+        run: python -m pytest -q
+
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install ruff
+        run: python -m pip install ruff==0.17.8
+      - name: Check lint
+        run: python -m ruff check src tests
+
+  docs:
+    name: docs (en + zh_CN)
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install docs dependencies
+        run: python -m pip install -e ".[docs]"
+      - name: Build English docs
+        run: python -m sphinx -b html -W --keep-going docs docs/_build/html/en
+      - name: Build Chinese docs
+        run: python -m sphinx -b html -W --keep-going -D language=zh_CN docs docs/_build/html/zh_CN

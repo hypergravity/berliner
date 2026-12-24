@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .core import SampleResult, Sampler, as_rng, eval_log_prob
+from .core import Sampler, SampleResult, as_rng, eval_log_prob
 
 
 class MetropolisHastingsSampler(Sampler):

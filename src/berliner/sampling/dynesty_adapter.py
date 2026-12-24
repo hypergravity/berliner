@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 
 from .core import (
-    SampleResult,
     Sampler,
+    SampleResult,
     as_rng,
     eval_log_prob,
     systematic_resample,

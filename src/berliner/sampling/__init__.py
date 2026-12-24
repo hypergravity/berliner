@@ -1,8 +1,8 @@
 """Standardized samplers, proposals and sample containers."""
 
 from .core import (
-    SampleResult,
     Sampler,
+    SampleResult,
     as_rng,
     eval_log_prob,
     systematic_resample,

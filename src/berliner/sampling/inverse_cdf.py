@@ -6,7 +6,7 @@ from typing import Callable
 
 import numpy as np
 
-from .core import SampleResult, Sampler, as_rng
+from .core import Sampler, SampleResult, as_rng
 
 
 class InverseCDFSampler(Sampler):

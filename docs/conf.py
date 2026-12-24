@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -20,11 +21,17 @@ os.environ["PYTHONPATH"] = (
     else str(SRC) + os.pathsep + _existing_pythonpath
 )
 
+_version_match = re.search(
+    r'^__version__\s*=\s*"([^"]+)"',
+    (SRC / "berliner" / "__init__.py").read_text(encoding="utf-8"),
+    re.MULTILINE,
+)
+release = _version_match.group(1) if _version_match else "0.0.0"
+version = release
+
 project = "berliner"
 author = "Bo Zhang"
 copyright = "2026, Bo Zhang"
-release = "0.1.0"
-version = "0.1"
 
 extensions = [
     "myst_nb",

@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
-from scipy.interpolate import PchipInterpolator, RegularGridInterpolator as SciPyRGI
+from scipy.interpolate import PchipInterpolator
+from scipy.interpolate import RegularGridInterpolator as SciPyRGI
 
 from berliner.interpolation import (
     NumbaRegularGridInterpolator,
