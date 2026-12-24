@@ -26,6 +26,7 @@ from berliner.isochrones import (
 )
 
 ROOT = Path("/nfsdata/users/cham/trae/MIST")
+REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCES = {
     "MIST v1.2": (
         "mist",
@@ -74,8 +75,8 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT
-        / "pkg/berliner/benchmark/results/isochrone_logage9_feh0_4models.png",
+        default=REPO_ROOT
+        / "benchmark/results/isochrone_logage9_feh0_4models.png",
     )
     args = parser.parse_args()
 
