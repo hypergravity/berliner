@@ -62,3 +62,6 @@ The sampling layer is used in two places:
   forward model is `(age, mass, metallicity) -> observation` or an isochrone
   fit. Because `SampleResult` is uniform across samplers, a fitting pipeline
   can swap `emcee` and `dynesty` without rewriting downstream code.
+
+A worked MCMC example with a corner plot and input-error comparison is in
+{doc}`../tutorials/stellar-inference`.

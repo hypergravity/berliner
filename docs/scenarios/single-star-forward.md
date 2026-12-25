@@ -69,6 +69,7 @@ Cross-metallicity interpolation will come with the `ModelGrid` described in
 ## Related pages
 
 - {doc}`../tutorials/single-star-forward`: executable walkthrough
+- {doc}`../tutorials/stellar-inference`: MCMC inference from synthetic photometry
 - {doc}`../concepts/observables`: photometry and forward-model contract
 - {doc}`../concepts/eep-coordinates`
 - {doc}`../concepts/interpolation`

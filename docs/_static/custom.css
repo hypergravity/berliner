@@ -1,0 +1,25 @@
+/* Widen the sphinx-rtd-theme content column and keep wide tables readable. */
+@media screen and (min-width: 769px) {
+    .wy-nav-content {
+        max-width: 1400px;
+        padding: 1.618em 2.4em;
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .wy-nav-content {
+        max-width: 1600px;
+    }
+}
+
+.rst-content .wy-table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.rst-content table.docutils td,
+.rst-content table.docutils th {
+    white-space: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+}

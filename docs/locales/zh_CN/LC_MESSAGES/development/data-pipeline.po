@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:51+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -27,18 +27,21 @@ msgstr "数据管线：PARSEC 与 MIST EEP 演化轨迹"
 #, python-brace-format
 msgid ""
 "This page covers the stellar-evolution EEP pipeline. For the complete "
-"model and bolometric-correction data inventory, see {doc}`../data`."
-msgstr "本页介绍恒星演化 EEP 数据流程。完整的模型与热改正数据清单参见 {doc}`../data`。"
+"model and bolometric-correction data inventory, see {doc}`../data/tracks`"
+" and {doc}`../data/bc`."
+msgstr ""
+"本页介绍恒星演化 EEP 数据流程。完整的模型与热改正数据清单参见 {doc}`../data/tracks` 和 "
+"{doc}`../data/bc`。"
 
-#: ../../development/data-pipeline.md:6
+#: ../../development/data-pipeline.md:7
 msgid "PARSEC v2.0 rotation grids"
 msgstr "PARSEC v2.0 自转网格"
 
-#: ../../development/data-pipeline.md:8
+#: ../../development/data-pipeline.md:9
 msgid "Source data (example, Z=0.014):"
 msgstr "源数据（示例，Z=0.014）："
 
-#: ../../development/data-pipeline.md:17
+#: ../../development/data-pipeline.md:18
 msgid ""
 "Each rotation directory contains TAB tracks and a shared non-rotating HB "
 "file. The rotation grid intentionally has no per-rotation `.TAB.HB`. Per "
@@ -48,19 +51,19 @@ msgstr ""
 "每个自转目录包含 TAB 演化轨迹和一个共享的非自转 HB 文件。该自转网格有意不提供按自转区分的 `.TAB.HB`。根据 PARSEC "
 "论文，自转在 ZAHB 处关闭，水平分支使用非自转 ZAHB 网格。"
 
-#: ../../development/data-pipeline.md:22
+#: ../../development/data-pipeline.md:23
 msgid "`process_parsec_z_grid` performs:"
 msgstr "`process_parsec_z_grid` 执行以下操作："
 
-#: ../../development/data-pipeline.md:24
+#: ../../development/data-pipeline.md:25
 msgid "parse rotation and metallicity from directory/file names;"
 msgstr "从目录/文件名解析自转与金属丰度；"
 
-#: ../../development/data-pipeline.md:25
+#: ../../development/data-pipeline.md:26
 msgid "read TAB tracks and build a non-rotating HB ZAHB grid (`ParsecHBGrid`);"
 msgstr "读取 TAB 演化轨迹并构建非自转 HB ZAHB 网格（`ParsecHBGrid`）；"
 
-#: ../../development/data-pipeline.md:26
+#: ../../development/data-pipeline.md:27
 msgid ""
 "for low-mass tracks (`M_TRGB` below the high-mass threshold), locate the "
 "RGB tip, take `M_TRGB`, interpolate an HB track from the ZAHB grid, "
@@ -69,83 +72,83 @@ msgstr ""
 "对于低质量演化轨迹（`M_TRGB` 低于高质量阈值），定位 RGB 顶端，取 `M_TRGB`，从 ZAHB 网格插值得到 HB 演化轨迹，将 "
 "HB 年龄偏移至 `TAB_end_age`，然后拼接；"
 
-#: ../../development/data-pipeline.md:29
+#: ../../development/data-pipeline.md:30
 msgid ""
 "for high-mass tracks whose TAB already contains core helium burning, "
 "resample directly;"
 msgstr "对于 TAB 已包含核心氦燃烧的高质量演化轨迹，直接重采样；"
 
-#: ../../development/data-pipeline.md:31
+#: ../../development/data-pipeline.md:32
 msgid "resample onto the MIST-style EEP anchors using `PARSEC_V20_SPEC`;"
 msgstr "使用 `PARSEC_V20_SPEC` 重采样到 MIST 风格的 EEP 锚点；"
 
-#: ../../development/data-pipeline.md:32
+#: ../../development/data-pipeline.md:33
 msgid ""
 "write one compact FITS binary table per rotation, plus a separate FITS "
 "file for VLMS tracks."
 msgstr "为每个自转写入一个紧凑的 FITS 二进制表，并为 VLMS 演化轨迹单独写入一个 FITS 文件。"
 
-#: ../../development/data-pipeline.md:35
+#: ../../development/data-pipeline.md:36
 msgid "Outputs are written under `docker/parsec_eep_v2.0/Z0.014_Y0.273/`."
 msgstr "输出写入 `docker/parsec_eep_v2.0/Z0.014_Y0.273/` 下。"
 
-#: ../../development/data-pipeline.md:37
+#: ../../development/data-pipeline.md:38
 msgid "Edge cases and current conventions"
 msgstr "边界情况与当前约定"
 
-#: ../../development/data-pipeline.md:39
+#: ../../development/data-pipeline.md:40
 msgid "Case"
 msgstr "情况"
 
-#: ../../development/data-pipeline.md:39
+#: ../../development/data-pipeline.md:40
 msgid "Handling"
 msgstr "处理方式"
 
-#: ../../development/data-pipeline.md:41
+#: ../../development/data-pipeline.md:42
 msgid "`M_TRGB` slightly above the HB ZAHB grid maximum"
 msgstr "`M_TRGB` 略高于 HB ZAHB 网格最大值"
 
-#: ../../development/data-pipeline.md:41
+#: ../../development/data-pipeline.md:42
 msgid "clamp within 0.05 Msun and emit a warning"
 msgstr "在 0.05 Msun 范围内截断并发出警告"
 
-#: ../../development/data-pipeline.md:42
+#: ../../development/data-pipeline.md:43
 msgid "VLMS 0.09–0.7 Msun, 22-column format, no `LOG_TC`/`LOG_RHC`"
 msgstr "VLMS 0.09–0.7 Msun，22 列格式，无 `LOG_TC`/`LOG_RHC`"
 
-#: ../../development/data-pipeline.md:42
+#: ../../development/data-pipeline.md:43
 msgid "kept in separate `VLMS_*.fits`, not resampled to EEP"
 msgstr "保存在单独的 `VLMS_*.fits` 中，不重采样到 EEP"
 
-#: ../../development/data-pipeline.md:43
+#: ../../development/data-pipeline.md:44
 msgid "`RGBTip -> ZACHeB`"
 msgstr "`RGBTip -> ZACHeB`"
 
-#: ../../development/data-pipeline.md:43
+#: ../../development/data-pipeline.md:44
 msgid "linear bridge (EEP 606–630)"
 msgstr "线性桥接（EEP 606–630）"
 
-#: ../../development/data-pipeline.md:44
+#: ../../development/data-pipeline.md:45
 msgid "HB age"
 msgstr "HB 年龄"
 
-#: ../../development/data-pipeline.md:44
+#: ../../development/data-pipeline.md:45
 msgid "`TAB_end_age + (HB_age - HB_age[0])`"
 msgstr "`TAB_end_age + (HB_age - HB_age[0])`"
 
-#: ../../development/data-pipeline.md:45
+#: ../../development/data-pipeline.md:46
 msgid "Post-AGB / WD"
 msgstr "Post-AGB / WD"
 
-#: ../../development/data-pipeline.md:45
+#: ../../development/data-pipeline.md:46
 msgid "not populated; PARSEC data stops at `TPAGB=808`"
 msgstr "未填充；PARSEC 数据止于 `TPAGB=808`"
 
-#: ../../development/data-pipeline.md:47
+#: ../../development/data-pipeline.md:48
 msgid "PARSEC v1.2s"
 msgstr "PARSEC v1.2s"
 
-#: ../../development/data-pipeline.md:49
+#: ../../development/data-pipeline.md:50
 msgid ""
 "PARSEC v1.2s uses `.DAT` and `.HB.DAT` files. `process_parsec_z_grid` "
 "supports the older naming and uses `PARSEC_V12S_SPEC`, whose metric omits"
@@ -154,11 +157,11 @@ msgstr ""
 "PARSEC v1.2s 使用 `.DAT` 和 `.HB.DAT` 文件。`process_parsec_z_grid` "
 "支持较旧的命名方式，并使用 `PARSEC_V12S_SPEC`；当缺少中心温度和密度列时，该规范的度量会省略这两项。"
 
-#: ../../development/data-pipeline.md:53
+#: ../../development/data-pipeline.md:54
 msgid "MIST"
 msgstr "MIST"
 
-#: ../../development/data-pipeline.md:55
+#: ../../development/data-pipeline.md:56
 msgid ""
 "MIST tracks are read directly from `.track.eep` files (or tar/txz "
 "archives) through `load_mist_tracks`; the same loader reads the packed "
@@ -169,7 +172,7 @@ msgstr ""
 "loader 也读取打包好的 jam `.npz` 产物。`validate_mist_track` 检查头部声明的 EEP "
 "锚点与数据中检测到的物理事件是否一致。"
 
-#: ../../development/data-pipeline.md:60
+#: ../../development/data-pipeline.md:61
 msgid ""
 "The official MIST EEP resampling is kept unchanged when packing jam "
 "tracks: `save_mist_tracks_jam` streams one `_EEPS.txz` archive, stores "
@@ -183,53 +186,53 @@ msgstr ""
 "成分，并在 `.npz` 文件旁写入 `manifest.json`。使用 `--keys` 构建 pilot 子集，使用 "
 "`--overwrite` 重建已有文件。"
 
-#: ../../development/data-pipeline.md:67
+#: ../../development/data-pipeline.md:68
 msgid "Verification"
 msgstr "验证"
 
-#: ../../development/data-pipeline.md:69
+#: ../../development/data-pipeline.md:70
 msgid "Stored output tracks are checked for:"
 msgstr "对存储的输出演化轨迹检查以下内容："
 
-#: ../../development/data-pipeline.md:71
+#: ../../development/data-pipeline.md:72
 msgid "EEP values `1..808` present;"
 msgstr "存在 EEP 值 `1..808`；"
 
-#: ../../development/data-pipeline.md:72
+#: ../../development/data-pipeline.md:73
 msgid "all finite values;"
 msgstr "所有值均为有限值；"
 
-#: ../../development/data-pipeline.md:73
+#: ../../development/data-pipeline.md:74
 msgid "monotonically increasing `AGE` and `MASS`."
 msgstr "`AGE` 和 `MASS` 单调递增。"
 
-#: ../../development/data-pipeline.md:75
+#: ../../development/data-pipeline.md:76
 msgid "Remaining decisions"
 msgstr "待定事项"
 
-#: ../../development/data-pipeline.md:77
+#: ../../development/data-pipeline.md:78
 msgid ""
 "whether the `RGBTip -> ZACHeB` linear bridge is acceptable or should be "
 "replaced by a physical interpolation;"
 msgstr "`RGBTip -> ZACHeB` 线性桥接是否可以接受，还是应替换为物理插值；"
 
-#: ../../development/data-pipeline.md:79
+#: ../../development/data-pipeline.md:80
 msgid ""
 "whether the HB age offset convention should be documented as a berliner "
 "convention or revisited;"
 msgstr "HB 年龄偏移约定应作为 berliner 的约定加以记录，还是重新审视；"
 
-#: ../../development/data-pipeline.md:81
+#: ../../development/data-pipeline.md:82
 msgid ""
 "whether the tiny `M_TRGB` overshoot should be clamped or the track "
 "flagged;"
 msgstr "微小的 `M_TRGB` 超出应被截断，还是标记该演化轨迹；"
 
-#: ../../development/data-pipeline.md:82
+#: ../../development/data-pipeline.md:83
 msgid "whether VLMS should receive a simplified EEP sequence;"
 msgstr "VLMS 是否应使用简化的 EEP 序列；"
 
-#: ../../development/data-pipeline.md:83
+#: ../../development/data-pipeline.md:84
 msgid "whether to download and process the full metallicity set."
 msgstr "是否下载并处理完整的金属丰度集合。"
 

@@ -27,6 +27,36 @@ EEP definitions are versioned per model:
 | PARSEC | 1.2s | `PARSEC_V12S_SPEC` |
 | PARSEC | 2.0 | `PARSEC_V20_SPEC` |
 
+The models do not cover the same EEP extent: MIST tracks extend beyond
+`TPAGB = 808` into post-AGB/WD-cooling indices, while the current PARSEC
+products stop at 808. Comparisons therefore use the shared `1–808` interval:
+
+```{code-cell} python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(7.5, 2.8))
+coverage = [
+    ("MIST v1.2", 1710),
+    ("MIST v2.5", 1721),
+    ("PARSEC v1.2s", 808),
+    ("PARSEC v2.0", 808),
+]
+for y_index, (label, end) in enumerate(coverage):
+    color = "#4c78a8" if "MIST" in label else "#dd6b20"
+    ax.barh(y_index, end, height=0.5, color=color, alpha=0.85)
+    ax.text(end + 25, y_index, f"EEP 1-{end}", va="center", fontsize=8)
+for anchor in (202, 454, 605, 631, 707, 808, 1409):
+    ax.axvline(anchor, color="0.6", linestyle=":", linewidth=0.8)
+ax.axvline(808, color="0.25", linestyle="--", linewidth=1.1)
+ax.text(808, 3.55, "808", ha="center", va="bottom", fontsize=8)
+ax.set_yticks(range(len(coverage)), [label for label, _ in coverage])
+ax.set_xlim(0, 1900)
+ax.set_xlabel("EEP index")
+ax.set_title("EEP coverage: shared 1-808 range vs post-AGB/WD indices")
+ax.invert_yaxis()
+plt.show()
+```
+
 ## Synthesizing and plotting
 
 1. Load each model's EEP tracks with `load_mist_tracks` or

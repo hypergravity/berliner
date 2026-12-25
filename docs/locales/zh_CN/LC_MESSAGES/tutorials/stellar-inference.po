@@ -1,0 +1,178 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 2026.12.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../tutorials/stellar-inference.md:8
+msgid "Tutorial: stellar parameter inference"
+msgstr "教程：恒星参数推断"
+
+#: ../../tutorials/stellar-inference.md:10
+#, python-brace-format
+msgid ""
+"This tutorial turns the forward model into a likelihood and uses "
+"`berliner.sampling` to infer the age and initial mass of a star from "
+"synthetic multi-band photometry. It is self-contained: synthetic EEP "
+"tracks and a synthetic four-band bolometric-correction grid stand in for "
+"the real model grids (see {doc}`../data/tracks` and {doc}`../data/bc`). "
+"The final sections show an MCMC corner plot and compare the recovered "
+"uncertainty with the input photometric error."
+msgstr ""
+"本教程将正向模型转换为似然函数，并使用 `berliner.sampling` 从合成多波段测光中推断恒星年龄和初始质量。教程自包含：用合成的 "
+"EEP 轨迹和合成四波段热改正网格代替真实模型网格（见 {doc}`../data/tracks` 和 "
+"{doc}`../data/bc`）。最后几节展示 MCMC corner 图，并将恢复的不确定度与输入测光误差进行比较。"
+
+#: ../../tutorials/stellar-inference.md:19
+msgid ""
+"This page is an executable MyST Markdown notebook. The code cells run "
+"during the documentation build, so the figures and numbers below are "
+"generated from the current `berliner` code."
+msgstr "本页是可执行的 MyST Markdown notebook。代码单元在文档构建期间运行，因此下方图件和数值由当前 `berliner` 代码生成。"
+
+#: ../../tutorials/stellar-inference.md:24
+msgid "1. A mock star and synthetic photometric system"
+msgstr "1. 模拟恒星与合成测光系统"
+
+#: ../../tutorials/stellar-inference.md:26
+msgid ""
+"We build five synthetic EEP tracks (`0.5–2.0 Msun`), a four-band MIST-"
+"style BC jam grid (`g`, `r`, `i`, `z`), and choose a true star at "
+"`log10(age / yr) = 9.05`, `initial_mass = 0.95 Msun`, `[Fe/H] = 0`, `Av ="
+" 0`. Its mock magnitudes are the forward model plus Gaussian noise with "
+"`sigma_phot = 0.01 mag`."
+msgstr ""
+"我们构建五条合成 EEP 轨迹（`0.5–2.0 Msun`）、一个四波段 MIST 风格 BC jam "
+"网格（`g`、`r`、`i`、`z`），并选择一颗真值为 `log10(age / yr) = 9.05`、`initial_mass = "
+"0.95 Msun`、`[Fe/H] = 0`、`Av = 0` 的恒星。其模拟星等为正向模型叠加高斯噪声（`sigma_phot = 0.01 "
+"mag`）。"
+
+#: ../../tutorials/stellar-inference.md:196
+msgid "2. Likelihood and chi-square surface"
+msgstr "2. 似然函数与卡方曲面"
+
+#: ../../tutorials/stellar-inference.md:198
+msgid ""
+"We restrict the fit to a two-dimensional parameter vector `theta = "
+"(log10(age / yr), initial_mass)` with a flat prior box `log_age in [8.8, "
+"9.3]` and `mass in [0.85, 1.15] Msun`; metallicity and extinction stay "
+"fixed at the values used to build the mock data. Assuming independent "
+"Gaussian magnitude errors, the log likelihood is `-0.5 * sum(((model - "
+"observed) / sigma_phot)^2)`."
+msgstr ""
+"我们将拟合限制在二维参数向量 `theta = (log10(age / yr), initial_mass)`，并采用平坦先验框 "
+"`log_age in [8.8, 9.3]`、`mass in [0.85, 1.15] "
+"Msun`；金属丰度和消光固定在生成模拟数据时的值。假设各波段星等误差独立且服从高斯分布，对数似然为 `-0.5 * sum(((model - "
+"observed) / sigma_phot)^2)`。"
+
+#: ../../tutorials/stellar-inference.md:230
+msgid ""
+"Evaluate the chi-square surface on a fixed grid to see the shape of the "
+"likelihood before sampling:"
+msgstr "在固定网格上计算卡方曲面，以便在采样前观察似然函数的形状："
+
+#: ../../tutorials/stellar-inference.md:283
+msgid ""
+"The white contours are elongated along an age–mass degeneracy: a slightly"
+" more massive star at a younger age can reproduce a similar luminosity "
+"and colour pattern. The likelihood already shows the scale of the "
+"uncertainty; MCMC will sample this surface without relying on a Gaussian "
+"approximation."
+msgstr ""
+"白色等值线沿年龄–质量简并方向拉长：稍重一些的恒星在更年轻时可产生相似的光度和颜色组合。似然函数已显示不确定度的尺度；MCMC "
+"将在不依赖高斯近似的情况下对曲面采样。"
+
+#: ../../tutorials/stellar-inference.md:288
+msgid "3. Run MCMC"
+msgstr "3. 运行 MCMC"
+
+#: ../../tutorials/stellar-inference.md:290
+msgid ""
+"A random-walk Metropolis–Hastings sampler needs a sensible proposal "
+"scale. We build a local Fisher matrix `J^T J` from finite differences of "
+"the forward model at the grid best fit and scale it by the input error, "
+"then let `MetropolisHastingsSampler` adapt the overall proposal scale "
+"during burn-in."
+msgstr ""
+"随机游走 Metropolis–Hastings 采样器需要合理的 proposal 尺度。我们在网格最优点处通过正向模型的有限差分构建局部 "
+"Fisher 矩阵 `J^T J`，并乘以输入误差进行缩放，然后让 `MetropolisHastingsSampler` 在 burn-in "
+"期间自适应调整整体 proposal 尺度。"
+
+#: ../../tutorials/stellar-inference.md:328
+msgid ""
+"A trace plot of the stored samples checks that the chain is stationary "
+"after burn-in:"
+msgstr "存储样本的 trace 图可检查链在 burn-in 后是否平稳："
+
+#: ../../tutorials/stellar-inference.md:344
+msgid "4. Corner plot and comparison with the input error"
+msgstr "4. Corner 图与输入误差对比"
+
+#: ../../tutorials/stellar-inference.md:346
+msgid ""
+"A corner plot shows the 1D marginal posteriors on the diagonal and the 2D"
+" joint posterior below it, with the injected truth overlaid. The small "
+"helper below builds it with matplotlib directly, so no extra plotting "
+"dependency is needed."
+msgstr ""
+"Corner 图对角线上为一维边缘后验，下方为二维联合后验，并叠加注入的真值。下方的小型辅助函数直接用 matplotlib "
+"构建它，因此不需要额外的绘图依赖。"
+
+#: ../../tutorials/stellar-inference.md:440
+msgid ""
+"The posterior peak lies close to the injected truth, and its width is "
+"close to the Fisher prediction `sqrt(diag(inv(J^T J))) * sigma_phot`. To "
+"see how the result responds to the input error, repeat the inference with"
+" a three-times larger photometric error on the same noise realization:"
+msgstr ""
+"后验峰值接近注入的真值，其宽度接近 Fisher 预测 `sqrt(diag(inv(J^T J))) * "
+"sigma_phot`。为观察结果如何响应输入误差，我们使用同一噪声实现、把测光误差放大三倍后重复推断："
+
+#: ../../tutorials/stellar-inference.md:495
+msgid ""
+"Tripling the input photometric error widens the posterior in both "
+"parameters by roughly a factor of three, matching the Fisher scaling and "
+"staying centered near the truth. That gives a simple end-to-end check of "
+"the forward model, likelihood, and sampler."
+msgstr ""
+"将输入测光误差放大三倍，会使两个参数的后验宽度都大致放大三倍，符合 Fisher "
+"缩放关系，同时中心仍接近真值。这给出了对正向模型、似然函数和采样器的简单端到端检查。"
+
+#: ../../tutorials/stellar-inference.md:500
+#, python-brace-format
+msgid ""
+"For a real analysis, replace the synthetic tracks and `DEMO` grid with "
+"`load_mist_tracks` or `load_parsec_tracks` and a jam BC system such as "
+"`load_photometric_system(\"LSST\", source=\"mist\", version=\"2.5\", "
+"root=...)`. The current `forward_star` takes one composition at a time; "
+"fitting metallicity, `[alpha/Fe]`, or rotation as free parameters "
+"requires the native-axis `ModelGrid` described in {doc}`../development"
+"/native-dimensions`. Correlated photometric errors, distance, and "
+"extinction can be added to the parameter vector in the same likelihood "
+"wrapper; because every sampler returns a `SampleResult`, the analysis "
+"code does not change if `EmceeSampler` or `DynestySampler` replaces "
+"`MetropolisHastingsSampler`."
+msgstr ""
+"在真实分析中，用 `load_mist_tracks` 或 `load_parsec_tracks` 以及 jam BC 系统（例如 "
+"`load_photometric_system(\"LSST\", source=\"mist\", version=\"2.5\", "
+"root=...)`）替换合成轨迹和 `DEMO` 网格。当前 `forward_star` "
+"一次只接受一个成分；若把金属丰度、`[alpha/Fe]` 或自转作为自由参数，则需要 {doc}`../development/native-"
+"dimensions` 所述的原生轴 `ModelGrid`。相关测光误差、距离和消光可以加入同一似然包装器的参数向量；由于每个采样器都返回 "
+"`SampleResult`，即使以 `EmceeSampler` 或 `DynestySampler` 替换 "
+"`MetropolisHastingsSampler`，分析代码也无需改动。"
+

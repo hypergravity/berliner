@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -246,4 +246,11 @@ msgstr ""
 "对恒星或星族参数进行后验推断，其中正向模型为 `(age, mass, metallicity) -> observation` "
 "或等龄线拟合。由于 `SampleResult` 在各采样器之间保持一致，拟合流程可以在不重写下游代码的情况下替换 `emcee` 和 "
 "`dynesty`。"
+
+#: ../../concepts/sampling.md:66
+#, python-brace-format
+msgid ""
+"A worked MCMC example with a corner plot and input-error comparison is in"
+" {doc}`../tutorials/stellar-inference`."
+msgstr "带 corner 图和输入误差对比的完整 MCMC 示例见 {doc}`../tutorials/stellar-inference`。"
 

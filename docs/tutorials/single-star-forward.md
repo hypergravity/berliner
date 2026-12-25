@@ -58,6 +58,26 @@ tracks = tuple(tracks)
 print(len(tracks), "tracks with", eep_grid.size, "EEP steps")
 ```
 
+The tracks share the same EEP grid but differ in age scale, temperature,
+gravity, and luminosity:
+
+```{code-cell} python
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+for track in tracks:
+    ax.plot(
+        track["log_teff"],
+        track["log_l"],
+        linewidth=1.2,
+        label=f"{track.initial_mass:g} Msun",
+    )
+ax.invert_xaxis()
+ax.set_xlabel("log Teff")
+ax.set_ylabel("log L / Lsun")
+ax.set_title("Synthetic EEP tracks")
+ax.legend(fontsize=8)
+plt.show()
+```
+
 ## 2. Invert age to EEP
 
 Along a single track `age(eep)` is monotonic, so a target age maps to one EEP.
@@ -74,6 +94,22 @@ eep_star = float(
     )
 )
 print(f"age {target_age:.1e} yr -> EEP {eep_star:.1f}")
+```
+
+The inversion is a one-dimensional root find on the monotonic `age(eep)`
+curve:
+
+```{code-cell} python
+fig, ax = plt.subplots(figsize=(6.5, 4.0))
+ax.semilogy(track_1msun["eep"], track_1msun["age"], linewidth=1.4)
+ax.axhline(target_age, color="tab:red", linestyle="--", label="target age")
+ax.axvline(eep_star, color="0.5", linestyle=":", label=f"EEP = {eep_star:.1f}")
+ax.scatter([eep_star], [target_age], color="tab:red", zorder=5)
+ax.set_xlabel("EEP")
+ax.set_ylabel("age [yr]")
+ax.set_title("Age to EEP inversion on the 1 Msun track")
+ax.legend()
+plt.show()
 ```
 
 `age_to_eep` also accepts arrays of target ages and batched track grids; the
@@ -127,6 +163,23 @@ photometry = load_photometric_system(
     "DEMO", source="mist", version="2.5", root=demo_root
 )
 print(photometry)
+```
+
+The toy BC surfaces encode the band responses that the forward model will
+use:
+
+```{code-cell} python
+fig, ax = plt.subplots(figsize=(6.5, 4.0))
+index_g = int(np.argmin(np.abs(log_g - 4.4)))
+index_feh = int(np.where(feh == 0.0)[0][0])
+index_av = int(np.where(av == 0.0)[0][0])
+ax.plot(log_teff, bc_g[:, index_g, index_feh, 0, index_av, 0], label="g")
+ax.plot(log_teff, bc_r[:, index_g, index_feh, 0, index_av, 0], label="r")
+ax.set_xlabel("log Teff")
+ax.set_ylabel("BC [mag]")
+ax.set_title("Synthetic BC grid at log g ~ 4.4, [Fe/H] = 0, Av = 0")
+ax.legend()
+plt.show()
 ```
 
 ## 4. Run `forward_star`
@@ -183,6 +236,25 @@ print("broadcast shape:", batch.eep.shape)
 print(np.round(batch.eep, 1))
 ```
 
+The batch result is a small age–mass grid; a heatmap shows how the g-band
+magnitude varies across it:
+
+```{code-cell} python
+fig, ax = plt.subplots(figsize=(6.4, 4.2))
+image = ax.pcolormesh(
+    masses.ravel(),
+    np.log10(ages.ravel()),
+    np.asarray(batch.magnitudes["g"]),
+    shading="auto",
+    cmap="viridis",
+)
+ax.set_xlabel("initial mass [Msun]")
+ax.set_ylabel("log10(age / yr)")
+ax.set_title("Broadcast g-band magnitude")
+fig.colorbar(image, ax=ax, label="M_g")
+plt.show()
+```
+
 ## 6. Trace a track with `forward_star`
 
 Evaluating `forward_star` over a sequence of ages traces the same track curve
@@ -228,5 +300,6 @@ Replace the synthetic inputs with the real data products:
 - metallicity: `[Fe/H]` by default, or `metallicity_kind="z"` with a total
   `Z` value matching the tracks.
 
-See {doc}`../data` for the jam layout and filter systems, and
-{doc}`../scenarios/single-star-forward` for the full contract.
+See {doc}`../data/repository` for the jam layout, {doc}`../data/bc` for the
+filter systems, and {doc}`../scenarios/single-star-forward` for the full
+contract.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:00+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -88,8 +88,8 @@ msgstr ""
 
 #: ../../concepts/observables.md:33
 #, python-brace-format
-msgid "See {doc}`../data` for the data inventory and filter systems."
-msgstr "数据清单与滤光片系统见 {doc}`../data`。"
+msgid "See {doc}`../data/bc` for the data inventory and filter systems."
+msgstr "数据清单与滤镜系统见 {doc}`../data/bc`。"
 
 #: ../../concepts/observables.md:35
 msgid "Photometric systems and magnitudes"
@@ -217,68 +217,4 @@ msgid ""
 "sampled stellar population, guaranteeing consistency between the isochrone and "
 "resolved routes."
 msgstr "同一个 `photometry` 函数既可用于合成的等龄线，也可用于采样的恒星族，从而保证等龄线路径与分辨路径之间的一致性。"
-
-#~ msgid ""
-#~ "The package is currently a placeholder. The"
-#~ " interfaces and data files for bolometric "
-#~ "corrections are not yet included. This page"
-#~ " defines the intended structure so that the"
-#~ " single-star and population scenarios have "
-#~ "a stable target."
-#~ msgstr "该包目前只是占位符。热改正的接口和数据文件尚未包含。本页定义了预期的结构，以便单星和星族场景有一个稳定的目标。"
-
-#~ msgid "The layer should be built around a small set of composable pieces:"
-#~ msgstr "该层应围绕一小组可组合的组件构建："
-
-#~ msgid ""
-#~ "**BC grid**: a `RegularGridInterpolator` over "
-#~ "`(Teff, log g, Fe/H)` storing BC per "
-#~ "band. This reuses the existing interpolation "
-#~ "layer directly."
-#~ msgstr ""
-#~ "**BC 网格**：一个定义在 `(Teff, log g, Fe/H)` 上的 "
-#~ "`RegularGridInterpolator`，按波段存储 BC。这直接复用了现有的插值层。"
-
-#~ msgid "filter bandpass integration;"
-#~ msgstr "滤光片带通积分；"
-
-#~ msgid "Status"
-#~ msgstr "状态"
-
-#~ msgid ""
-#~ "See {doc}`../data` for the data inventory and"
-#~ " filter systems, and {doc}`../api/observables` for "
-#~ "the API. Still planned: bandpass integration "
-#~ "from spectra, synthetic colours, observed-frame "
-#~ "quantities, and the `forward_star` facade."
-#~ msgstr ""
-#~ "数据清单与滤镜系统参见 {doc}`../data`，API 参见 "
-#~ "{doc}`../api/observables`。仍计划中：从光谱进行带通积分、合成颜色、观测系量以及 `forward_star` "
-#~ "门面。"
-
-#~ msgid "Planned design"
-#~ msgstr "计划中的设计"
-
-#~ msgid "The BC layer provides the first composable piece:"
-#~ msgstr "BC 层提供了第一个可组合组件："
-
-#~ msgid ""
-#~ "**BC grid**: `YBCInterpolator` (multi-patch with "
-#~ "library blending) and `MISTBCInterpolator` (regular "
-#~ "grid with `Av` and `Rv` axes) store BC"
-#~ " per band. The remaining pieces are "
-#~ "planned:"
-#~ msgstr ""
-#~ "**BC 网格**：`YBCInterpolator`（带库混合的多 patch）和 "
-#~ "`MISTBCInterpolator`（带 `Av` 和 `Rv` 轴的正则网格）按波段存储 "
-#~ "BC。其余组件仍在计划中："
-
-#~ msgid "**Band set**: a named collection of filters."
-#~ msgstr "**波段集**：一组有名称的滤光片集合。"
-
-#~ msgid ""
-#~ "**Forward-model facade**: `forward_star(age, mass, "
-#~ "metallicity, ...)` combining EEP lookup, track "
-#~ "interpolation, and photometry."
-#~ msgstr "**正向建模门面**：`forward_star(age, mass, metallicity, ...)`，组合了 EEP 查找、轨迹插值和测光。"
 

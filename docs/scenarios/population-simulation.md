@@ -72,6 +72,7 @@ work in two ways:
 ## Related pages
 
 - {doc}`../tutorials/population-simulation`: step-by-step tutorial
+- {doc}`../tutorials/stellar-inference`: MCMC inference for single-star parameters
 - {doc}`single-star-forward`: single-star forward model used by Route A
 - {doc}`../concepts/isochrones`: isochrone construction used by Route B
 - {doc}`../concepts/physics-imf`: IMF definitions and sampling

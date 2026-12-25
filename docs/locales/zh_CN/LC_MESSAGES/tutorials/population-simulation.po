@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:00+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -25,12 +25,12 @@ msgstr "教程：星族仿真"
 
 #: ../../tutorials/population-simulation.md:11
 msgid ""
-"This page is an executable MyST Markdown notebook. To keep the build fast and self-"
-"contained, it uses synthetic EEP tracks; replace them with `load_mist_tracks` or "
-"`load_parsec_tracks` for real model grids."
+"This page is an executable MyST Markdown notebook. To keep the build fast"
+" and self-contained, it uses synthetic EEP tracks; replace them with "
+"`load_mist_tracks` or `load_parsec_tracks` for real model grids."
 msgstr ""
-"本页是一个可执行的 MyST Markdown notebook。为保持构建快速且自包含，这里使用合成 EEP 演化轨迹；处理真实模型网格时请替换为 "
-"`load_mist_tracks` 或 `load_parsec_tracks`。"
+"本页是一个可执行的 MyST Markdown notebook。为保持构建快速且自包含，这里使用合成 EEP "
+"演化轨迹；处理真实模型网格时请替换为 `load_mist_tracks` 或 `load_parsec_tracks`。"
 
 #: ../../tutorials/population-simulation.md:16
 msgid "1. Draw stellar masses from an IMF"
@@ -38,8 +38,8 @@ msgstr "1. 从 IMF 中抽取恒星质量"
 
 #: ../../tutorials/population-simulation.md:39
 msgid ""
-"Other IMFs are available through `available_imfs()`. Here is the sampled initial mass"
-" distribution:"
+"Other IMFs are available through `available_imfs()`. Here is the sampled "
+"initial mass distribution:"
 msgstr "其他 IMF 可通过 `available_imfs()` 获取。下面是抽样得到的初始质量分布："
 
 #: ../../tutorials/population-simulation.md:54
@@ -48,18 +48,18 @@ msgstr "2. 在星族年龄处构建等龄线"
 
 #: ../../tutorials/population-simulation.md:56
 msgid ""
-"For a real model grid, load tracks with `load_mist_tracks` or `load_parsec_tracks` "
-"and call `synthesize_isochrone`. For this self-contained tutorial we construct a "
-"small synthetic track collection:"
+"For a real model grid, load tracks with `load_mist_tracks` or "
+"`load_parsec_tracks` and call `synthesize_isochrone`. For this self-"
+"contained tutorial we construct a small synthetic track collection:"
 msgstr ""
 "对于真实模型网格，可用 `load_mist_tracks` 或 `load_parsec_tracks` 加载演化轨迹并调用 "
 "`synthesize_isochrone`。在本自包含教程中，我们构建一个小型合成演化轨迹集合："
 
 #: ../../tutorials/population-simulation.md:91
 msgid ""
-"The result is a dictionary of arrays, one entry per column, sampled along the EEP "
-"contour. The default `eep_contour` mode keeps narrow phases such as the main-sequence"
-" hook."
+"The result is a dictionary of arrays, one entry per column, sampled along"
+" the EEP contour. The default `eep_contour` mode keeps narrow phases such"
+" as the main-sequence hook."
 msgstr "结果是一个数组字典，每列对应一个条目，沿 EEP 等值线采样。默认的 `eep_contour` 模式会保留主序钩等狭窄阶段。"
 
 #: ../../tutorials/population-simulation.md:111
@@ -68,46 +68,52 @@ msgstr "3. 按 IMF 对等龄线点加权"
 
 #: ../../tutorials/population-simulation.md:113
 msgid ""
-"Each isochrone point corresponds to a small initial-mass interval along the contour. "
-"Weighting by the IMF turns the contour into a discrete mass distribution:"
+"Each isochrone point corresponds to a small initial-mass interval along "
+"the contour. Weighting by the IMF turns the contour into a discrete mass "
+"distribution:"
 msgstr "每个等龄线点对应沿等值线的一小段初始质量区间。按 IMF 加权可将等值线转化为离散的质量分布："
 
 #: ../../tutorials/population-simulation.md:136
+msgid ""
+"The weights turn the isochrone into a discrete mass distribution; the "
+"figure below sizes each point by its IMF weight and colours it by "
+"`log10(weight)`:"
+msgstr "权重将等龄线转换为离散质量分布；下图按 IMF 权重调整每个点的大小，并按 `log10(weight)` 着色："
+
+#: ../../tutorials/population-simulation.md:158
 msgid "This is the classical isochrone-integration route for large populations."
 msgstr "这是针对大星族的经典等龄线积分路线。"
 
-#: ../../tutorials/population-simulation.md:138
+#: ../../tutorials/population-simulation.md:160
 msgid "4. Resolved populations"
 msgstr "4. 分辨星族"
 
-#: ../../tutorials/population-simulation.md:140
+#: ../../tutorials/population-simulation.md:162
 msgid ""
-"For a resolved population catalog, each drawn mass is mapped through the single-star "
-"forward model:"
+"For a resolved population catalog, each drawn mass is mapped through the "
+"single-star forward model:"
 msgstr "对于分辨星族星表，每个抽取的质量都通过单星正向模型进行映射："
 
-#: ../../tutorials/population-simulation.md:147
-#, python-brace-format
+#: ../../tutorials/population-simulation.md:169
 msgid ""
-"`forward_star` in `berliner.observables` implements this mapping on top of the "
-"bolometric-correction grids in `berliner.observables.bc`. A population generator "
-"facade that batches IMF draws through `forward_star` is still planned. See "
-"{doc}`../tutorials/single-star-forward`, {doc}`../scenarios/single-star-forward`, and"
-" {doc}`../scenarios/population-simulation`."
+"`forward_star` in `berliner.observables` implements this mapping on top "
+"of the bolometric-correction grids in `berliner.observables.bc`. A "
+"population generator facade that batches IMF draws through `forward_star`"
+" is still planned. To see how discrete draws populate the same contour, "
+"the figure below places a small IMF sample along the isochrone:"
 msgstr ""
 "`berliner.observables` 中的 `forward_star` 在 `berliner.observables.bc` "
-"的热改正网格之上实现了这一映射。将 IMF 抽样批量送入 `forward_star` 的星族生成器门面仍在计划中。参见 {doc}`../tutorials"
-"/single-star-forward`、{doc}`../scenarios/single-star-forward` 和 {doc}`../scenarios"
-"/population-simulation`。"
+"的热改正网格之上实现该映射。将 IMF 抽样批量送入 `forward_star` 的星族生成 facade "
+"仍在计划中。为展示离散抽样如何填充同一等龄线，下图将一个小型 IMF 样本放到等龄线上："
 
-#~ msgid ""
-#~ "The single-star photometric stage (`forward_star`)"
-#~ " is planned; bolometric-correction grids are "
-#~ "already available in `berliner.observables.bc`. See "
-#~ "{doc}`../scenarios/single-star-forward` and "
-#~ "{doc}`../scenarios/population-simulation`."
-#~ msgstr ""
-#~ "单星测光阶段（`forward_star`）计划中；热改正网格已在 `berliner.observables.bc` 中提供。参见 "
-#~ "{doc}`../scenarios/single-star-forward` 和 "
-#~ "{doc}`../scenarios/population-simulation`。"
+#: ../../tutorials/population-simulation.md:210
+#, python-brace-format
+msgid ""
+"See {doc}`../tutorials/single-star-forward`, {doc}`../tutorials/stellar-"
+"inference`, {doc}`../scenarios/single-star-forward`, and "
+"{doc}`../scenarios/population-simulation`."
+msgstr ""
+"见 {doc}`../tutorials/single-star-forward`、{doc}`../tutorials/stellar-"
+"inference`、{doc}`../scenarios/single-star-forward` 和 {doc}`../scenarios"
+"/population-simulation`。"
 

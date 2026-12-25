@@ -18,7 +18,10 @@ quickstart
 :caption: Data
 :maxdepth: 2
 
-data
+data/repository
+data/tracks
+data/bc
+data/provenance
 ```
 
 ```{toctree}
@@ -49,6 +52,7 @@ concepts/legacy
 :maxdepth: 2
 
 tutorials/single-star-forward
+tutorials/stellar-inference
 tutorials/population-simulation
 tutorials/model-comparison
 ```

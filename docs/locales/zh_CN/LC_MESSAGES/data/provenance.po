@@ -1,0 +1,311 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 2026.12.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../data/provenance.md:1
+msgid "Building and provenance"
+msgstr "构建与溯源"
+
+#: ../../data/provenance.md:3
+msgid "Pipeline scripts"
+msgstr "流程脚本"
+
+#: ../../data/provenance.md:5
+msgid ""
+"The `berliner-data/scripts/` directory contains the acquisition and build"
+" scripts. They write into `raw/`, `jam/`, `manifests/`, and `checksums/`,"
+" and are the only supported way to regenerate data products."
+msgstr ""
+"`berliner-data/scripts/` 目录包含数据获取与构建脚本。它们写入 `raw/`、`jam/`、`manifests/` 和 "
+"`checksums/`，是重新生成数据产物的唯一受支持方式。"
+
+#: ../../data/provenance.md:9
+msgid "Script"
+msgstr "脚本"
+
+#: ../../data/provenance.md:9
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../data/provenance.md:11
+msgid ""
+"`download_grid.py`, `download_parsec_isochrones.py`, "
+"`download_mist_bc.py`, `download_ybc.py`"
+msgstr ""
+"`download_grid.py`, `download_parsec_isochrones.py`, "
+"`download_mist_bc.py`, `download_ybc.py`"
+
+#: ../../data/provenance.md:11
+msgid "primary model, isochrone, and BC downloads"
+msgstr "主要模型、等龄线和 BC 下载"
+
+#: ../../data/provenance.md:12
+msgid ""
+"`download_dartmouth.py`, `download_basti.py`, `download_bhac15.py`, "
+"`download_lachesis_grids.py`"
+msgstr ""
+"`download_dartmouth.py`, `download_basti.py`, `download_bhac15.py`, "
+"`download_lachesis_grids.py`"
+
+#: ../../data/provenance.md:12
+msgid "additional model archive downloads"
+msgstr "其他模型归档下载"
+
+#: ../../data/provenance.md:13
+msgid "`build_bc_jam.py`"
+msgstr "`build_bc_jam.py`"
+
+#: ../../data/provenance.md:13
+msgid "convert raw YBC and MIST BC archives into `jam/bc/`"
+msgstr "将原始 YBC 和 MIST BC 归档转换为 `jam/bc/`"
+
+#: ../../data/provenance.md:14
+msgid "`build_track_jam.py`"
+msgstr "`build_track_jam.py`"
+
+#: ../../data/provenance.md:14
+msgid "pack official MIST EEP tracks into `jam/tracks/mist/`"
+msgstr "将官方 MIST EEP 轨迹打包为 `jam/tracks/mist/`"
+
+#: ../../data/provenance.md:15
+msgid "`verify_track_jam.py`"
+msgstr "`verify_track_jam.py`"
+
+#: ../../data/provenance.md:15
+msgid "validate jam tracks and run the track-to-isochrone chain"
+msgstr "验证 jam 轨迹并运行 track-to-isochrone 链路"
+
+#: ../../data/provenance.md:16
+msgid "`make_doc_figures.py`"
+msgstr "`make_doc_figures.py`"
+
+#: ../../data/provenance.md:16
+msgid "regenerate the static figures in the documentation"
+msgstr "重新生成文档中的静态图"
+
+#: ../../data/provenance.md:18
+msgid "Download manifests and checksums"
+msgstr "下载 manifest 与校验和"
+
+#: ../../data/provenance.md:20
+msgid "Raw acquisition is recorded at three levels:"
+msgstr "原始数据获取在三个层级记录："
+
+#: ../../data/provenance.md:22
+msgid ""
+"per-folder `README.md` files under `raw/` list every archive with its "
+"exact source URL, size, SHA-256, and download status;"
+msgstr "`raw/` 下按目录的 `README.md` 列出每个归档的确切来源 URL、大小、SHA-256 和下载状态；"
+
+#: ../../data/provenance.md:24
+msgid ""
+"`manifests/*.json` store machine-readable records: "
+"`download_manifest.json` for the primary downloads plus per-model "
+"manifests for MIST BC, MIST rerun inputs, YBC, PARSEC isochrones, "
+"Dartmouth, BaSTI, BHAC15, LACHESIS grids, and YaPSI. Each record includes"
+" `updated_at`, source page, and per-target URL/path/size/checksum/status "
+"fields;"
+msgstr ""
+"`manifests/*.json` 保存机器可读记录：主要下载的 `download_manifest.json`，以及 MIST "
+"BC、MIST 重跑输入、YBC、PARSEC 等龄线、Dartmouth、BaSTI、BHAC15、LACHESIS 网格和 YaPSI "
+"的按模型 manifest。每条记录包含 `updated_at`、来源页面以及每个目标的 URL/路径/大小/校验和/状态字段；"
+
+#: ../../data/provenance.md:29
+msgid ""
+"`checksums/SHA256SUMS` lists raw archive checksums, and per-source files "
+"(`MIST_BC_SHA256SUMS`, `PARSEC_ISOCHRONES_SHA256SUMS`, `YBC_SHA256SUMS`, "
+"`BASTI_SHA256SUMS`, `DARTMOUTH_SHA256SUMS`, `BHAC15_SHA256SUMS`, "
+"`LACHESIS_GRIDS_SHA256SUMS`) separate the individual sources."
+msgstr ""
+"`checksums/SHA256SUMS` "
+"列出原始归档校验和，按来源划分的文件（`MIST_BC_SHA256SUMS`、`PARSEC_ISOCHRONES_SHA256SUMS`、`YBC_SHA256SUMS`、`BASTI_SHA256SUMS`、`DARTMOUTH_SHA256SUMS`、`BHAC15_SHA256SUMS`、`LACHESIS_GRIDS_SHA256SUMS`）分别对应各个来源。"
+
+#: ../../data/provenance.md:34
+msgid ""
+"`raw/` is immutable: corrections or rebuilds go into `jam/` or into an "
+"explicitly versioned raw folder, never by editing upstream archives in "
+"place."
+msgstr "`raw/` 不可变：修正或重建写入 `jam/` 或显式带有版本号的 raw 目录，绝不原地修改上游归档。"
+
+#: ../../data/provenance.md:37
+msgid "Jam product schemas"
+msgstr "Jam 产物 schema"
+
+#: ../../data/provenance.md:39
+msgid "Tracks"
+msgstr "演化轨迹"
+
+#: ../../data/provenance.md:41
+msgid "One MIST track jam file (`berliner.tracks.mist.v1`) stores:"
+msgstr "一个 MIST 轨迹 jam 文件（`berliner.tracks.mist.v1`）存储："
+
+#: ../../data/provenance.md:43
+msgid "Field"
+msgstr "字段"
+
+#: ../../data/provenance.md:43
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../data/provenance.md:45
+msgid "`schema_version`"
+msgstr "`schema_version`"
+
+#: ../../data/provenance.md:45
+msgid "`\"berliner.tracks.mist.v1\"`"
+msgstr "`\"berliner.tracks.mist.v1\"`"
+
+#: ../../data/provenance.md:46
+msgid "`initial_mass`"
+msgstr "`initial_mass`"
+
+#: ../../data/provenance.md:46
+msgid "sorted initial masses of the tracks"
+msgstr "排序后的轨迹初始质量"
+
+#: ../../data/provenance.md:47
+msgid "`n_pts`"
+msgstr "`n_pts`"
+
+#: ../../data/provenance.md:47
+msgid "valid row count of each track"
+msgstr "每条轨迹的有效行数"
+
+#: ../../data/provenance.md:48
+msgid "`columns`"
+msgstr "`columns`"
+
+#: ../../data/provenance.md:48
+msgid "padded `(n_tracks, max_pts, n_columns)` float array"
+msgstr "填充后的 `(n_tracks, max_pts, n_columns)` 浮点数组"
+
+#: ../../data/provenance.md:49
+msgid "`column_names`"
+msgstr "`column_names`"
+
+#: ../../data/provenance.md:49
+msgid "ordered canonical column names"
+msgstr "有序的规范列名"
+
+#: ../../data/provenance.md:50
+msgid "`meta_json`"
+msgstr "`meta_json`"
+
+#: ../../data/provenance.md:50
+msgid "model, version, EEP spec, composition, schema"
+msgstr "模型、版本、EEP 规范、成分、schema"
+
+#: ../../data/provenance.md:52
+msgid ""
+"The accompanying `manifest.json` (`berliner.tracks.jam.manifest.v1`) "
+"stores the model/version, native `axes`, `column_names`, `n_files`, "
+"`n_raw_files`, `missing`, and one entry per file with `file`, `n_tracks`,"
+" `n_columns`, `column_names`, `n_pts_min`, `n_pts_max`, `composition`, "
+"`raw_file`, `raw_size_bytes`, and `raw_sha256`."
+msgstr ""
+"随附的 `manifest.json`（`berliner.tracks.jam.manifest.v1`）存储模型/版本、原生 "
+"`axes`、`column_names`、`n_files`、`n_raw_files`、`missing`，以及每个文件一条记录，包含 "
+"`file`、`n_tracks`、`n_columns`、`column_names`、`n_pts_min`、`n_pts_max`、`composition`、`raw_file`、`raw_size_bytes`"
+" 和 `raw_sha256`。"
+
+#: ../../data/provenance.md:58
+msgid "Bolometric corrections"
+msgstr "热改正"
+
+#: ../../data/provenance.md:60
+msgid ""
+"MIST BC jam files (`schema_version = 1`) store `source`, `version`, "
+"`filter_set`, `filter_names`, the explicit axes `log_teff`, `log_g`, "
+"`feh`, `afe`, `av`, `rv`, and the `values` grid with the filter axis "
+"trailing."
+msgstr ""
+"MIST BC jam 文件（`schema_version = 1`）存储 "
+"`source`、`version`、`filter_set`、`filter_names`、显式轴 "
+"`log_teff`、`log_g`、`feh`、`afe`、`av`、`rv`，以及滤镜轴在末尾的 `values` 网格。"
+
+#: ../../data/provenance.md:64
+msgid ""
+"YBC jam files (`schema_version = 1`) store `source`, `release`, "
+"`filter_set`, `list_name`, `filter_names`, `av_nodes`, solar constants "
+"(`mbol_sun`, `lum_sun`, `header_version`), per-table metadata "
+"(`table_meta`), and flattened patch arrays (`axis_teff`, "
+"`axis_teff_offsets`, `axis_grid`, `axis_grid_offsets`, `shape_teff`, "
+"`shape_grid`, `row_offsets`, `values`)."
+msgstr ""
+"YBC jam 文件（`schema_version = 1`）存储 "
+"`source`、`release`、`filter_set`、`list_name`、`filter_names`、`av_nodes`、太阳常数（`mbol_sun`、`lum_sun`、`header_version`）、每表元数据（`table_meta`），以及展平的分块数组（`axis_teff`、`axis_teff_offsets`、`axis_grid`、`axis_grid_offsets`、`shape_teff`、`shape_grid`、`row_offsets`、`values`）。"
+
+#: ../../data/provenance.md:70
+msgid "Reproducing the builds"
+msgstr "复现构建"
+
+#: ../../data/provenance.md:72
+msgid "Convert raw BC archives into jam products:"
+msgstr "将原始 BC 归档转换为 jam 产物："
+
+#: ../../data/provenance.md:80
+msgid "Pack and verify the MIST track grid:"
+msgstr "打包并验证 MIST 轨迹网格："
+
+#: ../../data/provenance.md:88
+msgid ""
+"Both build scripts skip existing files; pass `--overwrite` to rebuild and"
+" use `--keys` (tracks) for a pilot subset. Source URLs, archive sizes, "
+"and SHA-256 checksums are tracked in `manifests/` and `checksums/` "
+"alongside the per-folder README files."
+msgstr ""
+"两个构建脚本都略过已有文件；传入 `--overwrite` 可重建，使用 `--keys`（轨迹）可构建 pilot 子集。来源 "
+"URL、归档大小和 SHA-256 校验和与各目录 README 一起跟踪在 `manifests/` 和 `checksums/` 中。"
+
+#: ../../data/provenance.md:93
+msgid "Validation checks"
+msgstr "验证检查"
+
+#: ../../data/provenance.md:95
+msgid ""
+"every MIST jam archive loads through `load_mist_tracks`, with sorted "
+"positive initial masses, sequential `eep = 1..n`, finite columns, and "
+"monotonic ages/current masses;"
+msgstr ""
+"每个 MIST jam 归档都能通过 `load_mist_tracks` 加载，初始质量为正且有序、`eep = 1..n` "
+"连续、列值有限、年龄/当前质量单调；"
+
+#: ../../data/provenance.md:98
+msgid "`manifest.json` has no missing raw archives and matches the on-disk files;"
+msgstr "`manifest.json` 中没有缺失的原始归档，且与磁盘文件一致；"
+
+#: ../../data/provenance.md:99
+msgid ""
+"every jam archive synthesizes a finite, mass-sorted isochrone with "
+"`eep_contour` and `track` at the requested ages;"
+msgstr "每个 jam 归档都能在请求的年龄下用 `eep_contour` 和 `track` 合成有限、按质量排序的等龄线；"
+
+#: ../../data/provenance.md:101
+msgid ""
+"MIST jam packing preserves official EEP values bit-for-bit (raw `.txz` vs"
+" jam regression gives zero column difference);"
+msgstr "MIST jam 打包逐位保留官方 EEP 数值（raw `.txz` 与 jam 回归的列差为零）；"
+
+#: ../../data/provenance.md:103
+msgid ""
+"BC jam grids are regression-checked against raw tables (YBC random-point "
+"comparison and MIST BC grid-node comparison)."
+msgstr "BC jam 网格与原始表做回归对照（YBC 随机点比较和 MIST BC 网格节点比较）。"
+

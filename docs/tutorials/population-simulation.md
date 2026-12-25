@@ -133,6 +133,28 @@ print("normalized weight sum:", weights.sum())
 print("first weights:", np.round(weights[:5], 4))
 ```
 
+The weights turn the isochrone into a discrete mass distribution; the figure
+below sizes each point by its IMF weight and colours it by `log10(weight)`:
+
+```{code-cell} python
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+sizes = 8.0 + 120.0 * weights / weights.max()
+scatter = ax.scatter(
+    iso["log_teff"],
+    iso["log_l"],
+    s=sizes,
+    c=np.log10(weights),
+    cmap="viridis",
+    edgecolors="none",
+)
+ax.invert_xaxis()
+ax.set_xlabel("log Teff")
+ax.set_ylabel("log L / Lsun")
+ax.set_title("Isochrone points weighted by the IMF")
+fig.colorbar(scatter, ax=ax, label="log10(IMF weight)")
+plt.show()
+```
+
 This is the classical isochrone-integration route for large populations.
 
 ## 4. Resolved populations
@@ -147,6 +169,44 @@ single-star forward model:
 `forward_star` in `berliner.observables` implements this mapping on top of
 the bolometric-correction grids in `berliner.observables.bc`. A population
 generator facade that batches IMF draws through `forward_star` is still
-planned. See {doc}`../tutorials/single-star-forward`,
-{doc}`../scenarios/single-star-forward`, and
-{doc}`../scenarios/population-simulation`.
+planned. To see how discrete draws populate the same contour, the figure below
+places a small IMF sample along the isochrone:
+
+```{code-cell} python
+resolved_masses = sample_imf(
+    n=400,
+    mmin=float(iso_mass.min()),
+    mmax=float(iso_mass.max()),
+    kind="kroupa2001",
+    seed=11,
+)
+resolved_log_l = np.interp(resolved_masses, iso_mass, iso["log_l"])
+resolved_log_teff = np.interp(resolved_masses, iso_mass, iso["log_teff"])
+
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+ax.plot(
+    iso["log_teff"],
+    iso["log_l"],
+    color="0.4",
+    linewidth=1.2,
+    label="isochrone",
+)
+ax.scatter(
+    resolved_log_teff,
+    resolved_log_l,
+    s=12,
+    alpha=0.5,
+    color="tab:red",
+    label="resolved IMF draws",
+)
+ax.invert_xaxis()
+ax.set_xlabel("log Teff")
+ax.set_ylabel("log L / Lsun")
+ax.set_title("Resolved stars placed on the isochrone")
+ax.legend()
+plt.show()
+```
+
+See {doc}`../tutorials/single-star-forward`,
+{doc}`../tutorials/stellar-inference`, {doc}`../scenarios/single-star-forward`,
+and {doc}`../scenarios/population-simulation`.

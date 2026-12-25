@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,14 +29,15 @@ msgstr "场景"
 
 #: ../../scenarios/population-simulation.md:5
 msgid ""
-"Given an IMF, population parameters, and a number of stars, simulate a stellar "
-"population:"
+"Given an IMF, population parameters, and a number of stars, simulate a "
+"stellar population:"
 msgstr "给定 IMF、星族参数和恒星数量，仿真一个恒星族："
 
 #: ../../scenarios/population-simulation.md:12
 msgid ""
-"The population can be returned as a resolved star catalog, and summarized as a "
-"colour-magnitude diagram, luminosity function, or integrated spectrum."
+"The population can be returned as a resolved star catalog, and summarized"
+" as a colour-magnitude diagram, luminosity function, or integrated "
+"spectrum."
 msgstr "星族可以作为可分辨恒星目录返回，也可以汇总为色-星等图、光度函数或积分光谱。"
 
 #: ../../scenarios/population-simulation.md:15
@@ -45,8 +46,8 @@ msgstr "两条等价路径"
 
 #: ../../scenarios/population-simulation.md:17
 msgid ""
-"berliner supports two ways to build a population, and they share the same underlying "
-"EEP and track machinery."
+"berliner supports two ways to build a population, and they share the same"
+" underlying EEP and track machinery."
 msgstr "berliner 支持两种构建星族的方式，它们共享相同的底层 EEP 与演化轨迹机制。"
 
 #: ../../scenarios/population-simulation.md:20
@@ -59,8 +60,8 @@ msgstr "从 IMF（`berliner.physics.imf`）中抽取 `N_stars` 个初始质量�
 
 #: ../../scenarios/population-simulation.md:23
 msgid ""
-"For each star, evaluate the single-star forward model at `(age, mass, metallicity, "
-"...)`."
+"For each star, evaluate the single-star forward model at `(age, mass, "
+"metallicity, ...)`."
 msgstr "对每颗恒星，在 `(age, mass, metallicity, ...)` 处评估单星正向模型。"
 
 #: ../../scenarios/population-simulation.md:25
@@ -70,10 +71,13 @@ msgstr "返回可观测量的目录。"
 #: ../../scenarios/population-simulation.md:27
 #, python-brace-format
 msgid ""
-"This route naturally supports discrete populations, small N, arbitrary prior "
-"distributions, and selection effects. It depends on the single-star forward model "
-"({doc}`single-star-forward`) and on efficient batch interpolation."
-msgstr "该路径天然支持离散星族、小 N、任意先验分布以及选择效应。它依赖于单星正向模型（{doc}`single-star-forward`）和高效的批量插值。"
+"This route naturally supports discrete populations, small N, arbitrary "
+"prior distributions, and selection effects. It depends on the single-star"
+" forward model ({doc}`single-star-forward`) and on efficient batch "
+"interpolation."
+msgstr ""
+"该路径天然支持离散星族、小 N、任意先验分布以及选择效应。它依赖于单星正向模型（{doc}`single-star-"
+"forward`）和高效的批量插值。"
 
 #: ../../scenarios/population-simulation.md:31
 msgid "Route B: isochrone integration"
@@ -96,10 +100,13 @@ msgstr "沿等值线积分或采样。"
 
 #: ../../scenarios/population-simulation.md:38
 msgid ""
-"This route is the standard choice for large N and for comparing with classical simple"
-" stellar population synthesis. `eep_contour` synthesis resolves rapid phases, so IMF "
-"weighting along the contour remains well behaved."
-msgstr "该路径是大 N 以及与经典简单星族合成进行比较时的标准选择。`eep_contour` 合成能够分辨快速演化阶段，因此沿等值线的 IMF 加权保持良好性质。"
+"This route is the standard choice for large N and for comparing with "
+"classical simple stellar population synthesis. `eep_contour` synthesis "
+"resolves rapid phases, so IMF weighting along the contour remains well "
+"behaved."
+msgstr ""
+"该路径是大 N 以及与经典简单星族合成进行比较时的标准选择。`eep_contour` 合成能够分辨快速演化阶段，因此沿等值线的 IMF "
+"加权保持良好性质。"
 
 #: ../../scenarios/population-simulation.md:42
 msgid "Current status"
@@ -108,14 +115,15 @@ msgstr "当前状态"
 #: ../../scenarios/population-simulation.md:44
 #, python-brace-format
 msgid ""
-"The IMF layer, track loading, isochrone synthesis, BC grids, photometry and "
-"`forward_star` are implemented; the tutorial builds the ingredients of both routes "
-"step by step ({doc}`../tutorials/population-simulation`). The batch population-"
-"generator facade and selection/completeness layers are planned. The intended call, "
-"given `masses` drawn from an IMF, is:"
+"The IMF layer, track loading, isochrone synthesis, BC grids, photometry "
+"and `forward_star` are implemented; the tutorial builds the ingredients "
+"of both routes step by step ({doc}`../tutorials/population-simulation`). "
+"The batch population-generator facade and selection/completeness layers "
+"are planned. The intended call, given `masses` drawn from an IMF, is:"
 msgstr ""
-"IMF 层、轨迹加载、等龄线合成、BC 网格、测光与 `forward_star` 已实现；教程逐步构建两条路线的组成要素（{doc}`../tutorials"
-"/population-simulation`）。批处理星族生成 facade 和选择函数/完备度层尚在计划中。给定从 IMF 抽取的 `masses`，预期调用为："
+"IMF 层、轨迹加载、等龄线合成、BC 网格、测光与 `forward_star` "
+"已实现；教程逐步构建两条路线的组成要素（{doc}`../tutorials/population-simulation`）。批处理星族生成 "
+"facade 和选择函数/完备度层尚在计划中。给定从 IMF 抽取的 `masses`，预期调用为："
 
 #: ../../scenarios/population-simulation.md:61
 msgid "Sampling and inference"
@@ -124,8 +132,8 @@ msgstr "采样与推断"
 #: ../../scenarios/population-simulation.md:63
 #, python-brace-format
 msgid ""
-"The sampling layer ({doc}`../concepts/sampling`) is relevant to population work in "
-"two ways:"
+"The sampling layer ({doc}`../concepts/sampling`) is relevant to "
+"population work in two ways:"
 msgstr "采样层（{doc}`../concepts/sampling`）在两个方面与星族工作相关："
 
 #: ../../scenarios/population-simulation.md:66
@@ -134,13 +142,13 @@ msgstr "从任意分布中抽取质量或其他参数；"
 
 #: ../../scenarios/population-simulation.md:67
 msgid ""
-"fitting population parameters (age, metallicity, IMF slope, ...) to observed "
-"photometry, where degeneracies and multiple modes are common. `SampleResult` "
-"standardizes the output of `emcee`, `dynesty`, and the built-in samplers so "
-"downstream code can treat them uniformly."
+"fitting population parameters (age, metallicity, IMF slope, ...) to "
+"observed photometry, where degeneracies and multiple modes are common. "
+"`SampleResult` standardizes the output of `emcee`, `dynesty`, and the "
+"built-in samplers so downstream code can treat them uniformly."
 msgstr ""
-"将星族参数（年龄、金属丰度、IMF 斜率等）拟合到观测测光数据，其中简并和多峰很常见。`SampleResult` 统一了 `emcee`、`dynesty` "
-"以及内置采样器的输出，使下游代码可以一致地处理它们。"
+"将星族参数（年龄、金属丰度、IMF 斜率等）拟合到观测测光数据，其中简并和多峰很常见。`SampleResult` 统一了 "
+"`emcee`、`dynesty` 以及内置采样器的输出，使下游代码可以一致地处理它们。"
 
 #: ../../scenarios/population-simulation.md:72
 msgid "Related pages"
@@ -153,20 +161,27 @@ msgstr "{doc}`../tutorials/population-simulation`：分步教程"
 
 #: ../../scenarios/population-simulation.md:75
 #, python-brace-format
+msgid ""
+"{doc}`../tutorials/stellar-inference`: MCMC inference for single-star "
+"parameters"
+msgstr "{doc}`../tutorials/stellar-inference`：单星参数的 MCMC 推断"
+
+#: ../../scenarios/population-simulation.md:76
+#, python-brace-format
 msgid "{doc}`single-star-forward`: single-star forward model used by Route A"
 msgstr "{doc}`single-star-forward`：路径 A 使用的单星正向模型"
 
-#: ../../scenarios/population-simulation.md:76
+#: ../../scenarios/population-simulation.md:77
 #, python-brace-format
 msgid "{doc}`../concepts/isochrones`: isochrone construction used by Route B"
 msgstr "{doc}`../concepts/isochrones`：路径 B 使用的等龄线构建"
 
-#: ../../scenarios/population-simulation.md:77
+#: ../../scenarios/population-simulation.md:78
 #, python-brace-format
 msgid "{doc}`../concepts/physics-imf`: IMF definitions and sampling"
 msgstr "{doc}`../concepts/physics-imf`：IMF 定义与采样"
 
-#: ../../scenarios/population-simulation.md:78
+#: ../../scenarios/population-simulation.md:79
 #, python-brace-format
 msgid "{doc}`../concepts/sampling`: standardized samplers"
 msgstr "{doc}`../concepts/sampling`：标准化采样器"

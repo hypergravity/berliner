@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:00+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -25,22 +25,27 @@ msgstr "教程：单星正向建模"
 
 #: ../../tutorials/single-star-forward.md:10
 msgid ""
-"This tutorial walks through the full `(age, mass, metallicity) -> observation` path: "
-"`age_to_eep` inversion, track interpolation, bolometric corrections and the "
-"`forward_star` facade. It uses a small synthetic track set and a small synthetic BC "
-"jam grid so the notebook stays self-contained and fast; the same calls work with "
-"`load_mist_tracks`, `load_parsec_tracks` and the jam products in the data root."
+"This tutorial walks through the full `(age, mass, metallicity) -> "
+"observation` path: `age_to_eep` inversion, track interpolation, "
+"bolometric corrections and the `forward_star` facade. It uses a small "
+"synthetic track set and a small synthetic BC jam grid so the notebook "
+"stays self-contained and fast; the same calls work with "
+"`load_mist_tracks`, `load_parsec_tracks` and the jam products in the data"
+" root."
 msgstr ""
-"本教程完整走通 `(age, mass, metallicity) -> observation` 路径：`age_to_eep` 反演、轨迹插值、热改正以及 "
-"`forward_star` 门面。教程使用小型合成轨迹集和合成 BC jam 网格，使 notebook 保持自包含且运行快速；同样的调用也可用于 "
-"`load_mist_tracks`、`load_parsec_tracks` 以及数据根目录中的 jam 产物。"
+"本教程完整走通 `(age, mass, metallicity) -> observation` 路径：`age_to_eep` "
+"反演、轨迹插值、热改正以及 `forward_star` 门面。教程使用小型合成轨迹集和合成 BC jam 网格，使 notebook "
+"保持自包含且运行快速；同样的调用也可用于 `load_mist_tracks`、`load_parsec_tracks` 以及数据根目录中的 "
+"jam 产物。"
 
 #: ../../tutorials/single-star-forward.md:18
 msgid ""
-"This page is an executable MyST Markdown notebook. The code cells run during the "
-"documentation build, so the outputs and figures below are generated from the current "
-"`berliner` code."
-msgstr "本页是一个可执行的 MyST Markdown notebook。代码单元会在文档构建时运行，因此下面的输出和图表由当前 `berliner` 代码生成。"
+"This page is an executable MyST Markdown notebook. The code cells run "
+"during the documentation build, so the outputs and figures below are "
+"generated from the current `berliner` code."
+msgstr ""
+"本页是一个可执行的 MyST Markdown notebook。代码单元会在文档构建时运行，因此下面的输出和图表由当前 `berliner` "
+"代码生成。"
 
 #: ../../tutorials/single-star-forward.md:23
 msgid "1. Build a synthetic track set"
@@ -48,226 +53,152 @@ msgstr "1. 构建合成轨迹集"
 
 #: ../../tutorials/single-star-forward.md:25
 msgid ""
-"`forward_star` works on canonical EEP-resampled tracks. Here four tracks share the "
-"MIST-style pre-TPAGB EEP range `1..808`:"
-msgstr "`forward_star` 作用于规范的 EEP 重采样轨迹。这里四条轨迹共享 MIST 风格的 pre-TPAGB EEP 范围 `1..808`："
+"`forward_star` works on canonical EEP-resampled tracks. Here four tracks "
+"share the MIST-style pre-TPAGB EEP range `1..808`:"
+msgstr ""
+"`forward_star` 作用于规范的 EEP 重采样轨迹。这里四条轨迹共享 MIST 风格的 pre-TPAGB EEP 范围 "
+"`1..808`："
 
 #: ../../tutorials/single-star-forward.md:61
+msgid ""
+"The tracks share the same EEP grid but differ in age scale, temperature, "
+"gravity, and luminosity:"
+msgstr "这些轨迹共享同一 EEP 网格，但在年龄尺度、温度、重力和光度上各不相同："
+
+#: ../../tutorials/single-star-forward.md:81
 msgid "2. Invert age to EEP"
 msgstr "2. 将年龄反演为 EEP"
 
-#: ../../tutorials/single-star-forward.md:63
+#: ../../tutorials/single-star-forward.md:83
 msgid ""
-"Along a single track `age(eep)` is monotonic, so a target age maps to one EEP. "
-"`age_to_eep` performs the inversion in `log10(age)` by default:"
-msgstr "在单条轨迹上 `age(eep)` 单调递增，因此目标年龄对应唯一 EEP。`age_to_eep` 默认在 `log10(age)` 空间进行反演："
+"Along a single track `age(eep)` is monotonic, so a target age maps to one"
+" EEP. `age_to_eep` performs the inversion in `log10(age)` by default:"
+msgstr ""
+"在单条轨迹上 `age(eep)` 单调递增，因此目标年龄对应唯一 EEP。`age_to_eep` 默认在 `log10(age)` "
+"空间进行反演："
 
-#: ../../tutorials/single-star-forward.md:79
+#: ../../tutorials/single-star-forward.md:99
 msgid ""
-"`age_to_eep` also accepts arrays of target ages and batched track grids; the same "
-"helper is used inside `forward_star` after interpolating between the enclosing mass "
-"tracks."
+"The inversion is a one-dimensional root find on the monotonic `age(eep)` "
+"curve:"
+msgstr "该反演是在单调的 `age(eep)` 曲线上做一维求根："
+
+#: ../../tutorials/single-star-forward.md:115
+msgid ""
+"`age_to_eep` also accepts arrays of target ages and batched track grids; "
+"the same helper is used inside `forward_star` after interpolating between"
+" the enclosing mass tracks."
 msgstr "`age_to_eep` 也接受目标年龄数组与批量轨迹网格；`forward_star` 在相邻质量轨迹之间插值后也使用同一辅助函数。"
 
-#: ../../tutorials/single-star-forward.md:83
+#: ../../tutorials/single-star-forward.md:119
 msgid "3. Load a photometric system"
 msgstr "3. 加载测光系统"
 
-#: ../../tutorials/single-star-forward.md:85
+#: ../../tutorials/single-star-forward.md:121
 msgid ""
-"A `PhotometricSystem` bundles a jam bolometric-correction grid with its band "
-"metadata. For this self-contained tutorial we write a tiny two-band MIST BC jam file "
-"into a temporary directory and load it through the public loader:"
+"A `PhotometricSystem` bundles a jam bolometric-correction grid with its "
+"band metadata. For this self-contained tutorial we write a tiny two-band "
+"MIST BC jam file into a temporary directory and load it through the "
+"public loader:"
 msgstr ""
-"`PhotometricSystem` 将 jam 热改正网格与其波段元数据封装在一起。为保证教程自包含，我们在临时目录中写入一个微型双波段 MIST BC jam "
-"文件，并通过公开加载器读取："
-
-#: ../../tutorials/single-star-forward.md:132
-msgid "4. Run `forward_star`"
-msgstr "4. 运行 `forward_star`"
-
-#: ../../tutorials/single-star-forward.md:134
-msgid ""
-"`forward_star` interpolates the enclosing tracks in `log10(initial_mass)` at fixed "
-"EEP, inverts `age(eep)`, evaluates the surface properties at that EEP, and converts "
-"them to magnitudes:"
-msgstr ""
-"`forward_star` 在固定 EEP 处按 `log10(initial_mass)` 对相邻轨迹插值，反演 `age(eep)`，在该 EEP "
-"处计算表面性质，再转换为星等："
-
-#: ../../tutorials/single-star-forward.md:160
-msgid ""
-"The result is a `StarObservation` with the EEP coordinate, surface properties, and a "
-"`PhotometryResult`. Pass `distance_pc` to obtain apparent magnitudes and the distance"
-" modulus; the `Av` coordinate of the BC grid already includes extinction in the band "
-"magnitudes while `m_bol` stays intrinsic."
-msgstr ""
-"返回结果是 `StarObservation`，包含 EEP 坐标、表面性质以及 `PhotometryResult`。传入 `distance_pc` "
-"可获得视星等和距离模数；BC 网格的 `Av` 坐标已包含波段星等中的消光，而 `m_bol` 保持内禀。"
-
-#: ../../tutorials/single-star-forward.md:166
-msgid "5. Batch broadcasting"
-msgstr "5. 批量广播"
+"`PhotometricSystem` 将 jam 热改正网格与其波段元数据封装在一起。为保证教程自包含，我们在临时目录中写入一个微型双波段 "
+"MIST BC jam 文件，并通过公开加载器读取："
 
 #: ../../tutorials/single-star-forward.md:168
 msgid ""
-"All parameters broadcast together, so a grid of ages and masses can be evaluated in "
-"one call:"
+"The toy BC surfaces encode the band responses that the forward model will"
+" use:"
+msgstr "示例 BC 曲面编码了正向模型将使用的波段响应："
+
+#: ../../tutorials/single-star-forward.md:185
+msgid "4. Run `forward_star`"
+msgstr "4. 运行 `forward_star`"
+
+#: ../../tutorials/single-star-forward.md:187
+msgid ""
+"`forward_star` interpolates the enclosing tracks in `log10(initial_mass)`"
+" at fixed EEP, inverts `age(eep)`, evaluates the surface properties at "
+"that EEP, and converts them to magnitudes:"
+msgstr ""
+"`forward_star` 在固定 EEP 处按 `log10(initial_mass)` 对相邻轨迹插值，反演 `age(eep)`，在该 "
+"EEP 处计算表面性质，再转换为星等："
+
+#: ../../tutorials/single-star-forward.md:213
+msgid ""
+"The result is a `StarObservation` with the EEP coordinate, surface "
+"properties, and a `PhotometryResult`. Pass `distance_pc` to obtain "
+"apparent magnitudes and the distance modulus; the `Av` coordinate of the "
+"BC grid already includes extinction in the band magnitudes while `m_bol` "
+"stays intrinsic."
+msgstr ""
+"返回结果是 `StarObservation`，包含 EEP 坐标、表面性质以及 `PhotometryResult`。传入 "
+"`distance_pc` 可获得视星等和距离模数；BC 网格的 `Av` 坐标已包含波段星等中的消光，而 `m_bol` 保持内禀。"
+
+#: ../../tutorials/single-star-forward.md:219
+msgid "5. Batch broadcasting"
+msgstr "5. 批量广播"
+
+#: ../../tutorials/single-star-forward.md:221
+msgid ""
+"All parameters broadcast together, so a grid of ages and masses can be "
+"evaluated in one call:"
 msgstr "所有参数一起广播，因此可一次计算年龄和质量的网格："
 
-#: ../../tutorials/single-star-forward.md:186
+#: ../../tutorials/single-star-forward.md:239
+msgid ""
+"The batch result is a small age–mass grid; a heatmap shows how the g-band"
+" magnitude varies across it:"
+msgstr "批处理结果是一个小型年龄–质量网格；热力图展示 g 波段星等在整个网格上的变化："
+
+#: ../../tutorials/single-star-forward.md:258
 msgid "6. Trace a track with `forward_star`"
 msgstr "6. 用 `forward_star` 描绘轨迹"
 
-#: ../../tutorials/single-star-forward.md:188
+#: ../../tutorials/single-star-forward.md:260
 msgid ""
-"Evaluating `forward_star` over a sequence of ages traces the same track curve used by"
-" isochrone synthesis:"
+"Evaluating `forward_star` over a sequence of ages traces the same track "
+"curve used by isochrone synthesis:"
 msgstr "在一系列年龄上调用 `forward_star` 可描绘等龄线合成所用的同一条轨迹曲线："
 
-#: ../../tutorials/single-star-forward.md:219
+#: ../../tutorials/single-star-forward.md:291
 msgid "Using real model data"
 msgstr "使用真实模型数据"
 
-#: ../../tutorials/single-star-forward.md:221
+#: ../../tutorials/single-star-forward.md:293
 msgid "Replace the synthetic inputs with the real data products:"
 msgstr "将合成输入替换为真实数据产物："
 
-#: ../../tutorials/single-star-forward.md:223
+#: ../../tutorials/single-star-forward.md:295
 msgid ""
 "tracks: `load_mist_tracks(...)` (MIST v1.2/v2.5 track archives) or "
 "`load_parsec_tracks(...)` (PARSEC adapter FITS);"
 msgstr ""
-"轨迹：`load_mist_tracks(...)`（MIST v1.2/v2.5 轨迹包）或 `load_parsec_tracks(...)`（PARSEC "
-"adapter FITS）；"
+"轨迹：`load_mist_tracks(...)`（MIST v1.2/v2.5 轨迹包）或 "
+"`load_parsec_tracks(...)`（PARSEC adapter FITS）；"
 
-#: ../../tutorials/single-star-forward.md:225
+#: ../../tutorials/single-star-forward.md:297
 msgid ""
-"photometry: `load_photometric_system(\"CSST\", source=\"ybc\", root=...)` for YBC, or"
-" `load_photometric_system(\"LSST\", source=\"mist\", version=\"2.5\", root=...)` for "
-"MIST BC;"
+"photometry: `load_photometric_system(\"CSST\", source=\"ybc\", root=...)`"
+" for YBC, or `load_photometric_system(\"LSST\", source=\"mist\", "
+"version=\"2.5\", root=...)` for MIST BC;"
 msgstr ""
-"测光：YBC 使用 `load_photometric_system(\"CSST\", source=\"ybc\", root=...)`，MIST BC 使用 "
-"`load_photometric_system(\"LSST\", source=\"mist\", version=\"2.5\", root=...)`；"
+"测光：YBC 使用 `load_photometric_system(\"CSST\", source=\"ybc\", "
+"root=...)`，MIST BC 使用 `load_photometric_system(\"LSST\", source=\"mist\","
+" version=\"2.5\", root=...)`；"
 
-#: ../../tutorials/single-star-forward.md:228
+#: ../../tutorials/single-star-forward.md:300
 msgid ""
-"metallicity: `[Fe/H]` by default, or `metallicity_kind=\"z\"` with a total `Z` value "
-"matching the tracks."
+"metallicity: `[Fe/H]` by default, or `metallicity_kind=\"z\"` with a "
+"total `Z` value matching the tracks."
 msgstr "金属丰度：默认为 `[Fe/H]`，也可使用 `metallicity_kind=\"z\"` 并给出与轨迹匹配的总 `Z`。"
 
-#: ../../tutorials/single-star-forward.md:231
+#: ../../tutorials/single-star-forward.md:303
 #, python-brace-format
 msgid ""
-"See {doc}`../data` for the jam layout and filter systems, and {doc}`../scenarios"
-"/single-star-forward` for the full contract."
-msgstr "jam 布局与滤光片系统见 {doc}`../data`，完整约定见 {doc}`../scenarios/single-star-forward`。"
-
-#~ msgid ""
-#~ "The bolometric corrections and filter integration"
-#~ " live in the planned `berliner.observables` "
-#~ "layer; see {doc}`../concepts/observables`."
-#~ msgstr "热改正与滤光片积分位于计划中的 `berliner.observables` 层；参见 {doc}`../concepts/observables`。"
-
-#~ msgid ""
-#~ "This tutorial walks through the pieces that"
-#~ " constitute the scenario `(age, mass, "
-#~ "metallicity) -> observation`. The photometric stage"
-#~ " is not yet implemented, so the walkthrough"
-#~ " stops at surface properties and shows how"
-#~ " the remaining layer plugs in."
-#~ msgstr ""
-#~ "本教程逐步介绍构成场景 `(age, mass, metallicity) -> "
-#~ "observation` 的各个部分。测光阶段尚未实现，因此讲解止于表面性质，并展示剩余层如何接入。"
-
-#~ msgid "1. Interpolate a track grid"
-#~ msgstr "1. 对演化轨迹网格进行插值"
-
-#~ msgid ""
-#~ "Load or construct a three-dimensional grid "
-#~ "over `(log_mass, metallicity, eep)` with multiple"
-#~ " observables. Here we build a small "
-#~ "synthetic grid to keep the tutorial self-"
-#~ "contained and fast:"
-#~ msgstr ""
-#~ "加载或构建一个以 `(log_mass, metallicity, eep)` "
-#~ "为维度、包含多个观测量的三维网格。这里我们构建一个小型合成网格，使教程保持自包含且快速："
-
-#~ msgid ""
-#~ "At this point `interp(points)` returns all "
-#~ "observables for an array of parameter triples:"
-#~ msgstr "此时，`interp(points)` 会为参数三元组数组返回所有观测量："
-
-#~ msgid "2. Find the EEP for a target age"
-#~ msgstr "2. 查找目标年龄对应的 EEP"
-
-#~ msgid ""
-#~ "For a single star, `(age, mass, metallicity)`"
-#~ " determines a point on a track. The "
-#~ "track's `age(eep)` relation is monotonic, so "
-#~ "the EEP can be found by inverting the"
-#~ " relation along `eep`:"
-#~ msgstr ""
-#~ "对于单颗恒星，`(age, mass, metallicity)` 确定了演化轨迹上的一个点。轨迹的 "
-#~ "`age(eep)` 关系是单调的，因此可以沿 `eep` 反演该关系来求得 EEP："
-
-#~ msgid ""
-#~ "In practice one interpolates between neighboring "
-#~ "tracks first (in mass and metallicity) and "
-#~ "then inverts `age(eep)` along the resulting "
-#~ "track slice. The isochrone synthesizer already "
-#~ "performs the inverse operation (mass for a "
-#~ "given age at each EEP), and the "
-#~ "single-star helper will expose the transposed "
-#~ "operation."
-#~ msgstr ""
-#~ "实际做法是先 (在质量和金属丰度方向上) 在相邻演化轨迹之间插值，然后沿得到的轨迹切片反演 "
-#~ "`age(eep)`。等龄线合成器已经执行了逆操作 (在每个 EEP 处求给定年龄对应的质量)，单星辅助函数将提供转置后的操作。"
-
-#~ msgid "3. Evaluate surface properties"
-#~ msgstr "3. 计算表面性质"
-
-#~ msgid "To see what the grid contains, evaluate a slice at `[Fe/H] = 0` for several masses:"
-#~ msgstr "为了查看网格内容，在 `[Fe/H] = 0` 处评估若干质量的切片："
-
-#~ msgid "4. Photometry"
-#~ msgstr "4. 测光"
-
-#~ msgid "Given a bolometric correction, the remaining step is:"
-#~ msgstr "给定热改正后，剩余步骤为："
-
-#~ msgid ""
-#~ "The bolometric correction lookup is itself a"
-#~ " grid with one trailing value per band, "
-#~ "so it uses the same interpolator family."
-#~ msgstr "热改正查找本身就是一个每个波段带一个末尾值的网格，因此使用同一插值器系列。"
-
-#~ msgid ""
-#~ "Bolometric-correction grids for YBC and MIST"
-#~ " BC are implemented in `berliner.observables.bc`; "
-#~ "filter integration and the forward-model "
-#~ "facade are planned. See {doc}`../concepts/observables` "
-#~ "and {doc}`../data`."
-#~ msgstr ""
-#~ "YBC 和 MIST BC 的热改正网格已在 `berliner.observables.bc` "
-#~ "中实现；滤镜积分与正向建模门面计划中。参见 {doc}`../concepts/observables` 和 "
-#~ "{doc}`../data`。"
-
-#~ msgid "What exists today"
-#~ msgstr "当前已有的内容"
-
-#~ msgid "track grid interpolation: `berliner.interpolation`"
-#~ msgstr "演化轨迹网格插值：`berliner.interpolation`"
-
-#~ msgid "versioned EEP coordinates: `berliner.coordinates`"
-#~ msgstr "带版本的 EEP 坐标：`berliner.coordinates`"
-
-#~ msgid "track reading for MIST and PARSEC: `berliner.adapters`"
-#~ msgstr "MIST 和 PARSEC 的演化轨迹读取：`berliner.adapters`"
-
-#~ msgid "bolometric corrections: `berliner.observables.bc` (YBC and MIST BC jam grids)"
-#~ msgstr "热改正：`berliner.observables.bc`（YBC 和 MIST BC jam 网格）"
-
-#~ msgid "filter photometry: planned, see {doc}`../concepts/observables`"
-#~ msgstr "滤镜测光：计划中，参见 {doc}`../concepts/observables`"
+"See {doc}`../data/repository` for the jam layout, {doc}`../data/bc` for "
+"the filter systems, and {doc}`../scenarios/single-star-forward` for the "
+"full contract."
+msgstr ""
+"jam 布局见 {doc}`../data/repository`，滤光片系统见 {doc}`../data/bc`，完整约定见 "
+"{doc}`../scenarios/single-star-forward`。"
 

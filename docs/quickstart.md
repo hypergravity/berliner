@@ -101,8 +101,10 @@ see {doc}`scenarios/single-star-forward` and
 
 ## Where to go next
 
-- {doc}`data`: model data inventory, bolometric corrections, and filter systems
+- {doc}`data/repository`: data root, raw/jam layout, and provenance
+- {doc}`data/tracks` and {doc}`data/bc`: stellar evolution grids and bolometric corrections
 - {doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`
+- {doc}`tutorials/stellar-inference`: MCMC parameter inference from synthetic photometry
 - {doc}`scenarios/population-simulation`: IMF + population parameters + N stars
 - {doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions
 - {doc}`api/isochrones` and {doc}`api/observables`: track/isochrone and photometry API

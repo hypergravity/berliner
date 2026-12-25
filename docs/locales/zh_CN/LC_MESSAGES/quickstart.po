@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -101,25 +101,37 @@ msgstr "接下来去哪里"
 
 #: ../../quickstart.md:104
 #, python-brace-format
-msgid "{doc}`data`: model data inventory, bolometric corrections, and filter systems"
-msgstr "{doc}`data`：模型数据清单、热改正与滤镜系统"
+msgid "{doc}`data/repository`: data root, raw/jam layout, and provenance"
+msgstr "{doc}`data/repository`：数据根目录、raw/jam 布局与 provenance"
 
 #: ../../quickstart.md:105
+#, python-brace-format
+msgid ""
+"{doc}`data/tracks` and {doc}`data/bc`: stellar evolution grids and bolometric "
+"corrections"
+msgstr "{doc}`data/tracks` 和 {doc}`data/bc`：恒星演化网格与热改正"
+
+#: ../../quickstart.md:106
 #, python-brace-format
 msgid "{doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`"
 msgstr "{doc}`scenarios/single-star-forward`：`(age, mass, metallicity) -> observation`"
 
-#: ../../quickstart.md:106
+#: ../../quickstart.md:107
+#, python-brace-format
+msgid "{doc}`tutorials/stellar-inference`: MCMC parameter inference from synthetic photometry"
+msgstr "{doc}`tutorials/stellar-inference`：基于合成测光的 MCMC 参数推断"
+
+#: ../../quickstart.md:108
 #, python-brace-format
 msgid "{doc}`scenarios/population-simulation`: IMF + population parameters + N stars"
 msgstr "{doc}`scenarios/population-simulation`：IMF + 星族参数 + N 颗恒星"
 
-#: ../../quickstart.md:107
+#: ../../quickstart.md:109
 #, python-brace-format
 msgid "{doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions"
 msgstr "{doc}`concepts/eep-coordinates`：MIST/PARSEC EEP 约定与版本"
 
-#: ../../quickstart.md:108
+#: ../../quickstart.md:110
 #, python-brace-format
 msgid "{doc}`api/isochrones` and {doc}`api/observables`: track/isochrone and photometry API"
 msgstr "{doc}`api/isochrones` 和 {doc}`api/observables`：演化轨迹/等龄线与测光 API"

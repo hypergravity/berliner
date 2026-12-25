@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0800\n"
+"POT-Creation-Date: 2026-12-25 15:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -37,9 +37,10 @@ msgstr "预测其可观测状态："
 
 #: ../../scenarios/single-star-forward.md:17
 msgid ""
-"This is the inverse of fitting stellar parameters from observations, and it is the "
-"building block of population synthesis: once a single star can be mapped from "
-"parameters to observations, a population is a draw of many such stars."
+"This is the inverse of fitting stellar parameters from observations, and "
+"it is the building block of population synthesis: once a single star can "
+"be mapped from parameters to observations, a population is a draw of many"
+" such stars."
 msgstr "这是从观测拟合恒星参数的逆过程，也是星族合成的基本构件：一旦单颗恒星可以从参数映射到观测，星族就是许多此类恒星的抽样。"
 
 #: ../../scenarios/single-star-forward.md:21
@@ -48,9 +49,9 @@ msgstr "为何这是一个独立场景"
 
 #: ../../scenarios/single-star-forward.md:23
 msgid ""
-"A common shortcut is to interpolate a pre-computed isochrone table at a fixed age and"
-" metallicity. That is convenient for CMD fitting, but it is not a general single-star"
-" map:"
+"A common shortcut is to interpolate a pre-computed isochrone table at a "
+"fixed age and metallicity. That is convenient for CMD fitting, but it is "
+"not a general single-star map:"
 msgstr "一种常见捷径是在固定年龄和金属丰度处插值预先计算的等龄线表。这对 CMD 拟合很方便，但它不是通用的单星映射："
 
 #: ../../scenarios/single-star-forward.md:27
@@ -59,14 +60,14 @@ msgstr "它只在等龄线网格的年龄和金属丰度上有效。"
 
 #: ../../scenarios/single-star-forward.md:28
 msgid ""
-"It loses the track-level EEP coordinate, which is the natural continuous variable for"
-" rapid evolution phases."
+"It loses the track-level EEP coordinate, which is the natural continuous "
+"variable for rapid evolution phases."
 msgstr "它丢失了轨迹级别的 EEP 坐标，而后者是快速演化阶段的自然连续变量。"
 
 #: ../../scenarios/single-star-forward.md:30
 msgid ""
-"It cannot represent a star whose parameters come from a prior or a posterior sample "
-"outside the tabulated grid."
+"It cannot represent a star whose parameters come from a prior or a "
+"posterior sample outside the tabulated grid."
 msgstr "它无法表示参数来自制表网格之外的先验或后验样本的恒星。"
 
 #: ../../scenarios/single-star-forward.md:33
@@ -75,8 +76,9 @@ msgstr "berliner 则将演化轨迹网格作为主要对象："
 
 #: ../../scenarios/single-star-forward.md:42
 msgid ""
-"The same EEP machinery is shared with isochrone synthesis, so a single-star "
-"prediction and a synthesized isochrone are consistent by construction."
+"The same EEP machinery is shared with isochrone synthesis, so a single-"
+"star prediction and a synthesized isochrone are consistent by "
+"construction."
 msgstr "同一套 EEP 机制与等龄线合成共享，因此单星预测与合成的等龄线在构造上是一致的。"
 
 #: ../../scenarios/single-star-forward.md:45
@@ -86,17 +88,20 @@ msgstr "已实现内容"
 #: ../../scenarios/single-star-forward.md:47
 #, python-brace-format
 msgid ""
-"The full chain is implemented: `load_mist_tracks` and `load_parsec_tracks` return "
-"canonical `Track` sequences, `age_to_eep` maps age to the EEP coordinate, and "
-"`forward_star` combines track interpolation with a `PhotometricSystem` built from YBC"
-" or MIST BC jam data. The result and domain contracts (broadcasting, bounds behavior,"
-" extinction semantics) are documented in {doc}`../concepts/observables`; see "
-"{doc}`../tutorials/single-star-forward` for an executable walkthrough."
+"The full chain is implemented: `load_mist_tracks` and "
+"`load_parsec_tracks` return canonical `Track` sequences, `age_to_eep` "
+"maps age to the EEP coordinate, and `forward_star` combines track "
+"interpolation with a `PhotometricSystem` built from YBC or MIST BC jam "
+"data. The result and domain contracts (broadcasting, bounds behavior, "
+"extinction semantics) are documented in {doc}`../concepts/observables`; "
+"see {doc}`../tutorials/single-star-forward` for an executable "
+"walkthrough."
 msgstr ""
-"整条链路已实现：`load_mist_tracks` 和 `load_parsec_tracks` 返回规范 `Track` 序列，`age_to_eep` 将年龄映射到"
-" EEP 坐标，`forward_star` 结合轨迹插值与由 YBC 或 MIST BC jam 数据构建的 "
-"`PhotometricSystem`。结果与定义域约定（广播、越界行为、消光语义）见 {doc}`../concepts/observables`；可执行示例见 "
-"{doc}`../tutorials/single-star-forward`。"
+"整条链路已实现：`load_mist_tracks` 和 `load_parsec_tracks` 返回规范 `Track` "
+"序列，`age_to_eep` 将年龄映射到 EEP 坐标，`forward_star` 结合轨迹插值与由 YBC 或 MIST BC jam "
+"数据构建的 `PhotometricSystem`。结果与定义域约定（广播、越界行为、消光语义）见 "
+"{doc}`../concepts/observables`；可执行示例见 {doc}`../tutorials/single-star-"
+"forward`。"
 
 #: ../../scenarios/single-star-forward.md:55
 msgid "Real-data example"
@@ -104,29 +109,31 @@ msgstr "真实数据示例"
 
 #: ../../scenarios/single-star-forward.md:57
 msgid ""
-"On the MIST v2.5 `[Fe/H]=0`, `[alpha/Fe]=0` track archive and MIST BC v2.5 `LSST`, "
-"`forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0, ...)` gives `EEP ≈ 354`,"
-" `Teff ≈ 5834 K`, `log g ≈ 4.43`, `M_g ≈ 4.97`, and `M_r ≈ 4.55`. On the PARSEC v2.0 "
-"`Z=0.014`, `ROT=0.00` track FITS and YBC `CSST` jam release `20211014`, the same star"
-" gives `EEP ≈ 352`, `Teff ≈ 5910 K`, `log g ≈ 4.42`, `M_g ≈ 4.92`, and `M_r ≈ 4.52`."
+"On the MIST v2.5 `[Fe/H]=0`, `[alpha/Fe]=0` track archive and MIST BC "
+"v2.5 `LSST`, `forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0,"
+" ...)` gives `EEP ≈ 354`, `Teff ≈ 5834 K`, `log g ≈ 4.43`, `M_g ≈ 4.97`, "
+"and `M_r ≈ 4.55`. On the PARSEC v2.0 `Z=0.014`, `ROT=0.00` track FITS and"
+" YBC `CSST` jam release `20211014`, the same star gives `EEP ≈ 352`, "
+"`Teff ≈ 5910 K`, `log g ≈ 4.42`, `M_g ≈ 4.92`, and `M_r ≈ 4.52`."
 msgstr ""
 "在 MIST v2.5 `[Fe/H]=0`、`[alpha/Fe]=0` 轨迹归档与 MIST BC v2.5 `LSST` "
-"上，`forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0, ...)` 给出 `EEP ≈ "
-"354`、`Teff ≈ 5834 K`、`log g ≈ 4.43`、`M_g ≈ 4.97` 和 `M_r ≈ 4.55`。在 PARSEC v2.0 "
-"`Z=0.014`、`ROT=0.00` 轨迹 FITS 与 YBC `CSST` jam 发布 `20211014` 上，同一颗恒星给出 `EEP ≈ "
-"352`、`Teff ≈ 5910 K`、`log g ≈ 4.42`、`M_g ≈ 4.92` 和 `M_r ≈ 4.52`。"
+"上，`forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0, ...)` 给出 "
+"`EEP ≈ 354`、`Teff ≈ 5834 K`、`log g ≈ 4.43`、`M_g ≈ 4.97` 和 `M_r ≈ 4.55`。在 "
+"PARSEC v2.0 `Z=0.014`、`ROT=0.00` 轨迹 FITS 与 YBC `CSST` jam 发布 `20211014` "
+"上，同一颗恒星给出 `EEP ≈ 352`、`Teff ≈ 5910 K`、`log g ≈ 4.42`、`M_g ≈ 4.92` 和 `M_r "
+"≈ 4.52`。"
 
 #: ../../scenarios/single-star-forward.md:64
 #, python-brace-format
 msgid ""
-"`forward_star` currently requires a track sequence for one composition and "
-"`metallicity_kind=\"z\"` when total `Z` is passed instead of `[Fe/H]`. Cross-"
-"metallicity interpolation will come with the `ModelGrid` described in "
-"{doc}`../development/native-dimensions`."
+"`forward_star` currently requires a track sequence for one composition "
+"and `metallicity_kind=\"z\"` when total `Z` is passed instead of "
+"`[Fe/H]`. Cross-metallicity interpolation will come with the `ModelGrid` "
+"described in {doc}`../development/native-dimensions`."
 msgstr ""
 "`forward_star` 目前要求轨迹序列对应单一成分；当传入总 `Z` 而不是 `[Fe/H]` 时需设置 "
-"`metallicity_kind=\"z\"`。跨金属丰度插值将在 {doc}`../development/native-dimensions` 所述的 "
-"`ModelGrid` 中提供。"
+"`metallicity_kind=\"z\"`。跨金属丰度插值将在 {doc}`../development/native-"
+"dimensions` 所述的 `ModelGrid` 中提供。"
 
 #: ../../scenarios/single-star-forward.md:69
 msgid "Related pages"
@@ -139,20 +146,27 @@ msgstr "{doc}`../tutorials/single-star-forward`：可执行教程"
 
 #: ../../scenarios/single-star-forward.md:72
 #, python-brace-format
+msgid ""
+"{doc}`../tutorials/stellar-inference`: MCMC inference from synthetic "
+"photometry"
+msgstr "{doc}`../tutorials/stellar-inference`：基于合成测光的 MCMC 推断"
+
+#: ../../scenarios/single-star-forward.md:73
+#, python-brace-format
 msgid "{doc}`../concepts/observables`: photometry and forward-model contract"
 msgstr "{doc}`../concepts/observables`：测光与正向建模契约"
 
-#: ../../scenarios/single-star-forward.md:73
+#: ../../scenarios/single-star-forward.md:74
 #, python-brace-format
 msgid "{doc}`../concepts/eep-coordinates`"
 msgstr "{doc}`../concepts/eep-coordinates`"
 
-#: ../../scenarios/single-star-forward.md:74
+#: ../../scenarios/single-star-forward.md:75
 #, python-brace-format
 msgid "{doc}`../concepts/interpolation`"
 msgstr "{doc}`../concepts/interpolation`"
 
-#: ../../scenarios/single-star-forward.md:75
+#: ../../scenarios/single-star-forward.md:76
 #, python-brace-format
 msgid "{doc}`population-simulation`"
 msgstr "{doc}`population-simulation`"

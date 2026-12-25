@@ -1,7 +1,8 @@
 # Data pipeline: PARSEC and MIST EEP tracks
 
 This page covers the stellar-evolution EEP pipeline. For the complete model
-and bolometric-correction data inventory, see {doc}`../data`.
+and bolometric-correction data inventory, see {doc}`../data/tracks` and
+{doc}`../data/bc`.
 
 ## PARSEC v2.0 rotation grids
 

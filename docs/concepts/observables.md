@@ -30,7 +30,7 @@ data families:
   Av, Rv)` for v1.2 (no alpha axis) and v2.5, loaded through
   `MISTBCInterpolator`.
 
-See {doc}`../data` for the data inventory and filter systems.
+See {doc}`../data/bc` for the data inventory and filter systems.
 
 ## Photometric systems and magnitudes
 

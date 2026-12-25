@@ -1,0 +1,315 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 2026.12.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 15:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../data/bc.md:1
+msgid "Bolometric corrections"
+msgstr "热改正"
+
+#: ../../data/bc.md:3
+msgid ""
+"Bolometric-correction tables are converted into compressed jam `.npz` "
+"grids for the `berliner.observables.bc` loaders. Two families are "
+"available:"
+msgstr "热改正表会被转换为压缩的 jam `.npz` 网格，供 `berliner.observables.bc` 加载器使用。目前有两类数据："
+
+#: ../../data/bc.md:6
+msgid "Family"
+msgstr "数据族"
+
+#: ../../data/bc.md:6
+msgid "Release"
+msgstr "发布版本"
+
+#: ../../data/bc.md:6
+msgid "Jam path"
+msgstr "Jam 路径"
+
+#: ../../data/bc.md:6
+msgid "Coverage"
+msgstr "覆盖范围"
+
+#: ../../data/bc.md:8
+msgid "YBC (Chen et al. 2019)"
+msgstr "YBC（Chen et al. 2019）"
+
+#: ../../data/bc.md:8
+msgid "`20211014`"
+msgstr "`20211014`"
+
+#: ../../data/bc.md:8
+msgid "`jam/bc/ybc/20211014/<filter_set>.npz`"
+msgstr "`jam/bc/ybc/20211014/<filter_set>.npz`"
+
+#: ../../data/bc.md:8
+msgid "128 filter sets; 68 non-rotating tables per filter"
+msgstr "128 个滤镜系统；每个滤镜 68 张非旋转表"
+
+#: ../../data/bc.md:9
+msgid "YBC (upstream git snapshot)"
+msgstr "YBC（上游 git 快照）"
+
+#: ../../data/bc.md:9
+msgid "`20260309`"
+msgstr "`20260309`"
+
+#: ../../data/bc.md:9
+msgid "`jam/bc/ybc/20260309/<filter_set>.npz`"
+msgstr "`jam/bc/ybc/20260309/<filter_set>.npz`"
+
+#: ../../data/bc.md:9
+msgid "150 filter sets; same 68-table default list"
+msgstr "150 个滤镜系统；使用同一份 68 表默认列表"
+
+#: ../../data/bc.md:10 ../../data/bc.md:11
+msgid "MIST BC"
+msgstr "MIST BC"
+
+#: ../../data/bc.md:10
+msgid "`v1.2`"
+msgstr "`v1.2`"
+
+#: ../../data/bc.md:10
+msgid "`jam/bc/mist/v1.2/<filter_set>.npz`"
+msgstr "`jam/bc/mist/v1.2/<filter_set>.npz`"
+
+#: ../../data/bc.md:10
+msgid "24 filter archives; 18 `[Fe/H]` nodes (16 for `WFIRST`), no alpha axis"
+msgstr "24 个滤镜归档；18 个 `[Fe/H]` 节点（`WFIRST` 为 16 个），无 alpha 轴"
+
+#: ../../data/bc.md:11
+msgid "`v2.5`"
+msgstr "`v2.5`"
+
+#: ../../data/bc.md:11
+msgid "`jam/bc/mist/v2.5/<filter_set>.npz`"
+msgstr "`jam/bc/mist/v2.5/<filter_set>.npz`"
+
+#: ../../data/bc.md:11
+msgid "28 filter archives; 15 `[Fe/H]` x 5 `[alpha/Fe]` nodes"
+msgstr "28 个滤镜归档；15 个 `[Fe/H]` × 5 个 `[alpha/Fe]` 节点"
+
+#: ../../data/bc.md:13
+msgid "MIST BC v2.5 LSST bolometric corrections and extinction effect"
+msgstr "MIST BC v2.5 LSST 热改正与消光效应"
+
+#: ../../data/bc.md:17
+msgid ""
+"Left: bolometric corrections of the six LSST bands from the MIST v2.5 jam"
+" grid at `log g = 4.4`, `[Fe/H] = 0`, `[alpha/Fe] = 0`, `Av = 0`. Right: "
+"extinction reddens the synthetic colours; shown are `BC_g - BC_r` and "
+"`BC_r - BC_i` at `Av = 0` (blue) and `Av = 1` (red)."
+msgstr ""
+"左：MIST v2.5 jam 网格在 `log g = 4.4`、`[Fe/H] = 0`、`[alpha/Fe] = 0`、`Av = 0` "
+"时六个 LSST 波段的热改正。右：消光使合成颜色变红；图中给出 `Av = 0`（蓝色）和 `Av = 1`（红色）下的 `BC_g - "
+"BC_r` 与 `BC_r - BC_i`。"
+
+#: ../../data/bc.md:23
+msgid "Sources and references"
+msgstr "来源与参考文献"
+
+#: ../../data/bc.md:25
+msgid "Data"
+msgstr "数据"
+
+#: ../../data/bc.md:25
+msgid "Source and download"
+msgstr "来源与下载"
+
+#: ../../data/bc.md:25
+msgid "Reference"
+msgstr "参考文献"
+
+#: ../../data/bc.md:27
+msgid "YBC `20211014`"
+msgstr "YBC `20211014`"
+
+#: ../../data/bc.md:27
+msgid ""
+"[YBC page](https://sec.center/YBC/bc_page.php); "
+"[archive](https://sec.center/YBC/downloads/ybc_tables_20211014.tar.gz)"
+msgstr ""
+"[YBC "
+"页面](https://sec.center/YBC/bc_page.php)；[归档](https://sec.center/YBC/downloads/ybc_tables_20211014.tar.gz)"
+
+#: ../../data/bc.md:27 ../../data/bc.md:28
+msgid "Chen et al. (2019), A&A, 632, A105"
+msgstr "Chen et al. (2019), A&A, 632, A105"
+
+#: ../../data/bc.md:28
+msgid "YBC `20260309`"
+msgstr "YBC `20260309`"
+
+#: ../../data/bc.md:28
+msgid ""
+"[YBC_tables repository](https://gitlab.com/parsec-"
+"group/public_repos/YBC_tables) (git snapshot)"
+msgstr ""
+"[YBC_tables 仓库](https://gitlab.com/parsec-"
+"group/public_repos/YBC_tables)（git 快照）"
+
+#: ../../data/bc.md:29
+msgid "MIST BC v1.2"
+msgstr "MIST BC v1.2"
+
+#: ../../data/bc.md:29
+msgid ""
+"[MIST model grids](https://mist.science/model_grids.html); [archive "
+"folder](https://mist.science/BC_tables/v1/) (`<filter>.txz`)"
+msgstr ""
+"[MIST "
+"模型网格](https://mist.science/model_grids.html)；[归档目录](https://mist.science/BC_tables/v1/)（`<filter>.txz`）"
+
+#: ../../data/bc.md:29
+msgid "Choi et al. (2016), ApJ, 823, 102"
+msgstr "Choi et al. (2016), ApJ, 823, 102"
+
+#: ../../data/bc.md:30
+msgid "MIST BC v2.5"
+msgstr "MIST BC v2.5"
+
+#: ../../data/bc.md:30
+msgid ""
+"[MIST model grids](https://mist.science/model_grids.html); [archive "
+"folder](https://mist.science/BC_tables/v2/) (`<filter>.txz`)"
+msgstr ""
+"[MIST "
+"模型网格](https://mist.science/model_grids.html)；[归档目录](https://mist.science/BC_tables/v2/)（`<filter>.txz`）"
+
+#: ../../data/bc.md:30
+msgid "Dotter et al. (2026), ApJS, 283, 64; Choi et al. (2016), ApJ, 823, 102"
+msgstr "Dotter et al. (2026), ApJS, 283, 64; Choi et al. (2016), ApJ, 823, 102"
+
+#: ../../data/bc.md:32
+msgid ""
+"Exact per-file URLs and SHA-256 checksums are recorded in the "
+"`raw/mist/<version>/bc/README.md` files and in "
+"`manifests/mist_bc_manifest.json`."
+msgstr ""
+"逐文件 URL 与 SHA-256 校验和记录在 `raw/mist/<version>/bc/README.md` 和 "
+"`manifests/mist_bc_manifest.json` 中。"
+
+#: ../../data/bc.md:35
+msgid "YBC tables"
+msgstr "YBC 表"
+
+#: ../../data/bc.md:37
+msgid ""
+"YBC jam products use the non-rotating `YBC/` tables only; the rotating "
+"`rYBC/` and limb-darkening `iYBC/` archives are not part of this "
+"pipeline. Each filter combines the Phoenix/ATLAS9/COMARCS/WM-"
+"basic/PoWR/Koester tables with the official library-selection weights and"
+" `Av = 0, 0.5, 1, 2, 5, 10, 20` nodes."
+msgstr ""
+"YBC jam 产物只使用非旋转的 `YBC/` 表；旋转的 `rYBC/` 和临边昏暗 `iYBC/` 归档不在此流程中。每个滤镜将 "
+"Phoenix/ATLAS9/COMARCS/WM-basic/PoWR/Koester 表按官方库选择权重组合，并使用 `Av = 0, "
+"0.5, 1, 2, 5, 10, 20` 节点。"
+
+#: ../../data/bc.md:43
+msgid ""
+"The `20260309` release is the upstream `YBC_tables` git snapshot (last "
+"commit 2026-03-09; tables updated 2026-02-02). It adds 23 filter sets "
+"(for example `Roman2024`, `lsstR1.9`, `lsstDP0`, `jpas`, `unions`, and "
+"narrow-band JWST configurations), drops `flux`, and keeps the same table "
+"files for shared filters. The 11 extra Tlusty tables per filter are not "
+"wired into the loader yet."
+msgstr ""
+"`20260309` 发布是上游 `YBC_tables` 的 git 快照（最后提交 2026-03-09；表更新于 "
+"2026-02-02）。它新增 23 个滤镜系统（例如 "
+"`Roman2024`、`lsstR1.9`、`lsstDP0`、`jpas`、`unions` 以及窄带 JWST 配置），移除 "
+"`flux`，并保留共享滤镜的相同表文件。每个滤镜额外的 11 个 Tlusty 表尚未接入 loader。"
+
+#: ../../data/bc.md:50
+msgid ""
+"Filter systems are listed in `raw/ybc/tables/YBC/filters.list` (128) and "
+"`raw/ybc/YBC_tables/YBC/filters.list` (150). Each jam file stores patched"
+" Teff/second-axis grids per library table plus the selection weights; "
+"`load_ybc_jam` rebuilds the `YBCInterpolator` without reading FITS files."
+msgstr ""
+"滤镜系统列在 `raw/ybc/tables/YBC/filters.list`（128 个）和 "
+"`raw/ybc/YBC_tables/YBC/filters.list`（150 个）中。每个 jam 文件存储按库表划分的 "
+"Teff/第二轴分块网格以及选择权重；`load_ybc_jam` 无需读取 FITS 文件即可重建 `YBCInterpolator`。"
+
+#: ../../data/bc.md:55
+msgid "MIST BC tables"
+msgstr "MIST BC 表"
+
+#: ../../data/bc.md:57
+msgid ""
+"MIST BC grids use the native columns `Teff`/`log Teff`, `logg`, `[Fe/H]`,"
+" `[alpha/Fe]`, `Av`, and `Rv` (`Rv = 3.1` only):"
+msgstr ""
+"MIST BC 网格使用原生列 `Teff`/`log Teff`、`logg`、`[Fe/H]`、`[alpha/Fe]`、`Av` 和 "
+"`Rv`（仅 `Rv = 3.1`）："
+
+#: ../../data/bc.md:60
+msgid "v1.2: 70 `log Teff` x 26 `log g` x 13 `Av` nodes, 5 metadata columns;"
+msgstr "v1.2：70 个 `log Teff` × 26 个 `log g` × 13 个 `Av` 节点，5 个元数据列；"
+
+#: ../../data/bc.md:61
+msgid "v2.5: 41 `log Teff` x 22 `log g` x 13 `Av` nodes, 6 metadata columns;"
+msgstr "v2.5：41 个 `log Teff` × 22 个 `log g` × 13 个 `Av` 节点，6 个元数据列；"
+
+#: ../../data/bc.md:62
+msgid "both versions store one value per filter along the trailing axis."
+msgstr "两个版本都沿末尾轴为每个滤镜存储一个值。"
+
+#: ../../data/bc.md:64
+msgid "Available MIST filter systems:"
+msgstr "可用的 MIST 滤镜系统："
+
+#: ../../data/bc.md:77
+msgid ""
+"MIST v1.2 grids have no alpha axis (`afe` must be `0`); both versions "
+"accept only `Rv = 3.1` and raise for other values."
+msgstr "MIST v1.2 网格没有 alpha 轴（`afe` 必须为 `0`）；两个版本都只接受 `Rv = 3.1`，其他值会抛出异常。"
+
+#: ../../data/bc.md:80
+msgid "Using BC jam products"
+msgstr "使用 BC jam 产物"
+
+#: ../../data/bc.md:98
+msgid ""
+"Both interpolators return arrays with shape `query_shape + (n_filters,)`;"
+" the band names are available in `filter_names`. For the unified "
+"photometry layer, `load_photometric_system` wraps either backend into a "
+"`PhotometricSystem`:"
+msgstr ""
+"两个插值器都返回形状为 `query_shape + (n_filters,)` 的数组；波段名称可从 `filter_names` "
+"获取。对于统一测光层，`load_photometric_system` 可将任一后端包装为 `PhotometricSystem`："
+
+#: ../../data/bc.md:111
+#, python-brace-format
+msgid ""
+"See {doc}`../concepts/observables` for the BC and photometry contract and"
+" {doc}`../api/observables` for the full API."
+msgstr ""
+"BC 与测光契约见 {doc}`../concepts/observables`，完整 API 见 "
+"{doc}`../api/observables`。"
+
+#: ../../data/bc.md:114
+msgid "Single-star forward model on jam data"
+msgstr "在 jam 数据上运行单星正向模型"
+
+#: ../../data/bc.md:137
+#, python-brace-format
+msgid "See {doc}`provenance` for how the jam BC products are built and verified."
+msgstr "jam BC 产物的构建与验证方法见 {doc}`provenance`。"
+

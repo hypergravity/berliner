@@ -1,0 +1,568 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 2026.12.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 15:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../data/tracks.md:1
+msgid "Stellar evolution grids"
+msgstr "恒星演化网格"
+
+#: ../../data/tracks.md:3
+msgid "Inventory"
+msgstr "数据清单"
+
+#: ../../data/tracks.md:5
+msgid "Model"
+msgstr "模型"
+
+#: ../../data/tracks.md:5
+msgid "Version"
+msgstr "版本"
+
+#: ../../data/tracks.md:5
+msgid "Raw data under `raw/`"
+msgstr "`raw/` 下的原始数据"
+
+#: ../../data/tracks.md:5
+msgid "Status in berliner"
+msgstr "berliner 中的支持状态"
+
+#: ../../data/tracks.md:7 ../../data/tracks.md:8
+msgid "MIST"
+msgstr "MIST"
+
+#: ../../data/tracks.md:7
+msgid "v1.2"
+msgstr "v1.2"
+
+#: ../../data/tracks.md:7
+msgid ""
+"30 EEP track archives (15 `[Fe/H]` x 2 `v/vcrit`); theoretical and "
+"synthetic-photometry isochrones"
+msgstr "30 个 EEP 演化轨迹归档（15 个 `[Fe/H]` × 2 个 `v/vcrit`）；理论等龄线和合成测光等龄线"
+
+#: ../../data/tracks.md:7
+msgid ""
+"tracks packed to jam, EEP specs, and isochrone synthesis supported; "
+"native rotation axis not yet exposed"
+msgstr "轨迹已打包到 jam，支持 EEP 规范和等龄线合成；原生自转轴尚未暴露"
+
+#: ../../data/tracks.md:8
+msgid "v2.5"
+msgstr "v2.5"
+
+#: ../../data/tracks.md:8
+msgid ""
+"168 EEP track archives (17 `[Fe/H]` x 5 `[alpha/Fe]` x 2 `v/vcrit`); "
+"theoretical and synthetic-photometry isochrones"
+msgstr ""
+"168 个 EEP 演化轨迹归档（17 个 `[Fe/H]` × 5 个 `[alpha/Fe]` × 2 个 "
+"`v/vcrit`）；理论等龄线和合成测光等龄线"
+
+#: ../../data/tracks.md:8
+msgid ""
+"tracks packed to jam, EEP specs, and isochrone synthesis supported; "
+"native `[alpha/Fe]` and `v/vcrit` axes not yet exposed"
+msgstr "轨迹已打包到 jam，支持 EEP 规范和等龄线合成；原生 `[alpha/Fe]` 和 `v/vcrit` 轴尚未暴露"
+
+#: ../../data/tracks.md:9 ../../data/tracks.md:10
+msgid "PARSEC"
+msgstr "PARSEC"
+
+#: ../../data/tracks.md:9
+msgid "v1.2s"
+msgstr "v1.2s"
+
+#: ../../data/tracks.md:9
+msgid "15 track archives; 15 official CMD isochrones"
+msgstr "15 个轨迹归档；15 条官方 CMD 等龄线"
+
+#: ../../data/tracks.md:9
+msgid "tracks, EEP specs, and HB stitching supported"
+msgstr "支持轨迹、EEP 规范和 HB 拼接"
+
+#: ../../data/tracks.md:10
+msgid "v2.0"
+msgstr "v2.0"
+
+#: ../../data/tracks.md:10
+msgid ""
+"13 track archives (7 rotations per `Z`) plus VLMS; 19 official CMD "
+"isochrones"
+msgstr "13 个轨迹归档（每个 `Z` 7 个自转值）加 VLMS；19 条官方 CMD 等龄线"
+
+#: ../../data/tracks.md:10
+msgid ""
+"tracks, EEP specs, and HB stitching supported; full metallicity sweep "
+"pending"
+msgstr "支持轨迹、EEP 规范和 HB 拼接；完整金属丰度扫描待完成"
+
+#: ../../data/tracks.md:11 ../../data/tracks.md:25
+msgid "Dartmouth (DSEP)"
+msgstr "Dartmouth (DSEP)"
+
+#: ../../data/tracks.md:11
+msgid "v2008, v2018"
+msgstr "v2008、v2018"
+
+#: ../../data/tracks.md:11
+msgid "isochrones and HB-AGB tracks"
+msgstr "等龄线和 HB-AGB 轨迹"
+
+#: ../../data/tracks.md:11 ../../data/tracks.md:12 ../../data/tracks.md:13
+msgid "archived; adapter not implemented"
+msgstr "已归档；adapter 尚未实现"
+
+#: ../../data/tracks.md:12
+msgid "BaSTI"
+msgstr "BaSTI"
+
+#: ../../data/tracks.md:12
+msgid "v2"
+msgstr "v2"
+
+#: ../../data/tracks.md:12
+msgid "isochrones and tracks"
+msgstr "等龄线和轨迹"
+
+#: ../../data/tracks.md:13 ../../data/tracks.md:27
+msgid "BHAC15"
+msgstr "BHAC15"
+
+#: ../../data/tracks.md:13
+msgid "2015"
+msgstr "2015"
+
+#: ../../data/tracks.md:13
+msgid "tracks+structure and isochrone tables"
+msgstr "轨迹+结构文件和等龄线表"
+
+#: ../../data/tracks.md:14 ../../data/tracks.md:28
+msgid "LACHESIS (reference)"
+msgstr "LACHESIS（参考）"
+
+#: ../../data/tracks.md:14
+msgid "0.0.10"
+msgstr "0.0.10"
+
+#: ../../data/tracks.md:14
+msgid "8 HDF5 grids"
+msgstr "8 个 HDF5 网格"
+
+#: ../../data/tracks.md:14
+msgid "reference and cross-validation only"
+msgstr "仅用于参考和交叉验证"
+
+#: ../../data/tracks.md:15 ../../data/tracks.md:29
+msgid "YaPSI"
+msgstr "YaPSI"
+
+#: ../../data/tracks.md:15
+msgid "2017"
+msgstr "2017"
+
+#: ../../data/tracks.md:15
+msgid "not downloaded (source unavailable on 2026-12-24)"
+msgstr "未下载（2026-12-24 时下载源不可用）"
+
+#: ../../data/tracks.md:15
+msgid "pending"
+msgstr "待定"
+
+#: ../../data/tracks.md:17
+msgid "Sources and references"
+msgstr "来源与参考文献"
+
+#: ../../data/tracks.md:19
+msgid "Model / version"
+msgstr "模型 / 版本"
+
+#: ../../data/tracks.md:19
+msgid "Source and download"
+msgstr "来源与下载"
+
+#: ../../data/tracks.md:19
+msgid "Reference"
+msgstr "参考文献"
+
+#: ../../data/tracks.md:21
+msgid "MIST v1.2"
+msgstr "MIST v1.2"
+
+#: ../../data/tracks.md:21
+msgid ""
+"[model grid page](https://mist.science/model_grids.html); [EEP track "
+"tarballs](https://mist.science/data/tarballs_v1.2/) "
+"(`MIST_v1.2_<feh>_<afe>_<vvcrit>_EEPS.txz`); theoretical and synthetic "
+"isochrone tarballs in the same archive folder"
+msgstr ""
+"[模型网格页面](https://mist.science/model_grids.html)；[EEP "
+"轨迹归档](https://mist.science/data/tarballs_v1.2/)（`MIST_v1.2_<feh>_<afe>_<vvcrit>_EEPS.txz`）；理论等龄线和合成测光等龄线归档位于同一归档目录"
+
+#: ../../data/tracks.md:21
+msgid "Choi et al. (2016), ApJ, 823, 102; Dotter (2016), ApJS, 222, 8"
+msgstr "Choi et al. (2016), ApJ, 823, 102; Dotter (2016), ApJS, 222, 8"
+
+#: ../../data/tracks.md:22
+msgid "MIST v2.5"
+msgstr "MIST v2.5"
+
+#: ../../data/tracks.md:22
+msgid ""
+"[model grid page](https://mist.science/model_grids.html); [EEP track "
+"tarballs](https://mist.science/data/tarballs_v2.5/eeps/); [synthetic "
+"isochrones](https://mist.science/data/tarballs_v2.5/isos/); rerun inputs:"
+" [Zenodo 15213406](https://zenodo.org/records/15213406) (MESA r11701) and"
+" [Zenodo 15232687](https://zenodo.org/records/15232687) (workdirs)"
+msgstr ""
+"[模型网格页面](https://mist.science/model_grids.html)；[EEP "
+"轨迹归档](https://mist.science/data/tarballs_v2.5/eeps/)；[合成测光等龄线](https://mist.science/data/tarballs_v2.5/isos/)；重跑输入：[Zenodo"
+" 15213406](https://zenodo.org/records/15213406)（MESA r11701）和 [Zenodo "
+"15232687](https://zenodo.org/records/15232687)（workdirs）"
+
+#: ../../data/tracks.md:22
+msgid "Dotter et al. (2026), ApJS, 283, 64; Choi et al. (2016), ApJ, 823, 102"
+msgstr "Dotter et al. (2026), ApJS, 283, 64; Choi et al. (2016), ApJ, 823, 102"
+
+#: ../../data/tracks.md:23
+msgid "PARSEC v1.2s"
+msgstr "PARSEC v1.2s"
+
+#: ../../data/tracks.md:23
+msgid ""
+"[track database](https://stev.oapd.inaf.it/PARSEC/tracks_v12s.html); "
+"[track archives](https://stev.oapd.inaf.it/PARSEC/Database/PARSECv1.2/) "
+"(`Z<Z>Y<Y>.zip`); isochrones via [CMD 3.9](https://stev.oapd.inaf.it/cgi-"
+"bin/cmd)"
+msgstr ""
+"[轨迹数据库](https://stev.oapd.inaf.it/PARSEC/tracks_v12s.html)；[轨迹归档](https://stev.oapd.inaf.it/PARSEC/Database/PARSECv1.2/)（`Z<Z>Y<Y>.zip`）；等龄线通过"
+" [CMD 3.9](https://stev.oapd.inaf.it/cgi-bin/cmd) 生成"
+
+#: ../../data/tracks.md:23
+msgid "Bressan et al. (2012), MNRAS, 427, 127; Marigo et al. (2017), ApJ, 835, 77"
+msgstr "Bressan et al. (2012), MNRAS, 427, 127; Marigo et al. (2017), ApJ, 835, 77"
+
+#: ../../data/tracks.md:24
+msgid "PARSEC v2.0"
+msgstr "PARSEC v2.0"
+
+#: ../../data/tracks.md:24
+msgid ""
+"[track database](https://stev.oapd.inaf.it/PARSEC/tracks_v2_rot.html); "
+"[rotation "
+"archives](https://stev.oapd.inaf.it/PARSEC/Database/PARSECv2.0_ROT_2025/)"
+" (`ALL_ROT_Z<Z>_Y<Y>.zip`); isochrones via [CMD "
+"3.9](https://stev.oapd.inaf.it/cgi-bin/cmd)"
+msgstr ""
+"[轨迹数据库](https://stev.oapd.inaf.it/PARSEC/tracks_v2_rot.html)；[自转归档](https://stev.oapd.inaf.it/PARSEC/Database/PARSECv2.0_ROT_2025/)（`ALL_ROT_Z<Z>_Y<Y>.zip`）；等龄线通过"
+" [CMD 3.9](https://stev.oapd.inaf.it/cgi-bin/cmd) 生成"
+
+#: ../../data/tracks.md:24
+msgid "Nguyen et al. (2022), A&A, 665, A126; Nguyen et al. (2025), A&A, 701, A258"
+msgstr "Nguyen et al. (2022), A&A, 665, A126; Nguyen et al. (2025), A&A, 701, A258"
+
+#: ../../data/tracks.md:25
+msgid ""
+"[grid page](https://rcweb.dartmouth.edu/stellar/grid.html); [legacy 2008 "
+"grid page](https://rcweb.dartmouth.edu/stellar/grid_old.html)"
+msgstr ""
+"[网格页面](https://rcweb.dartmouth.edu/stellar/grid.html)；[2008 "
+"旧版网格页面](https://rcweb.dartmouth.edu/stellar/grid_old.html)"
+
+#: ../../data/tracks.md:25
+msgid "Dotter et al. (2008), ApJS, 178, 89"
+msgstr "Dotter et al. (2008), ApJS, 178, 89"
+
+#: ../../data/tracks.md:26
+msgid "BaSTI v2"
+msgstr "BaSTI v2"
+
+#: ../../data/tracks.md:26
+msgid ""
+"[isochrone interface](http://basti-iac.oa-abruzzo.inaf.it/isocs.html); "
+"[track interface](http://basti-iac.oa-abruzzo.inaf.it/tracks.html)"
+msgstr ""
+"[等龄线接口](http://basti-iac.oa-abruzzo.inaf.it/isocs.html)；[轨迹接口](http"
+"://basti-iac.oa-abruzzo.inaf.it/tracks.html)"
+
+#: ../../data/tracks.md:26
+msgid ""
+"Hidalgo et al. (2018), ApJ, 856, 125; Pietrinferni et al. (2021), ApJ, "
+"908, 102; Pietrinferni et al. (2024), MNRAS, 527, 2065"
+msgstr ""
+"Hidalgo et al. (2018), ApJ, 856, 125; Pietrinferni et al. (2021), ApJ, "
+"908, 102; Pietrinferni et al. (2024), MNRAS, 527, 2065"
+
+#: ../../data/tracks.md:27
+msgid "[BHAC15 directory](https://perso.ens-lyon.fr/isabelle.baraffe/BHAC15dir/)"
+msgstr "[BHAC15 目录](https://perso.ens-lyon.fr/isabelle.baraffe/BHAC15dir/)"
+
+#: ../../data/tracks.md:27
+msgid "Baraffe et al. (2015), A&A, 577, A42"
+msgstr "Baraffe et al. (2015), A&A, 577, A42"
+
+#: ../../data/tracks.md:28
+msgid ""
+"[GitHub repository](https://github.com/jvines/LACHESIS); `lachesis-"
+"grids==0.0.10` on PyPI"
+msgstr ""
+"[GitHub 仓库](https://github.com/jvines/LACHESIS)；PyPI 上的 `lachesis-"
+"grids==0.0.10`"
+
+#: ../../data/tracks.md:28
+msgid "Vines & Ware (2026), A&A, 715, A434"
+msgstr "Vines & Ware (2026), A&A, 715, A434"
+
+#: ../../data/tracks.md:29
+msgid ""
+"[official site](http://www.astro.yale.edu/yapsi/) (unavailable on "
+"2026-12-24; only the LACHESIS reference cube is local)"
+msgstr ""
+"[官方网站](http://www.astro.yale.edu/yapsi/)（2026-12-24 不可用；本地仅有 LACHESIS "
+"参考立方体）"
+
+#: ../../data/tracks.md:29
+msgid "Spada et al. (2017), ApJ, 838, 161"
+msgstr "Spada et al. (2017), ApJ, 838, 161"
+
+#: ../../data/tracks.md:31
+msgid ""
+"Exact per-file URLs, sizes, and SHA-256 checksums for every archive are "
+"recorded in the `README.md` under each `raw/<model>/<version>/` folder "
+"and in `manifests/*.json`."
+msgstr ""
+"每个归档的逐文件 URL、大小和 SHA-256 校验和记录在各 `raw/<model>/<version>/` 目录下的 "
+"`README.md` 以及 `manifests/*.json` 中。"
+
+#: ../../data/tracks.md:35
+msgid "Model-specific raw layout"
+msgstr "各模型的原始数据布局"
+
+#: ../../data/tracks.md:37
+#, python-brace-format
+msgid ""
+"**MIST v1.2 / v2.5**: `raw/mist/v<version>/tracks/*_EEPS.txz` hold the "
+"official EEP-resampled tracks; `isochrones/theoretical/` and "
+"`isochrones/synthetic_photometry/` hold official isochrones; `bc/` holds "
+"bolometric-correction archives (see {doc}`bc`). MIST v2.5 rerun inputs "
+"are archived under `raw/mist/v2.5/mesa/`, `workdirs/`, and `rerun/` with "
+"provenance in `manifests/mist_rerun_manifest.json`."
+msgstr ""
+"**MIST v1.2 / v2.5**：`raw/mist/v<version>/tracks/*_EEPS.txz` 保存官方 EEP "
+"重采样轨迹；`isochrones/theoretical/` 和 `isochrones/synthetic_photometry/` "
+"保存官方等龄线；`bc/` 保存热改正归档（见 {doc}`bc`）。MIST v2.5 重跑输入归档在 "
+"`raw/mist/v2.5/mesa/`、`workdirs/` 和 `rerun/` 下，provenance 见 "
+"`manifests/mist_rerun_manifest.json`。"
+
+#: ../../data/tracks.md:43
+msgid ""
+"**PARSEC v1.2s**: `raw/parsec/v1.2s/tracks/` (`.DAT`/`.HB.DAT` archives) "
+"and `raw/parsec/v1.2s/isochrones/` (official CMD isochrones)."
+msgstr ""
+"**PARSEC v1.2s**：`raw/parsec/v1.2s/tracks/`（`.DAT`/`.HB.DAT` 归档）和 "
+"`raw/parsec/v1.2s/isochrones/`（官方 CMD 等龄线）。"
+
+#: ../../data/tracks.md:45
+#, python-brace-format
+msgid ""
+"**PARSEC v2.0**: `raw/parsec/v2.0/tracks/` (`ALL_ROT_*` archives with one"
+" directory per rotation) and `raw/parsec/v2.0/isochrones/`. Processed EEP"
+" FITS products live under `docker/parsec_eep_v2.0/Z0.014_Y0.273/` as "
+"described in {doc}`../development/data-pipeline`."
+msgstr ""
+"**PARSEC v2.0**：`raw/parsec/v2.0/tracks/`（`ALL_ROT_*` 归档，每个自转值一个目录）和 "
+"`raw/parsec/v2.0/isochrones/`。处理后的 EEP FITS 产物位于 "
+"`docker/parsec_eep_v2.0/Z0.014_Y0.273/`，详见 {doc}`../development/data-"
+"pipeline`。"
+
+#: ../../data/tracks.md:50
+#, python-brace-format
+msgid ""
+"Versioned EEP specifications map to these grids: `MIST_V12_SPEC`, "
+"`MIST_V25_SPEC`, `PARSEC_V12S_SPEC`, and `PARSEC_V20_SPEC`; see "
+"{doc}`../concepts/eep-coordinates` for the anchor definitions and spacing"
+" metrics."
+msgstr ""
+"带版本的 EEP 规范与这些网格对应：`MIST_V12_SPEC`、`MIST_V25_SPEC`、`PARSEC_V12S_SPEC` 和 "
+"`PARSEC_V20_SPEC`；锚点定义与间距度量见 {doc}`../concepts/eep-coordinates`。"
+
+#: ../../data/tracks.md:55
+msgid "MIST jam tracks"
+msgstr "MIST jam 演化轨迹"
+
+#: ../../data/tracks.md:57
+msgid "MIST v2.5 native grid coverage and example tracks with an isochrone"
+msgstr "MIST v2.5 原生网格覆盖及示例轨迹与等龄线"
+
+#: ../../data/tracks.md:61
+msgid ""
+"Left: MIST v2.5 native grid coverage (17 `[Fe/H]` x 5 `[alpha/Fe]` x 2 "
+"`v/vcrit`, 168 archives; the two missing `[alpha/Fe]=+0.6` cells are "
+"marked with crosses). Right: a few solar-composition MIST v2.5 tracks "
+"from jam and the `eep_contour` isochrone at `log age = 9` restricted to "
+"EEP 1–808."
+msgstr ""
+"左：MIST v2.5 原生网格覆盖（17 个 `[Fe/H]` × 5 个 `[alpha/Fe]` × 2 个 `v/vcrit`，168 "
+"个归档；两个缺失的 `[alpha/Fe]=+0.6` 单元格用叉号标出）。右：jam 中几条太阳成分的 MIST v2.5 演化轨迹以及限制在 "
+"EEP 1–808 的 `eep_contour` 等龄线（`log age = 9`）。"
+
+#: ../../data/tracks.md:67
+msgid ""
+"Official MIST EEP tracks are packed unchanged into compressed jam `.npz` "
+"files under `jam/tracks/mist/`:"
+msgstr "官方 MIST EEP 轨迹不做改动，直接打包为 `jam/tracks/mist/` 下的压缩 jam `.npz` 文件："
+
+#: ../../data/tracks.md:76
+msgid ""
+"The official MIST EEP resampling is not redone. Each file has schema "
+"`berliner.tracks.mist.v1` and stores:"
+msgstr "不重做官方 MIST EEP 重采样。每个文件使用 schema `berliner.tracks.mist.v1` 并存储："
+
+#: ../../data/tracks.md:79
+msgid "`schema_version`: `\"berliner.tracks.mist.v1\"`;"
+msgstr "`schema_version`: `\"berliner.tracks.mist.v1\"`;"
+
+#: ../../data/tracks.md:80
+msgid ""
+"`initial_mass`: sorted initial masses of the tracks in the archive (196 "
+"tracks per v1.2 file, 155–171 per v2.5 file);"
+msgstr "`initial_mass`：归档中轨迹排序后的初始质量（每个 v1.2 文件 196 条轨迹，每个 v2.5 文件 155–171 条）；"
+
+#: ../../data/tracks.md:82
+msgid "`n_pts`: valid row count of each track;"
+msgstr "`n_pts`：每条轨迹的有效行数；"
+
+#: ../../data/tracks.md:83
+msgid ""
+"`column_names` and a padded 3D `columns` array with the canonical columns"
+" `eep`, `age`, `mass`, `log_l`, `log_teff`, `log_g`, `log_r`, `log_tc`, "
+"`log_rhoc`, `center_h1`, `center_he4`, `he_core_mass`, `c_core_mass`, "
+"`o_core_mass`, `log_lh`, `log_lhe`, and `phase`;"
+msgstr ""
+"`column_names` 与填充后的 3D `columns` 数组，包含规范列 "
+"`eep`、`age`、`mass`、`log_l`、`log_teff`、`log_g`、`log_r`、`log_tc`、`log_rhoc`、`center_h1`、`center_he4`、`he_core_mass`、`c_core_mass`、`o_core_mass`、`log_lh`、`log_lhe`"
+" 和 `phase`；"
+
+#: ../../data/tracks.md:87
+msgid ""
+"`meta_json`: model, version, EEP spec, and header composition (`y`, `z`, "
+"`feh`, `afe`, `vvcrit`)."
+msgstr "`meta_json`：模型、版本、EEP 规范以及头部成分（`y`、`z`、`feh`、`afe`、`vvcrit`）。"
+
+#: ../../data/tracks.md:90
+msgid ""
+"Track lengths follow the official EEP coverage (`202–1710` EEPs in v1.2 "
+"and `202–1721` in v2.5, up to WD cooling for low-mass tracks), so columns"
+" are padded with `NaN` along the EEP axis and `n_pts` records the valid "
+"length of each track. The complete jam track set is 30 + 168 files (3.8 "
+"GiB)."
+msgstr ""
+"轨迹长度遵循官方 EEP 覆盖范围（v1.2 为 `202–1710` 个 EEP，v2.5 为 `202–1721` 个，低质量轨迹延伸到 WD"
+" 冷却），因此列数组沿 EEP 轴用 `NaN` 填充，`n_pts` 记录每条轨迹的有效长度。完整 jam 轨迹集为 30 + 168 "
+"个文件（3.8 GiB）。"
+
+#: ../../data/tracks.md:95
+msgid "Load one composition and synthesize an isochrone:"
+msgstr "加载一个成分并合成等龄线："
+
+#: ../../data/tracks.md:107
+msgid ""
+"`load_mist_tracks` also accepts `.track.eep` files, directories, and raw "
+"`.txz` archives. Pass `extra_columns=(...)` to keep additional raw "
+"columns when present, and `validate=True` when loading raw `.track.eep` "
+"text to run the physical anchor validation."
+msgstr ""
+"`load_mist_tracks` 也接受 `.track.eep` 文件、目录和原始 `.txz` 归档。存在额外原始列时可传入 "
+"`extra_columns=(...)` 保留；加载原始 `.track.eep` 文本时传入 `validate=True` "
+"可运行物理锚点校验。"
+
+#: ../../data/tracks.md:112
+msgid ""
+"`manifest.json` (schema `berliner.tracks.jam.manifest.v1`) lists every "
+"jam file with track count, column names, row-count range, composition, "
+"raw file path, raw size, and raw SHA-256. Pack or update the files from "
+"`raw/` with:"
+msgstr ""
+"`manifest.json`（schema `berliner.tracks.jam.manifest.v1`）列出每个 jam "
+"文件的轨迹数、列名、行数范围、成分、原始文件路径、原始大小和原始 SHA-256。可从 `raw/` 打包或更新这些文件："
+
+#: ../../data/tracks.md:121
+msgid ""
+"The build script skips existing files unless `--overwrite` is passed and "
+"supports `--keys` for a pilot subset. The verification script checks the "
+"manifest, reloads every jam file, and runs the track-to-isochrone chain "
+"for the requested ages and synthesis methods."
+msgstr ""
+"构建脚本默认跳过已有文件，传入 `--overwrite` 可重建，`--keys` 可构建 pilot 子集。验证脚本检查 "
+"manifest、重新加载每个 jam 文件，并按请求的年龄和合成方法运行 track-to-isochrone 链路。"
+
+#: ../../data/tracks.md:126
+msgid "PARSEC tracks"
+msgstr "PARSEC 演化轨迹"
+
+#: ../../data/tracks.md:128
+msgid ""
+"PARSEC tracks are read from berliner EEP FITS products rather than the "
+"raw TAB files:"
+msgstr "PARSEC 轨迹从 berliner EEP FITS 产物读取，而不是直接读取原始 TAB 文件："
+
+#: ../../data/tracks.md:140
+msgid ""
+"Each FITS file stores `INITIAL_MASS`, `EEP`, and the original track "
+"columns, with `MODEL`, `Z`, `Y`, `ROT`, `EEDEF`, and `EEMETRIC` in the "
+"header. The loader returns a mass-sorted tuple of `Track` objects whose "
+"`meta` includes `model`, `z`, `y`, `rotation`, `EEDEF`, `EEMETRIC`, and "
+"`source`."
+msgstr ""
+"每个 FITS 文件存储 `INITIAL_MASS`、`EEP` 和原始轨迹列，头部包含 "
+"`MODEL`、`Z`、`Y`、`ROT`、`EEDEF` 和 `EEMETRIC`。loader 返回按质量排序的 `Track` 元组，其 "
+"`meta` 包含 `model`、`z`、`y`、`rotation`、`EEDEF`、`EEMETRIC` 和 `source`。"
+
+#: ../../data/tracks.md:145
+#, python-brace-format
+msgid ""
+"PARSEC v2.0 rotation grids stitch low-mass TAB tracks to a non-rotating "
+"ZAHB HB grid (`M_TRGB` interpolation) before resampling to MIST-style EEP"
+" anchors; VLMS tracks stay in separate `VLMS_*` FITS files. PARSEC jam "
+"tracks are not packed yet: load the generated FITS files directly. See "
+"{doc}`../development/data-pipeline` for the stitching and resampling "
+"rules."
+msgstr ""
+"PARSEC v2.0 自转网格在重采样到 MIST 风格 EEP 锚点前，会将低质量 TAB 轨迹与非旋转 ZAHB HB "
+"网格拼接（`M_TRGB` 插值）；VLMS 轨迹保留在单独的 `VLMS_*` FITS 文件中。PARSEC jam "
+"轨迹尚未打包：请直接加载生成的 FITS 文件。拼接与重采样规则见 {doc}`../development/data-pipeline`。"
+
+#: ../../data/tracks.md:151
+msgid "Track container"
+msgstr "演化轨迹容器"
+
+#: ../../data/tracks.md:153
+msgid ""
+"`load_mist_tracks` and `load_parsec_tracks` return a tuple of `Track` "
+"objects sorted by initial mass. `Track` subclasses `astropy.table.Table`:"
+" columns are accessed as `track[\"age\"]` or `track.columns[\"age\"]`, "
+"and `track.meta` stores `initial_mass`, model/version, native composition"
+" keys and provenance. `Track.initial_mass` is a convenience property for "
+"`track.meta[\"initial_mass\"]`."
+msgstr ""
+"`load_mist_tracks` 和 `load_parsec_tracks` 返回按初始质量排序的 `Track` 元组。`Track` 是"
+" `astropy.table.Table` 的子类：列可通过 `track[\"age\"]` 或 "
+"`track.columns[\"age\"]` 访问，`track.meta` 存储 `initial_mass`、模型/版本、原生成分键和 "
+"provenance。`Track.initial_mass` 是 `track.meta[\"initial_mass\"]` 的便捷属性。"
+

@@ -7,7 +7,7 @@
 ## 1. 评分口径
 
 - 百分比表示**面向用户可用的工程完成度**，综合考虑 API、实现、测试、文档和端到端集成，不等同于物理精度。
-- 当前仓库规模：非 legacy 源码约 10,700 行，legacy 归档约 7,433 行，151 个测试通过（28 个测试文件），文档 37 页（中英文双语，37 个 `.po` 文件）。
+- 当前仓库规模：非 legacy 源码约 10,700 行，legacy 归档约 7,433 行，151 个测试通过（28 个测试文件），文档 41 页（中英文双语，41 个 `.po` 文件）。
 - 原 `berliner-v1` 目录已清理；其运行代码归档在新仓库 `src/berliner/legacy`。
 - 状态标记：
   - `可用`：已经有清晰入口、测试和基本文档
@@ -75,13 +75,13 @@
 
 | 模块 | 完成度 | 状态 | 已完成 | 主要缺口 | 优先级 |
 | --- | ---: | --- | --- | --- | --- |
-| 文档与 i18n | 94% | 可用 | Sphinx/MyST/sphinx-rtd-theme；37 页；顶层 toctree 直接列出各 section 页面（无二级 landing page）；新增数据清单 `data.md`、observables/BC 与 `forward_star` 场景/教程/API 文档；中英文 `.po` 翻译；英文/中文 0 warning 构建；RTD `latest`/`stable` 与中文翻译项目均构建成功；README 与安装文档更新 | 部分教程/场景仍以规划内容为主；新页 `data.md` 等需持续维护翻译；缺 changelog/发布说明 | 高 |
+| 文档与 i18n | 94% | 可用 | Sphinx/MyST/sphinx-rtd-theme；41 页；顶层 toctree 直接列出各 section 页面（无二级 landing page）；Data 章拆为 `data/{repository,tracks,bc,provenance}` 并配静态图；observables/BC 与 `forward_star` 场景/教程/API 文档；新增 `stellar-inference` 教程（MCMC corner 图与输入误差对比）并给现有教程补解释图；中英文 `.po` 翻译；英文/中文 0 warning 构建；RTD `latest`/`stable` 与中文翻译项目均构建成功；README 与安装文档更新 | 部分教程/场景仍以规划内容为主；新页与图件需持续维护翻译；缺 changelog/发布说明 | 高 |
 | 工程化 / CI/CD | 88% | 可用 | `src` 布局；依赖 `==` 锁定；151 tests；Ruff 门禁（排除 legacy）；GitHub Actions（pytest 3.13/3.14、Ruff、双语文档 0 warning）；tag → build → PyPI trusted publishing；CalVer 版本（`2026.12.0`、`2026.12.1` 已发布） | 无 coverage 阈值；无类型检查 CI；无 pre-commit；无 benchmark 回归；无自动 changelog/release notes | 中 |
 
 ### 完成度较高的部分
 
 - **插值层（94%）**：接口、算法、测试和 benchmark 最完整，是当前最扎实的基础层
-- **文档与 i18n（92%）**：37 页中英文文档、RTD `stable`/`latest` 与中文项目全部打通
+- **文档与 i18n（92%）**：41 页中英文文档、RTD `stable`/`latest` 与中文项目全部打通
 - **legacy 兼容（88%）**：归档完整、依赖已清理、不干扰新 API
 - **工程化/CI-CD（86%）**：测试、Ruff、双语文档与 tag→PyPI 发布闭环已建立
 - **download 模块（86%）**：PARSEC/MIST 单对象在线取数流程已打通，接口统一为 `Table`
