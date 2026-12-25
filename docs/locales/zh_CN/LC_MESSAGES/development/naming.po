@@ -1,0 +1,275 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Bo Zhang
+# This file is distributed under the same license as the berliner package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: berliner 2026.12.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../development/naming.md:1
+msgid "Naming conventions"
+msgstr "命名约定"
+
+#: ../../development/naming.md:3
+msgid ""
+"berliner uses one canonical spelling for each public parameter and "
+"metadata key. Short aliases such as `lt`, `lg`, `afe`, `zsun`, or `mass` "
+"are not accepted at public call sites: they hide units, mix conventions "
+"across modules, and make signatures hard to compare."
+msgstr ""
+"berliner 为每个公开参数和元数据键使用唯一规范拼写。`lt`、`lg`、`afe`、`zsun`、`mass` "
+"等短别名不会在公开调用处被接受：它们会隐藏单位、混淆跨模块约定，并使函数签名难以比较。"
+
+#: ../../development/naming.md:8
+msgid "Canonical names"
+msgstr "规范名称"
+
+#: ../../development/naming.md:10
+msgid "Concept"
+msgstr "概念"
+
+#: ../../development/naming.md:10
+msgid "Public name"
+msgstr "公开名称"
+
+#: ../../development/naming.md:10
+msgid "Notes"
+msgstr "说明"
+
+#: ../../development/naming.md:12
+msgid "Logarithmic effective temperature"
+msgstr "对数有效温度"
+
+#: ../../development/naming.md:12
+msgid "`log_teff`"
+msgstr "`log_teff`"
+
+#: ../../development/naming.md:12
+msgid "`log10(Teff / K)`; never `teff` or `lt`"
+msgstr "`log10(Teff / K)`；不使用 `teff` 或 `lt`"
+
+#: ../../development/naming.md:13
+msgid "Logarithmic surface gravity"
+msgstr "对数表面重力"
+
+#: ../../development/naming.md:13
+msgid "`log_g`"
+msgstr "`log_g`"
+
+#: ../../development/naming.md:13
+msgid "`log10(g / (cm s^-2))`; never `logg` or `lg`"
+msgstr "`log10(g / (cm s^-2))`；不使用 `logg` 或 `lg`"
+
+#: ../../development/naming.md:14
+msgid "Logarithmic luminosity"
+msgstr "对数光度"
+
+#: ../../development/naming.md:14
+msgid "`log_l`"
+msgstr "`log_l`"
+
+#: ../../development/naming.md:14
+msgid "`log10(L / Lsun)`"
+msgstr "`log10(L / Lsun)`"
+
+#: ../../development/naming.md:15
+msgid "Effective temperature"
+msgstr "有效温度"
+
+#: ../../development/naming.md:15
+msgid "`teff`"
+msgstr "`teff`"
+
+#: ../../development/naming.md:15
+msgid "Linear Kelvin, returned values only"
+msgstr "线性 Kelvin，仅用于返回值"
+
+#: ../../development/naming.md:16
+msgid "Alpha-element enhancement"
+msgstr "α 元素增强"
+
+#: ../../development/naming.md:16
+msgid "`alpha_feh`"
+msgstr "`alpha_feh`"
+
+#: ../../development/naming.md:16
+msgid "`[alpha/Fe]`; never `afe` or `alpha_fe`"
+msgstr "`[alpha/Fe]`；不使用 `afe` 或 `alpha_fe`"
+
+#: ../../development/naming.md:17
+msgid "Solar metallicity scale"
+msgstr "太阳金属丰度标度"
+
+#: ../../development/naming.md:17
+msgid "`z_sun`"
+msgstr "`z_sun`"
+
+#: ../../development/naming.md:17
+msgid "Never `zsun`"
+msgstr "不使用 `zsun`"
+
+#: ../../development/naming.md:18
+msgid "Generic metallicity"
+msgstr "通用金属丰度"
+
+#: ../../development/naming.md:18
+msgid "`metallicity`"
+msgstr "`metallicity`"
+
+#: ../../development/naming.md:18
+msgid "Pair with `metallicity_kind`"
+msgstr "配合 `metallicity_kind` 使用"
+
+#: ../../development/naming.md:19
+msgid "Initial mass"
+msgstr "初始质量"
+
+#: ../../development/naming.md:19
+msgid "`initial_mass`"
+msgstr "`initial_mass`"
+
+#: ../../development/naming.md:19
+msgid "Solar masses; never `mass`"
+msgstr "太阳质量；不使用 `mass`"
+
+#: ../../development/naming.md:20
+msgid "Logarithmic age"
+msgstr "对数年龄"
+
+#: ../../development/naming.md:20
+msgid "`log_age`"
+msgstr "`log_age`"
+
+#: ../../development/naming.md:20
+msgid "`log10(age / yr)`"
+msgstr "`log10(age / yr)`"
+
+#: ../../development/naming.md:21
+msgid "Age"
+msgstr "年龄"
+
+#: ../../development/naming.md:21
+msgid "`age`"
+msgstr "`age`"
+
+#: ../../development/naming.md:21
+msgid "Years"
+msgstr "年"
+
+#: ../../development/naming.md:22
+msgid "Age interpolation coordinate"
+msgstr "年龄插值坐标"
+
+#: ../../development/naming.md:22
+msgid "`age_coordinate`"
+msgstr "`age_coordinate`"
+
+#: ../../development/naming.md:22
+msgid "`\"log_age\"` (default) or `\"age\"`"
+msgstr "`\"log_age\"`（默认）或 `\"age\"`"
+
+#: ../../development/naming.md:23
+msgid "Interpolation algorithm"
+msgstr "插值算法"
+
+#: ../../development/naming.md:23
+msgid "`interpolation`"
+msgstr "`interpolation`"
+
+#: ../../development/naming.md:23
+msgid "`\"pchip\"` (default) or `\"linear\"`"
+msgstr "`\"pchip\"`（默认）或 `\"linear\"`"
+
+#: ../../development/naming.md:24
+msgid "Extinction and reddening"
+msgstr "消光与红化"
+
+#: ../../development/naming.md:24
+msgid "`av`, `rv`"
+msgstr "`av`, `rv`"
+
+#: ../../development/naming.md:24
+msgid "Magnitudes and ratio"
+msgstr "星等与比值"
+
+#: ../../development/naming.md:26
+#, python-brace-format
+msgid ""
+"`metallicity_kind` is module-specific where the underlying convention "
+"differs: `berliner.observables` uses `{\"feh\", \"z\"}` for `[Fe/H]` and "
+"`Z`, while `berliner.download.get_parsec_isochrone` uses `{\"z\", "
+"\"mh\"}` because the PARSEC CMD form accepts `Z` or `[M/H]`."
+msgstr ""
+"`metallicity_kind` 在底层约定不同时按模块区分：`berliner.observables` 使用 `{\"feh\", "
+"\"z\"}` 表示 `[Fe/H]` 和 `Z`，而 `berliner.download.get_parsec_isochrone` 使用 "
+"`{\"z\", \"mh\"}`，因为 PARSEC CMD 表单接受 `Z` 或 `[M/H]`。"
+
+#: ../../development/naming.md:31
+msgid ""
+"`Track.meta` stores the native composition keys `feh`, `z`, `alpha_feh`, "
+"`y`, `vvcrit`, and `rotation` when present. Jam file names keep the "
+"upstream MIST `afe` tag for compatibility with the archived raw file "
+"names; `Track.meta`, the jam manifest axes, and every public API use "
+"`alpha_feh`."
+msgstr ""
+"`Track.meta` 在可用时存储原生成分键 `feh`、`z`、`alpha_feh`、`y`、`vvcrit` 和 "
+"`rotation`。jam 文件名保留上游 MIST 的 `afe` 标签，以兼容已归档的 raw 文件名；`Track.meta`、jam "
+"manifest 轴以及所有公开 API 都使用 `alpha_feh`。"
+
+#: ../../development/naming.md:36
+msgid "Rules"
+msgstr "规则"
+
+#: ../../development/naming.md:38
+msgid ""
+"Do not add short or convenience aliases: `log_teff`, not `teff` or `lt`; "
+"`log_g`, not `logg` or `lg`; `initial_mass`, not `mass`."
+msgstr ""
+"不要添加短别名或便利别名：使用 `log_teff`，不要 `teff` 或 `lt`；使用 `log_g`，不要 `logg` 或 "
+"`lg`；使用 `initial_mass`，不要 `mass`。"
+
+#: ../../development/naming.md:40
+msgid ""
+"Keep units implicit in the documented name (`Teff` in K, `log_teff` is "
+"`log10(Teff / K)`, ages in years) and validate them at entry points."
+msgstr ""
+"在文档化的名称中隐含单位（`Teff` 以 K 为单位，`log_teff` 为 `log10(Teff / "
+"K)`，年龄以年为单位），并在入口处校验。"
+
+#: ../../development/naming.md:42
+msgid ""
+"Use `age_coordinate` to choose between logarithmic and linear age, and "
+"`interpolation` to choose between `\"pchip\"` and `\"linear\"`."
+msgstr ""
+"用 `age_coordinate` 选择对数年龄或线性年龄，用 `interpolation` 选择 `\"pchip\"` 或 "
+"`\"linear\"`。"
+
+#: ../../development/naming.md:44
+msgid ""
+"Do not overload one parameter with two meanings; split it when the "
+"convention can vary (for example `age_coordinate` versus "
+"`interpolation`)."
+msgstr "不要用一个参数承载两种含义；当约定可能变化时将其拆分（例如 `age_coordinate` 与 `interpolation`）。"
+
+#: ../../development/naming.md:46
+msgid ""
+"Keep return attributes and metadata aligned with the parameter names: "
+"`StarObservation.log_teff`, `StarObservation.log_g`, "
+"`StarObservation.metallicity`, and `Track.meta[\"alpha_feh\"]`."
+msgstr ""
+"让返回属性与元数据同参数名保持一致：`StarObservation.log_teff`、`StarObservation.log_g`、`StarObservation.metallicity`"
+" 和 `Track.meta[\"alpha_feh\"]`。"
+

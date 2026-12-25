@@ -70,7 +70,9 @@ The default synthesis mode is `eep_contour`, following the isochrone
 construction idea of Dotter (2016): for each EEP step, interpolate the target
 age in initial mass across tracks, then interpolate stellar properties at that
 mass. This preserves rapid phases such as the IAMS–TAMS hook better than
-sampling only one point per track.
+sampling only one point per track. Both interpolation steps use the
+shape-preserving `PchipCurve` (`interpolation="pchip"`, default); pass
+`interpolation="linear"` for the piecewise-linear convention.
 
 ## Forward-model a single star
 
@@ -95,9 +97,13 @@ print(obs.eep, obs.teff, obs.log_g, obs.magnitudes["LSST_g"])
 
 `forward_star` combines track interpolation in `log10(initial_mass)`, the
 `age_to_eep` inversion in `berliner.coordinates`, and synthetic magnitudes
-from a `PhotometricSystem`. Inputs broadcast over arbitrary array shapes;
-see {doc}`scenarios/single-star-forward` and
-{doc}`tutorials/single-star-forward`.
+from a `PhotometricSystem`. Both the mass and age relations use PCHIP by
+default (`interpolation="pchip"`; `interpolation="linear"` is the fallback),
+and `age_coordinate` selects `"log_age"` (default) or `"age"` for the age
+inversion. Inputs broadcast over arbitrary array shapes; see
+{doc}`scenarios/single-star-forward` and
+{doc}`tutorials/single-star-forward`, and {doc}`tutorials/stellar-inference`
+for an MCMC inference walkthrough.
 
 ## Where to go next
 

@@ -42,8 +42,26 @@ array.
 | `CubicSplineGridInterpolator` | cubic spline | smooth, global support |
 | `AkimaGridInterpolator` | Akima | piecewise cubic, robust to local outliers |
 
-All interpolators accept a `nan_policy` for missing grid values and
+All grid interpolators accept a `nan_policy` for missing grid values and
 `bounds_error` / `fill_value` for out-of-bounds queries.
+
+### One-dimensional PCHIP curve
+
+`PchipCurve(x, y)` is a standalone 1D shape-preserving cubic Hermite curve for
+evolutionary relations such as `log_age(eep)`, `EEP(log_age)`, or column
+values along a synthetic track. It provides:
+
+- `curve(x_new)` and `curve.derivative(x_new)` with analytic derivatives,
+  sharing SciPy's PCHIP slopes;
+- `curve.invert(y_new)` for monotone relations (used by `age_to_eep`,
+  `forward_star`, and `synthesize_isochrone`);
+- `curve.invert_roots(y_new)` for non-monotone mass relations where a single
+  age contour can cross a track more than once.
+
+`PchipCurve` also accepts a trailing value axis, so one curve can interpolate
+several columns together. `age_to_eep`, `synthesize_isochrone`, and
+`forward_star` use it by default (`interpolation="pchip"`) and keep
+`interpolation="linear"` as an explicit fallback.
 
 ## Recommended choices
 

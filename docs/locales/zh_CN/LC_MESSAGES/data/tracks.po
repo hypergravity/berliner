@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 2026.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:18+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -462,10 +462,16 @@ msgstr ""
 #: ../../data/tracks.md:87
 msgid ""
 "`meta_json`: model, version, EEP spec, and header composition (`y`, `z`, "
-"`feh`, `afe`, `vvcrit`)."
-msgstr "`meta_json`：模型、版本、EEP 规范以及头部成分（`y`、`z`、`feh`、`afe`、`vvcrit`）。"
+"`feh`, `alpha_feh`, `vvcrit`). File names keep the upstream `afe` tag "
+"(for example `feh_p000_afe_p0_vvcrit0.4.npz`), while the manifest and "
+"`Track.meta` use `alpha_feh`."
+msgstr ""
+"`meta_json`：模型、版本、EEP 规范以及 header "
+"成分（`y`、`z`、`feh`、`alpha_feh`、`vvcrit`）。文件名保留上游的 `afe` 标签（例如 "
+"`feh_p000_afe_p0_vvcrit0.4.npz`），而 manifest 与 `Track.meta` 使用 "
+"`alpha_feh`。"
 
-#: ../../data/tracks.md:90
+#: ../../data/tracks.md:92
 msgid ""
 "Track lengths follow the official EEP coverage (`202–1710` EEPs in v1.2 "
 "and `202–1721` in v2.5, up to WD cooling for low-mass tracks), so columns"
@@ -477,11 +483,11 @@ msgstr ""
 " 冷却），因此列数组沿 EEP 轴用 `NaN` 填充，`n_pts` 记录每条轨迹的有效长度。完整 jam 轨迹集为 30 + 168 "
 "个文件（3.8 GiB）。"
 
-#: ../../data/tracks.md:95
+#: ../../data/tracks.md:97
 msgid "Load one composition and synthesize an isochrone:"
 msgstr "加载一个成分并合成等龄线："
 
-#: ../../data/tracks.md:107
+#: ../../data/tracks.md:109
 msgid ""
 "`load_mist_tracks` also accepts `.track.eep` files, directories, and raw "
 "`.txz` archives. Pass `extra_columns=(...)` to keep additional raw "
@@ -492,7 +498,7 @@ msgstr ""
 "`extra_columns=(...)` 保留；加载原始 `.track.eep` 文本时传入 `validate=True` "
 "可运行物理锚点校验。"
 
-#: ../../data/tracks.md:112
+#: ../../data/tracks.md:114
 msgid ""
 "`manifest.json` (schema `berliner.tracks.jam.manifest.v1`) lists every "
 "jam file with track count, column names, row-count range, composition, "
@@ -502,27 +508,31 @@ msgstr ""
 "`manifest.json`（schema `berliner.tracks.jam.manifest.v1`）列出每个 jam "
 "文件的轨迹数、列名、行数范围、成分、原始文件路径、原始大小和原始 SHA-256。可从 `raw/` 打包或更新这些文件："
 
-#: ../../data/tracks.md:121
+#: ../../data/tracks.md:124
 msgid ""
 "The build script skips existing files unless `--overwrite` is passed and "
-"supports `--keys` for a pilot subset. The verification script checks the "
-"manifest, reloads every jam file, and runs the track-to-isochrone chain "
-"for the requested ages and synthesis methods."
+"supports `--keys` for a pilot subset. Both scripts use joblib to process "
+"archives in parallel, with `--n-jobs auto` sizing the pool from the "
+"currently idle CPUs. The verification script checks the manifest, reloads"
+" every jam file, and runs the track-to-isochrone chain for the requested "
+"ages, synthesis methods, and interpolation (`pchip` by default, `linear` "
+"as fallback)."
 msgstr ""
-"构建脚本默认跳过已有文件，传入 `--overwrite` 可重建，`--keys` 可构建 pilot 子集。验证脚本检查 "
-"manifest、重新加载每个 jam 文件，并按请求的年龄和合成方法运行 track-to-isochrone 链路。"
+"构建脚本默认跳过已有文件（除非传入 `--overwrite`），并支持 `--keys` 构建 pilot 子集。两个脚本都使用 joblib "
+"并行处理归档，`--n-jobs auto` 根据当前空闲 CPU 数设置进程池。验证脚本检查 manifest、重新加载每个 jam "
+"文件，并按请求的年龄、合成方法和插值方案（默认 `pchip`，回退 `linear`）运行 track-to-isochrone 链路。"
 
-#: ../../data/tracks.md:126
+#: ../../data/tracks.md:131
 msgid "PARSEC tracks"
 msgstr "PARSEC 演化轨迹"
 
-#: ../../data/tracks.md:128
+#: ../../data/tracks.md:133
 msgid ""
 "PARSEC tracks are read from berliner EEP FITS products rather than the "
 "raw TAB files:"
 msgstr "PARSEC 轨迹从 berliner EEP FITS 产物读取，而不是直接读取原始 TAB 文件："
 
-#: ../../data/tracks.md:140
+#: ../../data/tracks.md:145
 msgid ""
 "Each FITS file stores `INITIAL_MASS`, `EEP`, and the original track "
 "columns, with `MODEL`, `Z`, `Y`, `ROT`, `EEDEF`, and `EEMETRIC` in the "
@@ -534,7 +544,7 @@ msgstr ""
 "`MODEL`、`Z`、`Y`、`ROT`、`EEDEF` 和 `EEMETRIC`。loader 返回按质量排序的 `Track` 元组，其 "
 "`meta` 包含 `model`、`z`、`y`、`rotation`、`EEDEF`、`EEMETRIC` 和 `source`。"
 
-#: ../../data/tracks.md:145
+#: ../../data/tracks.md:150
 #, python-brace-format
 msgid ""
 "PARSEC v2.0 rotation grids stitch low-mass TAB tracks to a non-rotating "
@@ -548,11 +558,11 @@ msgstr ""
 "网格拼接（`M_TRGB` 插值）；VLMS 轨迹保留在单独的 `VLMS_*` FITS 文件中。PARSEC jam "
 "轨迹尚未打包：请直接加载生成的 FITS 文件。拼接与重采样规则见 {doc}`../development/data-pipeline`。"
 
-#: ../../data/tracks.md:151
+#: ../../data/tracks.md:156
 msgid "Track container"
 msgstr "演化轨迹容器"
 
-#: ../../data/tracks.md:153
+#: ../../data/tracks.md:158
 msgid ""
 "`load_mist_tracks` and `load_parsec_tracks` return a tuple of `Track` "
 "objects sorted by initial mass. `Track` subclasses `astropy.table.Table`:"
@@ -565,4 +575,10 @@ msgstr ""
 " `astropy.table.Table` 的子类：列可通过 `track[\"age\"]` 或 "
 "`track.columns[\"age\"]` 访问，`track.meta` 存储 `initial_mass`、模型/版本、原生成分键和 "
 "provenance。`Track.initial_mass` 是 `track.meta[\"initial_mass\"]` 的便捷属性。"
+
+#~ msgid ""
+#~ "`meta_json`: model, version, EEP spec, "
+#~ "and header composition (`y`, `z`, `feh`,"
+#~ " `afe`, `vvcrit`)."
+#~ msgstr "`meta_json`：模型、版本、EEP 规范以及头部成分（`y`、`z`、`feh`、`afe`、`vvcrit`）。"
 

@@ -85,7 +85,9 @@ The official MIST EEP resampling is not redone. Each file has schema
   `log_rhoc`, `center_h1`, `center_he4`, `he_core_mass`, `c_core_mass`,
   `o_core_mass`, `log_lh`, `log_lhe`, and `phase`;
 - `meta_json`: model, version, EEP spec, and header composition
-  (`y`, `z`, `feh`, `afe`, `vvcrit`).
+  (`y`, `z`, `feh`, `alpha_feh`, `vvcrit`). File names keep the upstream
+  `afe` tag (for example `feh_p000_afe_p0_vvcrit0.4.npz`), while the manifest
+  and `Track.meta` use `alpha_feh`.
 
 Track lengths follow the official EEP coverage (`202–1710` EEPs in v1.2 and
 `202–1721` in v2.5, up to WD cooling for low-mass tracks), so columns are
@@ -114,14 +116,17 @@ file with track count, column names, row-count range, composition, raw file
 path, raw size, and raw SHA-256. Pack or update the files from `raw/` with:
 
 ```bash
-PYTHONPATH=../berliner/src python scripts/build_track_jam.py --root .
-PYTHONPATH=../berliner/src python scripts/verify_track_jam.py --root .
+PYTHONPATH=../berliner/src python scripts/build_track_jam.py --root . --n-jobs auto
+PYTHONPATH=../berliner/src python scripts/verify_track_jam.py --root . \
+  --interpolation pchip --n-jobs auto
 ```
 
 The build script skips existing files unless `--overwrite` is passed and
-supports `--keys` for a pilot subset. The verification script checks the
-manifest, reloads every jam file, and runs the track-to-isochrone chain for
-the requested ages and synthesis methods.
+supports `--keys` for a pilot subset. Both scripts use joblib to process
+archives in parallel, with `--n-jobs auto` sizing the pool from the currently
+idle CPUs. The verification script checks the manifest, reloads every jam file,
+and runs the track-to-isochrone chain for the requested ages, synthesis
+methods, and interpolation (`pchip` by default, `linear` as fallback).
 
 ## PARSEC tracks
 

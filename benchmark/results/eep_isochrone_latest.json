@@ -1,0 +1,309 @@
+{
+  "log_age": 9.0,
+  "interpolation": "pchip",
+  "n_jobs": 4,
+  "python": "3.14.6",
+  "models": [
+    {
+      "name": "MIST v1.2",
+      "family": "mist",
+      "version": "1.2",
+      "eep_spec": "mist_v1.2",
+      "interpolation": "pchip",
+      "track_source": "/nfsdata/users/cham/trae/berliner-data/jam/tracks/mist/v1.2/feh_p0.00_afe_p0.0_vvcrit0.0.npz",
+      "published_source": "/nfsdata/users/cham/trae/berliner-data/raw/mist/v1.2/isochrones/theoretical/MIST_v1.2_vvcrit0.0_full_isos.txz",
+      "validation": {
+        "n_tracks": 196,
+        "sequential_eep_tracks": 196,
+        "primary_anchor_pass": 196,
+        "primary_anchor_issue_examples": [],
+        "n_metric_segments": 1511,
+        "nonmonotonic_metric_segments": 0,
+        "metric_residual_median": 0.12146238178115565,
+        "metric_residual_p95": 0.3207056294147237,
+        "metric_residual_max": 0.46957553967764204,
+        "metric_residual_median_by_segment": {
+          "IAMS->TAMS": 0.2634533823806045,
+          "PostAGB->WDCS": 0.012043101842792336,
+          "PreMS->ZAMS": 0.09264465845884673,
+          "RGBTip->ZACHeB": 0.1970534814643142,
+          "TACHeB->TPAGB": 0.15289426587004634,
+          "TAMS->RGBTip": 0.149572576973106,
+          "TPAGB->PostAGB": 0.013147153678278137,
+          "ZACHeB->TACHeB": 0.22328677439177297,
+          "ZAMS->IAMS": 0.0019275283808052324
+        }
+      },
+      "synthesis": {
+        "n_points": 615,
+        "mass_range": [
+          0.10196082426595661,
+          2.287969377107859
+        ],
+        "runtime_s": 0.6829424202442169
+      },
+      "published": {
+        "n_points": 1518,
+        "mass_range": [
+          0.1,
+          2.307437421906812
+        ],
+        "log_age": 9.0
+      },
+      "comparison": {
+        "n_points": 615,
+        "mass_range": [
+          0.10196082426595661,
+          2.287969377107859
+        ],
+        "metrics": {
+          "log_teff": {
+            "median_abs": 0.0002861531161504338,
+            "rms": 0.004678658953980563,
+            "p95_abs": 0.00574907417492989,
+            "max_abs": 0.03541066306953855
+          },
+          "log_l": {
+            "median_abs": 0.0016867453471304805,
+            "rms": 0.06195780349394981,
+            "p95_abs": 0.0679394642735758,
+            "max_abs": 0.4961668891198565
+          },
+          "log_g": {
+            "median_abs": 0.001342680033991961,
+            "rms": 0.08032959403651835,
+            "p95_abs": 0.0900646622507485,
+            "max_abs": 0.6380243358631659
+          }
+        }
+      },
+      "load_time_s": 0.39623138308525085,
+      "total_time_s": 5.41790496557951
+    },
+    {
+      "name": "MIST v2.5",
+      "family": "mist",
+      "version": "2.5",
+      "eep_spec": "mist_v2.5",
+      "interpolation": "pchip",
+      "track_source": "/nfsdata/users/cham/trae/berliner-data/jam/tracks/mist/v2.5/feh_p000_afe_p0_vvcrit0.0.npz",
+      "published_source": "/nfsdata/users/cham/trae/berliner-data/raw/mist/v2.5/isochrones/theoretical/MIST_v2.5_vvcrit0.0_full_isos.txz",
+      "validation": {
+        "n_tracks": 171,
+        "sequential_eep_tracks": 171,
+        "primary_anchor_pass": 171,
+        "primary_anchor_issue_examples": [],
+        "n_metric_segments": 1453,
+        "nonmonotonic_metric_segments": 0,
+        "metric_residual_median": 0.000753102649963866,
+        "metric_residual_p95": 0.09254572696520495,
+        "metric_residual_max": 0.5165857082859772,
+        "metric_residual_median_by_segment": {
+          "IAMS->TAMS": 3.3289217142684624e-05,
+          "PostAGB->WDCS": 0.03305988912713012,
+          "PreMS->ZAMS": 0.00031992556577964404,
+          "RGBTip->ZACHeB": 0.0034203426307108376,
+          "TACHeB->TPAGB": 0.00022641143938090247,
+          "TAMS->RGBTip": 0.0004987548211004,
+          "TPAGB->PostAGB": 0.0031614390949247784,
+          "WDCS->END": 0.04611672507586434,
+          "ZACHeB->TACHeB": 0.03184567391592058,
+          "ZAMS->IAMS": 6.1005739441899465e-05
+        }
+      },
+      "synthesis": {
+        "n_points": 619,
+        "mass_range": [
+          0.10008415506797119,
+          2.288051516906885
+        ],
+        "runtime_s": 0.650138184428215
+      },
+      "published": {
+        "n_points": 1412,
+        "mass_range": [
+          0.1,
+          6.499320485735647
+        ],
+        "log_age": 9.0
+      },
+      "comparison": {
+        "n_points": 619,
+        "mass_range": [
+          0.10008415506797119,
+          2.288051516906885
+        ],
+        "metrics": {
+          "log_teff": {
+            "median_abs": 0.0025550449852556056,
+            "rms": 0.00931448675327253,
+            "p95_abs": 0.019852517889187658,
+            "max_abs": 0.05923062585275618
+          },
+          "log_l": {
+            "median_abs": 0.01159181743937654,
+            "rms": 0.11536928764230574,
+            "p95_abs": 0.24429354430933387,
+            "max_abs": 0.8414254672265704
+          },
+          "log_g": {
+            "median_abs": 0.015231742183479113,
+            "rms": 0.1489057795588767,
+            "p95_abs": 0.31630086986273553,
+            "max_abs": 1.0817505171020905
+          }
+        }
+      },
+      "load_time_s": 0.2874216213822365,
+      "total_time_s": 10.284532010555267
+    },
+    {
+      "name": "PARSEC v1.2s",
+      "family": "parsec",
+      "version": "1.2s",
+      "eep_spec": "parsec_v1.2s",
+      "interpolation": "pchip",
+      "track_source": "/nfsdata/users/cham/trae/MIST/docker/parsec_eep_v1.2s/Z0.014_Y0.273/VAR_ROT0.00_SH_Z0.014_Y0.273.fits",
+      "published_source": "/nfsdata/users/cham/trae/berliner-data/raw/parsec/v1.2s/isochrones/PARSECv1.2s_Z0.014_logAge8.00-10.00.dat",
+      "validation": {
+        "n_tracks": 84,
+        "sequential_eep_tracks": 84,
+        "primary_anchor_pass": 84,
+        "primary_anchor_issue_examples": [],
+        "n_metric_segments": 588,
+        "nonmonotonic_metric_segments": 0,
+        "metric_residual_median": 0.001203978941858086,
+        "metric_residual_p95": 0.048726951350014355,
+        "metric_residual_max": 0.8382135629267887,
+        "metric_residual_median_by_segment": {
+          "IAMS->TAMS": 0.0031682231847313114,
+          "PreMS->ZAMS": 0.001141046589158388,
+          "RGBTip->ZACHeB": 5.798155401398608e-05,
+          "TACHeB->TPAGB": 0.00965047989696173,
+          "TAMS->RGBTip": 0.0010369725675386278,
+          "ZACHeB->TACHeB": 0.007412865430174581,
+          "ZAMS->IAMS": 0.0008189109843426967
+        }
+      },
+      "synthesis": {
+        "n_points": 531,
+        "mass_range": [
+          0.7523968980738446,
+          2.298861619377101
+        ],
+        "runtime_s": 0.48551245778799057
+      },
+      "published": {
+        "n_points": 218,
+        "mass_range": [
+          0.0900000036,
+          2.2990808487
+        ],
+        "log_age": 9.0
+      },
+      "comparison": {
+        "n_points": 531,
+        "mass_range": [
+          0.7523968980738446,
+          2.298861619377101
+        ],
+        "metrics": {
+          "log_teff": {
+            "median_abs": 0.0004449572068994101,
+            "rms": 0.001616589643135325,
+            "p95_abs": 0.003301513499149422,
+            "max_abs": 0.011956414492922729
+          },
+          "log_l": {
+            "median_abs": 0.004055894730679466,
+            "rms": 0.017762681198763747,
+            "p95_abs": 0.035390881257344464,
+            "max_abs": 0.13913994134225538
+          },
+          "log_g": {
+            "median_abs": 0.005060277086996301,
+            "rms": 0.023988788515318285,
+            "p95_abs": 0.047019062496923225,
+            "max_abs": 0.18857426639347485
+          }
+        }
+      },
+      "load_time_s": 0.12578822672367096,
+      "total_time_s": 0.6876197159290314
+    },
+    {
+      "name": "PARSEC v2.0",
+      "family": "parsec",
+      "version": "2.0",
+      "eep_spec": "parsec_v2.0",
+      "interpolation": "pchip",
+      "track_source": "/nfsdata/users/cham/trae/MIST/docker/parsec_eep_v2.0/Z0.014_Y0.273/VAR_ROT0.00_SH_Z0.014_Y0.273.fits",
+      "published_source": "/nfsdata/users/cham/trae/berliner-data/raw/parsec/v2.0/isochrones/PARSECv2.0_rot0.00_Z0.014_logAge8.00-10.00.dat",
+      "validation": {
+        "n_tracks": 72,
+        "sequential_eep_tracks": 72,
+        "primary_anchor_pass": 72,
+        "primary_anchor_issue_examples": [],
+        "n_metric_segments": 493,
+        "nonmonotonic_metric_segments": 0,
+        "metric_residual_median": 0.0006816464399829192,
+        "metric_residual_p95": 0.6040755859463405,
+        "metric_residual_max": 0.663667529765062,
+        "metric_residual_median_by_segment": {
+          "IAMS->TAMS": 4.192006148275029e-05,
+          "PreMS->ZAMS": 0.004031139816419584,
+          "RGBTip->ZACHeB": 4.440892098500626e-16,
+          "TACHeB->TPAGB": 0.0012874054372758459,
+          "TAMS->RGBTip": 0.0007663049355108864,
+          "ZACHeB->TACHeB": 0.5443011543172454,
+          "ZAMS->IAMS": 0.00018249041479251327
+        }
+      },
+      "synthesis": {
+        "n_points": 528,
+        "mass_range": [
+          0.8100498774094353,
+          2.2748951842751572
+        ],
+        "runtime_s": 0.44559549540281296
+      },
+      "published": {
+        "n_points": 651,
+        "mass_range": [
+          0.0900000036,
+          2.2678573132
+        ],
+        "log_age": 9.0
+      },
+      "comparison": {
+        "n_points": 523,
+        "mass_range": [
+          0.8100498774094353,
+          2.2678573132
+        ],
+        "metrics": {
+          "log_teff": {
+            "median_abs": 0.0029642869594055377,
+            "rms": 0.006070250614706154,
+            "p95_abs": 0.012789019040402297,
+            "max_abs": 0.05057226507407142
+          },
+          "log_l": {
+            "median_abs": 0.014156422737603647,
+            "rms": 0.07602340421751531,
+            "p95_abs": 0.16651623056125897,
+            "max_abs": 0.6068498608162116
+          },
+          "log_g": {
+            "median_abs": 0.013962676895669102,
+            "rms": 0.09858158743801584,
+            "p95_abs": 0.21927697033958188,
+            "max_abs": 0.816652974896465
+          }
+        }
+      },
+      "load_time_s": 0.26800183206796646,
+      "total_time_s": 0.8856562674045563
+    }
+  ]
+}

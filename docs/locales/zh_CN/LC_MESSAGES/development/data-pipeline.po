@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -177,62 +177,68 @@ msgid ""
 "The official MIST EEP resampling is kept unchanged when packing jam "
 "tracks: `save_mist_tracks_jam` streams one `_EEPS.txz` archive, stores "
 "the canonical columns with per-track row counts (`n_pts`) and composition"
-" metadata, and `build_track_jam.py` builds every v1.2 and v2.5 "
-"composition and writes `manifest.json` next to the `.npz` files. Use "
-"`--keys` for a pilot subset and `--overwrite` to rebuild existing files."
+" metadata (`alpha_feh` in `Track.meta` and in the manifest axes), and "
+"`build_track_jam.py` builds every v1.2 and v2.5 composition and writes "
+"`manifest.json` next to the `.npz` files. Use `--keys` for a pilot subset"
+" and `--overwrite` to rebuild existing files; `--n-jobs auto` sizes a "
+"joblib worker pool from the idle CPUs. `verify_track_jam.py` accepts "
+"`--interpolation pchip` (default) or `linear` and the same `--n-jobs "
+"auto` option."
 msgstr ""
 "打包 jam 轨迹时保持官方 MIST EEP 重采样不变：`save_mist_tracks_jam` 流式读取一个 `_EEPS.txz` "
-"归档，存储规范列、每条轨迹的行数（`n_pts`）和成分元数据；`build_track_jam.py` 构建全部 v1.2 和 v2.5 "
-"成分，并在 `.npz` 文件旁写入 `manifest.json`。使用 `--keys` 构建 pilot 子集，使用 "
-"`--overwrite` 重建已有文件。"
+"归档，存储规范列、每条轨迹的行数（`n_pts`）和成分元数据（`Track.meta` 与 manifest 轴中的 "
+"`alpha_feh`）；`build_track_jam.py` 构建全部 v1.2 和 v2.5 成分，并在 `.npz` 文件旁写入 "
+"`manifest.json`。使用 `--keys` 构建 pilot 子集，使用 `--overwrite` 重建已有文件；`--n-jobs"
+" auto` 根据空闲 CPU 数设置 joblib 工作进程池。`verify_track_jam.py` 接受 "
+"`--interpolation pchip`（默认）或 `linear`，以及同样的 `--n-jobs auto` 选项。"
 
-#: ../../development/data-pipeline.md:68
+#: ../../development/data-pipeline.md:72
 msgid "Verification"
 msgstr "验证"
 
-#: ../../development/data-pipeline.md:70
+#: ../../development/data-pipeline.md:74
 msgid "Stored output tracks are checked for:"
 msgstr "对存储的输出演化轨迹检查以下内容："
 
-#: ../../development/data-pipeline.md:72
+#: ../../development/data-pipeline.md:76
 msgid "EEP values `1..808` present;"
 msgstr "存在 EEP 值 `1..808`；"
 
-#: ../../development/data-pipeline.md:73
+#: ../../development/data-pipeline.md:77
 msgid "all finite values;"
 msgstr "所有值均为有限值；"
 
-#: ../../development/data-pipeline.md:74
+#: ../../development/data-pipeline.md:78
 msgid "monotonically increasing `AGE` and `MASS`."
 msgstr "`AGE` 和 `MASS` 单调递增。"
 
-#: ../../development/data-pipeline.md:76
+#: ../../development/data-pipeline.md:80
 msgid "Remaining decisions"
 msgstr "待定事项"
 
-#: ../../development/data-pipeline.md:78
+#: ../../development/data-pipeline.md:82
 msgid ""
 "whether the `RGBTip -> ZACHeB` linear bridge is acceptable or should be "
 "replaced by a physical interpolation;"
 msgstr "`RGBTip -> ZACHeB` 线性桥接是否可以接受，还是应替换为物理插值；"
 
-#: ../../development/data-pipeline.md:80
+#: ../../development/data-pipeline.md:84
 msgid ""
 "whether the HB age offset convention should be documented as a berliner "
 "convention or revisited;"
 msgstr "HB 年龄偏移约定应作为 berliner 的约定加以记录，还是重新审视；"
 
-#: ../../development/data-pipeline.md:82
+#: ../../development/data-pipeline.md:86
 msgid ""
 "whether the tiny `M_TRGB` overshoot should be clamped or the track "
 "flagged;"
 msgstr "微小的 `M_TRGB` 超出应被截断，还是标记该演化轨迹；"
 
-#: ../../development/data-pipeline.md:83
+#: ../../development/data-pipeline.md:87
 msgid "whether VLMS should receive a simplified EEP sequence;"
 msgstr "VLMS 是否应使用简化的 EEP 序列；"
 
-#: ../../development/data-pipeline.md:84
+#: ../../development/data-pipeline.md:88
 msgid "whether to download and process the full metallicity set."
 msgstr "是否下载并处理完整的金属丰度集合。"
 

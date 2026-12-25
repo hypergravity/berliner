@@ -74,12 +74,14 @@ v2.5: CFHTugriz, DECam, Euclid, GALEX, HSC, HST_ACS_HRC, HST_ACS_SBC,
       Swift, UBVRIplus, UKIDSS, UVIT, VISTA, WashDDOuvby, WISE
 ```
 
-MIST v1.2 grids have no alpha axis (`afe` must be `0`); both versions accept
-only `Rv = 3.1` and raise for other values.
+MIST v1.2 grids have no alpha axis (`alpha_feh` must be `0`); both versions
+accept only `Rv = 3.1` and raise for other values.
 
 ## Using BC jam products
 
 ```python
+import numpy as np
+
 from berliner.data import mist_bc_jam_path, ybc_jam_path
 from berliner.observables.bc import load_mist_bc, load_ybc_jam
 
@@ -91,8 +93,9 @@ ybc_new = load_ybc_jam(
 )
 mist = load_mist_bc("2.5", "LSST", root=root)
 
-bc_ybc = ybc.bc(5772.0, 4.44, 0.0, 0.0)
-bc_mist = mist.bc(5772.0, 4.44, 0.0, 0.0, afe=0.0)
+log_teff = np.log10(5772.0)
+bc_ybc = ybc.bc(log_teff, 4.44, 0.0, 0.0)
+bc_mist = mist.bc(log_teff, 4.44, 0.0, 0.0, alpha_feh=0.0)
 ```
 
 Both interpolators return arrays with shape `query_shape + (n_filters,)`; the
@@ -133,5 +136,9 @@ obs = forward_star(
 )
 print(obs.eep, obs.teff, obs.magnitudes["g"])
 ```
+
+`forward_star` uses shape-preserving PCHIP interpolation by default
+(`interpolation="pchip"`); pass `interpolation="linear"` for the
+piecewise-linear convention.
 
 See {doc}`provenance` for how the jam BC products are built and verified.

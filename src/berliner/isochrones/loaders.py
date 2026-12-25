@@ -373,6 +373,9 @@ def _load_mist_tracks_jam(
 
     if not isinstance(meta, dict):
         raise ValueError("jam MIST track metadata must decode to an object")
+    if "afe" in meta and "alpha_feh" not in meta:
+        # Legacy jam v1 files stored the native [alpha/Fe] key as ``afe``.
+        meta["alpha_feh"] = meta.pop("afe")
     if stacked.ndim != 3 or stacked.shape[0] != initial_mass.size:
         raise ValueError("jam MIST track columns have inconsistent shape")
     if stacked.shape[2] != len(column_names):
@@ -445,7 +448,7 @@ def load_mist_tracks(
     tuple[Track, ...]
         Canonical tracks sorted by initial mass.  Each track's ``meta``
         contains model/version/spec/source and parsed composition keys
-        (``y``, ``z``, ``feh``, ``afe``, ``vvcrit``) when available.
+        (``y``, ``z``, ``feh``, ``alpha_feh``, ``vvcrit``) when available.
     """
     extra_columns = tuple(extra_columns)
     tracks: list[Track] = []

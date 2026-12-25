@@ -13,13 +13,14 @@ from berliner.download import (
 
 parsec = get_parsec_isochrone(
     log_age=9.0,
-    z=0.0152,
+    metallicity=0.0152,
+    metallicity_kind="z",
     photsys_file="2mass_spitzer",
     imf_file="salpeter",
 )
 
-mist_iso = get_mist_isochrone(log_age=9.0, feh=0.0, afe=0.0)
-mist_track = get_mist_track(mass=1.0, feh=0.0, afe=0.0)
+mist_iso = get_mist_isochrone(log_age=9.0, metallicity=0.0, alpha_feh=0.0)
+mist_track = get_mist_track(initial_mass=1.0, metallicity=0.0, alpha_feh=0.0)
 ```
 
 Notes:

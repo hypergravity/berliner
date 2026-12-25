@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 2026.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:18+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -277,15 +277,15 @@ msgstr "可用的 MIST 滤镜系统："
 
 #: ../../data/bc.md:77
 msgid ""
-"MIST v1.2 grids have no alpha axis (`afe` must be `0`); both versions "
-"accept only `Rv = 3.1` and raise for other values."
-msgstr "MIST v1.2 网格没有 alpha 轴（`afe` 必须为 `0`）；两个版本都只接受 `Rv = 3.1`，其他值会抛出异常。"
+"MIST v1.2 grids have no alpha axis (`alpha_feh` must be `0`); both "
+"versions accept only `Rv = 3.1` and raise for other values."
+msgstr "MIST v1.2 网格没有 alpha 轴（`alpha_feh` 必须为 `0`）；两个版本都只接受 `Rv = 3.1`，其他值会抛出异常。"
 
 #: ../../data/bc.md:80
 msgid "Using BC jam products"
 msgstr "使用 BC jam 产物"
 
-#: ../../data/bc.md:98
+#: ../../data/bc.md:101
 msgid ""
 "Both interpolators return arrays with shape `query_shape + (n_filters,)`;"
 " the band names are available in `filter_names`. For the unified "
@@ -295,7 +295,7 @@ msgstr ""
 "两个插值器都返回形状为 `query_shape + (n_filters,)` 的数组；波段名称可从 `filter_names` "
 "获取。对于统一测光层，`load_photometric_system` 可将任一后端包装为 `PhotometricSystem`："
 
-#: ../../data/bc.md:111
+#: ../../data/bc.md:114
 #, python-brace-format
 msgid ""
 "See {doc}`../concepts/observables` for the BC and photometry contract and"
@@ -304,11 +304,20 @@ msgstr ""
 "BC 与测光契约见 {doc}`../concepts/observables`，完整 API 见 "
 "{doc}`../api/observables`。"
 
-#: ../../data/bc.md:114
+#: ../../data/bc.md:117
 msgid "Single-star forward model on jam data"
 msgstr "在 jam 数据上运行单星正向模型"
 
-#: ../../data/bc.md:137
+#: ../../data/bc.md:140
+msgid ""
+"`forward_star` uses shape-preserving PCHIP interpolation by default "
+"(`interpolation=\"pchip\"`); pass `interpolation=\"linear\"` for the "
+"piecewise-linear convention."
+msgstr ""
+"`forward_star` 默认使用保形 PCHIP 插值（`interpolation=\"pchip\"`）；传入 "
+"`interpolation=\"linear\"` 使用分段线性约定。"
+
+#: ../../data/bc.md:144
 #, python-brace-format
 msgid "See {doc}`provenance` for how the jam BC products are built and verified."
 msgstr "jam BC 产物的构建与验证方法见 {doc}`provenance`。"

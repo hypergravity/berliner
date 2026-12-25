@@ -13,6 +13,7 @@ from .nearest_grid import NearestGridInterpolator
 from .numba_grid import NumbaRegularGridInterpolator
 from .numba_grid_float32 import NumbaRegularGridInterpolatorFloat32
 from .patch_grid import Patch, PatchGridInterpolator, WeightPolicy
+from .pchip_curve import PchipCurve
 from .pchip_grid import PchipGridInterpolator
 from .rectified_grid import RectifiedGridInterpolator
 from .regular_grid import RegularGridInterpolator
@@ -27,6 +28,7 @@ __all__ = [
     "NumbaRegularGridInterpolatorFloat32",
     "Patch",
     "PatchGridInterpolator",
+    "PchipCurve",
     "PchipGridInterpolator",
     "RectifiedGridInterpolator",
     "RegularGridInterpolator",

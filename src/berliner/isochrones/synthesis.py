@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+from typing import Literal, Sequence
 
 import numpy as np
+
+from berliner.interpolation import PchipCurve
 
 from .types import Track
 
@@ -23,16 +25,16 @@ def _as_tracks(tracks: Track | Sequence[Track]) -> list[Track]:
 def _age_coord(
     ages: np.ndarray,
     target_age: float,
-    interpolation: str,
+    age_coordinate: str,
 ) -> tuple[np.ndarray, float]:
-    if interpolation == "log_age":
+    if age_coordinate == "log_age":
         coord = np.log10(np.clip(ages, 1.0, None))
         target_coord = np.log10(max(target_age, 1.0))
-    elif interpolation == "age":
+    elif age_coordinate == "age":
         coord = ages
         target_coord = target_age
     else:
-        raise ValueError("interpolation must be 'log_age' or 'age'")
+        raise ValueError("age_coordinate must be 'log_age' or 'age'")
     return coord, target_coord
 
 
@@ -41,6 +43,7 @@ def _sample_at_track_age(
     target_age: float,
     *,
     age_key: str,
+    age_coordinate: str,
     interpolation: str,
     eep_range: tuple[float, float] | None,
 ):
@@ -78,7 +81,45 @@ def _sample_at_track_age(
 
     if target_age < ages[0] or target_age > ages[-1]:
         return None
-    coord, target_coord = _age_coord(ages, target_age, interpolation)
+    coord, target_coord = _age_coord(ages, target_age, age_coordinate)
+
+    if interpolation == "pchip":
+        if "eep" in track.columns:
+            axis = np.asarray(track.columns["eep"], dtype=float)
+            if mask is not None:
+                axis = axis[mask]
+        else:
+            axis = np.arange(ages.size, dtype=float)
+        if np.any(np.diff(axis) <= 0.0):
+            raise ValueError(
+                f"track {track.initial_mass:g} needs a strictly increasing "
+                "EEP column for pchip interpolation"
+            )
+        age_curve = PchipCurve(axis, coord)
+        solution = float(age_curve.invert(target_coord))
+        if not np.isfinite(solution):
+            return None
+        values: dict[str, float] = {}
+        column_names: list[str] = []
+        column_arrays: list[np.ndarray] = []
+        for key, raw in track.columns.items():
+            if key in (age_key, "initial_mass"):
+                continue
+            if key == "eep":
+                values[key] = solution
+                continue
+            arr = np.asarray(raw, dtype=float)
+            if mask is not None:
+                arr = arr[mask]
+            column_names.append(key)
+            column_arrays.append(arr)
+        if column_arrays:
+            stacked = np.column_stack(column_arrays)
+            interpolated = PchipCurve(axis, stacked)(solution)
+            for index, key in enumerate(column_names):
+                values[key] = float(interpolated[index])
+        return values
+
     hi = int(np.searchsorted(coord, target_coord, side="left"))
     if hi < coord.size and coord[hi] == target_coord:
         lo = hi
@@ -88,9 +129,13 @@ def _sample_at_track_age(
             return None
         lo = hi - 1
         denominator = coord[hi] - coord[lo]
-        fraction = 0.0 if denominator <= 0.0 else (target_coord - coord[lo]) / denominator
+        fraction = (
+            0.0
+            if denominator <= 0.0
+            else (target_coord - coord[lo]) / denominator
+        )
 
-    values: dict[str, float] = {}
+    values = {}
     for key, raw in track.columns.items():
         if key in (age_key, "initial_mass"):
             continue
@@ -116,6 +161,7 @@ def _synthesize_track_crossing(
     log_age: float,
     column_keys: list[str],
     age_key: str,
+    age_coordinate: str,
     interpolation: str,
     eep_range: tuple[float, float] | None,
 ) -> dict[str, np.ndarray]:
@@ -125,6 +171,7 @@ def _synthesize_track_crossing(
             track,
             target_age,
             age_key=age_key,
+            age_coordinate=age_coordinate,
             interpolation=interpolation,
             eep_range=eep_range,
         )
@@ -163,6 +210,7 @@ def _synthesize_eep_contour(
     log_age: float,
     column_keys: list[str],
     age_key: str,
+    age_coordinate: str,
     interpolation: str,
     eep_range: tuple[float, float] | None,
 ) -> dict[str, np.ndarray]:
@@ -236,17 +284,34 @@ def _synthesize_eep_contour(
         masses_arr = np.asarray(masses, dtype=float)
         ages_arr = np.asarray(ages, dtype=float)
         coord, target_coord = _age_coord(
-            ages_arr, target_age, interpolation
+            ages_arr, target_age, age_coordinate
         )
 
         exact = np.flatnonzero(
             np.isclose(coord, target_coord, rtol=0.0, atol=1.0e-12)
         )
         interpolation_pair = None
+        mass_solution: float | None = None
         if exact.size:
             track_index = int(exact[0])
             fraction = 0.0
             mass = float(masses_arr[track_index])
+        elif interpolation == "pchip":
+            if masses_arr.size < 2:
+                continue
+            if np.any(np.diff(masses_arr) <= 0.0):
+                raise ValueError(
+                    "pchip contour interpolation requires distinct track masses"
+                )
+            roots = PchipCurve(masses_arr, coord).invert_roots(target_coord)
+            if roots.size == 0:
+                continue
+            if last_mass is not None:
+                monotonic = roots[roots >= last_mass - 1.0e-8]
+                if monotonic.size:
+                    roots = monotonic
+            mass = float(roots[0])
+            mass_solution = mass
         else:
             candidates: list[tuple[float, int, float]] = []
             for i in range(masses_arr.size - 1):
@@ -279,23 +344,42 @@ def _synthesize_eep_contour(
             "age": target_age,
             "log_age": log_age,
         }
-        for key in column_keys:
-            if key in ("age", "initial_mass"):
-                continue
-            if key == "eep":
-                point[key] = float(j)
-                continue
-            column = np.asarray(values_by_key[key], dtype=float)
-            if interpolation_pair is None:
-                point[key] = float(column[track_index])
-            else:
-                i, fraction = interpolation_pair
-                left = column[i]
-                right = column[i + 1]
-                if np.isfinite(left) and np.isfinite(right):
-                    point[key] = float(left + fraction * (right - left))
+        if mass_solution is not None:
+            value_keys = [
+                key
+                for key in column_keys
+                if key not in ("age", "initial_mass", "eep")
+            ]
+            if value_keys:
+                stacked = np.column_stack(
+                    [
+                        np.asarray(values_by_key[key], dtype=float)
+                        for key in value_keys
+                    ]
+                )
+                interpolated = PchipCurve(masses_arr, stacked)(mass_solution)
+                for index, key in enumerate(value_keys):
+                    point[key] = float(interpolated[index])
+            if "eep" in column_keys:
+                point["eep"] = float(j)
+        else:
+            for key in column_keys:
+                if key in ("age", "initial_mass"):
+                    continue
+                if key == "eep":
+                    point[key] = float(j)
+                    continue
+                column = np.asarray(values_by_key[key], dtype=float)
+                if interpolation_pair is None:
+                    point[key] = float(column[track_index])
                 else:
-                    point[key] = float(np.nan)
+                    i, fraction = interpolation_pair
+                    left = column[i]
+                    right = column[i + 1]
+                    if np.isfinite(left) and np.isfinite(right):
+                        point[key] = float(left + fraction * (right - left))
+                    else:
+                        point[key] = float(np.nan)
         points.append(point)
         last_mass = mass
 
@@ -322,14 +406,14 @@ def _synthesize_eep_contour(
 
 def synthesize_isochrone(
     tracks: Track | Sequence[Track],
-    log_age: float | None = None,
+    log_age: float,
     *,
-    age: float | None = None,
     columns: Sequence[str] | None = None,
     age_key: str = "age",
-    interpolation: str = "log_age",
+    age_coordinate: Literal["log_age", "age"] = "log_age",
+    interpolation: Literal["pchip", "linear"] = "pchip",
     eep_range: tuple[float, float] | None = None,
-    method: str = "eep_contour",
+    method: Literal["eep_contour", "track"] = "eep_contour",
 ) -> dict[str, np.ndarray]:
     """Build an isochrone at one age from a set of EEP tracks.
 
@@ -339,24 +423,54 @@ def synthesize_isochrone(
     the fast post-MS phases (e.g. the hook from IAMS through TAMS and the RGB)
     that a one-point-per-track crossing would connect with a straight line.
 
-    ``method="track"`` is the simpler one-point-per-track crossing, useful for
-    small test sets that do not share a dense EEP grid.
+    Parameters
+    ----------
+    tracks : Track or Sequence[Track]
+        EEP-resampled tracks sharing one composition.
+    log_age : float
+        Target ``log10(age / yr)``.
+    columns : Sequence[str] | None, optional
+        Columns to interpolate; defaults to the common columns of all tracks.
+    age_key : str, optional
+        Name of the age column.
+    age_coordinate : {"log_age", "age"}, optional
+        Coordinate used when interpolating the age contour.
+    interpolation : {"pchip", "linear"}, optional
+        Mass-interpolation scheme.  ``"pchip"`` (default) is a smooth,
+        shape-preserving cubic Hermite interpolant; ``"linear"`` reproduces the
+        piecewise-linear convention.
+    eep_range : tuple[float, float] | None, optional
+        Optional EEP interval to keep, e.g. ``(1, 808)`` for the pre-TPAGB
+        coverage shared by MIST and PARSEC.
+    method : {"eep_contour", "track"}, optional
+        ``"eep_contour"`` (default) traces the contour along EEPs;
+        ``"track"`` samples one point per track, useful for small test sets
+        that do not share a dense EEP grid.
 
-    ``eep_range`` optionally restricts the EEP interval (e.g. ``(1, 808)`` for
-    the pre-TPAGB coverage shared by MIST and PARSEC).
+    Returns
+    -------
+    dict[str, np.ndarray]
+        Isochrone columns including ``initial_mass``, ``age`` and ``log_age``.
+
+    Raises
+    ------
+    ValueError
+        If the age is invalid, the method or interpolation is unknown, or a
+        track cannot be interpolated.
+    KeyError
+        If a requested column is missing from any track.
     """
-    if log_age is None and age is None:
-        raise ValueError("provide log_age or age")
-    if log_age is None:
-        target_age = float(age)
-        if target_age <= 0.0:
-            raise ValueError("age must be positive")
-        log_age = float(np.log10(target_age))
-    else:
-        log_age = float(log_age)
-        target_age = float(10.0 ** log_age)
-        if age is not None and not np.isclose(float(age), target_age, rtol=1e-10):
-            raise ValueError("age and log_age are inconsistent")
+    if age_coordinate not in ("log_age", "age"):
+        raise ValueError("age_coordinate must be 'log_age' or 'age'")
+    if interpolation not in ("pchip", "linear"):
+        raise ValueError("interpolation must be 'pchip' or 'linear'")
+    if method not in ("eep_contour", "track"):
+        raise ValueError("method must be 'eep_contour' or 'track'")
+
+    log_age = float(log_age)
+    if not np.isfinite(log_age):
+        raise ValueError("log_age must be finite")
+    target_age = float(10.0**log_age)
 
     tracks_list = _as_tracks(tracks)
     if columns is None:
@@ -386,20 +500,20 @@ def synthesize_isochrone(
             log_age=log_age,
             column_keys=column_keys,
             age_key=age_key,
+            age_coordinate=age_coordinate,
             interpolation=interpolation,
             eep_range=eep_range,
         )
-    if method == "eep_contour":
-        return _synthesize_eep_contour(
-            tracks_list,
-            target_age=target_age,
-            log_age=log_age,
-            column_keys=column_keys,
-            age_key=age_key,
-            interpolation=interpolation,
-            eep_range=eep_range,
-        )
-    raise ValueError("method must be 'eep_contour' or 'track'")
+    return _synthesize_eep_contour(
+        tracks_list,
+        target_age=target_age,
+        log_age=log_age,
+        column_keys=column_keys,
+        age_key=age_key,
+        age_coordinate=age_coordinate,
+        interpolation=interpolation,
+        eep_range=eep_range,
+    )
 
 
 def synthesize_isochrones(

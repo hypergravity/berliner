@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -129,37 +129,54 @@ msgstr "将得到的温度–光度轨迹绘制在同一坐标轴上。"
 #: ../../tutorials/model-comparison.md:138
 msgid ""
 "The repository script `scripts/compare_isochrones.py` performs the real "
-"comparison for `logAge=9, feh=0, afe=0, v/vcrit=0`, and the generated "
-"figure is `benchmark/results/isochrone_logage9_feh0_4models.png`:"
+"comparison for `log_age=9, feh=0, alpha_feh=0, vvcrit=0`, and the "
+"generated figure is "
+"`benchmark/results/isochrone_logage9_feh0_4models.png`:"
 msgstr ""
-"仓库脚本 `scripts/compare_isochrones.py` 针对 `logAge=9, feh=0, afe=0, "
-"v/vcrit=0` 执行真实对比，生成的图为 "
+"仓库脚本 `scripts/compare_isochrones.py` 针对 `log_age=9, feh=0, alpha_feh=0, "
+"vvcrit=0` 执行真实对比，生成的图为 "
 "`benchmark/results/isochrone_logage9_feh0_4models.png`："
 
 #: ../../tutorials/model-comparison.md:160
+#, python-brace-format
+msgid ""
+"`benchmark/benchmark_eep_isochrones.py` additionally validates each "
+"model's versioned EEP convention against the published tracks and "
+"compares the synthesized isochrone with the official isochrone at the "
+"same composition. It runs all models in parallel with joblib; `--n-jobs "
+"auto` sizes the pool from the currently idle CPUs. The latest results are"
+" in `benchmark/results/eep_isochrone_latest.md` and summarized in "
+"{doc}`../benchmarks/model-comparison`:"
+msgstr ""
+"`benchmark/benchmark_eep_isochrones.py` 还会依据官方发布的轨迹验证各模型版本化的 EEP "
+"约定，并在相同成分下把合成等龄线与官方等龄线对比。它用 joblib 并行运行所有模型；`--n-jobs auto` 根据当前空闲 CPU "
+"数设置进程池。最新结果在 `benchmark/results/eep_isochrone_latest.md`，并在 "
+"{doc}`../benchmarks/model-comparison` 中汇总："
+
+#: ../../tutorials/model-comparison.md:182
 msgid "What to look for"
 msgstr "关注要点"
 
-#: ../../tutorials/model-comparison.md:162
+#: ../../tutorials/model-comparison.md:184
 msgid ""
 "MIST v2.5 and MIST v1.2 share the same anchor scheme, so differences come"
 " from the underlying evolution models rather than the coordinate "
 "definition."
 msgstr "MIST v2.5 与 MIST v1.2 采用相同的锚点方案，因此差异来自底层的演化模型，而非坐标定义。"
 
-#: ../../tutorials/model-comparison.md:164
+#: ../../tutorials/model-comparison.md:186
 msgid ""
 "PARSEC v2.0 tracks are stitched from TAB + non-rotating HB and resampled "
 "onto MIST-style EEPs."
 msgstr "PARSEC v2.0 演化轨迹由 TAB + 非旋转 HB 拼接而成，并重采样到 MIST 风格的 EEP 上。"
 
-#: ../../tutorials/model-comparison.md:166
+#: ../../tutorials/model-comparison.md:188
 msgid ""
 "PARSEC v1.2s uses a degraded spacing metric because central structure "
 "columns are absent from parts of the data."
 msgstr "PARSEC v1.2s 使用降级间距度量，因为部分数据缺少中心结构列。"
 
-#: ../../tutorials/model-comparison.md:169
+#: ../../tutorials/model-comparison.md:191
 #, python-brace-format
 msgid ""
 "See {doc}`../concepts/eep-coordinates` and {doc}`../concepts/isochrones` "

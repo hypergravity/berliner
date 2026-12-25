@@ -20,6 +20,8 @@ from typing import Literal, Mapping, Sequence
 import numpy as np
 import numpy.typing as npt
 
+from berliner.interpolation import PchipCurve
+
 STRICT_ORDER = (
     "PreMS",
     "ZAMS",
@@ -286,9 +288,9 @@ def _log_g(
     columns: Mapping[str, np.ndarray],
     spec: EEPSpec | None = None,
 ) -> np.ndarray:
-    logg = _get_column(columns, "log_g", spec)
-    if logg is not None:
-        return logg
+    log_g = _get_column(columns, "log_g", spec)
+    if log_g is not None:
+        return log_g
     mass = _require_column(columns, "mass", spec)
     radius = _radius_cm(columns, spec)
     if radius is None:
@@ -340,28 +342,28 @@ def compute_metric_distance(
         config = spec.metric if spec is not None else MIST_V25_METRIC
 
     arrays: list[np.ndarray] = []
-    teff = None
-    logl = None
-    logtc = None
-    logrho = None
-    logage = None
+    log_teff = None
+    log_l = None
+    log_tc = None
+    log_rhoc = None
+    log_age = None
 
     if config.teff_scale != 0.0:
-        teff = _require_column(columns, "log_teff", spec)
-        arrays.append(teff)
+        log_teff = _require_column(columns, "log_teff", spec)
+        arrays.append(log_teff)
     if config.logl_scale != 0.0:
-        logl = _require_column(columns, "log_l", spec)
-        arrays.append(logl)
+        log_l = _require_column(columns, "log_l", spec)
+        arrays.append(log_l)
     if config.age_scale != 0.0:
         age = _require_column(columns, "age", spec)
-        logage = np.log10(np.clip(age, 1.0, None))
-        arrays.append(logage)
+        log_age = np.log10(np.clip(age, 1.0, None))
+        arrays.append(log_age)
     if config.tc_scale != 0.0:
-        logtc = _require_column(columns, "log_tc", spec)
-        arrays.append(logtc)
+        log_tc = _require_column(columns, "log_tc", spec)
+        arrays.append(log_tc)
     if config.rhoc_scale != 0.0:
-        logrho = _require_column(columns, "log_rhoc", spec)
-        arrays.append(logrho)
+        log_rhoc = _require_column(columns, "log_rhoc", spec)
+        arrays.append(log_rhoc)
 
     if arrays:
         n = arrays[0].shape[0]
@@ -378,16 +380,16 @@ def compute_metric_distance(
         weight = np.ones(n - 1, dtype=float)
 
     terms = np.zeros(n - 1, dtype=float)
-    if teff is not None:
-        terms += config.teff_scale * np.diff(teff) ** 2
-    if logl is not None:
-        terms += config.logl_scale * np.diff(logl) ** 2
-    if logtc is not None:
-        terms += weight * config.tc_scale * np.diff(logtc) ** 2
-    if logrho is not None:
-        terms += weight * config.rhoc_scale * np.diff(logrho) ** 2
-    if logage is not None:
-        terms += config.age_scale * np.diff(logage) ** 2
+    if log_teff is not None:
+        terms += config.teff_scale * np.diff(log_teff) ** 2
+    if log_l is not None:
+        terms += config.logl_scale * np.diff(log_l) ** 2
+    if log_tc is not None:
+        terms += weight * config.tc_scale * np.diff(log_tc) ** 2
+    if log_rhoc is not None:
+        terms += weight * config.rhoc_scale * np.diff(log_rhoc) ** 2
+    if log_age is not None:
+        terms += config.age_scale * np.diff(log_age) ** 2
     ds = np.sqrt(np.maximum(terms, 0.0))
     return np.concatenate(([0.0], np.cumsum(ds)))
 
@@ -406,8 +408,8 @@ def detect_primary_events(
     xc = _require_column(columns, "center_h1", spec)
     yc = _require_column(columns, "center_he4", spec)
     logl = _require_column(columns, "log_l", spec)
-    logg = _log_g(columns, spec)
-    n = logg.shape[0]
+    log_g = _log_g(columns, spec)
+    n = log_g.shape[0]
 
     if logtc is not None:
         prems_candidates = np.flatnonzero(logtc >= 5.0)
@@ -419,7 +421,7 @@ def detect_primary_events(
     burned = np.flatnonzero(xc[prems:] < xmax - 1.0e-3)
     zams_end = prems + int(burned[0]) if burned.size else n - 1
     search_end = max(zams_end, prems + 1)
-    zams = prems + int(np.argmax(logg[prems:search_end]))
+    zams = prems + int(np.argmax(log_g[prems:search_end]))
 
     iams_threshold = spec.iams_xc_threshold if spec is not None else 0.30
     iams_candidates = np.flatnonzero(xc[zams:] <= iams_threshold)
@@ -613,7 +615,8 @@ def age_to_eep(
     age: npt.ArrayLike,
     target_age: npt.ArrayLike,
     *,
-    interpolation: Literal["log_age", "age"] = "log_age",
+    age_coordinate: Literal["log_age", "age"] = "log_age",
+    interpolation: Literal["pchip", "linear"] = "pchip",
     bounds_error: bool = False,
     fill_value: float = np.nan,
 ) -> npt.NDArray[np.float64]:
@@ -627,8 +630,12 @@ def age_to_eep(
         Non-negative, non-decreasing ages in years, broadcastable to ``eep``.
     target_age : npt.ArrayLike
         Target ages in years, broadcastable to ``eep.shape[:-1]``.
-    interpolation : {"log_age", "age"}, optional
-        Interpolate in ``log10(age)`` (default) or linearly in age.
+    age_coordinate : {"log_age", "age"}, optional
+        Interpolate in ``log10(age / yr)`` (default) or linearly in age.
+    interpolation : {"pchip", "linear"}, optional
+        Interpolation scheme.  ``"pchip"`` (default) gives a smooth,
+        shape-preserving inverse; ``"linear"`` reproduces the piecewise-linear
+        convention.
     bounds_error : bool, optional
         If ``True``, raise ``ValueError`` for target ages outside the track
         age range.  Otherwise those entries are set to ``fill_value``.
@@ -652,12 +659,14 @@ def age_to_eep(
     -----
     Duplicate ages along a track (for example the nearly constant-age
     post-main-sequence segments) are allowed; an exact match selects the first
-    EEP with that age.  For the default ``log_age`` interpolation, track ages
-    at or below one year are clipped to ``log10(1) = 0`` before inverting,
-    matching the isochrone synthesis convention.
+    EEP with that age.  For ``age_coordinate="log_age"``, track ages at or
+    below one year are clipped to ``log10(1) = 0`` before inverting, matching
+    the isochrone synthesis convention.
     """
-    if interpolation not in ("log_age", "age"):
-        raise ValueError("interpolation must be 'log_age' or 'age'")
+    if age_coordinate not in ("log_age", "age"):
+        raise ValueError("age_coordinate must be 'log_age' or 'age'")
+    if interpolation not in ("pchip", "linear"):
+        raise ValueError("interpolation must be 'pchip' or 'linear'")
 
     eep_arr = np.asarray(eep, dtype=float)
     age_arr = np.asarray(age, dtype=float)
@@ -679,12 +688,12 @@ def age_to_eep(
     target_arr = np.asarray(target_age, dtype=float)
     if np.any(~np.isfinite(target_arr)):
         raise ValueError("target_age must be finite")
-    if interpolation == "log_age" and np.any(target_arr <= 0.0):
+    if age_coordinate == "log_age" and np.any(target_arr <= 0.0):
         raise ValueError("target_age must be positive for log_age interpolation")
-    if interpolation == "age" and np.any(target_arr < 0.0):
+    if age_coordinate == "age" and np.any(target_arr < 0.0):
         raise ValueError("target_age must be non-negative")
 
-    if interpolation == "log_age":
+    if age_coordinate == "log_age":
         coord = np.log10(np.clip(age_arr, 1.0, None))
         target_coord = np.log10(target_arr)
     else:
@@ -714,6 +723,10 @@ def age_to_eep(
                     "target_age outside track age range "
                     f"[{age_flat[row_idx, 0]:g}, {age_flat[row_idx, -1]:g}] yr"
                 )
+            continue
+        if interpolation == "pchip":
+            curve = PchipCurve(eep_flat[row_idx], row_coord)
+            out[row_idx] = float(curve.invert(target))
             continue
         hi = int(np.searchsorted(row_coord, target, side="left"))
         if hi < n_eep and row_coord[hi] == target:

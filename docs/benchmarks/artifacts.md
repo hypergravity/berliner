@@ -11,3 +11,6 @@ Benchmark artifacts live in `benchmark/results/`:
 | `sampler_gaussian_posterior.png` | 4D Gaussian posterior samples |
 | `sampler_eggbox_posterior.png` | eggbox posterior samples |
 | `isochrone_logage9_feh0_4models.png` | four-model isochrone comparison |
+| `eep_isochrone_latest.md` | EEP convention audit and published-isochrone comparison report |
+| `eep_isochrone_latest.json` | raw EEP/isochrone benchmark numbers |
+| `eep_isochrone_validation.png` | validation figure for published EEP conventions and isochrones |

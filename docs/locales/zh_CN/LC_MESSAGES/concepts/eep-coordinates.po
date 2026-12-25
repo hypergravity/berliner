@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:41+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -30,22 +30,24 @@ msgstr "什么是 EEP"
 #: ../../concepts/eep-coordinates.md:5
 #, python-format
 msgid ""
-"An Equivalent Evolutionary Point (EEP) is a reparameterization of a stellar evolution"
-" track from time to a dimensionless coordinate with fixed physical meaning. Instead "
-"of storing \"the 143rd row of this track\", an EEP coordinate says \"this star is at "
-"ZAMS\" or \"this star is 3% of the way from IAMS to TAMS\"."
+"An Equivalent Evolutionary Point (EEP) is a reparameterization of a "
+"stellar evolution track from time to a dimensionless coordinate with "
+"fixed physical meaning. Instead of storing \"the 143rd row of this "
+"track\", an EEP coordinate says \"this star is at ZAMS\" or \"this star "
+"is 3% of the way from IAMS to TAMS\"."
 msgstr ""
-"等效演化点（Equivalent Evolutionary Point，EEP）是将恒星演化轨迹从时间重新参数化为具有固定物理意义的无量纲坐标。EEP "
-"坐标不再存储“这条轨迹的第 143 行”，而是表示“这颗恒星位于 ZAMS”或“这颗恒星处于从 IAMS 到 TAMS 的 3% 处”。"
+"等效演化点（Equivalent Evolutionary "
+"Point，EEP）是将恒星演化轨迹从时间重新参数化为具有固定物理意义的无量纲坐标。EEP 坐标不再存储“这条轨迹的第 143 "
+"行”，而是表示“这颗恒星位于 ZAMS”或“这颗恒星处于从 IAMS 到 TAMS 的 3% 处”。"
 
 #: ../../concepts/eep-coordinates.md:10
 msgid ""
-"This matters because tracks have very different time samplings. Massive stars spend "
-"most of their life on the main sequence but change rapidly near the terminal age main"
-" sequence; low-mass stars have a long pre-main-sequence and a dense post-main-"
-"sequence. EEP coordinates align physically equivalent phases across masses and "
-"metallicities, which makes cross-track interpolation and cross-model comparison "
-"possible."
+"This matters because tracks have very different time samplings. Massive "
+"stars spend most of their life on the main sequence but change rapidly "
+"near the terminal age main sequence; low-mass stars have a long pre-main-"
+"sequence and a dense post-main-sequence. EEP coordinates align physically"
+" equivalent phases across masses and metallicities, which makes cross-"
+"track interpolation and cross-model comparison possible."
 msgstr ""
 "这一点很重要，因为不同轨迹的时间采样差异很大。大质量恒星一生的大部分时间都在主序上度过，但在主序终止年龄附近变化迅速；低质量恒星则有很长的前主序阶段和密集的后主序阶段。EEP"
 " 坐标在不同质量和金属丰度之间对齐物理上等效的阶段，从而使跨轨迹插值和跨模型比较成为可能。"
@@ -132,8 +134,8 @@ msgstr "热脉冲渐近巨星支"
 
 #: ../../concepts/eep-coordinates.md:32
 msgid ""
-"The MIST v2.5 anchor EEP indices are `PreMS=1`, `ZAMS=202`, `IAMS=353`, `TAMS=454`, "
-"`RGBTip=605`, `ZACHeB=631`, `TACHeB=707`, `TPAGB=808`."
+"The MIST v2.5 anchor EEP indices are `PreMS=1`, `ZAMS=202`, `IAMS=353`, "
+"`TAMS=454`, `RGBTip=605`, `ZACHeB=631`, `TACHeB=707`, `TPAGB=808`."
 msgstr ""
 "MIST v2.5 的锚定 EEP 索引为 "
 "`PreMS=1`、`ZAMS=202`、`IAMS=353`、`TAMS=454`、`RGBTip=605`、`ZACHeB=631`、`TACHeB=707`、`TPAGB=808`。"
@@ -144,8 +146,8 @@ msgstr "带版本的 EEP 规范"
 
 #: ../../concepts/eep-coordinates.md:37
 msgid ""
-"EEP definitions are not universal. berliner registers them per model family and "
-"version through `EEPSpec` and `get_eep_spec`:"
+"EEP definitions are not universal. berliner registers them per model "
+"family and version through `EEPSpec` and `get_eep_spec`:"
 msgstr "EEP 定义并非通用的。berliner 通过 `EEPSpec` 和 `get_eep_spec` 按模型族和版本注册它们："
 
 #: ../../concepts/eep-coordinates.md:40
@@ -210,23 +212,25 @@ msgstr "在 TAB+HB 拼接轨迹上使用完整度量"
 
 #: ../../concepts/eep-coordinates.md:47
 msgid ""
-"The spacing metric converts track columns into a cumulative distance that is "
-"resampled uniformly between anchors:"
+"The spacing metric converts track columns into a cumulative distance that"
+" is resampled uniformly between anchors:"
 msgstr "间距度量将轨迹各列转换为累积距离，并在锚点之间均匀重采样："
 
 #: ../../concepts/eep-coordinates.md:54
 msgid ""
-"PARSEC v1.2s tracks do not always contain central temperature / central density "
-"columns, so the v1.2s spec falls back to a metric based on temperature, luminosity, "
-"and age. This is explicit in the spec rather than silently inferred from missing "
-"data."
-msgstr "PARSEC v1.2s 轨迹并不总是包含中心温度/中心密度列，因此 v1.2s 规范回退到基于温度、光度和年龄的度量。这一点在规范中明确说明，而不是从缺失数据中静默推断。"
+"PARSEC v1.2s tracks do not always contain central temperature / central "
+"density columns, so the v1.2s spec falls back to a metric based on "
+"temperature, luminosity, and age. This is explicit in the spec rather "
+"than silently inferred from missing data."
+msgstr ""
+"PARSEC v1.2s 轨迹并不总是包含中心温度/中心密度列，因此 v1.2s "
+"规范回退到基于温度、光度和年龄的度量。这一点在规范中明确说明，而不是从缺失数据中静默推断。"
 
 #: ../../concepts/eep-coordinates.md:59
 msgid ""
 "For MIST, `parse_mist_header_anchors`, `events_from_header_anchors`, and "
-"`validate_mist_track` read the EEP anchors declared in the track header and check "
-"them against the physical events detected in the data."
+"`validate_mist_track` read the EEP anchors declared in the track header "
+"and check them against the physical events detected in the data."
 msgstr ""
 "对于 MIST，`parse_mist_header_anchors`、`events_from_header_anchors` 和 "
 "`validate_mist_track` 读取轨迹头中声明的 EEP 锚点，并将其与数据中检测到的物理事件进行核对。"
@@ -237,19 +241,21 @@ msgstr "PARSEC 轨迹拼接"
 
 #: ../../concepts/eep-coordinates.md:65
 msgid ""
-"PARSEC v2.0 rotation grids do not ship a `.tab.hb` file for every rotation: rotation "
-"is switched off at the ZAHB and the subsequent horizontal branch uses the non-"
-"rotating ZAHB grid. berliner therefore:"
+"PARSEC v2.0 rotation grids do not ship a `.tab.hb` file for every "
+"rotation: rotation is switched off at the ZAHB and the subsequent "
+"horizontal branch uses the non-rotating ZAHB grid. berliner therefore:"
 msgstr ""
-"PARSEC v2.0 旋转网格并非为每种旋转都提供 `.tab.hb` 文件：旋转在 ZAHB 处关闭，随后的水平支使用非旋转 ZAHB 网格。因此 berliner "
-"会："
+"PARSEC v2.0 旋转网格并非为每种旋转都提供 `.tab.hb` 文件：旋转在 ZAHB 处关闭，随后的水平支使用非旋转 ZAHB "
+"网格。因此 berliner 会："
 
 #: ../../concepts/eep-coordinates.md:69
 msgid "loads the non-rotating HB grid;"
 msgstr "加载非旋转 HB 网格；"
 
 #: ../../concepts/eep-coordinates.md:70
-msgid "interpolates an HB track at the TAB track's `M_TRGB` from the ZAHB mass grid;"
+msgid ""
+"interpolates an HB track at the TAB track's `M_TRGB` from the ZAHB mass "
+"grid;"
 msgstr "从 ZAHB 质量网格中，在 TAB 轨迹的 `M_TRGB` 处插值出一条 HB 轨迹；"
 
 #: ../../concepts/eep-coordinates.md:72
@@ -262,20 +268,20 @@ msgstr "将拼接后的轨迹重采样到 MIST 风格的 EEP 锚点上。"
 
 #: ../../concepts/eep-coordinates.md:75
 msgid ""
-"Tracks whose initial mass is high enough that the TAB file already includes core "
-"helium burning (in the current Z=0.014 data this is `M >= 2.05 Msun`) are resampled "
-"directly without stitching."
+"Tracks whose initial mass is high enough that the TAB file already "
+"includes core helium burning (in the current Z=0.014 data this is `M >= "
+"2.05 Msun`) are resampled directly without stitching."
 msgstr "初始质量足够高、TAB 文件已包含核心氦燃烧的轨迹（在当前 Z=0.014 数据中为 `M >= 2.05 Msun`）会直接重采样，无需拼接。"
 
 #: ../../concepts/eep-coordinates.md:79
 msgid ""
-"The very low mass regime (0.09–0.7 Msun in the current data) follows the legacy Chen "
-"et al. (2014) 22-column format, lacks `LOG_TC`/`LOG_RHC`, and ends before the RGB "
-"tip. These tracks are preserved as raw FITS rather than forced onto the MIST EEP "
-"sequence."
+"The very low mass regime (0.09–0.7 Msun in the current data) follows the "
+"legacy Chen et al. (2014) 22-column format, lacks `LOG_TC`/`LOG_RHC`, and"
+" ends before the RGB tip. These tracks are preserved as raw FITS rather "
+"than forced onto the MIST EEP sequence."
 msgstr ""
-"极低质量区间（当前数据中为 0.09–0.7 Msun）沿用旧版 Chen et al. (2014) 的 22 列格式，缺少 `LOG_TC`/`LOG_RHC`，并在"
-" RGB 顶端之前结束。这些轨迹以原始 FITS 形式保留，而不是强行映射到 MIST EEP 序列上。"
+"极低质量区间（当前数据中为 0.09–0.7 Msun）沿用旧版 Chen et al. (2014) 的 22 列格式，缺少 "
+"`LOG_TC`/`LOG_RHC`，并在 RGB 顶端之前结束。这些轨迹以原始 FITS 形式保留，而不是强行映射到 MIST EEP 序列上。"
 
 #: ../../concepts/eep-coordinates.md:84
 msgid "Key functions"
@@ -298,41 +304,53 @@ msgid "`resample_to_eep(columns, events, spec=...)`"
 msgstr "`resample_to_eep(columns, events, spec=...)`"
 
 #: ../../concepts/eep-coordinates.md:90
-msgid "`age_to_eep(eep, age, target_age, ...)` for single-star `age -> EEP` inversion"
-msgstr "`age_to_eep(eep, age, target_age, ...)`：单星 `age -> EEP` 反演"
+msgid ""
+"`age_to_eep(eep, age, target_age, *, age_coordinate=\"log_age\", "
+"interpolation=\"pchip\", ...)` for single-star `age -> EEP` inversion; "
+"PCHIP is the default and `interpolation=\"linear\"` is the explicit "
+"fallback"
+msgstr ""
+"`age_to_eep(eep, age, target_age, *, age_coordinate=\"log_age\", "
+"interpolation=\"pchip\", ...)` 用于单星 `age -> EEP` 反演；默认使用 "
+"PCHIP，`interpolation=\"linear\"` 是显式回退选项"
 
-#: ../../concepts/eep-coordinates.md:92
+#: ../../concepts/eep-coordinates.md:93
 msgid "`get_eep_spec(model, version)`"
 msgstr "`get_eep_spec(model, version)`"
 
-#: ../../concepts/eep-coordinates.md:94
+#: ../../concepts/eep-coordinates.md:95
 #, python-brace-format
 msgid "See {doc}`../api/coordinates` for signatures and docstrings."
 msgstr "函数签名和文档字符串见 {doc}`../api/coordinates`。"
 
-#: ../../concepts/eep-coordinates.md:96
+#: ../../concepts/eep-coordinates.md:97
 msgid "Known limitations"
 msgstr "已知限制"
 
-#: ../../concepts/eep-coordinates.md:98
+#: ../../concepts/eep-coordinates.md:99
 msgid ""
-"Current PARSEC EEP output stops at `TPAGB=808`; the MIST post-AGB/WD range "
-"(`1409–1721`) is not populated."
+"Current PARSEC EEP output stops at `TPAGB=808`; the MIST post-AGB/WD "
+"range (`1409–1721`) is not populated."
 msgstr "当前 PARSEC EEP 输出止于 `TPAGB=808`；MIST 的后 AGB/白矮星区间（`1409–1721`）未被填充。"
 
-#: ../../concepts/eep-coordinates.md:100
+#: ../../concepts/eep-coordinates.md:101
 msgid ""
-"The `RGBTip -> ZACHeB` bridge (EEP 606–630) is a linear connection rather than "
-"PARSEC's own sampling."
+"The `RGBTip -> ZACHeB` bridge (EEP 606–630) is a linear connection rather"
+" than PARSEC's own sampling."
 msgstr "`RGBTip -> ZACHeB` 桥接段（EEP 606–630）是线性连接，而非 PARSEC 自身的采样。"
 
-#: ../../concepts/eep-coordinates.md:102
+#: ../../concepts/eep-coordinates.md:103
 msgid ""
-"The HB age convention is `TAB_end_age + (HB_age - HB_age[0])`; the PARSEC papers do "
-"not define a track-level stitched age."
+"The HB age convention is `TAB_end_age + (HB_age - HB_age[0])`; the PARSEC"
+" papers do not define a track-level stitched age."
 msgstr "HB 年龄约定为 `TAB_end_age + (HB_age - HB_age[0])`；PARSEC 论文并未定义轨迹级别的拼接年龄。"
 
-#: ../../concepts/eep-coordinates.md:104
+#: ../../concepts/eep-coordinates.md:105
 msgid "VLMS tracks are kept outside the EEP sequence."
 msgstr "VLMS 轨迹保留在 EEP 序列之外。"
+
+#~ msgid ""
+#~ "`age_to_eep(eep, age, target_age, ...)` for"
+#~ " single-star `age -> EEP` inversion"
+#~ msgstr "`age_to_eep(eep, age, target_age, ...)`：单星 `age -> EEP` 反演"
 

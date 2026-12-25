@@ -59,7 +59,7 @@ the model/version, native `axes`, `column_names`, `n_files`, `n_raw_files`,
 
 MIST BC jam files (`schema_version = 1`) store `source`, `version`,
 `filter_set`, `filter_names`, the explicit axes `log_teff`, `log_g`, `feh`,
-`afe`, `av`, `rv`, and the `values` grid with the filter axis trailing.
+`alpha_feh`, `av`, `rv`, and the `values` grid with the filter axis trailing.
 
 YBC jam files (`schema_version = 1`) store `source`, `release`, `filter_set`,
 `list_name`, `filter_names`, `av_nodes`, solar constants (`mbol_sun`,
@@ -82,13 +82,16 @@ Pack and verify the MIST track grid:
 ```bash
 PYTHONPATH=../berliner/src python scripts/build_track_jam.py --root .
 PYTHONPATH=../berliner/src python scripts/verify_track_jam.py --root . \
-  --versions 1.2,2.5 --log-ages 9.0 --methods eep_contour,track
+  --versions 1.2,2.5 --log-ages 9.0 \
+  --methods eep_contour,track --interpolation pchip --n-jobs auto
 ```
 
-Both build scripts skip existing files; pass `--overwrite` to rebuild and use
-`--keys` (tracks) for a pilot subset. Source URLs, archive sizes, and SHA-256
-checksums are tracked in `manifests/` and `checksums/` alongside the per-folder
-README files.
+Both scripts parallelize per archive with joblib; `--n-jobs auto` sizes the
+worker pool from the currently idle CPUs (`os.sched_getaffinity` minus the
+1-minute load average). Both build scripts skip existing files; pass
+`--overwrite` to rebuild and use `--keys` (tracks) for a pilot subset. Source
+URLs, archive sizes, and SHA-256 checksums are tracked in `manifests/` and
+`checksums/` alongside the per-folder README files.
 
 ## Validation checks
 

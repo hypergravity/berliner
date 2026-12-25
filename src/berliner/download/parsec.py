@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import gzip
+import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
+from typing import Literal
 from urllib.parse import urljoin
 
 from astropy.table import Table, vstack
@@ -149,8 +151,8 @@ def _build_parsec_form(
     form: _CmdForm,
     *,
     log_age: float,
-    z: float,
-    mh: float | None,
+    metallicity: float,
+    metallicity_kind: Literal["z", "mh"],
     photsys_file: str,
     imf_file: str,
     track_parsec: str,
@@ -190,15 +192,15 @@ def _build_parsec_form(
     fields = _set_field(fields, "isoc_lageupp", str(log_age))
     fields = _set_field(fields, "isoc_dlage", "0.0")
 
-    if mh is not None:
+    if metallicity_kind == "mh":
         fields = _set_field(fields, "isoc_ismetlog", "1")
-        fields = _set_field(fields, "isoc_metlow", str(mh))
-        fields = _set_field(fields, "isoc_metupp", str(mh))
+        fields = _set_field(fields, "isoc_metlow", str(metallicity))
+        fields = _set_field(fields, "isoc_metupp", str(metallicity))
         fields = _set_field(fields, "isoc_dmet", "0.0")
     else:
         fields = _set_field(fields, "isoc_ismetlog", "0")
-        fields = _set_field(fields, "isoc_zlow", str(z))
-        fields = _set_field(fields, "isoc_zupp", str(z))
+        fields = _set_field(fields, "isoc_zlow", str(metallicity))
+        fields = _set_field(fields, "isoc_zupp", str(metallicity))
         fields = _set_field(fields, "isoc_dz", "0.0")
 
     fields = _set_field(fields, "output_kind", "0")
@@ -271,8 +273,8 @@ def _parse_parsec_isochrone_text(text: str) -> Table:
 def get_parsec_isochrone(
     log_age: float = 9.0,
     *,
-    z: float = 0.0152,
-    mh: float | None = None,
+    metallicity: float = 0.0152,
+    metallicity_kind: Literal["z", "mh"] = "z",
     photsys_file: str = "2mass_spitzer",
     imf_file: str = "salpeter",
     track_parsec: str = "parsec_CAF09_v2.0",
@@ -287,11 +289,11 @@ def get_parsec_isochrone(
     ----------
     log_age : float, optional
         Logarithmic age in years.
-    z : float, optional
-        Initial metallicity ``Z`` used when ``mh`` is ``None``.
-    mh : float or None, optional
-        Initial ``[M/H]``; when given, CMD is requested to use this instead
-        of ``z``.
+    metallicity : float, optional
+        Metallicity value; interpreted as ``Z`` or ``[M/H]`` according to
+        ``metallicity_kind``.
+    metallicity_kind : {"z", "mh"}, optional
+        Convention of ``metallicity``: total ``Z`` (default) or ``[M/H]``.
     photsys_file : str, optional
         Photometric system shorthand (for example ``"2mass_spitzer"``) or a
         full option value from the CMD form.
@@ -321,6 +323,12 @@ def get_parsec_isochrone(
     ValueError
         If a requested option is not present in the CMD form.
     """
+    if metallicity_kind not in ("z", "mh"):
+        raise ValueError("metallicity_kind must be 'z' or 'mh'")
+    if not math.isfinite(metallicity):
+        raise ValueError("metallicity must be finite")
+    if metallicity_kind == "z" and metallicity <= 0.0:
+        raise ValueError("metallicity Z must be positive")
     page = fetch_url(CMD_URL, timeout=timeout, ssl_verify=ssl_verify).decode(
         "utf-8", errors="replace"
     )
@@ -329,8 +337,8 @@ def get_parsec_isochrone(
     fields = _build_parsec_form(
         form,
         log_age=log_age,
-        z=z,
-        mh=mh,
+        metallicity=metallicity,
+        metallicity_kind=metallicity_kind,
         photsys_file=photsys_file,
         imf_file=imf_file,
         track_parsec=track_parsec,

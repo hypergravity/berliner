@@ -119,8 +119,8 @@ def test_parse_cmd_form_and_build_fields() -> None:
     fields = _build_parsec_form(
         form,
         log_age=9.0,
-        z=0.0152,
-        mh=None,
+        metallicity=0.0152,
+        metallicity_kind="z",
         photsys_file="2mass_spitzer",
         imf_file="salpeter",
         track_parsec="parsec_CAF09_v2.0",
@@ -147,8 +147,8 @@ def test_build_parsec_form_with_mh() -> None:
     fields = _build_parsec_form(
         form,
         log_age=8.5,
-        z=0.0152,
-        mh=-0.5,
+        metallicity=-0.5,
+        metallicity_kind="mh",
         photsys_file="sloan",
         imf_file="salpeter",
         track_parsec="parsec_CAF09_v2.0",
@@ -202,7 +202,7 @@ def test_get_parsec_isochrone_mocked(monkeypatch: pytest.MonkeyPatch) -> None:
         raise AssertionError(f"unexpected URL {url}")
 
     monkeypatch.setattr("berliner.download.parsec.fetch_url", fake_fetch)
-    table = get_parsec_isochrone(log_age=9.0, z=0.0152)
+    table = get_parsec_isochrone(log_age=9.0, metallicity=0.0152)
     assert len(table) == 2
     assert table.meta["source_url"].endswith("output123.dat")
     assert len(calls) == 3
@@ -269,7 +269,9 @@ def test_get_mist_isochrone_mocked(monkeypatch: pytest.MonkeyPatch) -> None:
         raise AssertionError(f"unexpected URL {url}")
 
     monkeypatch.setattr("berliner.download.mist.fetch_url", fake_fetch)
-    table = get_mist_isochrone(log_age=9.0, feh=-0.2, afe=0.2, vvcrit=0.0)
+    table = get_mist_isochrone(
+        log_age=9.0, metallicity=-0.2, alpha_feh=0.2, vvcrit=0.0
+    )
     assert len(table) == 2
     assert table.meta["source_url"].endswith("test_iso.zip")
     fields = dict(posted[0])
@@ -304,7 +306,7 @@ def test_get_mist_track_mocked(monkeypatch: pytest.MonkeyPatch) -> None:
         raise AssertionError(f"unexpected URL {url}")
 
     monkeypatch.setattr("berliner.download.mist.fetch_url", fake_fetch)
-    table = get_mist_track(mass=1.0, feh=0.1, version="1.2")
+    table = get_mist_track(initial_mass=1.0, metallicity=0.1, version="1.2")
     assert len(table) == 3
     assert table.meta["initial_mass"] == 1.0
     fields = dict(posted[0])

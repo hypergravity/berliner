@@ -60,10 +60,14 @@ against the physical events detected in the data.
 
 The official MIST EEP resampling is kept unchanged when packing jam tracks:
 `save_mist_tracks_jam` streams one `_EEPS.txz` archive, stores the canonical
-columns with per-track row counts (`n_pts`) and composition metadata, and
+columns with per-track row counts (`n_pts`) and composition metadata
+(`alpha_feh` in `Track.meta` and in the manifest axes), and
 `build_track_jam.py` builds every v1.2 and v2.5 composition and writes
 `manifest.json` next to the `.npz` files. Use `--keys` for a pilot subset and
-`--overwrite` to rebuild existing files.
+`--overwrite` to rebuild existing files; `--n-jobs auto` sizes a joblib
+worker pool from the idle CPUs. `verify_track_jam.py` accepts
+`--interpolation pchip` (default) or `linear` and the same `--n-jobs auto`
+option.
 
 ## Verification
 

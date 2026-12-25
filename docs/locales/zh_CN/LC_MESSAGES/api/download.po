@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:01+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -33,11 +33,11 @@ msgstr ""
 "`berliner.download` 提供独立的 PARSEC 和 MIST 在线下载器。它不导入也不修改离线 track、EEP "
 "或等龄线阶段；每个函数都返回 `astropy.table.Table`，可直接使用或保存。"
 
-#: ../../api/download.md:25
+#: ../../api/download.md:26
 msgid "Notes:"
 msgstr "说明："
 
-#: ../../api/download.md:27
+#: ../../api/download.md:28
 msgid ""
 "PARSEC downloads use the CMD form at `https://stev.oapd.inaf.it/cgi-"
 "bin/cmd`; the CMD server can take over a minute per single isochrone "
@@ -46,13 +46,13 @@ msgstr ""
 "PARSEC 下载使用 `https://stev.oapd.inaf.it/cgi-bin/cmd` 的 CMD 表单；CMD "
 "服务器处理一次单等龄线请求可能超过一分钟。"
 
-#: ../../api/download.md:30
+#: ../../api/download.md:31
 msgid ""
 "If the CMD TLS certificate chain cannot be verified by the local CA "
 "store, pass `ssl_verify=False` explicitly."
 msgstr "如果本地 CA 证书库无法验证 CMD 的 TLS 证书链，请显式传入 `ssl_verify=False`。"
 
-#: ../../api/download.md:32
+#: ../../api/download.md:33
 msgid ""
 "MIST downloads post to the official interpolator forms at "
 "`https://mist.science/interp_isos.html` and "
@@ -196,14 +196,14 @@ msgid "Logarithmic age in years."
 msgstr "以年为单位年龄的对数。"
 
 #: berliner.download.parsec.get_parsec_isochrone:5 of
-msgid "Initial metallicity ``Z`` used when ``mh`` is ``None``."
-msgstr "当 ``mh`` 为 ``None`` 时使用的初始金属丰度 ``Z``。"
-
-#: berliner.download.parsec.get_parsec_isochrone:7 of
 msgid ""
-"Initial ``[M/H]``; when given, CMD is requested to use this instead of "
-"``z``."
-msgstr "初始 ``[M/H]``；提供时请求 CMD 使用该值而不是 ``z``。"
+"Metallicity value; interpreted as ``Z`` or ``[M/H]`` according to "
+"``metallicity_kind``."
+msgstr "金属丰度值；依据 ``metallicity_kind`` 解释为 ``Z`` 或 ``[M/H]``。"
+
+#: berliner.download.parsec.get_parsec_isochrone:8 of
+msgid "Convention of ``metallicity``: total ``Z`` (default) or ``[M/H]``."
+msgstr "``metallicity`` 的约定：总金属丰度 ``Z``（默认）或 ``[M/H]``。"
 
 #: berliner.download.parsec.get_parsec_isochrone:10 of
 msgid ""
@@ -248,4 +248,13 @@ msgstr "请求、响应或表解析失败时抛出。"
 #: berliner.download.parsec.get_parsec_isochrone:32 of
 msgid "If a requested option is not present in the CMD form."
 msgstr "请求的选项不在 CMD 表单中时抛出。"
+
+#~ msgid "Initial metallicity ``Z`` used when ``mh`` is ``None``."
+#~ msgstr "当 ``mh`` 为 ``None`` 时使用的初始金属丰度 ``Z``。"
+
+#~ msgid ""
+#~ "Initial ``[M/H]``; when given, CMD is"
+#~ " requested to use this instead of "
+#~ "``z``."
+#~ msgstr "初始 ``[M/H]``；提供时请求 CMD 使用该值而不是 ``z``。"
 

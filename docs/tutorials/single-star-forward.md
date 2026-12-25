@@ -51,7 +51,7 @@ for mass in (0.8, 1.0, 1.5, 2.0):
                 "log_g": 4.6 - 1.2 * (eep_grid / 808.0) - 0.3 * log_m,
                 "log_l": 2.5 * (eep_grid / 808.0) ** 1.5 + 2.0 * log_m,
             },
-            meta={"feh": 0.0, "afe": 0.0},
+            meta={"feh": 0.0, "alpha_feh": 0.0},
         )
     )
 tracks = tuple(tracks)
@@ -81,7 +81,9 @@ plt.show()
 ## 2. Invert age to EEP
 
 Along a single track `age(eep)` is monotonic, so a target age maps to one EEP.
-`age_to_eep` performs the inversion in `log10(age)` by default:
+`age_to_eep` performs the inversion in `log10(age)` with the shape-preserving
+PCHIP interpolator by default; `interpolation="linear"` selects the
+piecewise-linear convention:
 
 ```{code-cell} python
 track_1msun = tracks[1]
@@ -131,16 +133,22 @@ jam_path.parent.mkdir(parents=True, exist_ok=True)
 log_teff = np.linspace(3.5, 4.0, 6)
 log_g = np.linspace(1.5, 5.0, 5)
 feh = np.array([-1.0, 0.0])
-afe = np.array([0.0])
+alpha_feh = np.array([0.0])
 av = np.array([0.0, 1.0])
 rv = np.array([3.1])
 
-lt = log_teff[:, None, None, None, None, None]
-lg = log_g[None, :, None, None, None, None]
-fh = feh[None, None, :, None, None, None]
-avv = av[None, None, None, None, :, None]
+log_teff_grid = log_teff[:, None, None, None, None, None]
+log_g_grid = log_g[None, :, None, None, None, None]
+feh_grid = feh[None, None, :, None, None, None]
+av_grid = av[None, None, None, None, :, None]
 # Toy linear BC surfaces: only the API contract matters in this tutorial.
-bc_g = 0.5 * (lt - 3.76) + 0.1 * (lg - 4.4) - 0.1 * fh - 0.25 * avv - 0.30
+bc_g = (
+    0.5 * (log_teff_grid - 3.76)
+    + 0.1 * (log_g_grid - 4.4)
+    - 0.1 * feh_grid
+    - 0.25 * av_grid
+    - 0.30
+)
 bc_r = bc_g - 0.45
 values = np.stack([bc_g, bc_r], axis=-1).astype(np.float32)
 
@@ -154,7 +162,7 @@ np.savez_compressed(
     log_teff=log_teff,
     log_g=log_g,
     feh=feh,
-    afe=afe,
+    alpha_feh=alpha_feh,
     av=av,
     rv=rv,
     values=values,
@@ -184,9 +192,10 @@ plt.show()
 
 ## 4. Run `forward_star`
 
-`forward_star` interpolates the enclosing tracks in `log10(initial_mass)` at
-fixed EEP, inverts `age(eep)`, evaluates the surface properties at that EEP,
-and converts them to magnitudes:
+`forward_star` interpolates the tracks in `log10(initial_mass)` at fixed EEP
+with the default PCHIP scheme (`interpolation="pchip"`; the linear option is
+`interpolation="linear"`), inverts `age(eep)`, evaluates the surface
+properties at that EEP, and converts them to magnitudes:
 
 ```{code-cell} python
 obs = forward_star(

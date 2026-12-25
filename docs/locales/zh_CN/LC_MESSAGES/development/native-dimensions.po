@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:00+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,8 +29,8 @@ msgstr "动机"
 
 #: ../../development/native-dimensions.md:5
 msgid ""
-"Stellar model grids are not interchangeable as a single `([Fe/H], log age, EEP)` "
-"cube. Each model has its own native parameter axes:"
+"Stellar model grids are not interchangeable as a single `([Fe/H], log "
+"age, EEP)` cube. Each model has its own native parameter axes:"
 msgstr "恒星模型网格不能互换地当作单一 `([Fe/H], log age, EEP)` 立方体。每个模型都有自己的原生参数轴："
 
 #: ../../development/native-dimensions.md:8
@@ -47,27 +47,31 @@ msgstr "未来模型：氦、α 或 rotation 轴"
 
 #: ../../development/native-dimensions.md:12
 msgid ""
-"Flattening these axes loses physical dimensions. LACHESIS, for example, ships its "
-"MIST cube as `mist_v2.5_vvcrit0.4.h5` with array axes `(n_feh, n_age, n_eep, "
-"n_cols)`: `afe` and `vvcrit` are header attributes, not interpolation axes. PARSEC is"
-" v1.25 without v2.0 rotation, Geneva is non-rotating, and STAREVOL is the only grid "
-"with a rotation axis, which is excluded from Bayesian model averaging. LACHESIS is "
-"also a single-star inference tool (including two-component binary flux combination); "
-"it does not provide population synthesis, star-formation histories, or simple stellar"
-" population spectra."
+"Flattening these axes loses physical dimensions. LACHESIS, for example, "
+"ships its MIST cube as `mist_v2.5_vvcrit0.4.h5` with array axes `(n_feh, "
+"n_age, n_eep, n_cols)`: `alpha_feh` and `vvcrit` are header attributes, "
+"not interpolation axes. PARSEC is v1.25 without v2.0 rotation, Geneva is "
+"non-rotating, and STAREVOL is the only grid with a rotation axis, which "
+"is excluded from Bayesian model averaging. LACHESIS is also a single-star"
+" inference tool (including two-component binary flux combination); it "
+"does not provide population synthesis, star-formation histories, or "
+"simple stellar population spectra."
 msgstr ""
-"把这些轴压平会丢失物理维度。例如，LACHESIS 的 MIST cube 是 `mist_v2.5_vvcrit0.4.h5`，数组轴为 `(n_feh, n_age,"
-" n_eep, n_cols)`：`afe` 与 `vvcrit` 只是 header 属性，不是插值轴。PARSEC 是 v1.25，没有 v2.0 "
-"rotation；Geneva 为非旋转；STAREVOL 是唯一带 rotation 轴的网格，且被排除在贝叶斯模型平均之外。LACHESIS "
+"把这些轴压平会丢失物理维度。例如，LACHESIS 的 MIST cube 是 `mist_v2.5_vvcrit0.4.h5`，数组轴为 "
+"`(n_feh, n_age, n_eep, n_cols)`：`alpha_feh` 与 `vvcrit` 只是 header "
+"属性，不是插值轴。PARSEC 是 v1.25，没有 v2.0 rotation；Geneva 为非旋转；STAREVOL 是唯一带 "
+"rotation 轴的网格，且被排除在贝叶斯模型平均之外。LACHESIS "
 "也是单星推断工具（包含双星两成分流量合成），不提供星族合成、恒星形成历史或简单星族光谱。"
 
 #: ../../development/native-dimensions.md:22
 msgid ""
-"berliner therefore keeps native axes as first-class objects across adapters, the grid"
-" container, isochrone synthesis, forward modeling, and population simulation. This "
-"page is the design proposal; it describes the API and rules before any "
-"implementation."
-msgstr "因此，berliner 在 adapter、网格容器、等龄线合成、正向建模和星族仿真中把原生轴作为一等对象保留。本页是设计提案，在实现之前说明 API 和规则。"
+"berliner therefore keeps native axes as first-class objects across "
+"adapters, the grid container, isochrone synthesis, forward modeling, and "
+"population simulation. This page is the design proposal; it describes the"
+" API and rules before any implementation."
+msgstr ""
+"因此，berliner 在 adapter、网格容器、等龄线合成、正向建模和星族仿真中把原生轴作为一等对象保留。本页是设计提案，在实现之前说明 "
+"API 和规则。"
 
 #: ../../development/native-dimensions.md:27
 msgid "Scope and non-goals"
@@ -79,8 +83,8 @@ msgstr "范围内："
 
 #: ../../development/native-dimensions.md:31
 msgid ""
-"a model-agnostic `ModelGrid` container with named native axes and lazy `Track` "
-"loading;"
+"a model-agnostic `ModelGrid` container with named native axes and lazy "
+"`Track` loading;"
 msgstr "模型无关的 `ModelGrid` 容器，具有具名原生轴和惰性 `Track` 加载；"
 
 #: ../../development/native-dimensions.md:33
@@ -93,8 +97,8 @@ msgstr "沿每个轴的显式选择与插值语义；"
 
 #: ../../development/native-dimensions.md:35
 msgid ""
-"validation against official isochrones and against LACHESIS where a common slice "
-"exists."
+"validation against official isochrones and against LACHESIS where a "
+"common slice exists."
 msgstr "在存在公共 slice 时，对照官方等龄线与 LACHESIS 的验证。"
 
 #: ../../development/native-dimensions.md:38
@@ -115,8 +119,8 @@ msgstr "跨离散或物理非线性的轴做静默插值；"
 
 #: ../../development/native-dimensions.md:43
 msgid ""
-"redefining `berliner.legacy` or adding a separate public cell/track-set container: "
-"one grid coordinate corresponds to one `Track`."
+"redefining `berliner.legacy` or adding a separate public cell/track-set "
+"container: one grid coordinate corresponds to one `Track`."
 msgstr "重新定义 `berliner.legacy`，或另增公开的 cell/track-set 容器：一个网格坐标对应一条 `Track`。"
 
 #: ../../development/native-dimensions.md:46
@@ -143,7 +147,8 @@ msgstr "取值"
 msgid "Data location"
 msgstr "数据位置"
 
-#: ../../development/native-dimensions.md:50 ../../development/native-dimensions.md:51
+#: ../../development/native-dimensions.md:50
+#: ../../development/native-dimensions.md:51
 msgid "MIST"
 msgstr "MIST"
 
@@ -152,16 +157,16 @@ msgid "v2.5"
 msgstr "v2.5"
 
 #: ../../development/native-dimensions.md:50
-msgid "`feh`, `afe`, `vvcrit`"
-msgstr "`feh`, `afe`, `vvcrit`"
+msgid "`feh`, `alpha_feh`, `vvcrit`"
+msgstr "`feh`, `alpha_feh`, `vvcrit`"
 
 #: ../../development/native-dimensions.md:50
 msgid ""
-"17 `[Fe/H]`, 5 `[alpha/Fe]` (-0.2 to +0.6), 2 `v/vcrit` (0.0, 0.4); 168 archives (2 "
-"`afe=+0.6` cells absent)"
+"17 `[Fe/H]`, 5 `[alpha/Fe]` (-0.2 to +0.6), 2 `vvcrit` (0.0, 0.4); 168 "
+"archives (2 `alpha_feh=+0.6` cells absent)"
 msgstr ""
-"17 个 `[Fe/H]`、5 个 `[alpha/Fe]`（-0.2 到 +0.6）、2 个 `v/vcrit`（0.0, 0.4）；168 个归档（2 个 "
-"`afe=+0.6` 单元缺失）"
+"17 个 `[Fe/H]`、5 个 `[alpha/Fe]`（-0.2 到 +0.6）、2 个 `vvcrit`（0.0, 0.4）；168 "
+"个归档（2 个 `alpha_feh=+0.6` 单元缺失）"
 
 #: ../../development/native-dimensions.md:50
 msgid "`raw/mist/v2.5/tracks/`"
@@ -183,7 +188,8 @@ msgstr "15 个 `[Fe/H]`、2 个 `v/vcrit`；`[alpha/Fe]` 固定为 0"
 msgid "`raw/mist/v1.2/tracks/`"
 msgstr "`raw/mist/v1.2/tracks/`"
 
-#: ../../development/native-dimensions.md:52 ../../development/native-dimensions.md:53
+#: ../../development/native-dimensions.md:52
+#: ../../development/native-dimensions.md:53
 msgid "PARSEC"
 msgstr "PARSEC"
 
@@ -223,21 +229,26 @@ msgstr "`raw/parsec/v1.2s/tracks/`"
 msgid "Dartmouth"
 msgstr "Dartmouth"
 
-#: ../../development/native-dimensions.md:54 ../../development/native-dimensions.md:57
+#: ../../development/native-dimensions.md:54
+#: ../../development/native-dimensions.md:57
 #: ../../development/native-dimensions.md:58
 msgid "TBD"
 msgstr "待定"
 
-#: ../../development/native-dimensions.md:54 ../../development/native-dimensions.md:55
-msgid "`feh`, `afe` (TBD)"
-msgstr "`feh`, `afe`（待定）"
+#: ../../development/native-dimensions.md:54
+#: ../../development/native-dimensions.md:55
+msgid "`feh`, `alpha_feh` (TBD)"
+msgstr "`feh`, `alpha_feh`（待定）"
 
-#: ../../development/native-dimensions.md:54 ../../development/native-dimensions.md:55
+#: ../../development/native-dimensions.md:54
+#: ../../development/native-dimensions.md:55
 msgid "not downloaded"
 msgstr "尚未下载"
 
-#: ../../development/native-dimensions.md:54 ../../development/native-dimensions.md:55
-#: ../../development/native-dimensions.md:57 ../../development/native-dimensions.md:58
+#: ../../development/native-dimensions.md:54
+#: ../../development/native-dimensions.md:55
+#: ../../development/native-dimensions.md:57
+#: ../../development/native-dimensions.md:58
 msgid "planned"
 msgstr "规划中"
 
@@ -295,8 +306,8 @@ msgstr "rotation 轴"
 
 #: ../../development/native-dimensions.md:60
 msgid ""
-"The missing MIST v2.5 cells are structural, not numerical: the grid must expose a "
-"validity mask instead of filling them silently."
+"The missing MIST v2.5 cells are structural, not numerical: the grid must "
+"expose a validity mask instead of filling them silently."
 msgstr "MIST v2.5 的缺失单元是结构性的，不是数值性的：网格必须暴露有效性掩码，而不是静默填充。"
 
 #: ../../development/native-dimensions.md:63
@@ -309,15 +320,16 @@ msgstr "`Track`"
 
 #: ../../development/native-dimensions.md:67
 msgid ""
-"`Track` is both the single grid unit and the canonical track container.  It "
-"subclasses `astropy.table.Table`: columns hold the track arrays and `track.meta` "
-"holds `initial_mass`, model/version, native composition coordinates (`feh`, `afe`, "
-"`vvcrit`, `z`, `rotation`, ...), EEP spec, source path and repair provenance.  Table "
-"slicing, copying, column access and serialization come for free."
+"`Track` is both the single grid unit and the canonical track container.  "
+"It subclasses `astropy.table.Table`: columns hold the track arrays and "
+"`track.meta` holds `initial_mass`, model/version, native composition "
+"coordinates (`feh`, `alpha_feh`, `vvcrit`, `z`, `rotation`, ...), EEP "
+"spec, source path and repair provenance.  Table slicing, copying, column "
+"access and serialization come for free."
 msgstr ""
-"`Track` 既是最小网格单元，也是规范轨迹容器。它继承 `astropy.table.Table`：列存放轨迹数组，`track.meta` 存放 "
-"`initial_mass`、模型/版本、原生成分坐标（`feh`、`afe`、`vvcrit`、`z`、`rotation` 等）、EEP "
-"规范、来源路径与修复溯源。Table 的切片、复制、列访问和序列化能力可直接复用。"
+"`Track` 既是最小网格单元，也是规范轨迹容器。它继承 `astropy.table.Table`：列存放轨迹数组，`track.meta` "
+"存放 `initial_mass`、模型/版本、原生成分坐标（`feh`、`alpha_feh`、`vvcrit`、`z`、`rotation` "
+"等）、EEP 规范、来源路径与修复溯源。Table 的切片、复制、列访问和序列化能力可直接复用。"
 
 #: ../../development/native-dimensions.md:74
 msgid "`GridAxis`"
@@ -347,7 +359,8 @@ msgstr "理由"
 msgid "`feh`"
 msgstr "`feh`"
 
-#: ../../development/native-dimensions.md:92 ../../development/native-dimensions.md:96
+#: ../../development/native-dimensions.md:92
+#: ../../development/native-dimensions.md:96
 msgid "continuous"
 msgstr "连续"
 
@@ -356,8 +369,8 @@ msgid "standard metallicity interpolation"
 msgstr "标准金属丰度插值"
 
 #: ../../development/native-dimensions.md:93
-msgid "`afe`"
-msgstr "`afe`"
+msgid "`alpha_feh`"
+msgstr "`alpha_feh`"
 
 #: ../../development/native-dimensions.md:93
 msgid "continuous, opt-in"
@@ -371,7 +384,8 @@ msgstr "α 增强平滑变化，但默认启用前需要验证"
 msgid "`vvcrit`"
 msgstr "`vvcrit`"
 
-#: ../../development/native-dimensions.md:94 ../../development/native-dimensions.md:95
+#: ../../development/native-dimensions.md:94
+#: ../../development/native-dimensions.md:95
 msgid "discrete"
 msgstr "离散"
 
@@ -417,46 +431,52 @@ msgstr "语义："
 
 #: ../../development/native-dimensions.md:113
 msgid ""
-"`ModelGrid` owns `axes`, a validity mask, lazy per-point loaders and a cache keyed by"
-" native coordinates.  There is no public `GridCell` layer; one grid coordinate "
-"corresponds to one `Track`."
+"`ModelGrid` owns `axes`, a validity mask, lazy per-point loaders and a "
+"cache keyed by native coordinates.  There is no public `GridCell` layer; "
+"one grid coordinate corresponds to one `Track`."
 msgstr ""
-"`ModelGrid` 持有 `axes`、有效性 mask、按坐标惰性加载的 loader 以及以原生坐标为键的缓存。不暴露公开的 `GridCell` "
-"层；一个网格坐标对应一条 `Track`。"
+"`ModelGrid` 持有 `axes`、有效性 mask、按坐标惰性加载的 loader 以及以原生坐标为键的缓存。不暴露公开的 "
+"`GridCell` 层；一个网格坐标对应一条 `Track`。"
 
 #: ../../development/native-dimensions.md:116
 msgid ""
-"`select(**axes)` requires every axis named in the lookup, uses exact key matching "
-"with a small numeric tolerance, and returns one `Track`; missing coordinates or "
-"unknown axes raise `ValueError`."
-msgstr "`select(**axes)` 要求查找中命名每个轴，使用带小数值容差的精确键匹配，并返回一条 `Track`；缺失坐标或未知轴抛 `ValueError`。"
+"`select(**axes)` requires every axis named in the lookup, uses exact key "
+"matching with a small numeric tolerance, and returns one `Track`; missing"
+" coordinates or unknown axes raise `ValueError`."
+msgstr ""
+"`select(**axes)` 要求查找中命名每个轴，使用带小数值容差的精确键匹配，并返回一条 `Track`；缺失坐标或未知轴抛 "
+"`ValueError`。"
 
 #: ../../development/native-dimensions.md:119
 msgid ""
-"`tracks(**axes)` returns the mass-sorted `Track` sequence for one composition and is "
-"the input to isochrone synthesis and `forward_star`."
+"`tracks(**axes)` returns the mass-sorted `Track` sequence for one "
+"composition and is the input to isochrone synthesis and `forward_star`."
 msgstr "`tracks(**axes)` 返回某一成分下按质量排序的 `Track` 序列，供等龄线合成与 `forward_star` 使用。"
 
 #: ../../development/native-dimensions.md:121
 msgid ""
-"`synthesize(log_age, **axes)` selects a composition slice and delegates to the "
-"existing `eep_contour` isochrone synthesis; the returned metadata records the native "
-"axis tuple and source provenance."
-msgstr "`synthesize(log_age, **axes)` 选择一个成分切片并委托给现有 `eep_contour` 等龄线合成；返回的元数据记录原生轴元组与来源溯源。"
+"`synthesize(log_age, **axes)` selects a composition slice and delegates "
+"to the existing `eep_contour` isochrone synthesis; the returned metadata "
+"records the native axis tuple and source provenance."
+msgstr ""
+"`synthesize(log_age, **axes)` 选择一个成分切片并委托给现有 `eep_contour` "
+"等龄线合成；返回的元数据记录原生轴元组与来源溯源。"
 
 #: ../../development/native-dimensions.md:124
 msgid ""
-"`interp(**targets)` interpolates only along axes whose policy is `continuous`; a "
-"request on a `discrete` axis raises unless the caller passes an explicit override.  "
-"No extrapolation: out-of-range requests raise `ValueError`."
+"`interp(**targets)` interpolates only along axes whose policy is "
+"`continuous`; a request on a `discrete` axis raises unless the caller "
+"passes an explicit override.  No extrapolation: out-of-range requests "
+"raise `ValueError`."
 msgstr ""
-"`interp(**targets)` 只沿策略为 `continuous` 的轴插值；对 `discrete` 轴的请求会报错，除非调用方显式覆盖。不做外推：超出范围抛"
-" `ValueError`。"
+"`interp(**targets)` 只沿策略为 `continuous` 的轴插值；对 `discrete` "
+"轴的请求会报错，除非调用方显式覆盖。不做外推：超出范围抛 `ValueError`。"
 
 #: ../../development/native-dimensions.md:128
 msgid ""
-"No operation silently drops an axis.  A request that omits an axis with more than one"
-" native value raises `ValueError` listing the available values."
+"No operation silently drops an axis.  A request that omits an axis with "
+"more than one native value raises `ValueError` listing the available "
+"values."
 msgstr "任何操作都不会静默丢弃轴。请求省略了有多个原生取值的轴时，抛 `ValueError` 并列出可用取值。"
 
 #: ../../development/native-dimensions.md:131
@@ -465,8 +485,8 @@ msgstr "插值"
 
 #: ../../development/native-dimensions.md:133
 msgid ""
-"Exact-coordinate selection is the first milestone.  Interpolation along continuous "
-"axes is a separate, validated step:"
+"Exact-coordinate selection is the first milestone.  Interpolation along "
+"continuous axes is a separate, validated step:"
 msgstr "精确坐标选择是第一个里程碑。沿连续轴的插值是单独的、需验证的步骤："
 
 #: ../../development/native-dimensions.md:136
@@ -479,8 +499,8 @@ msgstr "在固定 EEP 处将其列插值到请求的坐标；"
 
 #: ../../development/native-dimensions.md:138
 msgid ""
-"return a `Track` whose `meta` records the requested native coordinates and source "
-"tracks;"
+"return a `Track` whose `meta` records the requested native coordinates "
+"and source tracks;"
 msgstr "返回一条 `Track`，其 `meta` 记录请求的原生坐标与来源轨迹；"
 
 #: ../../development/native-dimensions.md:140
@@ -489,9 +509,9 @@ msgstr "默认启用前，用留出的原生轨迹验证。"
 
 #: ../../development/native-dimensions.md:142
 msgid ""
-"The new `isochrones` layer does not yet interpolate tracks across metallicity, alpha "
-"or rotation.  This must be implemented and validated before `interp` is used in "
-"production."
+"The new `isochrones` layer does not yet interpolate tracks across "
+"metallicity, alpha or rotation.  This must be implemented and validated "
+"before `interp` is used in production."
 msgstr "新的 `isochrones` 层尚未实现跨金属丰度、α 或旋转的轨迹插值。在生产中使用 `interp` 前必须先实现并验证。"
 
 #: ../../development/native-dimensions.md:146
@@ -499,54 +519,62 @@ msgid "Module integration"
 msgstr "模块集成"
 
 #: ../../development/native-dimensions.md:148
-msgid "`src/berliner/isochrones/grid.py`: `GridAxis`, `ModelGrid`, and lazy loaders."
+msgid ""
+"`src/berliner/isochrones/grid.py`: `GridAxis`, `ModelGrid`, and lazy "
+"loaders."
 msgstr "`src/berliner/isochrones/grid.py`：`GridAxis`、`ModelGrid` 及惰性加载器。"
 
 #: ../../development/native-dimensions.md:149
 msgid ""
-"`src/berliner/adapters/mist.py`: parse `Yinit`, `Zinit`, `[Fe/H]`, `[a/Fe]`, and "
-"`v/vcrit` from the track header; validate against filename tags; store them in "
-"`Track.meta`."
+"`src/berliner/adapters/mist.py`: parse `Yinit`, `Zinit`, `[Fe/H]`, "
+"`[a/Fe]`, and `v/vcrit` from the track header; validate against filename "
+"tags; store them in `Track.meta`."
 msgstr ""
-"`src/berliner/adapters/mist.py`：从轨迹 header 解析 `Yinit`、`Zinit`、`[Fe/H]`、`[a/Fe]` 和 "
-"`v/vcrit`；与文件名标签校验；写入 `Track.meta`。"
+"`src/berliner/adapters/mist.py`：从轨迹 header 解析 "
+"`Yinit`、`Zinit`、`[Fe/H]`、`[a/Fe]` 和 `v/vcrit`；与文件名标签校验；写入 `Track.meta`。"
 
 #: ../../development/native-dimensions.md:152
 msgid ""
-"`src/berliner/adapters/parsec.py`: expose `Z` and rotation axes; keep the shared non-"
-"rotating HB grid and VLMS separation explicit."
-msgstr "`src/berliner/adapters/parsec.py`：暴露 `Z` 与 rotation 轴；显式保留共用的非旋转 HB 网格与 VLMS 分离。"
+"`src/berliner/adapters/parsec.py`: expose `Z` and rotation axes; keep the"
+" shared non-rotating HB grid and VLMS separation explicit."
+msgstr ""
+"`src/berliner/adapters/parsec.py`：暴露 `Z` 与 rotation 轴；显式保留共用的非旋转 HB 网格与 "
+"VLMS 分离。"
 
 #: ../../development/native-dimensions.md:154
 msgid ""
-"`src/berliner/isochrones/synthesis.py`: `ModelGrid.synthesize` selects tracks and "
-"delegates to `synthesize_isochrone`; no duplicate synthesis logic."
+"`src/berliner/isochrones/synthesis.py`: `ModelGrid.synthesize` selects "
+"tracks and delegates to `synthesize_isochrone`; no duplicate synthesis "
+"logic."
 msgstr ""
 "`src/berliner/isochrones/synthesis.py`：`ModelGrid.synthesize` 选择轨迹并委托给 "
 "`synthesize_isochrone`；不重复实现合成逻辑。"
 
 #: ../../development/native-dimensions.md:156
 msgid ""
-"`src/berliner/observables`: the forward API accepts native axes, e.g. `(age, mass, "
-"metallicity, afe=..., vvcrit=..., rotation=...)`; `forward_star` currently takes a "
-"`Track` or a sequence of tracks sharing one composition and will accept `ModelGrid` "
-"selections once it exists."
+"`src/berliner/observables`: the forward API accepts native axes, e.g. "
+"`(age, initial_mass, metallicity, alpha_feh=..., vvcrit=..., "
+"rotation=...)`; `forward_star` currently takes a `Track` or a sequence of"
+" tracks sharing one composition and will accept `ModelGrid` selections "
+"once it exists."
 msgstr ""
-"`src/berliner/observables`：正向 API 接受原生轴，例如 `(age, mass, metallicity, afe=..., "
-"vvcrit=..., rotation=...)`；`forward_star` 当前接收一条 `Track` 或共享同一成分的轨迹序列，待 `ModelGrid` "
-"就绪后将接受其选择结果。"
+"`src/berliner/observables`：正向 API 接受原生轴，例如 `(age, initial_mass, "
+"metallicity, alpha_feh=..., vvcrit=..., rotation=...)`；`forward_star` "
+"当前接收一条 `Track` 或共享同一成分的轨迹序列，待 `ModelGrid` 就绪后将接受其选择结果。"
 
 #: ../../development/native-dimensions.md:160
 msgid ""
-"`src/berliner/repair`: repair reports attach to tracks and preserve the native axis "
-"tuple in `Track.meta`."
+"`src/berliner/repair`: repair reports attach to tracks and preserve the "
+"native axis tuple in `Track.meta`."
 msgstr "`src/berliner/repair`：修复报告附加到轨迹，并在 `Track.meta` 中保留原生轴元组。"
 
 #: ../../development/native-dimensions.md:162
 msgid ""
-"`src/berliner/download`: MIST download already supports `afe` and `vvcrit`; PARSEC "
-"rotation selection follows the same pattern later."
-msgstr "`src/berliner/download`：MIST 下载已支持 `afe` 和 `vvcrit`；PARSEC rotation 选择后续按同样模式扩展。"
+"`src/berliner/download`: MIST download already supports `alpha_feh` and "
+"`vvcrit`; PARSEC rotation selection follows the same pattern later."
+msgstr ""
+"`src/berliner/download`：MIST 下载已支持 `alpha_feh` 和 `vvcrit`；PARSEC rotation"
+" 选择后续按同样模式扩展。"
 
 #: ../../development/native-dimensions.md:165
 msgid "Validation plan"
@@ -554,48 +582,49 @@ msgstr "验证计划"
 
 #: ../../development/native-dimensions.md:167
 msgid ""
-"**Structural checks**: enumerate MIST v2.5 as 168 cells with the two missing "
-"`afe=+0.6` cells marked invalid; MIST v1.2 as 30 cells; PARSEC v2.0 as 7 rotation "
-"cells at `Z=0.014` plus separate VLMS."
+"**Structural checks**: enumerate MIST v2.5 as 168 cells with the two "
+"missing `alpha_feh=+0.6` cells marked invalid; MIST v1.2 as 30 cells; "
+"PARSEC v2.0 as 7 rotation cells at `Z=0.014` plus separate VLMS."
 msgstr ""
-"**结构检查**：将 MIST v2.5 枚举为 168 个单元，两个缺失的 `afe=+0.6` 单元标记为无效；MIST v1.2 为 30 个单元；PARSEC "
-"v2.0 在 `Z=0.014` 为 7 个 rotation 单元，VLMS 单独存放。"
+"**结构检查**：将 MIST v2.5 枚举为 168 个单元，两个缺失的 `alpha_feh=+0.6` 单元标记为无效；MIST v1.2"
+" 为 30 个单元；PARSEC v2.0 在 `Z=0.014` 为 7 个 rotation 单元，VLMS 单独存放。"
 
 #: ../../development/native-dimensions.md:170
 msgid ""
-"**Physical sensitivity**: compare `afe=0.0` and `afe=+0.4` isochrones at the same "
-"`feh`, `age`, and `vvcrit`; assert measurable turnoff/color differences rather than "
-"identical output."
+"**Physical sensitivity**: compare `alpha_feh=0.0` and `alpha_feh=+0.4` "
+"isochrones at the same `feh`, `age`, and `vvcrit`; assert measurable "
+"turnoff/color differences rather than identical output."
 msgstr ""
-"**物理敏感性**：比较相同 `feh`、`age`、`vvcrit` 下 `afe=0.0` 与 `afe=+0.4` 的等龄线；断言 "
-"turnoff/颜色存在可测差异，而不是完全相同。"
+"**物理敏感性**：比较相同 `feh`、`age`、`vvcrit` 下 `alpha_feh=0.0` 与 `alpha_feh=+0.4` "
+"的等龄线；断言 turnoff/颜色存在可测差异，而不是完全相同。"
 
 #: ../../development/native-dimensions.md:173
 msgid ""
 "**Official isochrones**: compare synthesized MIST v2.5 isochrones with "
-"`raw/mist/v2.5/isochrones/theoretical/` and PARSEC v2.0 rotation isochrones with "
-"`raw/parsec/v2.0/isochrones/` at matching parameters."
+"`raw/mist/v2.5/isochrones/theoretical/` and PARSEC v2.0 rotation "
+"isochrones with `raw/parsec/v2.0/isochrones/` at matching parameters."
 msgstr ""
-"**官方等龄线**：将合成的 MIST v2.5 等龄线与 `raw/mist/v2.5/isochrones/theoretical/`、PARSEC v2.0 "
-"rotation 等龄线与 `raw/parsec/v2.0/isochrones/` 在匹配参数下比较。"
+"**官方等龄线**：将合成的 MIST v2.5 等龄线与 "
+"`raw/mist/v2.5/isochrones/theoretical/`、PARSEC v2.0 rotation 等龄线与 "
+"`raw/parsec/v2.0/isochrones/` 在匹配参数下比较。"
 
 #: ../../development/native-dimensions.md:176
 msgid ""
-"**LACHESIS cross-check**: compare the `afe=0.0`, `vvcrit=0.4` slice with the LACHESIS"
-" cube at the same `(feh, log age)`; LACHESIS has no equivalent at other alpha or "
-"rotation values."
+"**LACHESIS cross-check**: compare the `alpha_feh=0.0`, `vvcrit=0.4` slice"
+" with the LACHESIS cube at the same `(feh, log age)`; LACHESIS has no "
+"equivalent at other alpha or rotation values."
 msgstr ""
-"**LACHESIS 交叉检查**：把 `afe=0.0`、`vvcrit=0.4` slice 与 LACHESIS cube 在相同 `(feh, log age)`"
-" 下比较；其他 α 或 rotation 取值 LACHESIS 没有对应结果。"
+"**LACHESIS 交叉检查**：把 `alpha_feh=0.0`、`vvcrit=0.4` slice 与 LACHESIS cube "
+"在相同 `(feh, log age)` 下比较；其他 α 或 rotation 取值 LACHESIS 没有对应结果。"
 
 #: ../../development/native-dimensions.md:179
 msgid ""
-"**Regression**: existing `Track` and `eep_contour` results for the `afe=0.0`, "
-"`vvcrit=0.4` slice must remain unchanged; all tests must pass without loading the "
-"full 27.6 GiB MIST v2.5 archive."
+"**Regression**: existing `Track` and `eep_contour` results for the "
+"`alpha_feh=0.0`, `vvcrit=0.4` slice must remain unchanged; all tests must"
+" pass without loading the full 27.6 GiB MIST v2.5 archive."
 msgstr ""
-"**回归**：`afe=0.0`、`vvcrit=0.4` slice 的现有 `Track` 与 `eep_contour` 结果必须保持不变；所有测试必须在不加载完整"
-" 27.6 GiB MIST v2.5 归档的情况下通过。"
+"**回归**：`alpha_feh=0.0`、`vvcrit=0.4` slice 的现有 `Track` 与 `eep_contour` "
+"结果必须保持不变；所有测试必须在不加载完整 27.6 GiB MIST v2.5 归档的情况下通过。"
 
 #: ../../development/native-dimensions.md:183
 msgid "Risks and open questions"
@@ -603,37 +632,39 @@ msgstr "风险与开放问题"
 
 #: ../../development/native-dimensions.md:185
 msgid ""
-"**Lazy loading**: MIST v2.5 is 27.6 GiB compressed across 168 archives; the grid "
-"container must scan metadata without unpacking every track file, and tests must use "
-"small synthetic fixtures or one selected cell."
+"**Lazy loading**: MIST v2.5 is 27.6 GiB compressed across 168 archives; "
+"the grid container must scan metadata without unpacking every track file,"
+" and tests must use small synthetic fixtures or one selected cell."
 msgstr ""
-"**惰性加载**：MIST v2.5 压缩后 27.6 GiB、168 个归档；网格容器必须在不展开每个 track 文件的情况下扫描元数据，测试必须使用小型合成 "
-"fixture 或单个选中单元。"
+"**惰性加载**：MIST v2.5 压缩后 27.6 GiB、168 个归档；网格容器必须在不展开每个 track "
+"文件的情况下扫描元数据，测试必须使用小型合成 fixture 或单个选中单元。"
 
 #: ../../development/native-dimensions.md:188
 msgid ""
-"**Discrete-axis interpolation**: `afe`, `vvcrit`, and `rotation` may eventually be "
-"interpolatable, but only after validation against official isochrones; defaults stay "
-"discrete or exact."
-msgstr "**离散轴插值**：`afe`、`vvcrit` 和 `rotation` 最终可能可插值，但只能在对照官方等龄线验证之后；默认保持离散或精确选择。"
+"**Discrete-axis interpolation**: `alpha_feh`, `vvcrit`, and `rotation` "
+"may eventually be interpolatable, but only after validation against "
+"official isochrones; defaults stay discrete or exact."
+msgstr ""
+"**离散轴插值**：`alpha_feh`、`vvcrit` 和 `rotation` "
+"最终可能可插值，但只能在对照官方等龄线验证之后；默认保持离散或精确选择。"
 
 #: ../../development/native-dimensions.md:191
 msgid ""
-"**Missing cells**: a missing native cell must remain a structural fact, not be filled"
-" by interpolation unless explicitly requested."
+"**Missing cells**: a missing native cell must remain a structural fact, "
+"not be filled by interpolation unless explicitly requested."
 msgstr "**缺失单元**：缺失的原生单元必须保持为结构性事实，除非显式请求，不得用插值填充。"
 
 #: ../../development/native-dimensions.md:193
 msgid ""
-"**Versioned axis registry**: MIST v1.2 and v2.5 have different axes; the axis schema "
-"is part of the model/version contract."
+"**Versioned axis registry**: MIST v1.2 and v2.5 have different axes; the "
+"axis schema is part of the model/version contract."
 msgstr "**版本化轴注册表**：MIST v1.2 与 v2.5 的轴不同；轴 schema 是模型/版本契约的一部分。"
 
 #: ../../development/native-dimensions.md:195
 msgid ""
-"**EEP consistency**: verify that MIST header anchors and the EEP metric are "
-"consistent across all 168 cells before enabling interpolation across composition "
-"axes."
+"**EEP consistency**: verify that MIST header anchors and the EEP metric "
+"are consistent across all 168 cells before enabling interpolation across "
+"composition axes."
 msgstr "**EEP 一致性**：启用跨化学组成轴的插值前，验证全部 168 个单元的 MIST header 锚点与 EEP 度量一致。"
 
 #: ../../development/native-dimensions.md:199
@@ -642,29 +673,33 @@ msgstr "实现清单"
 
 #: ../../development/native-dimensions.md:201
 msgid ""
-"Add `GridAxis` and `ModelGrid` with lazy `Track` loaders and unit tests on synthetic "
-"grids."
+"Add `GridAxis` and `ModelGrid` with lazy `Track` loaders and unit tests "
+"on synthetic grids."
 msgstr "添加 `GridAxis` 与 `ModelGrid`，带惰性 `Track` loader 和基于合成网格的单元测试。"
 
 #: ../../development/native-dimensions.md:203
 msgid ""
-"Extend `adapters.mist` to parse and validate `feh`, `afe`, and `vvcrit` metadata; add"
-" the MIST v2.5 and v1.2 grid builders."
-msgstr "扩展 `adapters.mist` 解析并验证 `feh`、`afe` 和 `vvcrit` 元数据；添加 MIST v2.5 与 v1.2 网格构建器。"
+"Extend `adapters.mist` to parse and validate `feh`, `alpha_feh`, and "
+"`vvcrit` metadata; add the MIST v2.5 and v1.2 grid builders."
+msgstr ""
+"扩展 `adapters.mist` 解析并验证 `feh`、`alpha_feh` 和 `vvcrit` 元数据；添加 MIST v2.5 与 "
+"v1.2 网格构建器。"
 
 #: ../../development/native-dimensions.md:205
 msgid "Build the PARSEC v2.0 `Z` x rotation grid from the generated FITS files."
 msgstr "用已生成的 FITS 文件构建 PARSEC v2.0 的 `Z` × rotation 网格。"
 
 #: ../../development/native-dimensions.md:206
-msgid "Implement `select`, `tracks` and `synthesize` with native-axis metadata propagation."
+msgid ""
+"Implement `select`, `tracks` and `synthesize` with native-axis metadata "
+"propagation."
 msgstr "实现 `select`、`tracks` 与 `synthesize`，并传递原生轴元数据。"
 
 #: ../../development/native-dimensions.md:208
 msgid ""
-"Implement and validate optional `feh`/`afe`/mass interpolation against held-out "
-"tracks and official isochrones."
-msgstr "实现并验证可选的 `feh`/`afe`/mass 插值，对照留出轨迹与官方等龄线。"
+"Implement and validate optional `feh`/`alpha_feh`/mass interpolation "
+"against held-out tracks and official isochrones."
+msgstr "实现并验证可选的 `feh`/`alpha_feh`/mass 插值，对照留出轨迹与官方等龄线。"
 
 #: ../../development/native-dimensions.md:210
 msgid "Extend the `observables` API and population sampler to accept native axes."
@@ -680,20 +715,21 @@ msgstr "扩展 `observables` API 与星族采样器以接受原生轴。"
 #~ msgstr "一个单元保存："
 
 #~ msgid ""
-#~ "the exact axis key, derived from native "
-#~ "metadata and validated against the filename;"
+#~ "the exact axis key, derived from "
+#~ "native metadata and validated against "
+#~ "the filename;"
 #~ msgstr "精确的轴键，从原生元数据推导并与文件名校验；"
 
 #~ msgid ""
-#~ "a lazy loader (archive member or FITS "
-#~ "path) returning a `TrackSet` or an isochrone"
-#~ " grid;"
+#~ "a lazy loader (archive member or "
+#~ "FITS path) returning a `TrackSet` or "
+#~ "an isochrone grid;"
 #~ msgstr "惰性加载器（归档成员或 FITS 路径），返回 `TrackSet` 或等龄线网格；"
 
 #~ msgid ""
-#~ "provenance: source manifest entry, archive SHA-256,"
-#~ " repair report identifier if the cell was"
-#~ " repaired;"
+#~ "provenance: source manifest entry, archive "
+#~ "SHA-256, repair report identifier if the"
+#~ " cell was repaired;"
 #~ msgstr "溯源：源 manifest 条目、归档 SHA-256、若单元被修复则记录修复报告标识；"
 
 #~ msgid "optional cached object, populated only on demand."
@@ -701,4 +737,7 @@ msgstr "扩展 `observables` API 与星族采样器以接受原生轴。"
 
 #~ msgid "interpolate within a `TrackSet` (existing track-level operations);"
 #~ msgstr "在 `TrackSet` 内插值（现有 track 级操作）；"
+
+#~ msgid "`afe`"
+#~ msgstr "`afe`"
 

@@ -54,7 +54,7 @@ def test_read_mist_eep_track_and_validate(tmp_path):
     assert track.composition["y"] == pytest.approx(0.2703)
     assert track.composition["z"] == pytest.approx(0.0163577, rel=1e-5)
     assert track.composition["feh"] == 0.0
-    assert track.composition["afe"] == 0.0
+    assert track.composition["alpha_feh"] == 0.0
     assert track.composition["vvcrit"] == 0.0
     assert validate_mist_track(track) == []
 

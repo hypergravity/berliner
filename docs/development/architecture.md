@@ -21,6 +21,9 @@ The source uses the `src` layout so that the installed package is always
 tested, never the repository directory by accident, and so that packaging does
 not pick up data or scratch files from the project root.
 
+Public signatures follow the canonical parameter names documented in
+{doc}`naming`; short aliases are rejected rather than translated.
+
 ## Layering rules
 
 1. `coordinates` and `interpolation` do not import model adapters. They define

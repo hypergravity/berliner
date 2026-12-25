@@ -39,9 +39,9 @@ a harmonized isochrone cube alone is not a differentiator.
 
 - `lachesis-grids` ships eight models on a common `([Fe/H], log age, EEP)`
   layout. The MIST cube is `mist_v2.5_vvcrit0.4.h5`; its array has only
-  `(n_feh, n_age, n_eep, n_cols)` axes, with `afe` and `vvcrit` stored as
-  header attributes rather than interpolation axes. PARSEC is v1.25 (no v2.0
-  rotation), Geneva is non-rotating, and STAREVOL is the only grid with a
+  `(n_feh, n_age, n_eep, n_cols)` axes, with `alpha_feh` and `vvcrit` stored
+  as header attributes rather than interpolation axes. PARSEC is v1.25 (no
+  v2.0 rotation), Geneva is non-rotating, and STAREVOL is the only grid with a
   rotation axis, which is excluded from Bayesian model averaging.
 - LACHESIS interpolates `log_age` continuously with a
   `RegularGridInterpolator` over `(feh, age, eep)`, so arbitrary age within
@@ -127,9 +127,9 @@ Model notes:
 
 Required infrastructure before adding models:
 
-1. A native-axis model grid container: named axes (`feh`, `afe`, `vvcrit`,
-   rotation, helium) with values, units, and provenance, where each cell holds
-   a track set or isochrone grid.
+1. A native-axis model grid container: named axes (`feh`, `alpha_feh`,
+   `vvcrit`, rotation, helium) with values, units, and provenance, where each
+   cell holds a track set or isochrone grid.
 2. An isochrone-grid canonical layer for models that ship isochrones without
    tracks.
 3. New versioned `EEPSpec` or coordinate entries per model and version.

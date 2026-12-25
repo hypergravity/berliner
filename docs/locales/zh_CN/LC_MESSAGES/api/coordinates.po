@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:41+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -56,64 +56,77 @@ msgid "Target ages in years, broadcastable to ``eep.shape[:-1]``."
 msgstr "以年为单位的目标年龄，可广播到 ``eep.shape[:-1]``。"
 
 #: berliner.coordinates.eep.age_to_eep:9 of
-msgid "Interpolate in ``log10(age)`` (default) or linearly in age."
-msgstr "在 ``log10(age)`` 空间（默认）或线性年龄空间插值。"
+msgid "Interpolate in ``log10(age / yr)`` (default) or linearly in age."
+msgstr "在 ``log10(age / yr)`` 空间（默认）中插值，或按线性年龄插值。"
 
 #: berliner.coordinates.eep.age_to_eep:11 of
 msgid ""
-"If ``True``, raise ``ValueError`` for target ages outside the track age range.  "
-"Otherwise those entries are set to ``fill_value``."
+"Interpolation scheme.  ``\"pchip\"`` (default) gives a smooth, shape-"
+"preserving inverse; ``\"linear\"`` reproduces the piecewise-linear "
+"convention."
+msgstr "插值方案。``\"pchip\"``（默认）给出光滑且保持形状的反函数；``\"linear\"`` 复现分段线性约定。"
+
+#: berliner.coordinates.eep.age_to_eep:15 of
+msgid ""
+"If ``True``, raise ``ValueError`` for target ages outside the track age "
+"range.  Otherwise those entries are set to ``fill_value``."
 msgstr "若为 ``True``，目标年龄超出轨迹年龄范围时抛出 ``ValueError``；否则这些条目置为 ``fill_value``。"
 
-#: berliner.coordinates.eep.age_to_eep:14 of
-msgid "Value used for out-of-range target ages when ``bounds_error`` is ``False``."
+#: berliner.coordinates.eep.age_to_eep:18 of
+msgid ""
+"Value used for out-of-range target ages when ``bounds_error`` is "
+"``False``."
 msgstr "``bounds_error`` 为 ``False`` 时，超出范围的目标年龄所填的值。"
 
 #: berliner.coordinates.eep.age_to_eep of
 msgid "Returns"
 msgstr "返回"
 
-#: berliner.coordinates.eep.age_to_eep:18 of
+#: berliner.coordinates.eep.age_to_eep:22 of
 msgid ""
 "EEP coordinates at ``target_age`` with shape ``broadcast(eep.shape[:-1], "
 "np.shape(target_age))``."
-msgstr "``target_age`` 处的 EEP 坐标，形状为 ``broadcast(eep.shape[:-1], np.shape(target_age))``。"
+msgstr ""
+"``target_age`` 处的 EEP 坐标，形状为 ``broadcast(eep.shape[:-1], "
+"np.shape(target_age))``。"
 
 #: ../../api/coordinates.md berliner.coordinates.eep.age_to_eep of
 msgid "Return type"
 msgstr "返回类型"
 
-#: berliner.coordinates.eep.age_to_eep:21 of
+#: berliner.coordinates.eep.age_to_eep:25 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`\\~numpy.float64\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
+" \\\\\\[\\:py\\:class\\:\\`\\~numpy.float64\\`\\]`"
 msgstr ""
-":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`\\~numpy.float64\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
+" \\\\\\[\\:py\\:class\\:\\`\\~numpy.float64\\`\\]`"
 
 #: berliner.coordinates.eep.age_to_eep of
 msgid "Raises"
 msgstr "异常"
 
-#: berliner.coordinates.eep.age_to_eep:23 of
+#: berliner.coordinates.eep.age_to_eep:27 of
 msgid ""
-"If arrays are malformed, ages or EEPs are non-monotonic, or a target     age is "
-"outside the track range with ``bounds_error=True``."
+"If arrays are malformed, ages or EEPs are non-monotonic, or a target     "
+"age is outside the track range with ``bounds_error=True``."
 msgstr "数组格式错误、年龄或 EEP 非单调，或在 ``bounds_error=True`` 时目标年龄超出轨迹范围。"
 
-#: berliner.coordinates.eep.age_to_eep:26 of
+#: berliner.coordinates.eep.age_to_eep:30 of
 msgid "Notes"
 msgstr "说明"
 
-#: berliner.coordinates.eep.age_to_eep:27 of
+#: berliner.coordinates.eep.age_to_eep:31 of
 msgid ""
-"Duplicate ages along a track (for example the nearly constant-age post-main-sequence "
-"segments) are allowed; an exact match selects the first EEP with that age.  For the "
-"default ``log_age`` interpolation, track ages at or below one year are clipped to "
-"``log10(1) = 0`` before inverting, matching the isochrone synthesis convention."
+"Duplicate ages along a track (for example the nearly constant-age post-"
+"main-sequence segments) are allowed; an exact match selects the first EEP"
+" with that age.  For ``age_coordinate=\"log_age\"``, track ages at or "
+"below one year are clipped to ``log10(1) = 0`` before inverting, matching"
+" the isochrone synthesis convention."
 msgstr ""
-"轨迹中允许重复年龄（例如年龄几乎不变的后主序段）；精确匹配时选择具有该年龄的第一个 EEP。默认的 ``log_age`` 插值会在反演前将不高于一年的轨迹年龄截断到 "
-"``log10(1) = 0``，与等龄线合成约定一致。"
+"轨迹中允许重复年龄（例如年龄几乎不变的后主序段）；精确匹配时选择具有该年龄的第一个 EEP。对于 "
+"``age_coordinate=\"log_age\"``，不高于一年的轨迹年龄会在反演前截断到 ``log10(1) = "
+"0``，与等龄线合成约定一致。"
 
 #: berliner.coordinates.eep.compute_metric_distance:1 of
 msgid "Cumulative MIST-style distance along a track."
@@ -121,8 +134,8 @@ msgstr "沿演化轨迹的 MIST 风格累积距离。"
 
 #: berliner.coordinates.eep.compute_metric_distance:3 of
 msgid ""
-"Terms whose scale is zero are skipped, which lets conventions without central "
-"temperature/density columns reuse the same metric code."
+"Terms whose scale is zero are skipped, which lets conventions without "
+"central temperature/density columns reuse the same metric code."
 msgstr "尺度为零的项会被跳过，从而让没有中心温度/密度列的约定也能复用同一套度量代码。"
 
 #: berliner.coordinates.eep.compute_metric_distance:6 of
@@ -149,8 +162,9 @@ msgstr "在单条连续演化轨迹上检测 MIST 风格的主事件。"
 
 #: berliner.coordinates.eep.detect_primary_events:3 of
 msgid ""
-"Returns zero-based row indices.  Events that cannot be detected are set to ``-1`` so "
-"callers can decide whether to truncate or use an external anchor."
+"Returns zero-based row indices.  Events that cannot be detected are set "
+"to ``-1`` so callers can decide whether to truncate or use an external "
+"anchor."
 msgstr "返回从零开始的行索引。无法检测到的事件设为 ``-1``，以便调用方决定是截断还是使用外部锚点。"
 
 #: berliner.coordinates.eep.events_from_header_anchors:1 of
@@ -159,15 +173,19 @@ msgstr "将 MIST 头部 EEP 位置映射为从零开始的主事件行。"
 
 #: berliner.coordinates.eep.events_from_header_anchors:3 of
 msgid ""
-"MIST track headers list anchors in ``STRICT_ORDER`` order and truncate the list when "
-"a track stops early (e.g. four anchors for VLMS tracks, eight for high-mass tracks)."
-msgstr "MIST 演化轨迹头部按 ``STRICT_ORDER`` 顺序列出锚点，并在演化轨迹提前终止时截断该列表（例如 VLMS 演化轨迹有四个锚点，高质量演化轨迹有八个）。"
+"MIST track headers list anchors in ``STRICT_ORDER`` order and truncate "
+"the list when a track stops early (e.g. four anchors for VLMS tracks, "
+"eight for high-mass tracks)."
+msgstr ""
+"MIST 演化轨迹头部按 ``STRICT_ORDER`` 顺序列出锚点，并在演化轨迹提前终止时截断该列表（例如 VLMS "
+"演化轨迹有四个锚点，高质量演化轨迹有八个）。"
 
 #: berliner.coordinates.eep.get_eep_spec:1 of
 msgid "Return a versioned EEP convention by name or alias."
 msgstr "按名称或别名返回带版本的 EEP 约定。"
 
-#: berliner.coordinates.eep.get_eep_spec:3 berliner.coordinates.eep.get_mist_spec:3 of
+#: berliner.coordinates.eep.get_eep_spec:3
+#: berliner.coordinates.eep.get_mist_spec:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
 
@@ -193,19 +211,23 @@ msgstr "将演化轨迹各列重采样到整数 EEP 坐标上。"
 
 #: berliner.coordinates.eep.resample_to_eep:3 of
 msgid ""
-"Segments are defined by consecutive available primary anchors.  Within each segment "
-"the secondary spacing metric fixes the fractional EEP coordinate, and all columns are"
-" interpolated linearly onto integer EEPs, matching the native MIST ``make_eep`` "
-"convention."
-msgstr "各分段由相邻的可用主锚点定义。在每个分段内，次级间距度量确定分数 EEP 坐标，所有列都线性插值到整数 EEP 上，与原生 MIST ``make_eep`` 约定一致。"
+"Segments are defined by consecutive available primary anchors.  Within "
+"each segment the secondary spacing metric fixes the fractional EEP "
+"coordinate, and all columns are interpolated linearly onto integer EEPs, "
+"matching the native MIST ``make_eep`` convention."
+msgstr ""
+"各分段由相邻的可用主锚点定义。在每个分段内，次级间距度量确定分数 EEP 坐标，所有列都线性插值到整数 EEP 上，与原生 MIST "
+"``make_eep`` 约定一致。"
 
 #: berliner.coordinates.eep.resample_to_eep:8 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
 msgstr ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
 
 #: berliner.coordinates.eep.validate_primary_events:1 of
 msgid "Return physical-consistency warnings for a set of primary anchors."

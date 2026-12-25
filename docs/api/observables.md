@@ -10,6 +10,11 @@ photometry and provides the single-star forward-model facade:
 - `berliner.observables.forward`: `forward_star`, combining track
   interpolation, `age_to_eep` inversion and photometry.
 
+All public entries use canonical parameter names (`log_teff`, `log_g`,
+`alpha_feh`, `z_sun`, `initial_mass`, `metallicity` with `metallicity_kind`,
+`age_coordinate`, `interpolation`); short aliases are not accepted. See
+{doc}`../development/naming`.
+
 ```{eval-rst}
 .. automodule:: berliner.observables.photometry
    :members:

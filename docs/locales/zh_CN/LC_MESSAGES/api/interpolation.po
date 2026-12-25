@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:47+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -184,6 +184,9 @@ msgstr "返回类型"
 #: berliner.interpolation.patch_grid.Patch.interpolate:10
 #: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate:9
 #: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:13
+#: berliner.interpolation.pchip_curve.PchipCurve.derivative:8
+#: berliner.interpolation.pchip_curve.PchipCurve.invert:8
+#: berliner.interpolation.pchip_curve.PchipCurve.invert_roots:8
 #: berliner.interpolation.regular_grid.RegularGridInterpolator.evaluate:6 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
@@ -288,6 +291,96 @@ msgstr "形状为 ``(n_points, k)`` 或 ``(n_points,)`` 的 patch ID。"
 #: of
 msgid "Non-negative weights with the same shape as ``patch_ids``."
 msgstr "与 ``patch_ids`` 形状相同的非负权重。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:1 of
+msgid "One-dimensional PCHIP interpolant with analytic derivatives."
+msgstr "具有解析导数的一维 PCHIP 插值曲线。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:3 of
+msgid ""
+"The curve is built along the first axis of ``y`` and preserves "
+"monotonicity of monotone data, so it is suitable for smooth forward "
+"models and derivative-based inference."
+msgstr "曲线沿 ``y`` 的第一轴构建，并保持单调数据的单调性，因此适用于光滑正向模型与基于导数的推断。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:7 of
+msgid "Strictly increasing coordinates with shape ``(n,)``."
+msgstr "严格递增的坐标，形状为 ``(n,)``。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:9 of
+msgid "Values with shape ``(n, ...)``; interpolation is along the first axis."
+msgstr "取值数组，形状为 ``(n, ...)``；沿第一轴插值。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:11 of
+msgid ""
+"If ``True``, raise ``ValueError`` for out-of-range queries; otherwise "
+"return ``fill_value``."
+msgstr "若为 ``True``，越界查询抛出 ``ValueError``；否则返回 ``fill_value``。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:14 of
+msgid "Fill value for out-of-range queries."
+msgstr "越界查询的填充值。"
+
+#: ../../api/interpolation.md
+msgid "Raises"
+msgstr "异常"
+
+#: berliner.interpolation.pchip_curve.PchipCurve:17 of
+msgid ""
+"If ``x`` is not a finite strictly increasing 1-D array, if ``y`` does"
+"     not have compatible length, or if ``bounds_error`` is requested and "
+"a     query is out of range."
+msgstr "当 ``x`` 不是有限且严格递增的一维数组、``y`` 长度不兼容，或请求 ``bounds_error`` 而查询越界时抛出。"
+
+#: berliner.interpolation.PchipCurve.ndim:1 of
+msgid "Dimensionality of the interpolated value array."
+msgstr "插值结果数组的维度。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.derivative:1 of
+msgid "Evaluate the analytic derivative of the curve."
+msgstr "计算曲线的解析导数。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.derivative:3 of
+msgid "Query coordinates."
+msgstr "查询坐标。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.derivative:6 of
+msgid "Derivatives with shape ``np.shape(x_new) + y.shape[1:]``."
+msgstr "导数数组，形状为 ``np.shape(x_new) + y.shape[1:]``。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert_roots:1 of
+msgid "Return all roots of ``curve(x) = y_new`` sorted by ``x``."
+msgstr "返回 ``curve(x) = y_new`` 的全部根，按 ``x`` 排序。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert_roots:3 of
+msgid "Target value."
+msgstr "目标值。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert_roots:6 of
+msgid "Sorted root coordinates; empty when the target is not reached."
+msgstr "排好序的根坐标；目标未被达到时为空数组。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert_roots:10 of
+msgid "If the curve is not one-dimensional or ``y_new`` is not finite."
+msgstr "当曲线不是一维或 ``y_new`` 非有限时抛出。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert:1 of
+msgid "Invert a monotone one-dimensional curve."
+msgstr "反演单调一维曲线。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert:3 of
+msgid "Target values."
+msgstr "目标值。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert:6 of
+msgid "Coordinates with shape ``np.shape(y_new)``."
+msgstr "坐标数组，形状为 ``np.shape(y_new)``。"
+
+#: berliner.interpolation.pchip_curve.PchipCurve.invert:10 of
+msgid ""
+"If ``y`` is not one-dimensional monotone data, or if     ``bounds_error``"
+" is set and a target lies outside the curve."
+msgstr "当 ``y`` 不是一维单调数据，或设置了 ``bounds_error`` 且目标位于曲线范围之外时抛出。"
 
 #: berliner.interpolation.pchip_grid.PchipGridInterpolator:1 of
 msgid "tensor-product PCHIP 插值器。"

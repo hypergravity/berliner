@@ -9,8 +9,9 @@ generations:
   ``Fe_H``, ``a_Fe``, ``Av``, ``Rv`` and filter magnitudes.
 
 This module converts either layout into one compressed jam ``.npz`` grid
-with explicit axes ``log_teff, log_g, feh, afe, av, rv`` and a trailing filter
-axis, and loads it as a ``MISTBCInterpolator``.
+with explicit axes ``log_teff, log_g, feh, alpha_feh, av, rv`` and a trailing
+filter axis, and loads it as a ``MISTBCInterpolator``. Legacy jam files that
+stored the alpha axis as ``afe`` are still accepted on load.
 """
 
 from __future__ import annotations
@@ -398,7 +399,7 @@ def save_mist_bc_jam(
                 log_teff=ref_axes[0].astype(np.float64),
                 log_g=ref_axes[1].astype(np.float64),
                 feh=feh_nodes,
-                afe=afe_nodes,
+                alpha_feh=afe_nodes,
                 av=ref_axes[2].astype(np.float64),
                 rv=ref_axes[3].astype(np.float64),
                 values=values,
@@ -423,7 +424,7 @@ class MISTBCInterpolator:
         MIST BC version, ``"1.2"`` or ``"2.5"``.
     filter_names : tuple[str, ...]
         Filter names along the trailing output dimension.
-    log_teff, log_g, feh, afe, av, rv : NDArrayFloat
+    log_teff, log_g, feh, alpha_feh, av, rv : NDArrayFloat
         Explicit grid axes of the jam product (singleton axes are allowed).
     interpolator : RegularGridInterpolator
         Interpolator over the non-singleton axes.
@@ -438,7 +439,7 @@ class MISTBCInterpolator:
     log_teff: NDArrayFloat
     log_g: NDArrayFloat
     feh: NDArrayFloat
-    afe: NDArrayFloat
+    alpha_feh: NDArrayFloat
     av: NDArrayFloat
     rv: NDArrayFloat
     _interpolator: RegularGridInterpolator = field(repr=False, compare=False)
@@ -452,39 +453,46 @@ class MISTBCInterpolator:
 
     def __call__(
         self,
-        teff: npt.ArrayLike,
-        logg: npt.ArrayLike,
+        log_teff: npt.ArrayLike,
+        log_g: npt.ArrayLike,
         feh: npt.ArrayLike,
         av: npt.ArrayLike = 0.0,
         *,
-        afe: npt.ArrayLike = 0.0,
+        alpha_feh: npt.ArrayLike = 0.0,
         rv: npt.ArrayLike = 3.1,
     ) -> NDArrayFloat:
-        return self.bc(teff, logg, feh, av, afe=afe, rv=rv)
+        return self.bc(
+            log_teff,
+            log_g,
+            feh,
+            av,
+            alpha_feh=alpha_feh,
+            rv=rv,
+        )
 
     def bc(
         self,
-        teff: npt.ArrayLike,
-        logg: npt.ArrayLike,
+        log_teff: npt.ArrayLike,
+        log_g: npt.ArrayLike,
         feh: npt.ArrayLike,
         av: npt.ArrayLike = 0.0,
         *,
-        afe: npt.ArrayLike = 0.0,
+        alpha_feh: npt.ArrayLike = 0.0,
         rv: npt.ArrayLike = 3.1,
     ) -> NDArrayFloat:
         """Evaluate MIST bolometric corrections.
 
         Parameters
         ----------
-        teff : npt.ArrayLike
-            Effective temperature in Kelvin.
-        logg : npt.ArrayLike
-            Surface gravity in dex.
+        log_teff : npt.ArrayLike
+            Logarithmic effective temperature ``log10(Teff / K)``.
+        log_g : npt.ArrayLike
+            Logarithmic surface gravity ``log10(g / (cm s^-2))``.
         feh : npt.ArrayLike
             Metallicity ``[Fe/H]``.
         av : npt.ArrayLike, optional
             V-band extinction in magnitudes.
-        afe : npt.ArrayLike, optional
+        alpha_feh : npt.ArrayLike, optional
             Alpha-element enhancement ``[alpha/Fe]``.  Must be zero for
             v1.2 tables, which have no alpha axis.
         rv : npt.ArrayLike, optional
@@ -497,47 +505,47 @@ class MISTBCInterpolator:
             Bolometric corrections with shape
             ``broadcast_shape + (n_filters,)``.
         """
-        teff_arr = np.asarray(teff, dtype=float)
-        logg_arr = np.asarray(logg, dtype=float)
+        log_teff_arr = np.asarray(log_teff, dtype=float)
+        log_g_arr = np.asarray(log_g, dtype=float)
         feh_arr = np.asarray(feh, dtype=float)
         av_arr = np.asarray(av, dtype=float)
-        afe_arr = np.asarray(afe, dtype=float)
+        alpha_arr = np.asarray(alpha_feh, dtype=float)
         rv_arr = np.asarray(rv, dtype=float)
 
         shape = np.broadcast_shapes(
-            teff_arr.shape,
-            logg_arr.shape,
+            log_teff_arr.shape,
+            log_g_arr.shape,
             feh_arr.shape,
             av_arr.shape,
-            afe_arr.shape,
+            alpha_arr.shape,
             rv_arr.shape,
         )
-        teff_b = np.broadcast_to(teff_arr, shape).astype(float, copy=False)
-        logg_b = np.broadcast_to(logg_arr, shape).astype(float, copy=False)
+        log_teff_b = np.broadcast_to(log_teff_arr, shape).astype(float, copy=False)
+        log_g_b = np.broadcast_to(log_g_arr, shape).astype(float, copy=False)
         feh_b = np.broadcast_to(feh_arr, shape).astype(float, copy=False)
         av_b = np.broadcast_to(av_arr, shape).astype(float, copy=False)
-        afe_b = np.broadcast_to(afe_arr, shape).astype(float, copy=False)
+        alpha_b = np.broadcast_to(alpha_arr, shape).astype(float, copy=False)
         rv_b = np.broadcast_to(rv_arr, shape).astype(float, copy=False)
 
-        if np.any(~np.isfinite(teff_b)) or np.any(teff_b <= 0.0):
-            raise ValueError("teff must be finite and positive")
-        if np.any(~np.isfinite(logg_b)):
-            raise ValueError("logg must be finite")
+        if np.any(~np.isfinite(log_teff_b)):
+            raise ValueError("log_teff must be finite")
+        if np.any(~np.isfinite(log_g_b)):
+            raise ValueError("log_g must be finite")
         if np.any(~np.isfinite(feh_b)):
             raise ValueError("feh must be finite")
         if np.any(~np.isfinite(av_b)):
             raise ValueError("av must be finite")
-        if np.any(~np.isfinite(afe_b)):
-            raise ValueError("afe must be finite")
+        if np.any(~np.isfinite(alpha_b)):
+            raise ValueError("alpha_feh must be finite")
         if np.any(~np.isfinite(rv_b)):
             raise ValueError("rv must be finite")
 
-        if self.afe.size == 1 and np.any(
-            ~np.isclose(afe_b, self.afe[0], rtol=0.0, atol=1.0e-8)
+        if self.alpha_feh.size == 1 and np.any(
+            ~np.isclose(alpha_b, self.alpha_feh[0], rtol=0.0, atol=1.0e-8)
         ):
             raise ValueError(
                 f"MIST v{self.version} tables have no alpha axis; "
-                f"only afe={self.afe[0]:g} is supported"
+                f"only alpha_feh={self.alpha_feh[0]:g} is supported"
             )
         if self.rv.size == 1 and np.any(
             ~np.isclose(rv_b, self.rv[0], rtol=0.0, atol=1.0e-8)
@@ -547,14 +555,16 @@ class MISTBCInterpolator:
             )
 
         values = {
-            "log_teff": np.log10(teff_b),
-            "log_g": logg_b,
+            "log_teff": log_teff_b,
+            "log_g": log_g_b,
             "feh": feh_b,
-            "afe": afe_b,
+            "alpha_feh": alpha_b,
             "av": av_b,
             "rv": rv_b,
         }
-        points = np.column_stack([np.ravel(values[name]) for name in self._axis_names])
+        points = np.column_stack(
+            [np.ravel(values[name]) for name in self._axis_names]
+        )
         out = self._interpolator(points)
         return out.reshape(shape + (self.n_filters,))
 
@@ -642,7 +652,8 @@ def load_mist_bc(
         log_teff = np.asarray(data["log_teff"], dtype=float)
         log_g = np.asarray(data["log_g"], dtype=float)
         feh = np.asarray(data["feh"], dtype=float)
-        afe = np.asarray(data["afe"], dtype=float)
+        alpha_key = "alpha_feh" if "alpha_feh" in data else "afe"
+        alpha_feh = np.asarray(data[alpha_key], dtype=float)
         av = np.asarray(data["av"], dtype=float)
         rv = np.asarray(data["rv"], dtype=float)
         values = np.asarray(data["values"])
@@ -660,7 +671,7 @@ def load_mist_bc(
         ("log_teff", log_teff),
         ("log_g", log_g),
         ("feh", feh),
-        ("afe", afe),
+        ("alpha_feh", alpha_feh),
         ("av", av),
         ("rv", rv),
     )
@@ -686,7 +697,7 @@ def load_mist_bc(
         log_teff=log_teff,
         log_g=log_g,
         feh=feh,
-        afe=afe,
+        alpha_feh=alpha_feh,
         av=av,
         rv=rv,
         _interpolator=interpolator,

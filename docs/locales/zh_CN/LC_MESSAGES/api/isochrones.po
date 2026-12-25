@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:51+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -105,10 +105,10 @@ msgstr "返回"
 msgid ""
 "Canonical tracks sorted by initial mass.  Each track's ``meta`` contains "
 "model/version/spec/source and parsed composition keys (``y``, ``z``, "
-"``feh``, ``afe``, ``vvcrit``) when available."
+"``feh``, ``alpha_feh``, ``vvcrit``) when available."
 msgstr ""
 "按初始质量排序的规范轨迹。每条轨迹的 ``meta`` 在可用时包含 model/version/spec/source "
-"以及解析出的成分键（``y``、``z``、``feh``、``afe``、``vvcrit``）。"
+"以及解析出的成分键（``y``、``z``、``feh``、``alpha_feh``、``vvcrit``）。"
 
 #: ../../api/isochrones.md
 msgid "Return type"
@@ -195,20 +195,52 @@ msgstr ""
 "的钩状结构），而每条演化轨迹取一点的交叉方式会用直线连接这些阶段。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:9 of
-msgid ""
-"``method=\"track\"`` is the simpler one-point-per-track crossing, useful "
-"for small test sets that do not share a dense EEP grid."
-msgstr "``method=\"track\"`` 是更简单的每条演化轨迹取一点的交叉方式，适用于不共享稠密 EEP 网格的小型测试集。"
+msgid "EEP-resampled tracks sharing one composition."
+msgstr "共享同一成分的 EEP 重采样轨迹。"
 
-#: berliner.isochrones.synthesis.synthesize_isochrone:12 of
-msgid ""
-"``eep_range`` optionally restricts the EEP interval (e.g. ``(1, 808)`` "
-"for the pre-TPAGB coverage shared by MIST and PARSEC)."
-msgstr ""
-"``eep_range`` 可选地限制 EEP 区间（例如 ``(1, 808)`` 表示 MIST 与 PARSEC 共享的 TPAGB "
-"之前覆盖范围）。"
+#: berliner.isochrones.synthesis.synthesize_isochrone:11 of
+msgid "Target ``log10(age / yr)``."
+msgstr "目标 ``log10(age / yr)``。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:13 of
+msgid "Columns to interpolate; defaults to the common columns of all tracks."
+msgstr "要插值的列；默认为所有轨迹共有的列。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:15 of
+msgid "Name of the age column."
+msgstr "年龄列的名称。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:17 of
+msgid "Coordinate used when interpolating the age contour."
+msgstr "插值年龄等值线时使用的坐标。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:19 of
+msgid ""
+"Mass-interpolation scheme.  ``\"pchip\"`` (default) is a smooth, shape-"
+"preserving cubic Hermite interpolant; ``\"linear\"`` reproduces the "
+"piecewise-linear convention."
+msgstr "质量插值方案。``\"pchip\"``（默认）为光滑且保持形状的三次 Hermite 插值；``\"linear\"`` 复现分段线性约定。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:23 of
+msgid ""
+"Optional EEP interval to keep, e.g. ``(1, 808)`` for the pre-TPAGB "
+"coverage shared by MIST and PARSEC."
+msgstr "可选的 EEP 区间，例如 MIST 与 PARSEC 共享的 TPAGB 之前覆盖范围用 ``(1, 808)`` 表示。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:26 of
+msgid ""
+"``\"eep_contour\"`` (default) traces the contour along EEPs; "
+"``\"track\"`` samples one point per track, useful for small test sets "
+"that do not share a dense EEP grid."
+msgstr ""
+"``\"eep_contour\"``（默认）沿 EEP 追踪等值线；``\"track\"`` 对每条轨迹采样一个点，适用于不共享稠密 EEP "
+"网格的小型测试集。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:31 of
+msgid "Isochrone columns including ``initial_mass``, ``age`` and ``log_age``."
+msgstr "等龄线列，包含 ``initial_mass``、``age`` 和 ``log_age``。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:33 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
@@ -217,6 +249,16 @@ msgstr ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
 "\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:35 of
+msgid ""
+"If the age is invalid, the method or interpolation is unknown, or a     "
+"track cannot be interpolated."
+msgstr "当年龄无效、方法或插值方案未知，或某条轨迹无法插值时抛出。"
+
+#: berliner.isochrones.synthesis.synthesize_isochrone:36 of
+msgid "If a requested column is missing from any track."
+msgstr "当请求的列在任一轨迹中缺失时抛出。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrones:1 of
 msgid "Convenience helper to synthesize several ages."

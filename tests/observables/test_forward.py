@@ -21,7 +21,7 @@ def _mist_bc(
     log_teff: float,
     log_g: float,
     feh: float,
-    afe: float,
+    alpha_feh: float,
     av: float,
     filter_idx: int,
 ) -> float:
@@ -29,7 +29,7 @@ def _mist_bc(
         0.2 * (log_teff - 3.8)
         + 0.05 * (log_g - 4.0)
         - 0.1 * feh
-        + 0.1 * afe
+        + 0.1 * alpha_feh
         - 0.1 * av
         + 0.5 * filter_idx
     )
@@ -41,15 +41,21 @@ def _make_system(root: Path) -> PhotometricSystem:
     log_teff = np.array([3.5, 4.0])
     log_g = np.array([2.0, 4.5])
     feh = np.array([-0.5, 0.0])
-    afe = np.array([0.0, 0.2])
+    alpha_feh = np.array([0.0, 0.2])
     av = np.array([0.0, 1.0])
     rv = np.array([3.1])
-    lt = log_teff[:, None, None, None, None, None]
-    lg = log_g[None, :, None, None, None, None]
-    fh = feh[None, None, :, None, None, None]
-    af = afe[None, None, None, :, None, None]
-    avv = av[None, None, None, None, :, None]
-    base = 0.2 * (lt - 3.8) + 0.05 * (lg - 4.0) - 0.1 * fh + 0.1 * af - 0.1 * avv
+    log_teff_grid = log_teff[:, None, None, None, None, None]
+    log_g_grid = log_g[None, :, None, None, None, None]
+    feh_grid = feh[None, None, :, None, None, None]
+    alpha_feh_grid = alpha_feh[None, None, None, :, None, None]
+    av_grid = av[None, None, None, None, :, None]
+    base = (
+        0.2 * (log_teff_grid - 3.8)
+        + 0.05 * (log_g_grid - 4.0)
+        - 0.1 * feh_grid
+        + 0.1 * alpha_feh_grid
+        - 0.1 * av_grid
+    )
     values = np.stack([base, base + 0.5], axis=-1).astype(np.float32)
     np.savez_compressed(
         path,
@@ -61,7 +67,7 @@ def _make_system(root: Path) -> PhotometricSystem:
         log_teff=log_teff,
         log_g=log_g,
         feh=feh,
-        afe=afe,
+        alpha_feh=alpha_feh,
         av=av,
         rv=rv,
         values=values,
@@ -71,7 +77,7 @@ def _make_system(root: Path) -> PhotometricSystem:
 
 def _make_tracks(meta: dict[str, object] | None = None) -> tuple[Track, ...]:
     eep = np.arange(1.0, 9.0)
-    track_meta = {"feh": 0.0, "afe": 0.0} if meta is None else dict(meta)
+    track_meta = {"feh": 0.0, "alpha_feh": 0.0} if meta is None else dict(meta)
     tracks: list[Track] = []
     for mass in (0.5, 1.0, 2.0):
         log_m = np.log10(mass)
@@ -150,6 +156,7 @@ def test_forward_star_mass_interpolation_uses_log_mass(tmp_path: Path) -> None:
         metallicity=0.0,
         tracks=tracks,
         photometry=system,
+        interpolation="linear",
     )
     assert np.isclose(float(obs.eep), 5.0)
     assert np.isclose(float(obs.log_teff), 3.9 - 0.25 + 0.1 * log_m)
@@ -204,7 +211,7 @@ def test_forward_star_batch_broadcast_and_distance(tmp_path: Path) -> None:
 
 def test_forward_star_composition_metadata_and_alpha(tmp_path: Path) -> None:
     system = _make_system(tmp_path)
-    tracks = _make_tracks(meta={"feh": 0.0, "afe": 0.2, "z": 0.02})
+    tracks = _make_tracks(meta={"feh": 0.0, "alpha_feh": 0.2, "z": 0.02})
     target_age = 10.0 ** (6.0 + 0.5 * 4.0)
 
     obs = forward_star(
@@ -322,7 +329,7 @@ def test_forward_star_partial_track_coverage(tmp_path: Path) -> None:
                 "log_g": 4.5 - 0.2 * eep_long,
                 "log_l": 0.5 * eep_long,
             },
-            meta={"feh": 0.0, "afe": 0.0},
+            meta={"feh": 0.0, "alpha_feh": 0.0},
         ),
         Track(
             initial_mass=2.0,
@@ -333,7 +340,7 @@ def test_forward_star_partial_track_coverage(tmp_path: Path) -> None:
                 "log_g": 4.5 - 0.2 * eep_short - 0.1 * np.log10(2.0),
                 "log_l": 0.5 * eep_short + 2.0 * np.log10(2.0),
             },
-            meta={"feh": 0.0, "afe": 0.0},
+            meta={"feh": 0.0, "alpha_feh": 0.0},
         ),
     )
     mass = np.sqrt(2.0)
@@ -362,6 +369,74 @@ def test_forward_star_partial_track_coverage(tmp_path: Path) -> None:
             photometry=system,
         )
     assert np.isnan(float(out_of_range.eep))
+
+
+def test_forward_star_pchip_default_and_linear_option(tmp_path: Path) -> None:
+    system = _make_system(tmp_path)
+    eep = np.arange(1.0, 9.0)
+    offsets = {0.5: 0.6, 1.0: 0.1, 2.0: -0.5}
+    tracks = tuple(
+        Track(
+            initial_mass=mass,
+            columns={
+                "eep": eep,
+                "age": 10.0 ** (6.0 + 0.5 * eep + offset),
+                "log_teff": 3.9 - 0.03 * eep + 0.1 * offset,
+                "log_g": 4.5 - 0.2 * eep - offset,
+                "log_l": 0.5 * eep + offset,
+            },
+            meta={"feh": 0.0, "alpha_feh": 0.0},
+        )
+        for mass, offset in offsets.items()
+    )
+    target_age = 10.0 ** (6.0 + 0.5 * 4.0 + 0.1)
+    default = forward_star(
+        target_age,
+        np.sqrt(2.0),
+        0.0,
+        tracks=tracks,
+        photometry=system,
+    )
+    pchip = forward_star(
+        target_age,
+        np.sqrt(2.0),
+        0.0,
+        tracks=tracks,
+        photometry=system,
+        interpolation="pchip",
+    )
+    linear = forward_star(
+        target_age,
+        np.sqrt(2.0),
+        0.0,
+        tracks=tracks,
+        photometry=system,
+        interpolation="linear",
+    )
+    assert float(default.eep) == float(pchip.eep)
+    assert np.isfinite(float(default.eep))
+    assert np.isfinite(float(linear.eep))
+    assert not np.isclose(float(default.log_teff), float(linear.log_teff))
+    assert np.isfinite(float(default.magnitudes["g"]))
+
+    with pytest.raises(ValueError, match="interpolation"):
+        forward_star(
+            target_age,
+            1.0,
+            0.0,
+            tracks=tracks,
+            photometry=system,
+            interpolation="bad",
+        )
+    with pytest.raises(ValueError, match="age_coordinate"):
+        forward_star(
+            target_age,
+            1.0,
+            0.0,
+            tracks=tracks,
+            photometry=system,
+            age_coordinate="bad",
+        )
 
 
 def test_forward_star_invalid_inputs_and_missing_columns(tmp_path: Path) -> None:

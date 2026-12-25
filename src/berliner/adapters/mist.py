@@ -65,7 +65,7 @@ def _parse_mist_header(lines: list[str]) -> dict[str, object]:
                             "y": float(tokens[0]),
                             "z": float(tokens[1]),
                             "feh": float(tokens[2]),
-                            "afe": float(tokens[3]),
+                            "alpha_feh": float(tokens[3]),
                             "vvcrit": float(tokens[4]),
                         }
                     except ValueError:

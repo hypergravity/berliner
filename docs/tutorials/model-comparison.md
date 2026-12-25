@@ -136,8 +136,8 @@ plt.show()
 ```
 
 The repository script `scripts/compare_isochrones.py` performs the real
-comparison for `logAge=9, feh=0, afe=0, v/vcrit=0`, and the generated figure
-is `benchmark/results/isochrone_logage9_feh0_4models.png`:
+comparison for `log_age=9, feh=0, alpha_feh=0, vvcrit=0`, and the generated
+figure is `benchmark/results/isochrone_logage9_feh0_4models.png`:
 
 ```{code-cell} python
 from pathlib import Path
@@ -155,6 +155,28 @@ if figure.exists():
     display(Image(filename=str(figure)))
 else:
     print("Run scripts/compare_isochrones.py to regenerate the figure.")
+```
+
+`benchmark/benchmark_eep_isochrones.py` additionally validates each model's
+versioned EEP convention against the published tracks and compares the
+synthesized isochrone with the official isochrone at the same composition.
+It runs all models in parallel with joblib; `--n-jobs auto` sizes the pool
+from the currently idle CPUs. The latest results are in
+`benchmark/results/eep_isochrone_latest.md` and summarized in
+{doc}`../benchmarks/model-comparison`:
+
+```{code-cell} python
+validation_figure = (
+    Path.cwd().parents[1]
+    / "benchmark"
+    / "results"
+    / "eep_isochrone_validation.png"
+)
+print("published-isochrone validation figure:", validation_figure)
+if validation_figure.exists():
+    display(Image(filename=str(validation_figure)))
+else:
+    print("Run benchmark/benchmark_eep_isochrones.py to regenerate the figure.")
 ```
 
 ## What to look for

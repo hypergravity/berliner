@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -173,25 +173,70 @@ msgstr "分段三次，对局部离群值稳健"
 
 #: ../../concepts/interpolation.md:45
 msgid ""
-"All interpolators accept a `nan_policy` for missing grid values and "
+"All grid interpolators accept a `nan_policy` for missing grid values and "
 "`bounds_error` / `fill_value` for out-of-bounds queries."
-msgstr "所有插值器都接受用于处理缺失网格值的 `nan_policy`，以及用于越界查询的 `bounds_error` / `fill_value`。"
+msgstr "所有网格插值器都接受用于处理缺失网格值的 `nan_policy`，以及用于越界查询的 `bounds_error` / `fill_value`。"
 
 #: ../../concepts/interpolation.md:48
+msgid "One-dimensional PCHIP curve"
+msgstr "一维 PCHIP 曲线"
+
+#: ../../concepts/interpolation.md:50
+msgid ""
+"`PchipCurve(x, y)` is a standalone 1D shape-preserving cubic Hermite "
+"curve for evolutionary relations such as `log_age(eep)`, `EEP(log_age)`, "
+"or column values along a synthetic track. It provides:"
+msgstr ""
+"`PchipCurve(x, y)` 是独立的一维保形三次 Hermite 曲线，适用于 "
+"`log_age(eep)`、`EEP(log_age)` 或合成轨迹上的列值等演化关系。它提供："
+
+#: ../../concepts/interpolation.md:54
+msgid ""
+"`curve(x_new)` and `curve.derivative(x_new)` with analytic derivatives, "
+"sharing SciPy's PCHIP slopes;"
+msgstr "`curve(x_new)` 与 `curve.derivative(x_new)`，具有解析导数，并与 SciPy 的 PCHIP 斜率一致；"
+
+#: ../../concepts/interpolation.md:56
+msgid ""
+"`curve.invert(y_new)` for monotone relations (used by `age_to_eep`, "
+"`forward_star`, and `synthesize_isochrone`);"
+msgstr ""
+"`curve.invert(y_new)`，用于单调关系（供 `age_to_eep`、`forward_star` 和 "
+"`synthesize_isochrone` 使用）；"
+
+#: ../../concepts/interpolation.md:58
+msgid ""
+"`curve.invert_roots(y_new)` for non-monotone mass relations where a "
+"single age contour can cross a track more than once."
+msgstr "`curve.invert_roots(y_new)`，用于非单调质量关系，此时同一等龄线等值线可能多次穿过一条轨迹。"
+
+#: ../../concepts/interpolation.md:61
+msgid ""
+"`PchipCurve` also accepts a trailing value axis, so one curve can "
+"interpolate several columns together. `age_to_eep`, "
+"`synthesize_isochrone`, and `forward_star` use it by default "
+"(`interpolation=\"pchip\"`) and keep `interpolation=\"linear\"` as an "
+"explicit fallback."
+msgstr ""
+"`PchipCurve` 也接受末尾的值轴，因此一条曲线可同时插值多列。`age_to_eep`、`synthesize_isochrone` 与"
+" `forward_star` 默认使用它（`interpolation=\"pchip\"`），并保留 "
+"`interpolation=\"linear\"` 作为显式回退选项。"
+
+#: ../../concepts/interpolation.md:66
 msgid "Recommended choices"
 msgstr "推荐选择"
 
-#: ../../concepts/interpolation.md:50
+#: ../../concepts/interpolation.md:68
 msgid "Based on the benchmark in `benchmark/results/regular_grid_latest.md`:"
 msgstr "基于 `benchmark/results/regular_grid_latest.md` 中的基准测试："
 
-#: ../../concepts/interpolation.md:52
+#: ../../concepts/interpolation.md:70
 msgid ""
 "**Default high-performance path**: `NumbaRegularGridInterpolator` "
 "(`berliner_linear_numba`)."
 msgstr "**默认高性能路径**：`NumbaRegularGridInterpolator`（`berliner_linear_numba`）。"
 
-#: ../../concepts/interpolation.md:54
+#: ../../concepts/interpolation.md:72
 msgid ""
 "**Accuracy-first**: `PchipGridInterpolator` — shape-preserving, about "
 "20–25x slower in batch than the linear Numba path, but still microseconds"
@@ -200,21 +245,21 @@ msgstr ""
 "**精度优先**：`PchipGridInterpolator` —— 保形，批量处理时比线性 Numba 路径慢约 20–25 "
 "倍，但对于小批量仍为每点微秒级，且构建成本几乎为零。"
 
-#: ../../concepts/interpolation.md:57
+#: ../../concepts/interpolation.md:75
 msgid "**Speed/accuracy compromise**: `CubicHermiteGridInterpolator`."
 msgstr "**速度/精度折中**：`CubicHermiteGridInterpolator`。"
 
-#: ../../concepts/interpolation.md:59
+#: ../../concepts/interpolation.md:77
 msgid ""
 "The float32 variant provides only about a 1.02x speedup on the tested "
 "workload, so float64 remains the default."
 msgstr "在测试负载上，float32 变体仅带来约 1.02 倍的加速，因此 float64 仍为默认。"
 
-#: ../../concepts/interpolation.md:62
+#: ../../concepts/interpolation.md:80
 msgid "Benchmarks"
 msgstr "基准测试"
 
-#: ../../concepts/interpolation.md:64
+#: ../../concepts/interpolation.md:82
 #, python-brace-format
 msgid ""
 "The interpolation benchmark uses realistic 4D/5D MIST-scale grids with "

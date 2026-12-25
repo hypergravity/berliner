@@ -692,8 +692,8 @@ class YBCInterpolator:
 
     def __call__(
         self,
-        teff: npt.ArrayLike,
-        logg: npt.ArrayLike,
+        log_teff: npt.ArrayLike,
+        log_g: npt.ArrayLike,
         z: npt.ArrayLike,
         av: npt.ArrayLike = 0.0,
         *,
@@ -706,8 +706,8 @@ class YBCInterpolator:
         log_rt: npt.ArrayLike | None = None,
     ) -> NDArrayFloat:
         return self.bc(
-            teff,
-            logg,
+            log_teff,
+            log_g,
             z,
             av,
             mdot=mdot,
@@ -721,8 +721,8 @@ class YBCInterpolator:
 
     def bc(
         self,
-        teff: npt.ArrayLike,
-        logg: npt.ArrayLike,
+        log_teff: npt.ArrayLike,
+        log_g: npt.ArrayLike,
         z: npt.ArrayLike,
         av: npt.ArrayLike = 0.0,
         *,
@@ -738,10 +738,10 @@ class YBCInterpolator:
 
         Parameters
         ----------
-        teff : npt.ArrayLike
-            Effective temperature in Kelvin.
-        logg : npt.ArrayLike
-            Surface gravity in dex.
+        log_teff : npt.ArrayLike
+            Logarithmic effective temperature ``log10(Teff / K)``.
+        log_g : npt.ArrayLike
+            Logarithmic surface gravity ``log10(g / (cm s^-2))``.
         z : npt.ArrayLike
             Total metallicity mass fraction.
         av : npt.ArrayLike, optional
@@ -766,23 +766,23 @@ class YBCInterpolator:
             Bolometric corrections with shape
             ``broadcast_shape + (n_filters,)``.
         """
-        teff_arr = np.asarray(teff, dtype=float)
-        logg_arr = np.asarray(logg, dtype=float)
+        log_teff_arr = np.asarray(log_teff, dtype=float)
+        log_g_arr = np.asarray(log_g, dtype=float)
         z_arr = np.asarray(z, dtype=float)
         av_arr = np.asarray(av, dtype=float)
 
         shape = np.broadcast_shapes(
-            teff_arr.shape, logg_arr.shape, z_arr.shape, av_arr.shape
+            log_teff_arr.shape, log_g_arr.shape, z_arr.shape, av_arr.shape
         )
-        teff_b = np.broadcast_to(teff_arr, shape).astype(float, copy=False)
-        logg_b = np.broadcast_to(logg_arr, shape).astype(float, copy=False)
+        log_teff_b = np.broadcast_to(log_teff_arr, shape).astype(float, copy=False)
+        log_g_b = np.broadcast_to(log_g_arr, shape).astype(float, copy=False)
         z_b = np.broadcast_to(z_arr, shape).astype(float, copy=False)
         av_b = np.broadcast_to(av_arr, shape).astype(float, copy=False)
 
-        if np.any(~np.isfinite(teff_b)) or np.any(teff_b <= 0.0):
-            raise ValueError("teff must be finite and positive")
-        if np.any(~np.isfinite(logg_b)):
-            raise ValueError("logg must be finite")
+        if np.any(~np.isfinite(log_teff_b)):
+            raise ValueError("log_teff must be finite")
+        if np.any(~np.isfinite(log_g_b)):
+            raise ValueError("log_g must be finite")
         if np.any(~np.isfinite(z_b)) or np.any(z_b <= 0.0):
             raise ValueError("z must be finite and positive")
         if np.any(~np.isfinite(av_b)):
@@ -842,12 +842,11 @@ class YBCInterpolator:
             av_b = np.clip(av_b, av_min, av_max)
 
         with np.errstate(divide="ignore", invalid="ignore"):
-            log_teff_b = np.log10(teff_b)
             log_z_b = np.log10(z_b)
 
         cols = (
             log_teff_b,
-            logg_b,
+            log_g_b,
             lrt_b,
             av_b,
             log_z_b,

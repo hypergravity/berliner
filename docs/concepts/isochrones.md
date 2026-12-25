@@ -12,6 +12,12 @@ tracks:
 3. At each EEP step, interpolate the initial mass that reaches the target age.
 4. Interpolate all properties at that mass and EEP.
 
+Steps 3 and 4 use the shape-preserving, differentiable PCHIP curve
+(`interpolation="pchip"`, default) on the `(initial_mass, EEP)` grid; the
+piecewise-linear convention remains available through
+`interpolation="linear"`. The target age is supplied as `log_age` and
+interpreted with `age_coordinate="log_age"` (default) or `"age"`.
+
 ## `eep_contour` versus track sampling
 
 The default `method="eep_contour"` follows the construction idea of Dotter
@@ -39,7 +45,7 @@ subclasses `astropy.table.Table`; track arrays live in the columns (`eep`,
 
 ## Model comparison
 
-A four-model comparison at `logAge=9, feh=0, afe=0, v/vcrit=0` compares:
+A four-model comparison at `log_age=9, feh=0, alpha_feh=0, vvcrit=0` compares:
 
 - MIST v1.2
 - MIST v2.5

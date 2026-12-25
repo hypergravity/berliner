@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,16 +29,20 @@ msgstr "场景"
 
 #: ../../scenarios/isochrone-synthesis.md:5
 msgid ""
-"Given stellar evolution tracks, a target age, and a chemical composition, produce the"
-" corresponding isochrone and compare models on the same EEP footing:"
+"Given stellar evolution tracks, a target age, and a chemical composition,"
+" produce the corresponding isochrone and compare models on the same EEP "
+"footing:"
 msgstr "给定恒星演化轨迹、目标年龄和化学成分，生成对应的等龄线，并在同一 EEP 基准上比较模型："
 
 #: ../../scenarios/isochrone-synthesis.md:15
 msgid ""
-"Tracks from MIST and PARSEC differ in file format, EEP conventions, and treatment of "
-"post-MS phases. The goal is to normalize them into one track representation so that "
-"isochrones at the same age and composition can be compared directly."
-msgstr "MIST 和 PARSEC 的演化轨迹在文件格式、EEP 约定以及主序后阶段的处理上各不相同。目标是将它们归一化为统一的轨迹表示，使相同年龄和成分的等龄线可以直接比较。"
+"Tracks from MIST and PARSEC differ in file format, EEP conventions, and "
+"treatment of post-MS phases. The goal is to normalize them into one track"
+" representation so that isochrones at the same age and composition can be"
+" compared directly."
+msgstr ""
+"MIST 和 PARSEC 的演化轨迹在文件格式、EEP "
+"约定以及主序后阶段的处理上各不相同。目标是将它们归一化为统一的轨迹表示，使相同年龄和成分的等龄线可以直接比较。"
 
 #: ../../scenarios/isochrone-synthesis.md:20
 msgid "Current status"
@@ -47,43 +51,51 @@ msgstr "当前状态"
 #: ../../scenarios/isochrone-synthesis.md:22
 #, python-brace-format
 msgid ""
-"`berliner.isochrones` provides the canonical `Track` container, MIST/PARSEC loaders, "
-"and `synthesize_isochrone` with the default `eep_contour` method. The construction "
-"and the difference from `method=\"track\"` are described in "
-"{doc}`../concepts/isochrones`. The four-model comparison is produced by "
-"`scripts/compare_isochrones.py` and summarized in {doc}`../benchmarks/model-"
-"comparison`; repair support is planned in `berliner.repair`."
+"`berliner.isochrones` provides the canonical `Track` container, "
+"MIST/PARSEC loaders, and `synthesize_isochrone` with the default "
+"`eep_contour` method and shape-preserving PCHIP interpolation "
+"(`interpolation=\"pchip\"`, with `interpolation=\"linear\"` as fallback)."
+" The construction and the difference from `method=\"track\"` are "
+"described in {doc}`../concepts/isochrones`. The four-model comparison is "
+"produced by `scripts/compare_isochrones.py`; the published-data EEP "
+"convention and official-isochrone validation are produced by "
+"`benchmark/benchmark_eep_isochrones.py` and summarized in "
+"{doc}`../benchmarks/model-comparison`; repair support is planned in "
+"`berliner.repair`."
 msgstr ""
-"`berliner.isochrones` 提供规范 `Track` 容器、MIST/PARSEC loader，以及默认使用 `eep_contour` 的 "
-"`synthesize_isochrone`。其构造方式及与 `method=\"track\"` 的区别见 "
-"{doc}`../concepts/isochrones`。四模型对比由 `scripts/compare_isochrones.py` 生成，并在 "
-"{doc}`../benchmarks/model-comparison` 中汇总；修复支持计划放入 `berliner.repair`。"
+"`berliner.isochrones` 提供规范 `Track` 容器、MIST/PARSEC loader，以及默认使用 "
+"`eep_contour` 方法和保形 PCHIP 插值（`interpolation=\"pchip\"`，回退为 "
+"`interpolation=\"linear\"`）的 `synthesize_isochrone`。其构造方式及与 "
+"`method=\"track\"` 的区别见 {doc}`../concepts/isochrones`。四模型对比由 "
+"`scripts/compare_isochrones.py` 生成；官方数据 EEP 约定与官方等龄线验证由 "
+"`benchmark/benchmark_eep_isochrones.py` 生成，并在 {doc}`../benchmarks/model-"
+"comparison` 中汇总；修复支持计划放入 `berliner.repair`。"
 
-#: ../../scenarios/isochrone-synthesis.md:30
+#: ../../scenarios/isochrone-synthesis.md:33
 msgid "Related pages"
 msgstr "相关页面"
 
-#: ../../scenarios/isochrone-synthesis.md:32
+#: ../../scenarios/isochrone-synthesis.md:35
 #, python-brace-format
 msgid "{doc}`../concepts/isochrones`: isochrone construction and model comparison"
 msgstr "{doc}`../concepts/isochrones`：等龄线构建与模型比较"
 
-#: ../../scenarios/isochrone-synthesis.md:33
+#: ../../scenarios/isochrone-synthesis.md:36
 #, python-brace-format
 msgid "{doc}`../concepts/eep-coordinates`: EEP conventions and versions"
 msgstr "{doc}`../concepts/eep-coordinates`：EEP 约定与版本"
 
-#: ../../scenarios/isochrone-synthesis.md:34
+#: ../../scenarios/isochrone-synthesis.md:37
 #, python-brace-format
 msgid "{doc}`../tutorials/model-comparison`: executable comparison tutorial"
 msgstr "{doc}`../tutorials/model-comparison`：可执行的对比教程"
 
-#: ../../scenarios/isochrone-synthesis.md:35
+#: ../../scenarios/isochrone-synthesis.md:38
 #, python-brace-format
 msgid "{doc}`../benchmarks/model-comparison`: validation figure and caveats"
 msgstr "{doc}`../benchmarks/model-comparison`：验证图与注意事项"
 
-#: ../../scenarios/isochrone-synthesis.md:36
+#: ../../scenarios/isochrone-synthesis.md:39
 #, python-brace-format
 msgid "{doc}`../api/isochrones`: API reference"
 msgstr "{doc}`../api/isochrones`：API 参考"

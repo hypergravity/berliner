@@ -2,12 +2,12 @@
 
 更新日期：2026-12-25
 
-> 状态备注：MIST v1.2/v2.5 官方 EEP 轨迹已全量打包到 jam（30 + 168 文件 + manifest）并通过 track→isochrone 回归；MIST v2.5 non-rotating 生产重跑已在 altair 上启动（结果尚未回传）；当前工作树含未提交的 docs/BC/forward_star 改动（WIP）。
+> 状态备注：MIST v1.2/v2.5 官方 EEP 轨迹已全量打包到 jam（30 + 168 文件 + manifest）并通过 track→isochrone 回归；MIST v2.5 non-rotating 生产重跑已在 altair 上启动（结果尚未回传）；当前工作树含未提交的 Track 重构、PCHIP 默认插值、统一参数命名、published 数据 EEP/等龄线 benchmark、stellar-inference 教程与文档改动（WIP）。
 
 ## 1. 评分口径
 
 - 百分比表示**面向用户可用的工程完成度**，综合考虑 API、实现、测试、文档和端到端集成，不等同于物理精度。
-- 当前仓库规模：非 legacy 源码约 10,700 行，legacy 归档约 7,433 行，151 个测试通过（28 个测试文件），文档 41 页（中英文双语，41 个 `.po` 文件）。
+- 当前仓库规模：非 legacy 源码约 10,900 行，legacy 归档约 7,433 行，159 个测试通过（30 个测试文件），文档 42 页（中英文双语，42 个 `.po` 文件）。
 - 原 `berliner-v1` 目录已清理；其运行代码归档在新仓库 `src/berliner/legacy`。
 - 状态标记：
   - `可用`：已经有清晰入口、测试和基本文档
@@ -16,10 +16,11 @@
 
 ## 2. 总体完成度
 
-**综合完成度：约 66%**
+**综合完成度：约 68%**
 
-- 基础数值层、模型数据层和在线取数层完成度较高：插值（含 `PatchGridInterpolator`）、IMF、EEP 规范、legacy 兼容、download 模块在 `70%–94%`；CI/CD 与发布闭环已打通
-- 单星端到端链路已打通：`observables.bc`（YBC/MIST BC）、`PhotometricSystem`/`photometry`、`age_to_eep` 与 `forward_star` 已提供，真实 MIST/PARSEC 轨迹 + BC jam 数据可返回 EEP、表面性质和星等
+- 基础数值层、模型数据层和在线取数层完成度较高：插值（含 `PatchGridInterpolator` 与 `PchipCurve`）、IMF、EEP 规范、legacy 兼容、download 模块在 `70%–95%`；CI/CD 与发布闭环已打通
+- 单星端到端链路已打通：`observables.bc`（YBC/MIST BC）、`PhotometricSystem`/`photometry`、`age_to_eep` 与 `forward_star` 已提供，真实 MIST/PARSEC 轨迹 + BC jam 数据可返回 EEP、表面性质和星等；默认插值已切换为可导的 PCHIP（保留 `interpolation="linear"`），公开参数命名已统一
+- 基于 published 数据的 EEP 约定审计与四模型官方等龄线对比已由 `benchmark/benchmark_eep_isochrones.py` 落地（solar `log_age=9`，joblib 按空闲 CPU 并行），`stellar-inference` 教程覆盖测光+视差的四维后验与等龄线误差椭圆
 - 主要瓶颈转向**多成分（金属丰度/α/旋转）网格插值、星族生成器 facade、数据修复与完整性、诊断/拟合**
 - 当前最值得优先投入的两条线：**Phase 2 星族生成器与多成分网格**，以及论文 P0 的 **MIST 重跑 EEP 流程/对比与跨模型 EEP 分析**（non-rotating 重跑已在 altair 启动，流程准备可并行；详见 `berliner-data/manuscript/status.md`）
 
@@ -29,9 +30,9 @@
 
 | 模块 | 完成度 | 状态 | 已完成 | 主要缺口 | 优先级 |
 | --- | ---: | --- | --- | --- | --- |
-| `berliner.interpolation` | 94% | 可用 | 线性/最近邻/PCHIP/Cubic Hermite/Cubic Spline/Akima；Numba float64/float32；`Patch`/`PatchGridInterpolator`/`WeightPolicy` 多 patch 拼接；统一 shape；多 observables；`nan_policy`；flat 输入；测试与 benchmark | 缺少自动化 benchmark 回归；HPC/并行/内存布局优化未展开；API 细节仍可能调整 | 中 |
-| `berliner.coordinates`（EEP） | 82% | 可用 | 版本化 `EEPSpec`（MIST 1.2/2.5、PARSEC 1.2s/2.0）；primary/HB event；metric；resample；MIST header anchors 校验；单星 `age_to_eep` 反演（支持批处理） | `RGBTip -> ZACHeB` 仍为线性桥接；HB 年龄是拼接约定；post-AGB anchor 1409 之后/WDCS 未覆盖（重跑 validation 已确定止于 post-AGB）；真实数据回归测试少 | 高 |
-| `berliner.isochrones` | 70% | 可用 | `Track`（astropy `Table` 子类，`meta` 承载成分与 provenance）；MIST/PARSEC loader；MIST v1.2/v2.5 官方 EEP 全量 jam track（30 + 168 文件 + manifest）与 track→isochrone 回归；Dotter (2016) 风格 `eep_contour`；修复 IAMS–TAMS 直线问题；四模型对比图 | 缺少多金属丰度/多龄等龄线网格插值；缺少 IMF 加权等龄线接口；缺少性能基准与大规模测试；旧 `method="track"` 仍保留 | 高 |
+| `berliner.interpolation` | 95% | 可用 | 线性/最近邻/PCHIP/Cubic Hermite/Cubic Spline/Akima；Numba float64/float32；`Patch`/`PatchGridInterpolator`/`WeightPolicy` 多 patch 拼接；统一 shape；多 observables；`nan_policy`；flat 输入；一维可导 `PchipCurve`（解析导数、单调反演、多根反演），作为 `age_to_eep` / 等龄线合成 / `forward_star` 默认插值；测试与 benchmark | 缺少自动化 benchmark 回归；HPC/并行/内存布局优化未展开；API 细节仍可能调整 | 中 |
+| `berliner.coordinates`（EEP） | 84% | 可用 | 版本化 `EEPSpec`（MIST 1.2/2.5、PARSEC 1.2s/2.0）；primary/HB event；metric；resample；MIST header anchors 校验；单星 `age_to_eep` 反演（支持批处理，默认 PCHIP，可选 `interpolation="linear"`，参数统一为 `age_coordinate`/`interpolation`） | `RGBTip -> ZACHeB` 仍为线性桥接；HB 年龄是拼接约定；post-AGB anchor 1409 之后/WDCS 未覆盖（重跑 validation 已确定止于 post-AGB）；真实数据回归测试少 | 高 |
+| `berliner.isochrones` | 76% | 可用 | `Track`（astropy `Table` 子类，`meta` 承载成分与 provenance）；MIST/PARSEC loader；MIST v1.2/v2.5 官方 EEP 全量 jam track（30 + 168 文件 + manifest）与 track→isochrone 回归；Dotter (2016) 风格 `eep_contour` 默认 PCHIP（可选 linear）；`age_coordinate`；published 数据 EEP 约定审计与四模型官方等龄线对比 benchmark（joblib 并行）；修复 IAMS–TAMS 直线问题；四模型对比图 | 缺少多金属丰度/多龄等龄线网格插值；缺少 IMF 加权等龄线接口；缺少性能基准与大规模测试；旧 `method="track"` 仍保留 | 高 |
 
 ### 3.2 单星正向建模方向
 
@@ -39,9 +40,9 @@
 
 | 模块 | 完成度 | 状态 | 已完成 | 主要缺口 | 优先级 |
 | --- | ---: | --- | --- | --- | --- |
-| `berliner.observables`（测光总层） | 65% | 可用 | BC 子层（YBC + MIST BC）；`PhotometricSystem`/`load_photometric_system`/`list_bands`；`photometry` 输出绝对/视星等、消光（内嵌 BC）与距离模数；`forward_star` facade；单一成分内批量广播 | 原生多成分（金属丰度/α/旋转）网格插值；光谱/滤光片积分；星族 batch facade；MIST/PARSEC 跨后端系统默认选择仍待用户决策 | 高 |
-| `berliner.observables.bc` | 75% | 可用 | YBC 常规表（`PatchGridInterpolator` + `YBCWeightPolicy`）与 MIST BC v1.2/v2.5（`MISTBCInterpolator`）；jam `.npz` 读写；真实 raw 数据构建与回归 | 统一滤光片/测光系统注册表（已由 `PhotometricSystem` 收敛但未覆盖跨模型别名）；rYBC/iYBC 暂不纳入 | 高 |
-| 单星正向建模场景 | 72% | 可用 | `age_to_eep` 公共入口；`forward_star` 公共 API、表面性质、星等、批量广播、边界警告与真实 MIST/PARSEC + BC jam 示例 | 多金属丰度/成分连续插值；光谱输出；批量性能回归；与 T15 原生维度网格接轨 | 高 |
+| `berliner.observables`（测光总层） | 72% | 可用 | BC 子层（YBC + MIST BC）；`PhotometricSystem`/`load_photometric_system`/`list_bands`；`photometry` 输出绝对/视星等、消光（内嵌 BC）与距离模数；`forward_star` facade（默认 PCHIP，可选 linear）；公开参数命名统一（`log_teff`/`log_g`/`alpha_feh`/`z_sun`/`initial_mass`）；单一成分内批量广播；`stellar-inference` 教程（测光+视差 → corner + 等龄线穿过误差椭圆）；`observables` 与 `download`/BC API 兼容旧 jam 文件的 `afe` 键 | 原生多成分（金属丰度/α/旋转）网格插值；光谱/滤光片积分；星族 batch facade；MIST/PARSEC 跨后端系统默认选择仍待用户决策 | 高 |
+| `berliner.observables.bc` | 78% | 可用 | YBC 常规表（`PatchGridInterpolator` + `YBCWeightPolicy`）与 MIST BC v1.2/v2.5（`MISTBCInterpolator`，参数/字段统一为 `log_teff`/`log_g`/`alpha_feh`）；jam `.npz` 读写；真实 raw 数据构建与回归 | 统一滤光片/测光系统注册表（已由 `PhotometricSystem` 收敛但未覆盖跨模型别名）；rYBC/iYBC 暂不纳入 | 高 |
+| 单星正向建模场景 | 80% | 可用 | `age_to_eep` 公共入口；`forward_star` 公共 API、表面性质、星等、批量广播、边界警告与真实 MIST/PARSEC + BC jam 示例；默认 PCHIP 可导插值；`PchipGridInterpolator` 代理 MCMC 推断教程与等龄线误差椭圆展示 | 多金属丰度/成分连续插值；光谱输出；批量性能回归；与 T15 原生维度网格接轨 | 高 |
 
 ### 3.3 星族仿真方向
 
@@ -75,18 +76,18 @@
 
 | 模块 | 完成度 | 状态 | 已完成 | 主要缺口 | 优先级 |
 | --- | ---: | --- | --- | --- | --- |
-| 文档与 i18n | 94% | 可用 | Sphinx/MyST/sphinx-rtd-theme；41 页；顶层 toctree 直接列出各 section 页面（无二级 landing page）；Data 章拆为 `data/{repository,tracks,bc,provenance}` 并配静态图；observables/BC 与 `forward_star` 场景/教程/API 文档；新增 `stellar-inference` 教程（MCMC corner 图与输入误差对比）并给现有教程补解释图；中英文 `.po` 翻译；英文/中文 0 warning 构建；RTD `latest`/`stable` 与中文翻译项目均构建成功；README 与安装文档更新 | 部分教程/场景仍以规划内容为主；新页与图件需持续维护翻译；缺 changelog/发布说明 | 高 |
-| 工程化 / CI/CD | 88% | 可用 | `src` 布局；依赖 `==` 锁定；151 tests；Ruff 门禁（排除 legacy）；GitHub Actions（pytest 3.13/3.14、Ruff、双语文档 0 warning）；tag → build → PyPI trusted publishing；CalVer 版本（`2026.12.0`、`2026.12.1` 已发布） | 无 coverage 阈值；无类型检查 CI；无 pre-commit；无 benchmark 回归；无自动 changelog/release notes | 中 |
+| 文档与 i18n | 95% | 可用 | Sphinx/MyST/sphinx-rtd-theme；42 页；顶层 toctree 直接列出各 section 页面（无二级 landing page）；Data 章拆为 `data/{repository,tracks,bc,provenance}` 并配静态图；新增 `development/naming` 命名约定页与 published 数据 benchmark 说明；observables/BC 与 `forward_star` 场景/教程/API 文档；新增 `stellar-inference` 教程（五波段测光+视差的 4D corner 图、等龄线穿过误差椭圆、PCHIP vs linear）并给现有教程补解释图；中英文 `.po` 翻译；英文/中文 0 warning 构建；RTD `latest`/`stable` 与中文翻译项目均构建成功；README 与安装文档更新 | 部分教程/场景仍以规划内容为主；新页与图件需持续维护翻译；缺 changelog/发布说明 | 高 |
+| 工程化 / CI/CD | 89% | 可用 | `src` 布局；依赖 `==` 锁定；159 tests；Ruff 门禁（排除 legacy）；GitHub Actions（pytest 3.13/3.14、Ruff、双语文档 0 warning）；tag → build → PyPI trusted publishing；CalVer 版本（`2026.12.0`、`2026.12.1` 已发布） | 无 coverage 阈值；无类型检查 CI；无 pre-commit；无 benchmark 回归；无自动 changelog/release notes | 中 |
 
 ### 完成度较高的部分
 
-- **插值层（94%）**：接口、算法、测试和 benchmark 最完整，是当前最扎实的基础层
-- **文档与 i18n（92%）**：41 页中英文文档、RTD `stable`/`latest` 与中文项目全部打通
+- **插值层（95%）**：接口、算法、测试和 benchmark 最完整，新增一维可导 `PchipCurve` 并作为演化关系默认插值，是当前最扎实的基础层
+- **文档与 i18n（95%）**：42 页中英文文档、RTD `stable`/`latest` 与中文项目全部打通
 - **legacy 兼容（88%）**：归档完整、依赖已清理、不干扰新 API
-- **工程化/CI-CD（86%）**：测试、Ruff、双语文档与 tag→PyPI 发布闭环已建立
+- **工程化/CI-CD（89%）**：159 个测试、Ruff、双语文档与 tag→PyPI 发布闭环已建立
 - **download 模块（86%）**：PARSEC/MIST 单对象在线取数流程已打通，接口统一为 `Table`
 - **IMF（82%）**：常用 IMF 齐全，接口简洁，测试充分
-- **EEP 规范（78%）**：版本化和 MIST/PARSEC 适配框架已经成立
+- **EEP 规范（82%）**：版本化和 MIST/PARSEC 适配框架已经成立，published 数据 EEP 约定审计与官方等龄线对比已落地
 - **BC 数据层（70%）**：YBC 与 MIST BC 网格、jam 产物和真实数据回归已落地，是测光层的底座
 
 ## 4. 当前最薄弱的环节
@@ -98,7 +99,7 @@
 3. **PARSEC 数据与 EEP 约定仍是临时方案**
    - `RGBTip -> ZACHeB` 线性桥接、HB 年龄拼接、VLMS、`M_TRGB` clamp、仅 Z=0.014 都需要在文档中定性并最好由用户确认科学口径。
 4. **测试与验证不平衡**
-   - 151 个测试主要覆盖插值、IMF、采样、BC 合成数据与 download mock；adapters/PARSEC 真实数据、端到端等龄线和真实 BC 回归仍薄；没有 coverage 阈值。
+   - 159 个测试主要覆盖插值、IMF、采样、BC 合成数据与 download mock；adapters/PARSEC 真实数据、端到端等龄线和真实 BC 回归仍薄；没有 coverage 阈值；published 数据 benchmark 已补 EEP 约定与官方等龄线对比，但尚未纳入 CI 回归。
 5. **数据仓库的 manifest 与按需下载未完成**
    - `berliner.data`、`raw/` + `jam/` 布局、raw 下载 manifests/checksums 与真实 BC jam 构建已落地（`jam/bc` 330 文件约 2.7 GB）；MIST v1.2/v2.5 官方 EEP 轨迹已打包为 `jam/tracks/mist`（30 + 168 文件 + `manifest.json`，schema `berliner.tracks.mist.v1`）并用 `scripts/verify_track_jam.py` 验证全量 track→isochrone；仍缺 jam 产物 manifest/schema 规范统一、缺失时自动下载，以及自定义重跑版（`.npz` + 仿制 `.track.eep`）产品规范。
 6. **isochrone 高级能力不足**
@@ -131,8 +132,11 @@
   - `PhotometricSystem` / `load_photometric_system` / `list_bands`：统一 YBC 与 MIST BC 后端及波段元数据
   - `photometry`：`Teff/logg` 与波段映射，绝对/视星等、消光（BC 网格内嵌）与距离模数
 - ✅ 实现 `age -> EEP` 公共换算（`age_to_eep`），以及 `forward_star` facade
+- ✅ 新增一维可导 `PchipCurve`，`age_to_eep`、`synthesize_isochrone` 与 `forward_star` 默认 PCHIP（保留 `interpolation="linear"`）
+- ✅ 统一公开参数命名（`log_teff`/`log_g`/`alpha_feh`/`z_sun`/`initial_mass`/`age_coordinate`），移除短别名并补命名约定文档
 - ✅ 增加批量广播测试与真实 MIST/PARSEC + BC jam 验证（2000 星批量约 0.08 s）
-- ✅ 更新场景、概念、API、教程与中文翻译（BC + `forward_star`）
+- ✅ published 数据 EEP 约定审计与四模型官方等龄线对比 benchmark（`benchmark/benchmark_eep_isochrones.py`，joblib 空闲 CPU 并行）
+- ✅ 新增 `stellar-inference` 教程（五波段测光+视差 → 4D corner、等龄线穿过误差椭圆、PCHIP vs linear），并更新场景、概念、API、教程与中文翻译
 - 剩余：跨金属丰度/α/旋转的连续插值需等待 T15 原生维度网格层；光谱/滤光片积分与星族 facade 属 Phase 2
 - 验收：给定 MIST/PARSEC 网格和 BC 数据，单个恒星可返回有限、可复现的 EEP、表面性质和星等；包含批量计算测试（已达成）
 
@@ -178,10 +182,10 @@
 ## 6. 建议的近期行动顺序
 
 1. **T02 + T03（论文 P0，立即开工）**：在 altair non-rotating 重跑运行期间，把多质量 raw history → event detection → EEP resampling 与 published track 对比批处理化；validation 统一截止 post-AGB / anchor 1409，处理 TACHeB/post-AGB anchor 稳健性，并支持读取 altair 产出
-2. ~~**Phase 1 收尾（包主线，可与 1 并行）**~~（已完成）：`age_to_eep`、`PhotometricSystem`/`photometry`、`forward_star` 与真实 MIST/PARSEC + BC jam 示例已落地；下一步进入 Phase 2 星族 facade 与 T15 多成分网格
-3. **T05/T06（P0，可并行）**：用现有 MIST/PARSEC published 数据推进全质量/全阶段 revised EEP（至 anchor 1409）与跨模型 age–EEP Jacobian
+2. ~~**Phase 1 收尾（包主线，可与 1 并行）**~~（已完成）：`age_to_eep`、`PhotometricSystem`/`photometry`、`forward_star` 与真实 MIST/PARSEC + BC jam 示例已落地；PCHIP 默认插值、参数命名统一、published 数据 benchmark 与 `stellar-inference` 教程也已补齐；下一步进入 Phase 2 星族 facade 与 T15 多成分网格
+3. **T05/T06（P0，可并行）**：用现有 MIST/PARSEC published 数据推进全质量/全阶段 revised EEP（至 anchor 1409）；T06 跨模型 age–EEP Jacobian 已有四模型图/表，下一步补全质量/阶段覆盖并整合进正文
 4. **T12/T17（自定义 MIST v2.5 产品）**：定义 `jam/tracks/mist/v2.5-rerun` 的 `.npz` + 仿制 `.track.eep` 双导出 schema/manifest（`has_wdcs=false`、`phase_coverage`、provenance），先以 1 Msun pilot 做数值一致性回归
-5. **T07/T08（PARSEC 官方等龄线对比与约定敏感性，可并行）**：产出残差表/对比，收敛 `RGBTip→ZACHeB` 桥接、HB 年龄等约定
+5. **T07/T08（PARSEC 官方等龄线对比与约定敏感性，可并行）**：published 数据 solar 等龄线对比已由 `benchmark/benchmark_eep_isochrones.py` 落地（含 MIST v1.2/v2.5 与 PARSEC v1.2s/v2.0），下一步扩展到全 Z 并量化 `RGBTip→ZACHeB` 桥接、HB 年龄等约定敏感性
 6. **T04（rerun tracks 合成 isochrones vs 官方）**：依赖 T02/T03 与 altair 产物；比较时 mask 官方 WDCS（1420–1721）
 7. **T11–T13（核心结果齐备后）**：图件标准化、数据产品/DOI、全文整合与投稿元数据
 8. **Phase 2 population、Phase 3 `berliner.repair` 与 Phase 4/5、工程门禁**：resolved population / IMF 加权等龄线、PARSEC HB 拼接迁移、诊断/拟合、性能基线与工程收尾（coverage、类型检查、pre-commit、benchmark 回归）
@@ -231,7 +235,7 @@ berliner 的差异化路线：
 
 ### 7.3 增加模型前的基础设施
 
-1. 原生维度网格容器：具名轴（`feh`、`afe`、`vvcrit`、rotation、helium）及取值、单位、溯源，每个单元保存 track set 或等龄线网格；
+1. 原生维度网格容器：具名轴（`feh`、`alpha_feh`、`vvcrit`、rotation、helium）及取值、单位、溯源，每个单元保存 track set 或等龄线网格；
 2. 等龄线网格规范层（面向只发布等龄线、没有 track 的模型，如 BaSTI、DSEP 等龄线路径、亚恒星模型）；
 3. 每个模型/版本的 `EEPSpec` 或坐标条目；
 4. `berliner.repair` 结构化报告，迁移 PARSEC HB 拼接与同源重采样；

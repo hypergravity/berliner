@@ -551,7 +551,7 @@ def test_load_ybc_and_evaluate_synthetic(tmp_path: Path) -> None:
     log_teff = np.log10(4000.0)
     av = 0.25
     z = 0.015
-    bc = ybc.bc(4000.0, 4.0, z, av)
+    bc = ybc.bc(log_teff, 4.0, z, av)
     assert bc.shape == (2,)
     expected = np.array(
         [_expected_syn_bc(LABEL_PHOENIX, log_teff, 4.0, av, z, idx) for idx in range(2)]
@@ -560,7 +560,7 @@ def test_load_ybc_and_evaluate_synthetic(tmp_path: Path) -> None:
 
     # Phoenix/ATLAS9 transition.
     log_teff = np.log10(6000.0)
-    bc = ybc.bc(6000.0, 4.0, z, 0.0)
+    bc = ybc.bc(log_teff, 4.0, z, 0.0)
     w_ph = (LOG_PK_UP - log_teff) / (LOG_PK_UP - LOG_PK_SUB)
     expected = np.array(
         [
@@ -573,7 +573,7 @@ def test_load_ybc_and_evaluate_synthetic(tmp_path: Path) -> None:
 
     # Shape broadcasting.
     bc = ybc.bc(
-        np.array([[4000.0, 6000.0], [10000.0, 3500.0]]),
+        np.log10(np.array([[4000.0, 6000.0], [10000.0, 3500.0]])),
         4.0,
         0.015,
         0.0,
@@ -584,19 +584,22 @@ def test_load_ybc_and_evaluate_synthetic(tmp_path: Path) -> None:
 def test_ybc_av_clipping_and_invalid_inputs(tmp_path: Path) -> None:
     _build_synthetic_ybc_tree(tmp_path)
     ybc = load_ybc(tmp_path, "TEST")
+    log_teff = np.log10(4000.0)
     with pytest.warns(UserWarning):
-        clipped = ybc.bc(4000.0, 4.0, 0.015, 2.0)
-    np.testing.assert_allclose(clipped, ybc.bc(4000.0, 4.0, 0.015, 1.0))
+        clipped = ybc.bc(log_teff, 4.0, 0.015, 2.0)
+    np.testing.assert_allclose(clipped, ybc.bc(log_teff, 4.0, 0.015, 1.0))
     with pytest.raises(ValueError):
-        ybc.bc(0.0, 4.0, 0.015, 0.0)
+        ybc.bc(np.nan, 4.0, 0.015, 0.0)
     with pytest.raises(ValueError):
-        ybc.bc(4000.0, np.nan, 0.015, 0.0)
+        ybc.bc(log_teff, np.nan, 0.015, 0.0)
     with pytest.raises(ValueError):
-        ybc.bc(4000.0, 4.0, 0.0, 0.0)
+        ybc.bc(log_teff, 4.0, 0.0, 0.0)
     with pytest.raises(ValueError):
-        ybc.bc(4000.0, 4.0, 0.015, 0.0, mdot=-1.0)
+        ybc.bc(log_teff, 4.0, 0.015, 0.0, mdot=-1.0)
     with pytest.raises(ValueError):
-        ybc.bc(120000.0, 4.0, 0.015, 0.0, x=0.5, xc=1e-5, xn=1e-3)
+        ybc.bc(
+            np.log10(120000.0), 4.0, 0.015, 0.0, x=0.5, xc=1e-5, xn=1e-3
+        )
 
 
 def test_ybc_joblib_roundtrip(tmp_path: Path) -> None:
@@ -606,9 +609,10 @@ def test_ybc_joblib_roundtrip(tmp_path: Path) -> None:
     joblib.dump(ybc, path)
     loaded = joblib.load(path)
     pts = np.array([[4000.0, 6000.0, 10000.0], [4.0, 4.0, 4.0]])
+    log_teff = np.log10(pts[0])
     np.testing.assert_allclose(
-        loaded.bc(pts[0], pts[1], 0.015, 0.0),
-        ybc.bc(pts[0], pts[1], 0.015, 0.0),
+        loaded.bc(log_teff, pts[1], 0.015, 0.0),
+        ybc.bc(log_teff, pts[1], 0.015, 0.0),
     )
     assert loaded.filter_names == ybc.filter_names
 
@@ -654,11 +658,11 @@ def test_ybc_jam_roundtrip(tmp_path: Path) -> None:
     loaded = load_ybc_jam(jam)
     assert loaded.filter_names == raw.filter_names
     assert loaded.version == raw.version
-    teff = np.array([4000.0, 6000.0, 10000.0, 3500.0])
-    logg = np.array([4.0, 4.0, 4.0, 4.5])
+    log_teff = np.log10(np.array([4000.0, 6000.0, 10000.0, 3500.0]))
+    log_g = np.array([4.0, 4.0, 4.0, 4.5])
     np.testing.assert_allclose(
-        loaded.bc(teff, logg, 0.015, 0.25),
-        raw.bc(teff, logg, 0.015, 0.25),
+        loaded.bc(log_teff, log_g, 0.015, 0.25),
+        raw.bc(log_teff, log_g, 0.015, 0.25),
         atol=1.0e-6,
     )
     with pytest.raises(FileNotFoundError):

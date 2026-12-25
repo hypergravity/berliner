@@ -89,6 +89,7 @@ api/legacy
 
 development/architecture
 development/ecosystem
+development/naming
 development/native-dimensions
 development/data-pipeline
 development/legacy-code

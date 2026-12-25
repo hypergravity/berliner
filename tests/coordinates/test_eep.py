@@ -176,10 +176,23 @@ def test_age_to_eep_modes_bounds_and_validation() -> None:
     eep = np.array([1.0, 2.0, 3.0])
     age = np.array([1.0e6, 2.0e6, 3.0e6])
     assert np.isclose(
-        float(age_to_eep(eep, age, 1.5e6, interpolation="age")), 1.5
+        float(
+            age_to_eep(
+                eep, age, 1.5e6, age_coordinate="age", interpolation="linear"
+            )
+        ),
+        1.5,
     )
-    log_value = float(age_to_eep(eep, age, 1.5e6, interpolation="log_age"))
+    log_value = float(
+        age_to_eep(
+            eep, age, 1.5e6, age_coordinate="log_age", interpolation="linear"
+        )
+    )
     assert 1.5 < log_value < 2.0
+    smooth_value = float(
+        age_to_eep(eep, age, 1.5e6, age_coordinate="log_age")
+    )
+    assert 1.5 < smooth_value < 2.0
 
     assert np.isnan(float(age_to_eep(eep, age, 1.0)))
     assert float(age_to_eep(eep, age, 1.0, fill_value=-1.0)) == -1.0
@@ -189,6 +202,8 @@ def test_age_to_eep_modes_bounds_and_validation() -> None:
         age_to_eep(eep, age, -1.0)
     with pytest.raises(ValueError):
         age_to_eep(eep, age, 1.5e6, interpolation="bad")
+    with pytest.raises(ValueError):
+        age_to_eep(eep, age, 1.5e6, age_coordinate="bad")
     with pytest.raises(ValueError):
         age_to_eep(eep[::-1], age, 1.5e6)
     with pytest.raises(ValueError):

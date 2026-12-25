@@ -70,6 +70,29 @@ PYTHONPATH=src python benchmark/benchmark_samplers.py
 Optional external backends are declared under `pyproject.toml` extra `sampling`
 (`emcee==3.1.6`, `dynesty==2.1.5`).
 
+## EEP convention and published-isochrone benchmark
+
+`benchmark/benchmark_eep_isochrones.py` audits the versioned EEP conventions
+(MIST v1.2/v2.5, PARSEC v1.2s/v2.0) against the published tracks and compares
+the synthesized isochrone at `log_age=9` with the corresponding official
+published isochrone. Results:
+
+- `results/eep_isochrone_latest.md`
+- `results/eep_isochrone_latest.json`
+- `results/eep_isochrone_validation.png`
+
+Usage:
+
+```bash
+PYTHONPATH=src python benchmark/benchmark_eep_isochrones.py --n-jobs auto \
+  --iso-cache-dir /path/to/pre-extracted-mist-isos
+```
+
+`--n-jobs auto` sizes the joblib worker pool from the currently idle CPUs;
+`--interpolation` selects `pchip` (default) or `linear`. The optional
+`--iso-cache-dir` avoids re-extracting the large MIST published isochrone
+archives (`<version>_solar.iso`).
+
 ## Shape contract
 
 - `axes = (axis_0, ..., axis_{D-1})`, each axis is 1D strictly increasing, length >= 2.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 2026.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -233,12 +233,12 @@ msgstr "热改正"
 msgid ""
 "MIST BC jam files (`schema_version = 1`) store `source`, `version`, "
 "`filter_set`, `filter_names`, the explicit axes `log_teff`, `log_g`, "
-"`feh`, `afe`, `av`, `rv`, and the `values` grid with the filter axis "
-"trailing."
+"`feh`, `alpha_feh`, `av`, `rv`, and the `values` grid with the filter "
+"axis trailing."
 msgstr ""
 "MIST BC jam 文件（`schema_version = 1`）存储 "
 "`source`、`version`、`filter_set`、`filter_names`、显式轴 "
-"`log_teff`、`log_g`、`feh`、`afe`、`av`、`rv`，以及滤镜轴在末尾的 `values` 网格。"
+"`log_teff`、`log_g`、`feh`、`alpha_feh`、`av`、`rv`，以及滤镜轴在末尾的 `values` 网格。"
 
 #: ../../data/provenance.md:64
 msgid ""
@@ -264,21 +264,25 @@ msgstr "将原始 BC 归档转换为 jam 产物："
 msgid "Pack and verify the MIST track grid:"
 msgstr "打包并验证 MIST 轨迹网格："
 
-#: ../../data/provenance.md:88
+#: ../../data/provenance.md:89
 msgid ""
-"Both build scripts skip existing files; pass `--overwrite` to rebuild and"
-" use `--keys` (tracks) for a pilot subset. Source URLs, archive sizes, "
-"and SHA-256 checksums are tracked in `manifests/` and `checksums/` "
-"alongside the per-folder README files."
+"Both scripts parallelize per archive with joblib; `--n-jobs auto` sizes "
+"the worker pool from the currently idle CPUs (`os.sched_getaffinity` "
+"minus the 1-minute load average). Both build scripts skip existing files;"
+" pass `--overwrite` to rebuild and use `--keys` (tracks) for a pilot "
+"subset. Source URLs, archive sizes, and SHA-256 checksums are tracked in "
+"`manifests/` and `checksums/` alongside the per-folder README files."
 msgstr ""
-"两个构建脚本都略过已有文件；传入 `--overwrite` 可重建，使用 `--keys`（轨迹）可构建 pilot 子集。来源 "
-"URL、归档大小和 SHA-256 校验和与各目录 README 一起跟踪在 `manifests/` 和 `checksums/` 中。"
+"两个脚本都使用 joblib 按归档并行；`--n-jobs auto` 根据当前空闲 CPU "
+"数设置工作进程池（`os.sched_getaffinity` 减去 1 分钟平均负载）。两个构建脚本都跳过已有文件；传入 "
+"`--overwrite` 可重建，使用 `--keys`（轨迹）可构建 pilot 子集。来源 URL、归档大小和 SHA-256 "
+"校验和与各目录 README 一起记录在 `manifests/` 和 `checksums/` 中。"
 
-#: ../../data/provenance.md:93
+#: ../../data/provenance.md:96
 msgid "Validation checks"
 msgstr "验证检查"
 
-#: ../../data/provenance.md:95
+#: ../../data/provenance.md:98
 msgid ""
 "every MIST jam archive loads through `load_mist_tracks`, with sorted "
 "positive initial masses, sequential `eep = 1..n`, finite columns, and "
@@ -287,23 +291,23 @@ msgstr ""
 "每个 MIST jam 归档都能通过 `load_mist_tracks` 加载，初始质量为正且有序、`eep = 1..n` "
 "连续、列值有限、年龄/当前质量单调；"
 
-#: ../../data/provenance.md:98
+#: ../../data/provenance.md:101
 msgid "`manifest.json` has no missing raw archives and matches the on-disk files;"
 msgstr "`manifest.json` 中没有缺失的原始归档，且与磁盘文件一致；"
 
-#: ../../data/provenance.md:99
+#: ../../data/provenance.md:102
 msgid ""
 "every jam archive synthesizes a finite, mass-sorted isochrone with "
 "`eep_contour` and `track` at the requested ages;"
 msgstr "每个 jam 归档都能在请求的年龄下用 `eep_contour` 和 `track` 合成有限、按质量排序的等龄线；"
 
-#: ../../data/provenance.md:101
+#: ../../data/provenance.md:104
 msgid ""
 "MIST jam packing preserves official EEP values bit-for-bit (raw `.txz` vs"
 " jam regression gives zero column difference);"
 msgstr "MIST jam 打包逐位保留官方 EEP 数值（raw `.txz` 与 jam 回归的列差为零）；"
 
-#: ../../data/provenance.md:103
+#: ../../data/provenance.md:106
 msgid ""
 "BC jam grids are regression-checked against raw tables (YBC random-point "
 "comparison and MIST BC grid-node comparison)."

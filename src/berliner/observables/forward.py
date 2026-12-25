@@ -20,6 +20,7 @@ import numpy as np
 import numpy.typing as npt
 
 from berliner.coordinates import age_to_eep
+from berliner.interpolation import PchipCurve
 from berliner.isochrones.types import Track
 
 from .photometry import (
@@ -109,7 +110,7 @@ def _meta_float(meta: Mapping[str, object], *keys: str) -> float | None:
 def _shared_track_meta(track_list: Sequence[Track]) -> dict[str, object]:
     """Return composition metadata shared by every track in a stack."""
     meta: dict[str, object] = {}
-    for key in ("feh", "z", "Z", "afe", "y", "rotation"):
+    for key in ("feh", "z", "alpha_feh", "y", "rotation", "vvcrit"):
         values: list[object] = []
         for track in track_list:
             if key not in track.meta:
@@ -261,11 +262,11 @@ def _check_track_metallicity(
     meta: Mapping[str, object],
     requested: NDArrayFloat,
     kind: MetallicityKind,
-    zsun: float,
+    z_sun: float,
 ) -> None:
     """Validate requested metallicities against fixed track composition."""
     track_feh = _meta_float(meta, "feh")
-    track_z = _meta_float(meta, "z", "Z")
+    track_z = _meta_float(meta, "z")
     if track_feh is None and track_z is None:
         return
     if kind == "feh":
@@ -273,14 +274,14 @@ def _check_track_metallicity(
             expected = track_feh
         else:
             assert track_z is not None
-            expected = float(np.log10(track_z / zsun))
+            expected = float(np.log10(track_z / z_sun))
         delta = np.abs(requested - expected)
     else:
         if track_z is not None:
             expected = track_z
         else:
             assert track_feh is not None
-            expected = float(zsun * 10.0**track_feh)
+            expected = float(z_sun * 10.0**track_feh)
         delta = np.abs(np.log10(requested / expected))
     if np.any(delta > COMPOSITION_TOLERANCE_DEX):
         raise ValueError(
@@ -297,7 +298,7 @@ def _select_bc_metallicity(
 ) -> tuple[NDArrayFloat, MetallicityKind]:
     """Use native track composition for the BC grid when it is known."""
     track_feh = _meta_float(meta, "feh")
-    track_z = _meta_float(meta, "z", "Z")
+    track_z = _meta_float(meta, "z")
     if source == "ybc":
         if track_z is not None:
             return np.full(requested.shape, track_z), "z"
@@ -309,6 +310,64 @@ def _select_bc_metallicity(
         if track_z is not None:
             return np.full(requested.shape, track_z), "z"
     return requested, kind
+
+
+def _build_mass_segments(
+    masses: NDArrayFloat,
+    columns: Mapping[str, NDArrayFloat],
+    n_valid: npt.NDArray[np.int64],
+) -> list[tuple[int, int, npt.NDArray[np.int64], dict[str, object]]]:
+    """Build per-EEP-range PCHIP curves along the initial-mass axis."""
+    log_masses = np.log10(masses)
+    n_max = int(n_valid.max())
+    boundaries = sorted(
+        {
+            0,
+            n_max,
+            *(int(value) for value in np.unique(n_valid) if 0 < int(value) < n_max),
+        }
+    )
+    segments: list[tuple[int, int, npt.NDArray[np.int64], dict[str, object]]] = []
+    for start, end in zip(boundaries[:-1], boundaries[1:]):
+        if end <= start:
+            continue
+        active = np.flatnonzero(n_valid > start)
+        if active.size == 0:
+            continue
+        curves: dict[str, object] = {}
+        if active.size >= 2:
+            x = log_masses[active]
+            for key in MODEL_COLUMNS:
+                curves[key] = PchipCurve(x, columns[key][active, start:end])
+        else:
+            for key in MODEL_COLUMNS:
+                curves[key] = np.asarray(
+                    columns[key][active[0], start:end], dtype=float
+                )
+        segments.append((start, end, active, curves))
+    return segments
+
+
+def _synthetic_track(
+    log_mass: float,
+    segments: list[tuple[int, int, npt.NDArray[np.int64], dict[str, object]]],
+    n_eep: int,
+    log_masses: NDArrayFloat,
+) -> dict[str, NDArrayFloat]:
+    """Interpolate one synthetic track in mass at every EEP grid point."""
+    track = {key: np.full(n_eep, np.nan, dtype=float) for key in MODEL_COLUMNS}
+    for start, end, active, curves in segments:
+        if active.size >= 2:
+            for key in MODEL_COLUMNS:
+                curve = curves[key]
+                assert isinstance(curve, PchipCurve)
+                track[key][start:end] = curve(log_mass)
+        elif np.isclose(log_mass, log_masses[active[0]], rtol=0.0, atol=1.0e-12):
+            for key in MODEL_COLUMNS:
+                curve = curves[key]
+                assert isinstance(curve, np.ndarray)
+                track[key][start:end] = curve
+    return track
 
 
 def forward_star(
@@ -324,8 +383,9 @@ def forward_star(
     av: npt.ArrayLike = 0.0,
     rv: npt.ArrayLike = 3.1,
     distance_pc: npt.ArrayLike | None = None,
-    zsun: float = DEFAULT_Z_SUN,
-    interpolation: Literal["log_age", "age"] = "log_age",
+    z_sun: float = DEFAULT_Z_SUN,
+    age_coordinate: Literal["log_age", "age"] = "log_age",
+    interpolation: Literal["pchip", "linear"] = "pchip",
     eep_range: tuple[float, float] = DEFAULT_EEP_RANGE,
     bounds_error: bool = False,
 ) -> StarObservation:
@@ -362,10 +422,14 @@ def forward_star(
         Total-to-selective extinction ratio (``3.1`` for YBC grids).
     distance_pc : npt.ArrayLike | None, optional
         Distance in parsec; enables apparent magnitudes and distance modulus.
-    zsun : float, optional
+    z_sun : float, optional
         Solar metallicity used for ``[Fe/H]`` <-> ``Z`` conversion.
-    interpolation : {"log_age", "age"}, optional
-        Age interpolation mode for the EEP inversion.
+    age_coordinate : {"log_age", "age"}, optional
+        Coordinate used when inverting age to EEP.
+    interpolation : {"pchip", "linear"}, optional
+        Mass and age interpolation scheme.  ``"pchip"`` (default) is a smooth,
+        shape-preserving cubic Hermite interpolant; ``"linear"`` reproduces the
+        piecewise-linear convention.
     eep_range : tuple[float, float], optional
         Integer EEP interval searched; defaults to the shared MIST/PARSEC
         pre-TPAGB range ``(1, 808)``.  Tracks shorter than the upper bound are
@@ -390,8 +454,12 @@ def forward_star(
     """
     if metallicity_kind not in ("feh", "z"):
         raise ValueError("metallicity_kind must be 'feh' or 'z'")
-    if not np.isfinite(float(zsun)) or float(zsun) <= 0.0:
-        raise ValueError("zsun must be finite and positive")
+    if age_coordinate not in ("log_age", "age"):
+        raise ValueError("age_coordinate must be 'log_age' or 'age'")
+    if interpolation not in ("pchip", "linear"):
+        raise ValueError("interpolation must be 'pchip' or 'linear'")
+    if not np.isfinite(float(z_sun)) or float(z_sun) <= 0.0:
+        raise ValueError("z_sun must be finite and positive")
 
     age_arr = np.asarray(age, dtype=float)
     mass_arr = np.asarray(initial_mass, dtype=float)
@@ -453,25 +521,25 @@ def forward_star(
 
     meta, masses, eep_axis, columns, n_valid = _prepare_track_grid(tracks, eep_range)
     met_flat = met_b.reshape(-1)
-    _check_track_metallicity(meta, met_flat, metallicity_kind, float(zsun))
+    _check_track_metallicity(meta, met_flat, metallicity_kind, float(z_sun))
     bc_met_flat, bc_kind = _select_bc_metallicity(
         photometry.source, meta, met_flat, metallicity_kind
     )
 
-    track_afe = _meta_float(meta, "afe")
+    track_alpha = _meta_float(meta, "alpha_feh")
     if alpha_input is None:
-        if track_afe is not None:
-            alpha_b = np.full(shape, track_afe, dtype=float)
+        if track_alpha is not None:
+            alpha_b = np.full(shape, track_alpha, dtype=float)
         else:
             alpha_b = np.zeros(shape, dtype=float)
     else:
         alpha_b = np.broadcast_to(alpha_input, shape)
-        if track_afe is not None and np.any(
-            np.abs(alpha_b - track_afe) > COMPOSITION_TOLERANCE_DEX
+        if track_alpha is not None and np.any(
+            np.abs(alpha_b - track_alpha) > COMPOSITION_TOLERANCE_DEX
         ):
             raise ValueError(
                 "alpha_feh does not match the track composition "
-                f"([alpha/Fe]={track_afe})"
+                f"([alpha/Fe]={track_alpha})"
             )
     alpha_flat = alpha_b.reshape(-1)
     age_flat = age_b.reshape(-1)
@@ -494,67 +562,142 @@ def forward_star(
             stacklevel=2,
         )
 
-    mass_weight = np.zeros(n_total, dtype=float)
-    pair_groups: dict[tuple[int, int], list[int]] = {}
-    for query_idx in range(n_total):
-        if not bool(in_mass[query_idx]):
-            continue
-        mass = float(mass_flat[query_idx])
-        position = int(np.searchsorted(masses, mass, side="left"))
-        if position < masses.size and masses[position] == mass:
-            lo = hi = position
-            weight = 0.0
-        else:
-            hi = position
-            lo = position - 1
-            span = log_masses[hi] - log_masses[lo]
-            weight = 0.0 if span <= 0.0 else (np.log10(mass) - log_masses[lo]) / span
-        mass_weight[query_idx] = weight
-        pair_groups.setdefault((int(lo), int(hi)), []).append(query_idx)
-
     eep_out = np.full(n_total, np.nan, dtype=float)
     log_teff_out = np.full(n_total, np.nan, dtype=float)
     log_g_out = np.full(n_total, np.nan, dtype=float)
     log_l_out = np.full(n_total, np.nan, dtype=float)
     age_out_of_range = False
 
-    for (lo, hi), indices in pair_groups.items():
-        idx = np.asarray(indices, dtype=np.int64)
-        n_common = int(min(n_valid[lo], n_valid[hi]))
-        if n_common < 2:
-            age_out_of_range = True
-            continue
-        grid = eep_axis[:n_common]
-        weight = mass_weight[idx]
-        age_grid = (1.0 - weight[:, None]) * columns["age"][lo, :n_common][
-            None, :
-        ] + weight[:, None] * columns["age"][hi, :n_common][None, :]
-        eeps = age_to_eep(
-            grid,
-            age_grid,
-            age_flat[idx],
-            interpolation=interpolation,
-            bounds_error=bounds_error,
-        )
-        valid = np.isfinite(eeps)
-        if not np.any(valid):
-            age_out_of_range = True
-            continue
-        if np.any(~valid):
-            age_out_of_range = True
-        valid_idx = idx[valid]
-        eeps_valid = eeps[valid]
-        weight_valid = weight[valid]
-        eep_out[valid_idx] = eeps_valid
-        for key, target in (
-            ("log_teff", log_teff_out),
-            ("log_g", log_g_out),
-            ("log_l", log_l_out),
-        ):
-            column_grid = (1.0 - weight_valid[:, None]) * columns[key][lo, :n_common][
+    if interpolation == "pchip":
+        segments = _build_mass_segments(masses, columns, n_valid)
+        mass_groups: dict[float, list[int]] = {}
+        for query_idx in range(n_total):
+            if not bool(in_mass[query_idx]):
+                continue
+            mass_groups.setdefault(float(mass_flat[query_idx]), []).append(
+                query_idx
+            )
+        for mass_value, indices in mass_groups.items():
+            track_values = _synthetic_track(
+                float(np.log10(mass_value)),
+                segments,
+                eep_axis.size,
+                log_masses,
+            )
+            finite = np.ones(eep_axis.size, dtype=bool)
+            for key in MODEL_COLUMNS:
+                finite &= np.isfinite(track_values[key])
+            if int(np.count_nonzero(finite)) < 2:
+                age_out_of_range = True
+                continue
+            grid = eep_axis[finite]
+            age_values = track_values["age"][finite]
+            target_ages = np.asarray(
+                [age_flat[index] for index in indices], dtype=float
+            )
+            if age_coordinate == "log_age":
+                coord = np.log10(np.clip(age_values, 1.0, None))
+                target_coords = np.log10(target_ages)
+            else:
+                coord = age_values
+                target_coords = target_ages
+            steps = np.diff(coord)
+            tolerance = 1.0e-6 * np.maximum(np.abs(coord[1:]), 1.0)
+            if np.any(steps < -tolerance):
+                age_out_of_range = True
+                continue
+            if np.any(steps < 0.0):
+                coord = np.maximum.accumulate(coord)
+            age_curve = PchipCurve(grid, coord)
+            value_curves = {
+                key: PchipCurve(grid, track_values[key][finite])
+                for key in ("log_teff", "log_g", "log_l")
+            }
+            for local_index, query_idx in enumerate(indices):
+                target_coord = float(target_coords[local_index])
+                if target_coord < coord[0] or target_coord > coord[-1]:
+                    if bounds_error:
+                        raise ValueError(
+                            "target_age outside track age range "
+                            f"[{age_values[0]:g}, {age_values[-1]:g}] yr"
+                        )
+                    age_out_of_range = True
+                    continue
+                eep_value = float(age_curve.invert(target_coord))
+                if not np.isfinite(eep_value):
+                    age_out_of_range = True
+                    continue
+                eep_out[query_idx] = eep_value
+                log_teff_out[query_idx] = float(
+                    value_curves["log_teff"](eep_value)
+                )
+                log_g_out[query_idx] = float(value_curves["log_g"](eep_value))
+                log_l_out[query_idx] = float(value_curves["log_l"](eep_value))
+    else:
+        mass_weight = np.zeros(n_total, dtype=float)
+        pair_groups: dict[tuple[int, int], list[int]] = {}
+        for query_idx in range(n_total):
+            if not bool(in_mass[query_idx]):
+                continue
+            mass = float(mass_flat[query_idx])
+            position = int(np.searchsorted(masses, mass, side="left"))
+            if position < masses.size and masses[position] == mass:
+                lo = hi = position
+                weight = 0.0
+            else:
+                hi = position
+                lo = position - 1
+                span = log_masses[hi] - log_masses[lo]
+                weight = (
+                    0.0
+                    if span <= 0.0
+                    else (np.log10(mass) - log_masses[lo]) / span
+                )
+            mass_weight[query_idx] = weight
+            pair_groups.setdefault((int(lo), int(hi)), []).append(query_idx)
+
+        for (lo, hi), indices in pair_groups.items():
+            idx = np.asarray(indices, dtype=np.int64)
+            n_common = int(min(n_valid[lo], n_valid[hi]))
+            if n_common < 2:
+                age_out_of_range = True
+                continue
+            grid = eep_axis[:n_common]
+            weight = mass_weight[idx]
+            age_grid = (1.0 - weight[:, None]) * columns["age"][lo, :n_common][
                 None, :
-            ] + weight_valid[:, None] * columns[key][hi, :n_common][None, :]
-            target[valid_idx] = _interp_rows(grid, column_grid, eeps_valid)
+            ] + weight[:, None] * columns["age"][hi, :n_common][None, :]
+            eeps = age_to_eep(
+                grid,
+                age_grid,
+                age_flat[idx],
+                age_coordinate=age_coordinate,
+                interpolation="linear",
+                bounds_error=bounds_error,
+            )
+            valid = np.isfinite(eeps)
+            if not np.any(valid):
+                age_out_of_range = True
+                continue
+            if np.any(~valid):
+                age_out_of_range = True
+            valid_idx = idx[valid]
+            eeps_valid = eeps[valid]
+            weight_valid = weight[valid]
+            eep_out[valid_idx] = eeps_valid
+            for key, target in (
+                ("log_teff", log_teff_out),
+                ("log_g", log_g_out),
+                ("log_l", log_l_out),
+            ):
+                column_grid = (
+                    1.0 - weight_valid[:, None]
+                ) * columns[key][lo, :n_common][None, :] + weight_valid[
+                    :, None
+                ] * columns[key][hi, :n_common][None, :]
+                target[valid_idx] = _interp_rows(
+                    grid, column_grid, eeps_valid
+                )
 
     if age_out_of_range and not bounds_error:
         warnings.warn(
@@ -588,19 +731,19 @@ def forward_star(
     valid_indices = np.flatnonzero(valid_model)
     if valid_indices.size:
         subset = compute_photometry(
-            teff_out[valid_indices],
+            log_teff_out[valid_indices],
             log_g_out[valid_indices],
             log_l_out[valid_indices],
             bc_met_flat[valid_indices],
             system=photometry,
             metallicity_kind=bc_kind,
             av=av_flat[valid_indices],
-            afe=alpha_flat[valid_indices],
+            alpha_feh=alpha_flat[valid_indices],
             rv=rv_flat[valid_indices],
             distance_pc=(
                 None if distance_flat is None else distance_flat[valid_indices]
             ),
-            zsun=float(zsun),
+            z_sun=float(z_sun),
             bands=band_names,
         )
         bc_full[valid_indices, :] = subset.bc

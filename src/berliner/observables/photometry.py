@@ -51,10 +51,10 @@ def _normalize_metallicity_kind(kind: str) -> MetallicityKind:
     return kind
 
 
-def _validate_zsun(zsun: float) -> float:
-    value = float(zsun)
+def _validate_z_sun(z_sun: float) -> float:
+    value = float(z_sun)
     if not np.isfinite(value) or value <= 0.0:
-        raise ValueError("zsun must be finite and positive")
+        raise ValueError("z_sun must be finite and positive")
     return value
 
 
@@ -151,25 +151,25 @@ class PhotometricSystem:
 
     def bolometric_corrections(
         self,
-        teff: npt.ArrayLike,
-        logg: npt.ArrayLike,
+        log_teff: npt.ArrayLike,
+        log_g: npt.ArrayLike,
         metallicity: npt.ArrayLike,
         *,
         metallicity_kind: MetallicityKind = "feh",
         av: npt.ArrayLike = 0.0,
-        afe: npt.ArrayLike = 0.0,
+        alpha_feh: npt.ArrayLike = 0.0,
         rv: npt.ArrayLike = 3.1,
-        zsun: float = DEFAULT_Z_SUN,
+        z_sun: float = DEFAULT_Z_SUN,
         bands: Sequence[str] | None = None,
     ) -> NDArrayFloat:
         """Evaluate bolometric corrections with a common metallicity input.
 
         Parameters
         ----------
-        teff : npt.ArrayLike
-            Effective temperature in Kelvin.
-        logg : npt.ArrayLike
-            Surface gravity in dex.
+        log_teff : npt.ArrayLike
+            Logarithmic effective temperature ``log10(Teff / K)``.
+        log_g : npt.ArrayLike
+            Logarithmic surface gravity ``log10(g / (cm s^-2))``.
         metallicity : npt.ArrayLike
             Metallicity interpreted as ``[Fe/H]`` or total ``Z`` according to
             ``metallicity_kind``.
@@ -177,12 +177,12 @@ class PhotometricSystem:
             Convention of ``metallicity``.
         av : npt.ArrayLike, optional
             V-band extinction in magnitudes.
-        afe : npt.ArrayLike, optional
+        alpha_feh : npt.ArrayLike, optional
             Alpha-element enhancement ``[alpha/Fe]``; must be zero for YBC.
         rv : npt.ArrayLike, optional
             Total-to-selective extinction ratio; only ``3.1`` is supported by
             YBC tables.
-        zsun : float, optional
+        z_sun : float, optional
             Solar metallicity used to convert between ``[Fe/H]`` and ``Z``.
         bands : Sequence[str] | None, optional
             Optional band subset; defaults to all system bands.
@@ -194,7 +194,7 @@ class PhotometricSystem:
             ``broadcast_shape + (n_bands,)``.
         """
         kind = _normalize_metallicity_kind(metallicity_kind)
-        zsun_value = _validate_zsun(zsun)
+        z_sun_value = _validate_z_sun(z_sun)
         selected, positions = self.resolve_bands(bands)
         met = np.asarray(metallicity, dtype=float)
         if np.any(~np.isfinite(met)):
@@ -203,11 +203,11 @@ class PhotometricSystem:
             raise ValueError("metallicity Z must be positive")
 
         if self.source == "ybc":
-            afe_arr = np.asarray(afe, dtype=float)
+            alpha_arr = np.asarray(alpha_feh, dtype=float)
             rv_arr = np.asarray(rv, dtype=float)
-            if np.any(~np.isfinite(afe_arr)) or np.any(~np.isfinite(rv_arr)):
-                raise ValueError("afe and rv must be finite")
-            if np.any(afe_arr != 0.0):
+            if np.any(~np.isfinite(alpha_arr)) or np.any(~np.isfinite(rv_arr)):
+                raise ValueError("alpha_feh and rv must be finite")
+            if np.any(alpha_arr != 0.0):
                 raise ValueError(
                     "YBC bolometric corrections do not take an [alpha/Fe] axis"
                 )
@@ -216,19 +216,19 @@ class PhotometricSystem:
             if kind == "z":
                 z_values = met
             else:
-                z_values = zsun_value * np.power(10.0, met)
-            values = self.bc.bc(teff, logg, z_values, av)
+                z_values = z_sun_value * np.power(10.0, met)
+            values = self.bc.bc(log_teff, log_g, z_values, av)
         else:
             if kind == "feh":
                 feh_values = met
             else:
-                feh_values = np.log10(met / zsun_value)
+                feh_values = np.log10(met / z_sun_value)
             values = self.bc.bc(
-                teff,
-                logg,
+                log_teff,
+                log_g,
                 feh_values,
                 av,
-                afe=afe,
+                alpha_feh=alpha_feh,
                 rv=rv,
             )
 
@@ -450,28 +450,28 @@ def distance_modulus(distance_pc: npt.ArrayLike) -> NDArrayFloat:
 
 
 def photometry(
-    teff: npt.ArrayLike,
-    logg: npt.ArrayLike,
+    log_teff: npt.ArrayLike,
+    log_g: npt.ArrayLike,
     log_l: npt.ArrayLike,
     metallicity: npt.ArrayLike,
     *,
     system: PhotometricSystem,
     metallicity_kind: MetallicityKind = "feh",
     av: npt.ArrayLike = 0.0,
-    afe: npt.ArrayLike = 0.0,
+    alpha_feh: npt.ArrayLike = 0.0,
     rv: npt.ArrayLike = 3.1,
     distance_pc: npt.ArrayLike | None = None,
-    zsun: float = DEFAULT_Z_SUN,
+    z_sun: float = DEFAULT_Z_SUN,
     bands: Sequence[str] | None = None,
 ) -> PhotometryResult:
     """Compute synthetic absolute and apparent magnitudes from BC grids.
 
     Parameters
     ----------
-    teff : npt.ArrayLike
-        Effective temperature in Kelvin.
-    logg : npt.ArrayLike
-        Surface gravity in dex.
+    log_teff : npt.ArrayLike
+        Logarithmic effective temperature ``log10(Teff / K)``.
+    log_g : npt.ArrayLike
+        Logarithmic surface gravity ``log10(g / (cm s^-2))``.
     log_l : npt.ArrayLike
         Logarithmic luminosity in solar units.
     metallicity : npt.ArrayLike
@@ -483,14 +483,14 @@ def photometry(
     av : npt.ArrayLike, optional
         V-band extinction in magnitudes.  Extinction is already encoded in the
         BC grid, so ``absolute_magnitudes`` include it.
-    afe : npt.ArrayLike, optional
+    alpha_feh : npt.ArrayLike, optional
         Alpha-element enhancement ``[alpha/Fe]``; must be zero for YBC grids.
     rv : npt.ArrayLike, optional
         Total-to-selective extinction ratio (``3.1`` for YBC).
     distance_pc : npt.ArrayLike | None, optional
         Distance in parsec.  When supplied, apparent magnitudes and the
         distance modulus are returned.
-    zsun : float, optional
+    z_sun : float, optional
         Solar metallicity used for ``[Fe/H]`` <-> ``Z`` conversion.
     bands : Sequence[str] | None, optional
         Optional band subset; defaults to all system bands.
@@ -503,25 +503,25 @@ def photometry(
     Raises
     ------
     ValueError
-        If inputs are non-finite, temperatures/metallicities/distances are
-        non-positive where required, or requested bands are unknown.
+        If inputs are non-finite, metallicities/distances are non-positive
+        where required, or requested bands are unknown.
     """
     selected, _ = system.resolve_bands(bands)
-    teff_arr = np.asarray(teff, dtype=float)
-    logg_arr = np.asarray(logg, dtype=float)
+    log_teff_arr = np.asarray(log_teff, dtype=float)
+    log_g_arr = np.asarray(log_g, dtype=float)
     log_l_arr = np.asarray(log_l, dtype=float)
     met_arr = np.asarray(metallicity, dtype=float)
     av_arr = np.asarray(av, dtype=float)
-    afe_arr = np.asarray(afe, dtype=float)
+    alpha_arr = np.asarray(alpha_feh, dtype=float)
     rv_arr = np.asarray(rv, dtype=float)
 
     shape = np.broadcast_shapes(
-        teff_arr.shape,
-        logg_arr.shape,
+        log_teff_arr.shape,
+        log_g_arr.shape,
         log_l_arr.shape,
         met_arr.shape,
         av_arr.shape,
-        afe_arr.shape,
+        alpha_arr.shape,
         rv_arr.shape,
     )
     if distance_pc is not None:
@@ -531,36 +531,34 @@ def photometry(
         distance_arr = None
 
     for name, values in (
-        ("teff", teff_arr),
-        ("logg", logg_arr),
+        ("log_teff", log_teff_arr),
+        ("log_g", log_g_arr),
         ("log_l", log_l_arr),
         ("metallicity", met_arr),
         ("av", av_arr),
-        ("afe", afe_arr),
+        ("alpha_feh", alpha_arr),
         ("rv", rv_arr),
     ):
         if np.any(~np.isfinite(values)):
             raise ValueError(f"{name} must be finite")
-    if np.any(teff_arr <= 0.0):
-        raise ValueError("teff must be positive")
 
-    teff_b = np.broadcast_to(teff_arr, shape)
-    logg_b = np.broadcast_to(logg_arr, shape)
+    log_teff_b = np.broadcast_to(log_teff_arr, shape)
+    log_g_b = np.broadcast_to(log_g_arr, shape)
     log_l_b = np.broadcast_to(log_l_arr, shape)
     met_b = np.broadcast_to(met_arr, shape)
     av_b = np.broadcast_to(av_arr, shape)
-    afe_b = np.broadcast_to(afe_arr, shape)
+    alpha_b = np.broadcast_to(alpha_arr, shape)
     rv_b = np.broadcast_to(rv_arr, shape)
 
     bc = system.bolometric_corrections(
-        teff_b,
-        logg_b,
+        log_teff_b,
+        log_g_b,
         met_b,
         metallicity_kind=metallicity_kind,
         av=av_b,
-        afe=afe_b,
+        alpha_feh=alpha_b,
         rv=rv_b,
-        zsun=zsun,
+        z_sun=z_sun,
         bands=selected,
     )
     m_bol = bolometric_magnitude(log_l_b, mbol_sun=system.mbol_sun)

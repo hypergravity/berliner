@@ -146,7 +146,7 @@ def _parse_mist_metadata(lines: Sequence[str]) -> dict[str, Any]:
                         "yinit": values[0],
                         "zinit": values[1],
                         "feh": values[2],
-                        "afe": values[3],
+                        "alpha_feh": values[3],
                         "vvcrit": values[4],
                     }
                 )
@@ -249,7 +249,7 @@ def _build_mist_common_fields(
     *,
     version: str | float,
     vvcrit: float | str,
-    afe: float | str,
+    alpha_feh: float | str,
     output_option: str,
     phot: str,
     av: float,
@@ -257,7 +257,7 @@ def _build_mist_common_fields(
     return [
         ("version", _normalize_version(version)),
         ("v_div_vcrit", _normalize_vvcrit(vvcrit)),
-        ("alpha_value", _normalize_alpha(afe)),
+        ("alpha_value", _normalize_alpha(alpha_feh)),
         ("output_option", _validate_output_option(output_option)),
         ("output", str(phot)),
         ("Av_value", _field_value(av)),
@@ -267,8 +267,8 @@ def _build_mist_common_fields(
 def get_mist_isochrone(
     log_age: float = 9.0,
     *,
-    feh: float = 0.0,
-    afe: float = 0.0,
+    metallicity: float = 0.0,
+    alpha_feh: float = 0.0,
     vvcrit: float = 0.4,
     av: float = 0.0,
     version: str = "MIST2",
@@ -283,9 +283,9 @@ def get_mist_isochrone(
     ----------
     log_age : float, optional
         Logarithmic age in years (``log10(age/yr)``).
-    feh : float, optional
+    metallicity : float, optional
         Initial ``[Fe/H]``.
-    afe : float or str, optional
+    alpha_feh : float or str, optional
         Initial ``[alpha/Fe]``; allowed values are ``-0.2``, ``0.0``,
         ``0.2``, ``0.4``, and ``0.6`` (or codes ``m2``/``p0``/...).
     vvcrit : float or str, optional
@@ -320,7 +320,7 @@ def get_mist_isochrone(
     fields = _build_mist_common_fields(
         version=version,
         vvcrit=vvcrit,
-        afe=afe,
+        alpha_feh=alpha_feh,
         output_option=output_option,
         phot=phot,
         av=av,
@@ -330,7 +330,7 @@ def get_mist_isochrone(
             ("age_scale", "log10"),
             ("age_type", "single"),
             ("age_value", _field_value(log_age)),
-            ("FeH_value", _field_value(feh)),
+            ("FeH_value", _field_value(metallicity)),
         ]
     )
 
@@ -350,10 +350,10 @@ def get_mist_isochrone(
 
 
 def get_mist_track(
-    mass: float = 1.0,
+    initial_mass: float = 1.0,
     *,
-    feh: float = 0.0,
-    afe: float = 0.0,
+    metallicity: float = 0.0,
+    alpha_feh: float = 0.0,
     vvcrit: float = 0.4,
     av: float = 0.0,
     version: str = "MIST2",
@@ -366,11 +366,11 @@ def get_mist_track(
 
     Parameters
     ----------
-    mass : float, optional
+    initial_mass : float, optional
         Initial mass in solar masses.
-    feh : float, optional
+    metallicity : float, optional
         Initial ``[Fe/H]``.
-    afe : float or str, optional
+    alpha_feh : float or str, optional
         Initial ``[alpha/Fe]``; allowed values are ``-0.2``, ``0.0``,
         ``0.2``, ``0.4``, and ``0.6`` (or codes ``m2``/``p0``/...).
     vvcrit : float or str, optional
@@ -403,7 +403,7 @@ def get_mist_track(
     fields = _build_mist_common_fields(
         version=version,
         vvcrit=vvcrit,
-        afe=afe,
+        alpha_feh=alpha_feh,
         output_option=output_option,
         phot=phot,
         av=av,
@@ -411,8 +411,8 @@ def get_mist_track(
     fields.extend(
         [
             ("mass_type", "single"),
-            ("mass_value", _field_value(mass)),
-            ("new_met_value", _field_value(feh)),
+            ("mass_value", _field_value(initial_mass)),
+            ("new_met_value", _field_value(metallicity)),
         ]
     )
 

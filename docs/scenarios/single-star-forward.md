@@ -52,6 +52,25 @@ contracts (broadcasting, bounds behavior, extinction semantics) are documented
 in {doc}`../concepts/observables`; see {doc}`../tutorials/single-star-forward`
 for an executable walkthrough.
 
+The implementation:
+
+- interpolates the enclosing tracks in `log10(initial_mass)` at fixed EEP
+  with shape-preserving PCHIP (`interpolation="pchip"`, default) and keeps
+  `interpolation="linear"` as the piecewise-linear fallback;
+- inverts the resulting `age(eep)` relation with `age_to_eep`, using the same
+  `interpolation` and `age_coordinate` (`"log_age"` default or `"age"`);
+- validates the requested metallicity and `alpha_feh` against `Track.meta`
+  when composition metadata is present, and uses the native track composition
+  for the BC grid;
+- defaults to the shared pre-TPAGB range `eep_range=(1, 808)` and follows the
+  track coverage for shorter tracks;
+- broadcasts scalar and array inputs, returning NaN (with a warning) for
+  masses or ages outside the track domain unless `bounds_error=True`.
+
+Because PCHIP is differentiable, the same forward map can be wrapped in
+`PchipGridInterpolator` for MCMC inference; the executable example is
+{doc}`../tutorials/stellar-inference`.
+
 ## Real-data example
 
 On the MIST v2.5 `[Fe/H]=0`, `[alpha/Fe]=0` track archive and MIST BC v2.5

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -72,29 +72,31 @@ msgstr "2. 将年龄反演为 EEP"
 #: ../../tutorials/single-star-forward.md:83
 msgid ""
 "Along a single track `age(eep)` is monotonic, so a target age maps to one"
-" EEP. `age_to_eep` performs the inversion in `log10(age)` by default:"
+" EEP. `age_to_eep` performs the inversion in `log10(age)` with the shape-"
+"preserving PCHIP interpolator by default; `interpolation=\"linear\"` "
+"selects the piecewise-linear convention:"
 msgstr ""
-"在单条轨迹上 `age(eep)` 单调递增，因此目标年龄对应唯一 EEP。`age_to_eep` 默认在 `log10(age)` "
-"空间进行反演："
+"在单条轨迹上 `age(eep)` 单调递增，因此目标年龄对应唯一 EEP。`age_to_eep` 默认使用保形 PCHIP 插值器在 "
+"`log10(age)` 空间进行反演；`interpolation=\"linear\"` 选择分段线性约定："
 
-#: ../../tutorials/single-star-forward.md:99
+#: ../../tutorials/single-star-forward.md:101
 msgid ""
 "The inversion is a one-dimensional root find on the monotonic `age(eep)` "
 "curve:"
 msgstr "该反演是在单调的 `age(eep)` 曲线上做一维求根："
 
-#: ../../tutorials/single-star-forward.md:115
+#: ../../tutorials/single-star-forward.md:117
 msgid ""
 "`age_to_eep` also accepts arrays of target ages and batched track grids; "
 "the same helper is used inside `forward_star` after interpolating between"
 " the enclosing mass tracks."
 msgstr "`age_to_eep` 也接受目标年龄数组与批量轨迹网格；`forward_star` 在相邻质量轨迹之间插值后也使用同一辅助函数。"
 
-#: ../../tutorials/single-star-forward.md:119
+#: ../../tutorials/single-star-forward.md:121
 msgid "3. Load a photometric system"
 msgstr "3. 加载测光系统"
 
-#: ../../tutorials/single-star-forward.md:121
+#: ../../tutorials/single-star-forward.md:123
 msgid ""
 "A `PhotometricSystem` bundles a jam bolometric-correction grid with its "
 "band metadata. For this self-contained tutorial we write a tiny two-band "
@@ -104,26 +106,28 @@ msgstr ""
 "`PhotometricSystem` 将 jam 热改正网格与其波段元数据封装在一起。为保证教程自包含，我们在临时目录中写入一个微型双波段 "
 "MIST BC jam 文件，并通过公开加载器读取："
 
-#: ../../tutorials/single-star-forward.md:168
+#: ../../tutorials/single-star-forward.md:176
 msgid ""
 "The toy BC surfaces encode the band responses that the forward model will"
 " use:"
 msgstr "示例 BC 曲面编码了正向模型将使用的波段响应："
 
-#: ../../tutorials/single-star-forward.md:185
+#: ../../tutorials/single-star-forward.md:193
 msgid "4. Run `forward_star`"
 msgstr "4. 运行 `forward_star`"
 
-#: ../../tutorials/single-star-forward.md:187
+#: ../../tutorials/single-star-forward.md:195
 msgid ""
-"`forward_star` interpolates the enclosing tracks in `log10(initial_mass)`"
-" at fixed EEP, inverts `age(eep)`, evaluates the surface properties at "
-"that EEP, and converts them to magnitudes:"
+"`forward_star` interpolates the tracks in `log10(initial_mass)` at fixed "
+"EEP with the default PCHIP scheme (`interpolation=\"pchip\"`; the linear "
+"option is `interpolation=\"linear\"`), inverts `age(eep)`, evaluates the "
+"surface properties at that EEP, and converts them to magnitudes:"
 msgstr ""
-"`forward_star` 在固定 EEP 处按 `log10(initial_mass)` 对相邻轨迹插值，反演 `age(eep)`，在该 "
-"EEP 处计算表面性质，再转换为星等："
+"`forward_star` 在固定 EEP 处按 `log10(initial_mass)` 使用默认 PCHIP "
+"方案对轨迹插值（`interpolation=\"pchip\"`；线性选项为 `interpolation=\"linear\"`），反演 "
+"`age(eep)`，在该 EEP 处计算表面性质，再转换为星等："
 
-#: ../../tutorials/single-star-forward.md:213
+#: ../../tutorials/single-star-forward.md:222
 msgid ""
 "The result is a `StarObservation` with the EEP coordinate, surface "
 "properties, and a `PhotometryResult`. Pass `distance_pc` to obtain "
@@ -134,41 +138,41 @@ msgstr ""
 "返回结果是 `StarObservation`，包含 EEP 坐标、表面性质以及 `PhotometryResult`。传入 "
 "`distance_pc` 可获得视星等和距离模数；BC 网格的 `Av` 坐标已包含波段星等中的消光，而 `m_bol` 保持内禀。"
 
-#: ../../tutorials/single-star-forward.md:219
+#: ../../tutorials/single-star-forward.md:228
 msgid "5. Batch broadcasting"
 msgstr "5. 批量广播"
 
-#: ../../tutorials/single-star-forward.md:221
+#: ../../tutorials/single-star-forward.md:230
 msgid ""
 "All parameters broadcast together, so a grid of ages and masses can be "
 "evaluated in one call:"
 msgstr "所有参数一起广播，因此可一次计算年龄和质量的网格："
 
-#: ../../tutorials/single-star-forward.md:239
+#: ../../tutorials/single-star-forward.md:248
 msgid ""
 "The batch result is a small age–mass grid; a heatmap shows how the g-band"
 " magnitude varies across it:"
 msgstr "批处理结果是一个小型年龄–质量网格；热力图展示 g 波段星等在整个网格上的变化："
 
-#: ../../tutorials/single-star-forward.md:258
+#: ../../tutorials/single-star-forward.md:267
 msgid "6. Trace a track with `forward_star`"
 msgstr "6. 用 `forward_star` 描绘轨迹"
 
-#: ../../tutorials/single-star-forward.md:260
+#: ../../tutorials/single-star-forward.md:269
 msgid ""
 "Evaluating `forward_star` over a sequence of ages traces the same track "
 "curve used by isochrone synthesis:"
 msgstr "在一系列年龄上调用 `forward_star` 可描绘等龄线合成所用的同一条轨迹曲线："
 
-#: ../../tutorials/single-star-forward.md:291
+#: ../../tutorials/single-star-forward.md:300
 msgid "Using real model data"
 msgstr "使用真实模型数据"
 
-#: ../../tutorials/single-star-forward.md:293
+#: ../../tutorials/single-star-forward.md:302
 msgid "Replace the synthetic inputs with the real data products:"
 msgstr "将合成输入替换为真实数据产物："
 
-#: ../../tutorials/single-star-forward.md:295
+#: ../../tutorials/single-star-forward.md:304
 msgid ""
 "tracks: `load_mist_tracks(...)` (MIST v1.2/v2.5 track archives) or "
 "`load_parsec_tracks(...)` (PARSEC adapter FITS);"
@@ -176,7 +180,7 @@ msgstr ""
 "轨迹：`load_mist_tracks(...)`（MIST v1.2/v2.5 轨迹包）或 "
 "`load_parsec_tracks(...)`（PARSEC adapter FITS）；"
 
-#: ../../tutorials/single-star-forward.md:297
+#: ../../tutorials/single-star-forward.md:306
 msgid ""
 "photometry: `load_photometric_system(\"CSST\", source=\"ybc\", root=...)`"
 " for YBC, or `load_photometric_system(\"LSST\", source=\"mist\", "
@@ -186,13 +190,13 @@ msgstr ""
 "root=...)`，MIST BC 使用 `load_photometric_system(\"LSST\", source=\"mist\","
 " version=\"2.5\", root=...)`；"
 
-#: ../../tutorials/single-star-forward.md:300
+#: ../../tutorials/single-star-forward.md:309
 msgid ""
 "metallicity: `[Fe/H]` by default, or `metallicity_kind=\"z\"` with a "
 "total `Z` value matching the tracks."
 msgstr "金属丰度：默认为 `[Fe/H]`，也可使用 `metallicity_kind=\"z\"` 并给出与轨迹匹配的总 `Z`。"
 
-#: ../../tutorials/single-star-forward.md:303
+#: ../../tutorials/single-star-forward.md:312
 #, python-brace-format
 msgid ""
 "See {doc}`../data/repository` for the jam layout, {doc}`../data/bc` for "

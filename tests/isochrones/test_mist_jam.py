@@ -64,7 +64,7 @@ def test_save_and_load_mist_tracks_jam(tmp_path: Path) -> None:
         assert packed.meta["model"] == "MIST"
         assert packed.meta["version"] == "2.5"
         assert packed.meta["feh"] == 0.0
-        assert packed.meta["afe"] == 0.0
+        assert packed.meta["alpha_feh"] == 0.0
         assert packed.meta["vvcrit"] == 0.0
         assert packed.meta["z"] == pytest.approx(0.0163577, rel=1e-5)
         assert packed.meta["source"] == str(jam)

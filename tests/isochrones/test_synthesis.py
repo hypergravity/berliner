@@ -53,7 +53,9 @@ def test_synthesize_isochrone_basic():
             },
         ),
     ]
-    iso = synthesize_isochrone(tracks, log_age=9.0, method="track")
+    iso = synthesize_isochrone(
+        tracks, log_age=9.0, interpolation="linear", method="track"
+    )
     assert np.allclose(iso["initial_mass"], [0.5, 1.0, 2.0])
     assert np.allclose(iso["age"], 1.0e9)
     assert np.allclose(iso["log_age"], 9.0)
@@ -78,13 +80,24 @@ def test_synthesize_isochrone_age_interpolation_mode():
         },
     )
     log_iso = synthesize_isochrone(
-        [track], log_age=9.0, interpolation="log_age", method="track"
+        [track],
+        log_age=9.0,
+        age_coordinate="log_age",
+        interpolation="linear",
+        method="track",
     )
     lin_iso = synthesize_isochrone(
-        [track], age=1.0e9, interpolation="age", method="track"
+        [track],
+        log_age=9.0,
+        age_coordinate="age",
+        interpolation="linear",
+        method="track",
     )
     assert np.isclose(log_iso["log_l"][0], 1.0)
-    assert np.isclose(lin_iso["log_l"][0], 0.0 + 2.0 * (1.0e9 - 1.0e8) / (1.0e10 - 1.0e8))
+    assert np.isclose(
+        lin_iso["log_l"][0],
+        0.0 + 2.0 * (1.0e9 - 1.0e8) / (1.0e10 - 1.0e8),
+    )
 
 
 def test_synthesize_isochrone_no_tracks_bracket_age():
@@ -134,6 +147,34 @@ def test_synthesize_isochrone_eep_contour_interpolates_mass():
     )
     assert np.allclose(clipped["initial_mass"], [1.25, 1.5, 1.75])
     assert np.allclose(clipped["eep"], [9.0, 10.0, 11.0])
+
+
+def test_synthesize_isochrone_pchip_default_and_linear_option():
+    eep = np.arange(1.0, 13.0)
+    offsets = {1.0: 1.0, 2.0: 0.1, 4.0: -2.0}
+    tracks = [
+        Track(
+            initial_mass=mass,
+            columns={
+                "eep": eep,
+                "age": 10.0 ** (0.5 * eep + offset),
+                "log_l": eep + offset,
+                "log_teff": 3.8 + 0.02 * eep + offset,
+            },
+        )
+        for mass, offset in offsets.items()
+    ]
+    default = synthesize_isochrone(tracks, log_age=5.0)
+    pchip = synthesize_isochrone(
+        tracks, log_age=5.0, interpolation="pchip"
+    )
+    linear = synthesize_isochrone(
+        tracks, log_age=5.0, interpolation="linear"
+    )
+    np.testing.assert_allclose(default["initial_mass"], pchip["initial_mass"])
+    assert not np.allclose(linear["initial_mass"], pchip["initial_mass"])
+    assert np.all(np.diff(default["initial_mass"]) >= -1.0e-12)
+    assert np.all(np.isfinite(default["log_l"]))
 
 
 def test_load_parsec_tracks_fits(tmp_path):
@@ -200,7 +241,7 @@ def test_load_mist_tracks_directory(tmp_path):
     assert first.meta["model"] == "MIST"
     assert first.meta["version"] == "2.5"
     assert first.meta["feh"] == 0.0
-    assert first.meta["afe"] == 0.0
+    assert first.meta["alpha_feh"] == 0.0
     assert first.meta["z"] == pytest.approx(0.0163577, rel=1e-5)
     assert [track.initial_mass for track in tracks] == [1.0, 2.0]
     assert np.allclose(first.columns["eep"], [1.0, 2.0, 3.0])

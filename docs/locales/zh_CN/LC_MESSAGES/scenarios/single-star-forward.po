@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:02+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -104,10 +104,62 @@ msgstr ""
 "forward`。"
 
 #: ../../scenarios/single-star-forward.md:55
+msgid "The implementation:"
+msgstr "具体实现："
+
+#: ../../scenarios/single-star-forward.md:57
+msgid ""
+"interpolates the enclosing tracks in `log10(initial_mass)` at fixed EEP "
+"with shape-preserving PCHIP (`interpolation=\"pchip\"`, default) and "
+"keeps `interpolation=\"linear\"` as the piecewise-linear fallback;"
+msgstr ""
+"在固定 EEP 处按 `log10(initial_mass)` 用保形 PCHIP "
+"对相邻轨迹插值（`interpolation=\"pchip\"`，默认），并保留 `interpolation=\"linear\"` "
+"作为分段线性回退；"
+
+#: ../../scenarios/single-star-forward.md:60
+msgid ""
+"inverts the resulting `age(eep)` relation with `age_to_eep`, using the "
+"same `interpolation` and `age_coordinate` (`\"log_age\"` default or "
+"`\"age\"`);"
+msgstr ""
+"用 `age_to_eep` 反演所得 `age(eep)` 关系，使用相同的 `interpolation` 和 "
+"`age_coordinate`（默认为 `\"log_age\"` 或 `\"age\"`）；"
+
+#: ../../scenarios/single-star-forward.md:62
+msgid ""
+"validates the requested metallicity and `alpha_feh` against `Track.meta` "
+"when composition metadata is present, and uses the native track "
+"composition for the BC grid;"
+msgstr "当存在成分元数据时，将请求的金属丰度和 `alpha_feh` 与 `Track.meta` 校验，并使用轨迹原生成分计算 BC 网格；"
+
+#: ../../scenarios/single-star-forward.md:65
+msgid ""
+"defaults to the shared pre-TPAGB range `eep_range=(1, 808)` and follows "
+"the track coverage for shorter tracks;"
+msgstr "默认使用共享的 TPAGB 之前区间 `eep_range=(1, 808)`，对较短的轨迹按其覆盖范围处理；"
+
+#: ../../scenarios/single-star-forward.md:67
+msgid ""
+"broadcasts scalar and array inputs, returning NaN (with a warning) for "
+"masses or ages outside the track domain unless `bounds_error=True`."
+msgstr "对输入标量和数组进行广播；当质量或年龄超出轨迹范围时返回 NaN（并给出警告），除非 `bounds_error=True`。"
+
+#: ../../scenarios/single-star-forward.md:70
+#, python-brace-format
+msgid ""
+"Because PCHIP is differentiable, the same forward map can be wrapped in "
+"`PchipGridInterpolator` for MCMC inference; the executable example is "
+"{doc}`../tutorials/stellar-inference`."
+msgstr ""
+"由于 PCHIP 可导，同一正向映射可以用 `PchipGridInterpolator` 包装用于 MCMC 推断；可执行示例见 "
+"{doc}`../tutorials/stellar-inference`。"
+
+#: ../../scenarios/single-star-forward.md:74
 msgid "Real-data example"
 msgstr "真实数据示例"
 
-#: ../../scenarios/single-star-forward.md:57
+#: ../../scenarios/single-star-forward.md:76
 msgid ""
 "On the MIST v2.5 `[Fe/H]=0`, `[alpha/Fe]=0` track archive and MIST BC "
 "v2.5 `LSST`, `forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0,"
@@ -123,7 +175,7 @@ msgstr ""
 "上，同一颗恒星给出 `EEP ≈ 352`、`Teff ≈ 5910 K`、`log g ≈ 4.42`、`M_g ≈ 4.92` 和 `M_r "
 "≈ 4.52`。"
 
-#: ../../scenarios/single-star-forward.md:64
+#: ../../scenarios/single-star-forward.md:83
 #, python-brace-format
 msgid ""
 "`forward_star` currently requires a track sequence for one composition "
@@ -135,38 +187,38 @@ msgstr ""
 "`metallicity_kind=\"z\"`。跨金属丰度插值将在 {doc}`../development/native-"
 "dimensions` 所述的 `ModelGrid` 中提供。"
 
-#: ../../scenarios/single-star-forward.md:69
+#: ../../scenarios/single-star-forward.md:88
 msgid "Related pages"
 msgstr "相关页面"
 
-#: ../../scenarios/single-star-forward.md:71
+#: ../../scenarios/single-star-forward.md:90
 #, python-brace-format
 msgid "{doc}`../tutorials/single-star-forward`: executable walkthrough"
 msgstr "{doc}`../tutorials/single-star-forward`：可执行教程"
 
-#: ../../scenarios/single-star-forward.md:72
+#: ../../scenarios/single-star-forward.md:91
 #, python-brace-format
 msgid ""
 "{doc}`../tutorials/stellar-inference`: MCMC inference from synthetic "
 "photometry"
 msgstr "{doc}`../tutorials/stellar-inference`：基于合成测光的 MCMC 推断"
 
-#: ../../scenarios/single-star-forward.md:73
+#: ../../scenarios/single-star-forward.md:92
 #, python-brace-format
 msgid "{doc}`../concepts/observables`: photometry and forward-model contract"
 msgstr "{doc}`../concepts/observables`：测光与正向建模契约"
 
-#: ../../scenarios/single-star-forward.md:74
+#: ../../scenarios/single-star-forward.md:93
 #, python-brace-format
 msgid "{doc}`../concepts/eep-coordinates`"
 msgstr "{doc}`../concepts/eep-coordinates`"
 
-#: ../../scenarios/single-star-forward.md:75
+#: ../../scenarios/single-star-forward.md:94
 #, python-brace-format
 msgid "{doc}`../concepts/interpolation`"
 msgstr "{doc}`../concepts/interpolation`"
 
-#: ../../scenarios/single-star-forward.md:76
+#: ../../scenarios/single-star-forward.md:95
 #, python-brace-format
 msgid "{doc}`population-simulation`"
 msgstr "{doc}`population-simulation`"

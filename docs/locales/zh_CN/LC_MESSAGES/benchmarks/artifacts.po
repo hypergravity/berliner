@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -90,4 +90,28 @@ msgstr "`isochrone_logage9_feh0_4models.png`"
 #: ../../benchmarks/artifacts.md:13
 msgid "four-model isochrone comparison"
 msgstr "四模型等龄线对比"
+
+#: ../../benchmarks/artifacts.md:14
+msgid "`eep_isochrone_latest.md`"
+msgstr "`eep_isochrone_latest.md`"
+
+#: ../../benchmarks/artifacts.md:14
+msgid "EEP convention audit and published-isochrone comparison report"
+msgstr "EEP 约定审计与官方等龄线对比报告"
+
+#: ../../benchmarks/artifacts.md:15
+msgid "`eep_isochrone_latest.json`"
+msgstr "`eep_isochrone_latest.json`"
+
+#: ../../benchmarks/artifacts.md:15
+msgid "raw EEP/isochrone benchmark numbers"
+msgstr "原始 EEP/等龄线基准测试数据"
+
+#: ../../benchmarks/artifacts.md:16
+msgid "`eep_isochrone_validation.png`"
+msgstr "`eep_isochrone_validation.png`"
+
+#: ../../benchmarks/artifacts.md:16
+msgid "validation figure for published EEP conventions and isochrones"
+msgstr "官方 EEP 约定与等龄线的验证图"
 

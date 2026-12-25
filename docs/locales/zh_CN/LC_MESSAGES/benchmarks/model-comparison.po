@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 16:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -28,10 +28,12 @@ msgid "Four-model isochrone comparison"
 msgstr "四模型等龄线对比"
 
 #: ../../benchmarks/model-comparison.md:5
-msgid "At `logAge=9, feh=0, afe=0, v/vcrit=0`:"
-msgstr "在 `logAge=9, feh=0, afe=0, v/vcrit=0` 处："
+msgid "At `log_age=9, feh=0, alpha_feh=0, vvcrit=0`:"
+msgstr "在 `log_age=9, feh=0, alpha_feh=0, vvcrit=0` 处："
 
 #: ../../benchmarks/model-comparison.md:7
+#: ../../benchmarks/model-comparison.md:38
+#: ../../benchmarks/model-comparison.md:56
 msgid "Model"
 msgstr "模型"
 
@@ -117,6 +119,354 @@ msgid ""
 msgstr "极低质量的 PARSEC 演化轨迹 (0.09–0.7 Msun) 保留为原始 FITS，因为它们未到达 RGB 顶端。"
 
 #: ../../benchmarks/model-comparison.md:26
+msgid "Published EEP convention and isochrone validation"
+msgstr "官方 EEP 约定与等龄线验证"
+
+#: ../../benchmarks/model-comparison.md:28
+#, python-brace-format
+msgid ""
+"`benchmark/benchmark_eep_isochrones.py` audits the published tracks "
+"against the versioned EEP specs and compares the synthesized isochrone at"
+" `log_age=9` with the official published isochrone at the same "
+"composition. It runs per-model tasks in parallel with joblib (`--n-jobs "
+"auto` uses the idle CPU count) and uses PCHIP contour interpolation by "
+"default. Latest results: "
+"`benchmark/results/eep_isochrone_latest.{md,json}`."
+msgstr ""
+"`benchmark/benchmark_eep_isochrones.py` 依据版本化 EEP 规范审计官方发布的轨迹，并在相同成分下把 "
+"`log_age=9` 的合成等龄线与官方等龄线对比。脚本用 joblib 按模型并行执行任务（`--n-jobs auto` 按空闲 CPU "
+"数设置并发），并默认使用 PCHIP "
+"等值线插值。最新结果：`benchmark/results/eep_isochrone_latest.{md,json}`。"
+
+#: ../../benchmarks/model-comparison.md:35
+msgid ""
+"EEP scheme audit: every track has sequential EEP labels, passes the "
+"primary anchor check, and has a monotone spacing metric between anchors:"
+msgstr "EEP 方案审计：每条轨迹都有连续的 EEP 标签、通过 primary anchor 检查，并且在 anchor 之间的间距度量单调："
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "Tracks"
+msgstr "轨迹数"
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "Sequential EEP"
+msgstr "连续 EEP"
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "Primary anchors pass"
+msgstr "primary anchor 通过"
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "Metric segments"
+msgstr "度量分段数"
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "Non-monotonic"
+msgstr "非单调段"
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "Metric residual median"
+msgstr "度量残差中位数"
+
+#: ../../benchmarks/model-comparison.md:38
+msgid "p95"
+msgstr "p95"
+
+#: ../../benchmarks/model-comparison.md:40
+#: ../../benchmarks/model-comparison.md:58
+msgid "MIST v1.2"
+msgstr "MIST v1.2"
+
+#: ../../benchmarks/model-comparison.md:40
+msgid "196"
+msgstr "196"
+
+#: ../../benchmarks/model-comparison.md:40
+msgid "196/196"
+msgstr "196/196"
+
+#: ../../benchmarks/model-comparison.md:40
+msgid "1511"
+msgstr "1511"
+
+#: ../../benchmarks/model-comparison.md:40
+#: ../../benchmarks/model-comparison.md:41
+#: ../../benchmarks/model-comparison.md:42
+#: ../../benchmarks/model-comparison.md:43
+msgid "0"
+msgstr "0"
+
+#: ../../benchmarks/model-comparison.md:40
+msgid "0.1215"
+msgstr "0.1215"
+
+#: ../../benchmarks/model-comparison.md:40
+msgid "0.3207"
+msgstr "0.3207"
+
+#: ../../benchmarks/model-comparison.md:41
+#: ../../benchmarks/model-comparison.md:59
+msgid "MIST v2.5"
+msgstr "MIST v2.5"
+
+#: ../../benchmarks/model-comparison.md:41
+msgid "171"
+msgstr "171"
+
+#: ../../benchmarks/model-comparison.md:41
+msgid "171/171"
+msgstr "171/171"
+
+#: ../../benchmarks/model-comparison.md:41
+msgid "1453"
+msgstr "1453"
+
+#: ../../benchmarks/model-comparison.md:41
+msgid "0.0008"
+msgstr "0.0008"
+
+#: ../../benchmarks/model-comparison.md:41
+msgid "0.0925"
+msgstr "0.0925"
+
+#: ../../benchmarks/model-comparison.md:42
+#: ../../benchmarks/model-comparison.md:60
+msgid "PARSEC v1.2s"
+msgstr "PARSEC v1.2s"
+
+#: ../../benchmarks/model-comparison.md:42
+msgid "84"
+msgstr "84"
+
+#: ../../benchmarks/model-comparison.md:42
+msgid "84/84"
+msgstr "84/84"
+
+#: ../../benchmarks/model-comparison.md:42
+msgid "588"
+msgstr "588"
+
+#: ../../benchmarks/model-comparison.md:42
+msgid "0.0012"
+msgstr "0.0012"
+
+#: ../../benchmarks/model-comparison.md:42
+msgid "0.0487"
+msgstr "0.0487"
+
+#: ../../benchmarks/model-comparison.md:43
+#: ../../benchmarks/model-comparison.md:61
+msgid "PARSEC v2.0"
+msgstr "PARSEC v2.0"
+
+#: ../../benchmarks/model-comparison.md:43
+msgid "72"
+msgstr "72"
+
+#: ../../benchmarks/model-comparison.md:43
+msgid "72/72"
+msgstr "72/72"
+
+#: ../../benchmarks/model-comparison.md:43
+msgid "493"
+msgstr "493"
+
+#: ../../benchmarks/model-comparison.md:43
+msgid "0.0007"
+msgstr "0.0007"
+
+#: ../../benchmarks/model-comparison.md:43
+msgid "0.6041"
+msgstr "0.6041"
+
+#: ../../benchmarks/model-comparison.md:45
+msgid ""
+"Metric residuals are the maximum absolute difference between the "
+"normalized cumulative line-element distance and the normalized EEP "
+"coordinate inside each primary-anchor segment. MIST v1.2 has a larger "
+"residual because its published EEP resampling uses a different "
+"metric/weight convention; the berliner spec follows the current MIST v2.5"
+" definition rather than reproducing the legacy v1.2 spacing. MIST v2.5 "
+"and PARSEC v2.0 residuals are dominated by the finite EEP sampling and "
+"the near-constant-age bridges (`RGBTip -> ZACHeB` for PARSEC, low-mass HB"
+" for MIST v2.5)."
+msgstr ""
+"度量残差是每个 primary-anchor 分段内归一化累计线元距离与归一化 EEP 坐标之间的最大绝对差。MIST v1.2 "
+"的残差较大，是因为其官方 EEP 重采样使用不同的度量/权重约定；berliner 规范遵循当前 MIST v2.5 的定义，而不是复现旧版 "
+"v1.2 的间距。MIST v2.5 与 PARSEC v2.0 的残差主要来自有限的 EEP 采样以及近恒定年龄桥接（PARSEC 的 "
+"`RGBTip -> ZACHeB`，MIST v2.5 的低质量 HB）。"
+
+#: ../../benchmarks/model-comparison.md:54
+msgid ""
+"Published isochrone comparison (synthesized vs official, common mass "
+"range):"
+msgstr "官方等龄线对比（合成 vs 官方，共同质量范围）："
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "Synth points"
+msgstr "合成点数"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "Common mass range [Msun]"
+msgstr "共同质量范围 [Msun]"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "median |ΔlogTeff|"
+msgstr "|ΔlogTeff| 中位数"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "RMS logTeff"
+msgstr "logTeff RMS"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "median |ΔlogL|"
+msgstr "|ΔlogL| 中位数"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "RMS logL"
+msgstr "logL RMS"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "median |Δlogg|"
+msgstr "|Δlogg| 中位数"
+
+#: ../../benchmarks/model-comparison.md:56
+msgid "RMS logg"
+msgstr "logg RMS"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "615"
+msgstr "615"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.102–2.288"
+msgstr "0.102–2.288"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.0003"
+msgstr "0.0003"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.0047"
+msgstr "0.0047"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.0017"
+msgstr "0.0017"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.0620"
+msgstr "0.0620"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.0013"
+msgstr "0.0013"
+
+#: ../../benchmarks/model-comparison.md:58
+msgid "0.0803"
+msgstr "0.0803"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "619"
+msgstr "619"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.100–2.288"
+msgstr "0.100–2.288"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.0026"
+msgstr "0.0026"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.0093"
+msgstr "0.0093"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.0116"
+msgstr "0.0116"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.1154"
+msgstr "0.1154"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.0152"
+msgstr "0.0152"
+
+#: ../../benchmarks/model-comparison.md:59
+msgid "0.1489"
+msgstr "0.1489"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "531"
+msgstr "531"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.752–2.299"
+msgstr "0.752–2.299"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.0004"
+msgstr "0.0004"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.0016"
+msgstr "0.0016"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.0041"
+msgstr "0.0041"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.0178"
+msgstr "0.0178"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.0051"
+msgstr "0.0051"
+
+#: ../../benchmarks/model-comparison.md:60
+msgid "0.0240"
+msgstr "0.0240"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "528"
+msgstr "528"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.810–2.268"
+msgstr "0.810–2.268"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.0030"
+msgstr "0.0030"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.0061"
+msgstr "0.0061"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.0142"
+msgstr "0.0142"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.0760"
+msgstr "0.0760"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.0140"
+msgstr "0.0140"
+
+#: ../../benchmarks/model-comparison.md:61
+msgid "0.0986"
+msgstr "0.0986"
+
+#: ../../benchmarks/model-comparison.md:63
+msgid "Figure: `benchmark/results/eep_isochrone_validation.png`."
+msgstr "图：`benchmark/results/eep_isochrone_validation.png`。"
+
+#: ../../benchmarks/model-comparison.md:65
 #, python-brace-format
 msgid "See {doc}`../concepts/eep-coordinates` for the construction details."
 msgstr "构建细节参见 {doc}`../concepts/eep-coordinates`。"

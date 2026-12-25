@@ -21,7 +21,7 @@ def _mist_value(
     log_teff: float,
     log_g: float,
     feh: float,
-    afe: float,
+    alpha_feh: float,
     av: float,
     filter_idx: int,
 ) -> float:
@@ -29,7 +29,7 @@ def _mist_value(
         (log_teff - 3.5)
         + 0.1 * log_g
         + 0.5 * feh
-        + 0.3 * afe
+        + 0.3 * alpha_feh
         + 0.2 * av
         + 0.3 * filter_idx
     )
@@ -153,39 +153,40 @@ def test_mist_v25_directory_and_interpolation(tmp_path: Path) -> None:
     assert model.version == "2.5"
     assert model.filter_names == ("U", "V")
     assert model.feh.size == 2
-    assert model.afe.size == 2
-    with np.errstate(all="ignore"):
-        bc = model.bc(5000.0, 3.0, -0.25, 0.25, afe=0.1)
-    assert bc.shape == (2,)
+    assert model.alpha_feh.size == 2
     log_teff = np.log10(5000.0)
+    bc = model.bc(log_teff, 3.0, -0.25, 0.25, alpha_feh=0.1)
+    assert bc.shape == (2,)
     expected = np.array(
         [_mist_value(log_teff, 3.0, -0.25, 0.1, 0.25, idx) for idx in range(2)]
     )
     np.testing.assert_allclose(bc, expected, atol=1.0e-6)
 
     # Broadcasting.
-    teff = np.array([[4000.0, 5000.0], [6000.0, 4000.0]])
-    bc_grid = model.bc(teff, 3.0, -0.25, 0.25, afe=0.1)
+    log_teff_grid = np.log10(
+        np.array([[4000.0, 5000.0], [6000.0, 4000.0]])
+    )
+    bc_grid = model.bc(log_teff_grid, 3.0, -0.25, 0.25, alpha_feh=0.1)
     assert bc_grid.shape == (2, 2, 2)
 
     # Filter subset.
     u_only = load_mist_bc("2.5", "LSST", path=jam, filters=["V"])
     assert u_only.filter_names == ("V",)
     np.testing.assert_allclose(
-        u_only.bc(5000.0, 3.0, -0.25, 0.25, afe=0.1)[0],
+        u_only.bc(log_teff, 3.0, -0.25, 0.25, alpha_feh=0.1)[0],
         bc[1],
         atol=1.0e-6,
     )
 
     # Out-of-grid behaviour and argument validation.
-    assert np.isnan(model.bc(5000.0, 3.0, 1.0, 0.0, afe=0.1)[0])
+    assert np.isnan(model.bc(log_teff, 3.0, 1.0, 0.0, alpha_feh=0.1)[0])
     strict = load_mist_bc("2.5", "LSST", path=jam, bounds_error=True)
     with pytest.raises(ValueError):
-        strict.bc(5000.0, 3.0, 1.0, 0.0, afe=0.1)
+        strict.bc(log_teff, 3.0, 1.0, 0.0, alpha_feh=0.1)
     with pytest.raises(ValueError):
-        model.bc(5000.0, 3.0, -0.25, 0.0, afe=0.1, rv=3.0)
+        model.bc(log_teff, 3.0, -0.25, 0.0, alpha_feh=0.1, rv=3.0)
     with pytest.raises(ValueError):
-        model.bc(0.0, 3.0, -0.25, 0.0, afe=0.1)
+        model.bc(np.nan, 3.0, -0.25, 0.0, alpha_feh=0.1)
     with pytest.raises(ValueError):
         load_mist_bc("1.2", "LSST", path=jam)
 
@@ -194,7 +195,7 @@ def test_mist_v25_directory_and_interpolation(tmp_path: Path) -> None:
     joblib.dump(model, cache)
     loaded = joblib.load(cache)
     np.testing.assert_allclose(
-        loaded.bc(5000.0, 3.0, -0.25, 0.25, afe=0.1),
+        loaded.bc(log_teff, 3.0, -0.25, 0.25, alpha_feh=0.1),
         bc,
     )
     assert len(files) == 4
@@ -208,19 +209,19 @@ def test_mist_v12_archive_and_alpha_validation(tmp_path: Path) -> None:
     save_mist_bc_jam(archive, jam)
     model = load_mist_bc("1.2", "V12TEST", path=jam)
     assert model.version == "1.2"
-    assert model.afe.size == 1
-    assert model.afe[0] == 0.0
+    assert model.alpha_feh.size == 1
+    assert model.alpha_feh[0] == 0.0
 
-    bc = model.bc(5000.0, 3.0, -0.25, 0.25)
     log_teff = np.log10(5000.0)
+    bc = model.bc(log_teff, 3.0, -0.25, 0.25)
     expected = np.array(
         [_mist_value(log_teff, 3.0, -0.25, 0.0, 0.25, idx) for idx in range(2)]
     )
     np.testing.assert_allclose(bc, expected, atol=1.0e-6)
     with pytest.raises(ValueError):
-        model.bc(5000.0, 3.0, -0.25, 0.25, afe=0.1)
+        model.bc(log_teff, 3.0, -0.25, 0.25, alpha_feh=0.1)
     with pytest.raises(ValueError):
-        model.bc(5000.0, 3.0, -0.25, 0.25, rv=3.0)
+        model.bc(log_teff, 3.0, -0.25, 0.25, rv=3.0)
 
 
 def test_load_mist_bc_auto_build_from_raw_layout(tmp_path: Path) -> None:

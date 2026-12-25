@@ -25,7 +25,7 @@ def _mist_bc(
     log_teff: float,
     log_g: float,
     feh: float,
-    afe: float,
+    alpha_feh: float,
     av: float,
     filter_idx: int,
 ) -> float:
@@ -33,7 +33,7 @@ def _mist_bc(
         0.5 * (log_teff - 3.8)
         + 0.1 * (log_g - 4.0)
         - 0.2 * feh
-        + 0.3 * afe
+        + 0.3 * alpha_feh
         - 0.15 * av
         + 0.4 * filter_idx
     )
@@ -45,15 +45,21 @@ def _write_mist_jam(root: Path) -> None:
     log_teff = np.array([3.6, 3.8, 4.0])
     log_g = np.array([2.0, 4.0, 6.0])
     feh = np.array([-0.5, 0.0, 0.5])
-    afe = np.array([0.0, 0.2])
+    alpha_feh = np.array([0.0, 0.2])
     av = np.array([0.0, 1.0])
     rv = np.array([3.1])
-    lt = log_teff[:, None, None, None, None, None]
-    lg = log_g[None, :, None, None, None, None]
-    fh = feh[None, None, :, None, None, None]
-    af = afe[None, None, None, :, None, None]
-    avv = av[None, None, None, None, :, None]
-    base = 0.5 * (lt - 3.8) + 0.1 * (lg - 4.0) - 0.2 * fh + 0.3 * af - 0.15 * avv
+    log_teff_grid = log_teff[:, None, None, None, None, None]
+    log_g_grid = log_g[None, :, None, None, None, None]
+    feh_grid = feh[None, None, :, None, None, None]
+    alpha_feh_grid = alpha_feh[None, None, None, :, None, None]
+    av_grid = av[None, None, None, None, :, None]
+    base = (
+        0.5 * (log_teff_grid - 3.8)
+        + 0.1 * (log_g_grid - 4.0)
+        - 0.2 * feh_grid
+        + 0.3 * alpha_feh_grid
+        - 0.15 * av_grid
+    )
     values = np.stack([base, base + 0.4], axis=-1).astype(np.float32)
     np.savez_compressed(
         path,
@@ -65,7 +71,7 @@ def _write_mist_jam(root: Path) -> None:
         log_teff=log_teff,
         log_g=log_g,
         feh=feh,
-        afe=afe,
+        alpha_feh=alpha_feh,
         av=av,
         rv=rv,
         values=values,
@@ -106,17 +112,17 @@ def _write_ybc_jam(root: Path) -> None:
     shape_grid: list[int] = []
 
     for patch_id, z in enumerate(z_nodes):
-        lt = teff[:, None, None, None]
-        lg = logg[None, :, None, None]
-        av = av_nodes[None, None, :, None]
-        fi = np.arange(len(filters), dtype=float)[None, None, None, :]
+        log_teff_grid = teff[:, None, None, None]
+        log_g_grid = logg[None, :, None, None]
+        av_grid = av_nodes[None, None, :, None]
+        band_index = np.arange(len(filters), dtype=float)[None, None, None, :]
         values = (
-            0.4 * (lt - 3.7)
-            + 0.1 * (lg - 4.2)
-            - 0.15 * av
+            0.4 * (log_teff_grid - 3.7)
+            + 0.1 * (log_g_grid - 4.2)
+            - 0.15 * av_grid
             + 10.0 * np.log10(z)
-            + 0.3 * fi
-            + np.zeros_like(lt)
+            + 0.3 * band_index
+            + np.zeros_like(log_teff_grid)
         )
         value_parts.append(values.reshape(-1, av_nodes.size, len(filters)))
         table_meta.append(
@@ -180,45 +186,50 @@ def test_mist_photometric_system_metadata_and_bc(tmp_path: Path) -> None:
     assert system.mbol_sun == DEFAULT_MBOL_SUN
     assert system.n_bands == 2
 
-    teff = 5000.0
+    log_teff = np.log10(5000.0)
     log_g = 3.0
     feh = -0.25
-    afe = 0.1
+    alpha_feh = 0.1
     av = 0.5
-    bc = system.bolometric_corrections(teff, log_g, feh, av=av, afe=afe)
+    bc = system.bolometric_corrections(
+        log_teff, log_g, feh, av=av, alpha_feh=alpha_feh
+    )
     expected = np.array(
-        [_mist_bc(np.log10(teff), log_g, feh, afe, av, idx) for idx in range(2)]
+        [
+            _mist_bc(log_teff, log_g, feh, alpha_feh, av, idx)
+            for idx in range(2)
+        ]
     )
     assert bc.shape == (2,)
     np.testing.assert_allclose(bc, expected, atol=1e-6)
 
     selected = system.bolometric_corrections(
-        teff, log_g, feh, av=av, afe=afe, bands=["r"]
+        log_teff, log_g, feh, av=av, alpha_feh=alpha_feh, bands=["r"]
     )
     assert selected.shape == (1,)
     np.testing.assert_allclose(selected, expected[1:2], atol=1e-6)
 
     reordered = system.bolometric_corrections(
-        teff, log_g, feh, av=av, afe=afe, bands=["r", "g"]
+        log_teff, log_g, feh, av=av, alpha_feh=alpha_feh, bands=["r", "g"]
     )
     np.testing.assert_allclose(reordered, expected[::-1], atol=1e-6)
 
     grid = system.bolometric_corrections(
-        np.array([[4000.0, 5000.0], [6000.0, 4000.0]]),
+        np.log10(np.array([[4000.0, 5000.0], [6000.0, 4000.0]])),
         log_g,
         feh,
         av=av,
-        afe=afe,
+        alpha_feh=alpha_feh,
     )
     assert grid.shape == (2, 2, 2)
 
     converted = system.bolometric_corrections(
-        teff,
+        log_teff,
         log_g,
         DEFAULT_Z_SUN * 10.0**feh,
         metallicity_kind="z",
         av=av,
-        afe=afe,
+        alpha_feh=alpha_feh,
     )
     np.testing.assert_allclose(converted, expected, atol=1e-6)
 
@@ -227,19 +238,25 @@ def test_mist_photometric_system_metadata_and_bc(tmp_path: Path) -> None:
     )
     assert subset.bands == ("r",)
     np.testing.assert_allclose(
-        subset.bolometric_corrections(teff, log_g, feh, av=av, afe=afe)[0],
+        subset.bolometric_corrections(
+            log_teff, log_g, feh, av=av, alpha_feh=alpha_feh
+        )[0],
         expected[1],
         atol=1e-6,
     )
 
     with pytest.raises(ValueError, match="unknown band"):
         system.bolometric_corrections(
-            teff, log_g, feh, av=av, afe=afe, bands=["missing"]
+            log_teff, log_g, feh, av=av, alpha_feh=alpha_feh, bands=["missing"]
         )
     with pytest.raises(ValueError, match="metallicity_kind"):
-        system.bolometric_corrections(teff, log_g, feh, metallicity_kind="metal")
+        system.bolometric_corrections(
+            log_teff, log_g, feh, metallicity_kind="metal"
+        )
     with pytest.raises(ValueError, match="positive"):
-        system.bolometric_corrections(teff, log_g, 0.0, metallicity_kind="z")
+        system.bolometric_corrections(
+            log_teff, log_g, 0.0, metallicity_kind="z"
+        )
     with pytest.raises(ValueError, match="version"):
         load_photometric_system("TEST", source="mist", root=tmp_path)
     with pytest.raises(ValueError, match="source"):
@@ -258,21 +275,23 @@ def test_ybc_photometric_system_and_photometry(tmp_path: Path) -> None:
     assert system.bands == ("g", "r")
     assert system.mbol_sun == pytest.approx(4.74)
 
-    teff = 5000.0
+    log_teff = np.log10(5000.0)
     log_g = 4.2
     z = 0.015
     av = 0.5
-    bc = system.bolometric_corrections(teff, log_g, z, metallicity_kind="z", av=av)
+    bc = system.bolometric_corrections(
+        log_teff, log_g, z, metallicity_kind="z", av=av
+    )
     expected_bc = np.array(
-        [_ybc_bc(np.log10(teff), log_g, z, av, idx) for idx in range(2)]
+        [_ybc_bc(log_teff, log_g, z, av, idx) for idx in range(2)]
     )
     np.testing.assert_allclose(bc, expected_bc, atol=1e-5)
 
     feh_bc = system.bolometric_corrections(
-        teff, log_g, 0.0, metallicity_kind="feh", av=av
+        log_teff, log_g, 0.0, metallicity_kind="feh", av=av
     )
     z_bc = system.bolometric_corrections(
-        teff,
+        log_teff,
         log_g,
         DEFAULT_Z_SUN,
         metallicity_kind="z",
@@ -282,7 +301,7 @@ def test_ybc_photometric_system_and_photometry(tmp_path: Path) -> None:
 
     log_l = 0.0
     result = photometry(
-        teff,
+        log_teff,
         log_g,
         log_l,
         z,
@@ -307,7 +326,7 @@ def test_ybc_photometric_system_and_photometry(tmp_path: Path) -> None:
     assert result.bc.shape == (2,)
 
     no_distance = photometry(
-        teff,
+        log_teff,
         log_g,
         log_l,
         z,
@@ -319,10 +338,10 @@ def test_ybc_photometric_system_and_photometry(tmp_path: Path) -> None:
     assert no_distance.distance_modulus is None
     assert tuple(no_distance.absolute_magnitudes) == ("r",)
 
-    teff_grid = np.array([[4500.0], [5500.0]])
+    log_teff_grid = np.log10(np.array([[4500.0], [5500.0]]))
     log_l_grid = np.array([[0.0, 0.5, 1.0]])
     batched = photometry(
-        teff_grid,
+        log_teff_grid,
         log_g,
         log_l_grid,
         z,
@@ -334,12 +353,16 @@ def test_ybc_photometric_system_and_photometry(tmp_path: Path) -> None:
     assert batched.m_bol.shape == (2, 3)
 
     with pytest.raises(ValueError, match="alpha"):
-        system.bolometric_corrections(teff, log_g, z, metallicity_kind="z", afe=0.1)
+        system.bolometric_corrections(
+            log_teff, log_g, z, metallicity_kind="z", alpha_feh=0.1
+        )
     with pytest.raises(ValueError, match="Rv"):
-        system.bolometric_corrections(teff, log_g, z, metallicity_kind="z", rv=3.0)
+        system.bolometric_corrections(
+            log_teff, log_g, z, metallicity_kind="z", rv=3.0
+        )
     with pytest.raises(ValueError, match="distance_pc"):
         photometry(
-            teff,
+            log_teff,
             log_g,
             log_l,
             z,
@@ -347,8 +370,10 @@ def test_ybc_photometric_system_and_photometry(tmp_path: Path) -> None:
             metallicity_kind="z",
             distance_pc=0.0,
         )
-    with pytest.raises(ValueError, match="positive"):
-        photometry(0.0, log_g, log_l, z, system=system, metallicity_kind="z")
+    with pytest.raises(ValueError, match="log_teff"):
+        photometry(
+            np.nan, log_g, log_l, z, system=system, metallicity_kind="z"
+        )
 
 
 def test_magnitude_helpers_and_system_validation(tmp_path: Path) -> None:

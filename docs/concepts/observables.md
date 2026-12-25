@@ -60,9 +60,9 @@ arbitrary array shapes.
 
 `metallicity` is interpreted as `[Fe/H]` or total `Z` through
 `metallicity_kind`. Converting between them uses `DEFAULT_Z_SUN = 0.01524`
-(Caffau et al. 2011, the PARSEC/YBC convention) unless `zsun` is given
+(Caffau et al. 2011, the PARSEC/YBC convention) unless `z_sun` is given
 explicitly. YBC grids take `Z` and reject a non-zero `[alpha/Fe]` or
-`Rv != 3.1`; MIST grids take `[Fe/H]`, `[alpha/Fe]` and `Rv = 3.1`.
+`Rv != 3.1`; MIST grids take `[Fe/H]`, `alpha_feh` and `Rv = 3.1`.
 
 ## Single-star forward model
 
@@ -73,15 +73,23 @@ surface properties, and the `PhotometryResult`.
 
 The implementation:
 
-- interpolates the enclosing tracks in `log10(initial_mass)` at fixed EEP;
-- inverts the resulting `age(eep)` relation with `age_to_eep`;
-- validates the requested metallicity and `[alpha/Fe]` against `Track.meta`
+- interpolates the enclosing tracks in `log10(initial_mass)` at fixed EEP
+  with shape-preserving PCHIP (`interpolation="pchip"`, default); pass
+  `interpolation="linear"` for the piecewise-linear convention;
+- inverts the resulting `age(eep)` relation with `age_to_eep`, using the
+  same PCHIP/linear choice and `age_coordinate` (`"log_age"` by default);
+- validates the requested metallicity and `alpha_feh` against `Track.meta`
   when composition metadata is present, and uses the native track composition
   for the BC grid;
 - defaults to the shared pre-TPAGB range `eep_range=(1, 808)` and follows the
   track coverage for shorter tracks;
 - broadcasts scalar and array inputs, returning NaN (with a warning) for
   masses or ages outside the track domain unless `bounds_error=True`.
+
+Public parameter names follow one convention throughout the package:
+`log_teff`, `log_g`, `alpha_feh`, `z_sun`, `initial_mass`, `metallicity`
+(with `metallicity_kind`), and `age_coordinate`; short aliases are not
+accepted. See {doc}`../development/naming`.
 
 A `Track` sequence currently represents one composition. Interpolating across
 metallicity, `[alpha/Fe]`, or rotation requires the `ModelGrid` described in
