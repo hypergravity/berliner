@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 02:41+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -109,8 +109,8 @@ msgstr "单一对数正态分布"
 
 #: ../../concepts/physics-imf.md:24
 msgid ""
-"Each function accepts `normalize=True` by default so that units are "
-"explicit: the density is normalized over the integration interval."
+"Each function accepts `normalize=True` by default so that units are explicit: the "
+"density is normalized over the integration interval."
 msgstr "每个函数默认接受 `normalize=True`，使单位明确：密度在积分区间上归一化。"
 
 #: ../../concepts/physics-imf.md:27
@@ -119,13 +119,13 @@ msgstr "质量采样"
 
 #: ../../concepts/physics-imf.md:35
 msgid ""
-"Sampling uses an inverse-CDF construction on a fine grid, which is fast "
-"and deterministic given `seed`. For distributions where the CDF is "
-"expensive, the generic `InverseCDFSampler` in `berliner.sampling` "
-"provides the same interface for arbitrary densities."
+"Sampling uses an inverse-CDF construction on a fine grid, which is fast and "
+"deterministic given `seed`. For distributions where the CDF is expensive, the generic"
+" `InverseCDFSampler` in `berliner.sampling` provides the same interface for arbitrary"
+" densities."
 msgstr ""
-"采样在细网格上采用逆 CDF 构造，速度快，且在给定 `seed` 时是确定性的。对于 CDF "
-"计算代价较高的分布，`berliner.sampling` 中的通用 `InverseCDFSampler` 为任意密度提供相同的接口。"
+"采样在细网格上采用逆 CDF 构造，速度快，且在给定 `seed` 时是确定性的。对于 CDF 计算代价较高的分布，`berliner.sampling` 中的通用 "
+"`InverseCDFSampler` 为任意密度提供相同的接口。"
 
 #: ../../concepts/physics-imf.md:40
 msgid "Role in the wider framework"
@@ -150,10 +150,18 @@ msgstr "在推断中，其参数可以作为拟合参数向量的一部分。"
 #: ../../concepts/physics-imf.md:48
 #, python-brace-format
 msgid ""
-"Bolometric corrections and filter bandpasses are the remaining "
-"ingredients needed for photometric population outputs; they belong to the"
-" planned `berliner.observables` layer ({doc}`observables`)."
+"Bolometric corrections, photometric systems and synthetic magnitudes are implemented "
+"in the `berliner.observables` layer ({doc}`observables`); a batch population "
+"generator that maps IMF draws through `forward_star` is the remaining photometric "
+"step for resolved populations."
 msgstr ""
-"热改正和滤光片通带是测光星族输出所需的其余要素；它们属于计划中的 `berliner.observables` "
-"层（{doc}`observables`）。"
+"热改正、测光系统和合成星等已在 `berliner.observables` 层实现（{doc}`observables`）；对分辨星族而言，剩余的光测步骤是将 IMF "
+"抽样批量映射到 `forward_star` 的星族生成器。"
+
+#~ msgid ""
+#~ "Bolometric corrections and filter bandpasses are "
+#~ "the remaining ingredients needed for photometric "
+#~ "population outputs; they belong to the planned"
+#~ " `berliner.observables` layer ({doc}`observables`)."
+#~ msgstr "热改正和滤光片通带是测光星族输出所需的其余要素；它们属于计划中的 `berliner.observables` 层（{doc}`observables`）。"
 

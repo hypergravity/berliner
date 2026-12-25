@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-25 12:24+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -59,11 +59,11 @@ msgstr "从 IMF 中采样"
 
 #: ../../quickstart.md:53
 msgid ""
-"Supported built-in IMFs include `salpeter1955`, `kroupa2001`, "
-"`chabrier2003`, `broken_power_law`, and `lognormal`."
+"Supported built-in IMFs include `salpeter1955`, `kroupa2001`, `chabrier2003`, "
+"`broken_power_law`, and `lognormal`."
 msgstr ""
-"内置支持的 IMF 包括 `salpeter1955`、`kroupa2001`、`chabrier2003`、`broken_power_law` 和"
-" `lognormal`。"
+"内置支持的 IMF 包括 `salpeter1955`、`kroupa2001`、`chabrier2003`、`broken_power_law` 和 "
+"`lognormal`。"
 
 #: ../../quickstart.md:56
 msgid "Synthesize an isochrone"
@@ -71,45 +71,60 @@ msgstr "合成等龄线"
 
 #: ../../quickstart.md:69
 msgid ""
-"The default synthesis mode is `eep_contour`, following the isochrone "
-"construction idea of Dotter (2016): for each EEP step, interpolate the "
-"target age in initial mass across tracks, then interpolate stellar "
-"properties at that mass. This preserves rapid phases such as the IAMS–TAMS "
-"hook better than sampling only one point per track."
+"The default synthesis mode is `eep_contour`, following the isochrone construction "
+"idea of Dotter (2016): for each EEP step, interpolate the target age in initial mass "
+"across tracks, then interpolate stellar properties at that mass. This preserves rapid"
+" phases such as the IAMS–TAMS hook better than sampling only one point per track."
 msgstr ""
 "默认合成模式为 `eep_contour`，遵循 Dotter (2016) 的等龄线构建思路：对每个 EEP "
-"步，先在演化轨迹之间按初始质量插值得到目标年龄，再在该质量处插值恒星性质。与每条演化轨迹仅采样一个点相比，这种方式能更好地保留 IAMS–TAMS "
-"钩等快速演化阶段。"
+"步，先在演化轨迹之间按初始质量插值得到目标年龄，再在该质量处插值恒星性质。与每条演化轨迹仅采样一个点相比，这种方式能更好地保留 IAMS–TAMS 钩等快速演化阶段。"
 
 #: ../../quickstart.md:75
+msgid "Forward-model a single star"
+msgstr "单星正向建模"
+
+#: ../../quickstart.md:96
+#, python-brace-format
+msgid ""
+"`forward_star` combines track interpolation in `log10(initial_mass)`, the "
+"`age_to_eep` inversion in `berliner.coordinates`, and synthetic magnitudes from a "
+"`PhotometricSystem`. Inputs broadcast over arbitrary array shapes; see "
+"{doc}`scenarios/single-star-forward` and {doc}`tutorials/single-star-forward`."
+msgstr ""
+"`forward_star` 组合了 `log10(initial_mass)` 上的轨迹插值、`berliner.coordinates` 中的 "
+"`age_to_eep` 反演以及来自 `PhotometricSystem` 的合成星等。输入可按任意数组形状广播；参见 {doc}`scenarios/single-"
+"star-forward` 与 {doc}`tutorials/single-star-forward`。"
+
+#: ../../quickstart.md:102
 msgid "Where to go next"
 msgstr "接下来去哪里"
 
-#: ../../quickstart.md:77
+#: ../../quickstart.md:104
+#, python-brace-format
+msgid "{doc}`data`: model data inventory, bolometric corrections, and filter systems"
+msgstr "{doc}`data`：模型数据清单、热改正与滤镜系统"
+
+#: ../../quickstart.md:105
 #, python-brace-format
 msgid "{doc}`scenarios/index`: overview of the four user scenarios"
 msgstr "{doc}`scenarios/index`：四个用户场景概览"
 
-#: ../../quickstart.md:78
+#: ../../quickstart.md:106
 #, python-brace-format
-msgid ""
-"{doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> "
-"observation`"
-msgstr ""
-"{doc}`scenarios/single-star-forward`：`(age, mass, metallicity) -> "
-"observation`"
+msgid "{doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`"
+msgstr "{doc}`scenarios/single-star-forward`：`(age, mass, metallicity) -> observation`"
 
-#: ../../quickstart.md:79
+#: ../../quickstart.md:107
 #, python-brace-format
 msgid "{doc}`scenarios/population-simulation`: IMF + population parameters + N stars"
 msgstr "{doc}`scenarios/population-simulation`：IMF + 星族参数 + N 颗恒星"
 
-#: ../../quickstart.md:80
+#: ../../quickstart.md:108
 #, python-brace-format
 msgid "{doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions"
 msgstr "{doc}`concepts/eep-coordinates`：MIST/PARSEC EEP 约定与版本"
 
-#: ../../quickstart.md:81
+#: ../../quickstart.md:109
 #, python-brace-format
 msgid "{doc}`api/index`: full API reference"
 msgstr "{doc}`api/index`：完整 API 参考"

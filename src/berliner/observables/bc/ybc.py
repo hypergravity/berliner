@@ -2,11 +2,11 @@
 
 This module loads the publicly distributed YBC normal (non-rotating) tables
 (Chen et al. 2019, A&A 632, A105) and organises them into a
-:class:`~berliner.interpolation.patch_grid.PatchGridInterpolator`.
+``PatchGridInterpolator``.
 
-Each FITS table of a filter set becomes one :class:`Patch` with local axes
+Each FITS table of a filter set becomes one ``Patch`` with local axes
 ``(logTeff, logg, Av)`` (``logRt`` replaces ``logg`` for PoWR tables) and a
-trailing filter axis.  A :class:`YBCWeightPolicy` implements the library
+trailing filter axis.  A ``YBCWeightPolicy`` implements the library
 selection and blending rules from the YBC interpolation code, including
 metallicity and Av interpolation, and is attached to the overall patch grid.
 
@@ -1003,7 +1003,7 @@ def build_ybc_policy(
     infos : Sequence[YBCTableInfo]
         Table metadata parsed from a YBC ``.list`` file.  Patch IDs must be
         unique non-negative integers and should match the patches supplied to
-        :class:`PatchGridInterpolator`.
+        ``PatchGridInterpolator``.
     mode : {"default", "phoenix_only", "atlas9_only"}, optional
         Library-selection mode.
     teff_pk_sub, teff_pk_up : float, optional
@@ -1208,7 +1208,7 @@ def load_ybc(
     list_name : str, optional
         Relative path of the YBC list file inside the YBC directory.
     mode : {"default", "phoenix_only", "atlas9_only"}, optional
-        Library selection mode passed to :class:`YBCWeightPolicy`.
+        Library selection mode passed to ``YBCWeightPolicy``.
     teff_pk_sub, teff_pk_up : float, optional
         Phoenix/ATLAS9 transition boundaries in Kelvin.
 
@@ -1395,7 +1395,7 @@ def load_ybc_jam(
     Parameters
     ----------
     path : str | Path
-        Jam ``.npz`` file produced by :func:`save_ybc_jam`.
+        Jam ``.npz`` file produced by ``save_ybc_jam``.
     mode : {"default", "phoenix_only", "atlas9_only"}, optional
         Library-selection mode for the weight policy.
     teff_pk_sub, teff_pk_up : float, optional

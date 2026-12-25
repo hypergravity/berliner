@@ -15,9 +15,10 @@ Supported conventions:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Mapping, Sequence
+from typing import Literal, Mapping, Sequence
 
 import numpy as np
+import numpy.typing as npt
 
 STRICT_ORDER = (
     "PreMS",
@@ -605,6 +606,127 @@ def resample_to_eep(
     result = {key: np.concatenate(parts) for key, parts in out_parts.items()}
     result["eep"] = np.concatenate(out_eep_parts)
     return result
+
+
+def age_to_eep(
+    eep: npt.ArrayLike,
+    age: npt.ArrayLike,
+    target_age: npt.ArrayLike,
+    *,
+    interpolation: Literal["log_age", "age"] = "log_age",
+    bounds_error: bool = False,
+    fill_value: float = np.nan,
+) -> npt.NDArray[np.float64]:
+    """Invert a track ``age(eep)`` relation at one or more target ages.
+
+    Parameters
+    ----------
+    eep : npt.ArrayLike
+        Monotonically increasing EEP coordinates with shape ``(..., n_eep)``.
+    age : npt.ArrayLike
+        Non-negative, non-decreasing ages in years, broadcastable to ``eep``.
+    target_age : npt.ArrayLike
+        Target ages in years, broadcastable to ``eep.shape[:-1]``.
+    interpolation : {"log_age", "age"}, optional
+        Interpolate in ``log10(age)`` (default) or linearly in age.
+    bounds_error : bool, optional
+        If ``True``, raise ``ValueError`` for target ages outside the track
+        age range.  Otherwise those entries are set to ``fill_value``.
+    fill_value : float, optional
+        Value used for out-of-range target ages when ``bounds_error`` is
+        ``False``.
+
+    Returns
+    -------
+    npt.NDArray[np.float64]
+        EEP coordinates at ``target_age`` with shape
+        ``broadcast(eep.shape[:-1], np.shape(target_age))``.
+
+    Raises
+    ------
+    ValueError
+        If arrays are malformed, ages or EEPs are non-monotonic, or a target
+        age is outside the track range with ``bounds_error=True``.
+
+    Notes
+    -----
+    Duplicate ages along a track (for example the nearly constant-age
+    post-main-sequence segments) are allowed; an exact match selects the first
+    EEP with that age.  For the default ``log_age`` interpolation, track ages
+    at or below one year are clipped to ``log10(1) = 0`` before inverting,
+    matching the isochrone synthesis convention.
+    """
+    if interpolation not in ("log_age", "age"):
+        raise ValueError("interpolation must be 'log_age' or 'age'")
+
+    eep_arr = np.asarray(eep, dtype=float)
+    age_arr = np.asarray(age, dtype=float)
+    if eep_arr.ndim < 1 or age_arr.ndim < 1:
+        raise ValueError("eep and age must have at least one dimension")
+    try:
+        eep_arr, age_arr = np.broadcast_arrays(eep_arr, age_arr)
+    except ValueError as exc:
+        raise ValueError("eep and age must be broadcastable to the same shape") from exc
+    if np.any(~np.isfinite(eep_arr)) or np.any(~np.isfinite(age_arr)):
+        raise ValueError("eep and age must be finite")
+    if np.any(np.diff(eep_arr, axis=-1) <= 0.0):
+        raise ValueError("eep must be strictly increasing along the last axis")
+    if np.any(age_arr < 0.0):
+        raise ValueError("age must be non-negative")
+    if np.any(np.diff(age_arr, axis=-1) < 0.0):
+        raise ValueError("age must be non-decreasing along the last axis")
+
+    target_arr = np.asarray(target_age, dtype=float)
+    if np.any(~np.isfinite(target_arr)):
+        raise ValueError("target_age must be finite")
+    if interpolation == "log_age" and np.any(target_arr <= 0.0):
+        raise ValueError("target_age must be positive for log_age interpolation")
+    if interpolation == "age" and np.any(target_arr < 0.0):
+        raise ValueError("target_age must be non-negative")
+
+    if interpolation == "log_age":
+        coord = np.log10(np.clip(age_arr, 1.0, None))
+        target_coord = np.log10(target_arr)
+    else:
+        coord = age_arr
+        target_coord = target_arr
+
+    lead_shape = np.broadcast_shapes(eep_arr.shape[:-1], target_arr.shape)
+    n_eep = int(eep_arr.shape[-1])
+    coord_b = np.broadcast_to(coord, lead_shape + (n_eep,))
+    eep_b = np.broadcast_to(eep_arr, lead_shape + (n_eep,))
+    age_b = np.broadcast_to(age_arr, lead_shape + (n_eep,))
+    target_b = np.broadcast_to(target_coord, lead_shape)
+
+    n_rows = int(np.prod(lead_shape, dtype=int)) if lead_shape else 1
+    coord_flat = coord_b.reshape(n_rows, n_eep)
+    eep_flat = eep_b.reshape(n_rows, n_eep)
+    age_flat = age_b.reshape(n_rows, n_eep)
+    target_flat = target_b.reshape(n_rows)
+    out = np.full(n_rows, float(fill_value), dtype=float)
+
+    for row_idx in range(n_rows):
+        row_coord = coord_flat[row_idx]
+        target = float(target_flat[row_idx])
+        if target < row_coord[0] or target > row_coord[-1]:
+            if bounds_error:
+                raise ValueError(
+                    "target_age outside track age range "
+                    f"[{age_flat[row_idx, 0]:g}, {age_flat[row_idx, -1]:g}] yr"
+                )
+            continue
+        hi = int(np.searchsorted(row_coord, target, side="left"))
+        if hi < n_eep and row_coord[hi] == target:
+            lo = hi
+            fraction = 0.0
+        else:
+            lo = hi - 1
+            span = row_coord[hi] - row_coord[lo]
+            fraction = 0.0 if span <= 0.0 else (target - row_coord[lo]) / span
+        out[row_idx] = eep_flat[row_idx, lo] + fraction * (
+            eep_flat[row_idx, hi] - eep_flat[row_idx, lo]
+        )
+    return out.reshape(lead_shape)
 
 
 def parse_mist_header_anchors(line: str) -> list[int]:

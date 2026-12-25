@@ -72,8 +72,15 @@ nb_execution_mode = "cache"
 nb_execution_in_temp = False
 nb_execution_timeout = 120
 
-html_theme = "furo"
+html_theme = "sphinx_rtd_theme"
 html_title = "berliner"
+html_theme_options = {
+    "navigation_depth": 4,
+    "collapse_navigation": False,
+    "sticky_navigation": True,
+    "prev_next_buttons_location": "bottom",
+    "style_external_links": True,
+}
 html_static_path = []
 html_show_sourcelink = True
 

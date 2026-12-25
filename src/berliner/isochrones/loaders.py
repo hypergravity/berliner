@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import tarfile
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Iterable, Mapping, Sequence
 
 import numpy as np
 
@@ -99,6 +99,20 @@ def _canonicalize_parsec_columns(
     return columns
 
 
+def _mist_composition_meta(
+    compositions: Sequence[Mapping[str, float]],
+) -> dict[str, float]:
+    """Return shared MIST composition metadata when all tracks agree."""
+    unique = {
+        tuple(sorted(comp.items()))
+        for comp in compositions
+        if comp
+    }
+    if len(unique) != 1:
+        return {}
+    return dict(next(iter(unique)))
+
+
 def load_mist_track_set(
     source: str | Path | io.IOBase,
     *,
@@ -108,6 +122,7 @@ def load_mist_track_set(
     """Load MIST ``.track.eep`` files from a tar, directory or single file."""
     extra_columns = tuple(extra_columns)
     tracks: list[Track] = []
+    compositions: list[dict[str, float]] = []
     version = None
 
     if isinstance(source, (str, Path)):
@@ -117,6 +132,7 @@ def load_mist_track_set(
             for member in members:
                 parsed = read_mist_eep_track(member, validate=validate)
                 version = parsed.spec.version if version is None else version
+                compositions.append(dict(parsed.composition))
                 columns = _canonicalize_mist_columns(
                     parsed.columns, extra_columns=extra_columns
                 )
@@ -130,6 +146,7 @@ def load_mist_track_set(
         elif path.suffix == ".eep":
             parsed = read_mist_eep_track(path, validate=validate)
             version = parsed.spec.version
+            compositions.append(dict(parsed.composition))
             tracks.append(
                 Track(
                     initial_mass=parsed.initial_mass,
@@ -149,6 +166,7 @@ def load_mist_track_set(
                         continue
                     parsed = read_mist_eep_track(handle, validate=validate)
                     version = parsed.spec.version if version is None else version
+                    compositions.append(dict(parsed.composition))
                     tracks.append(
                         Track(
                             initial_mass=parsed.initial_mass,
@@ -161,6 +179,7 @@ def load_mist_track_set(
     else:
         parsed = read_mist_eep_track(source, validate=validate)
         version = parsed.spec.version
+        compositions.append(dict(parsed.composition))
         tracks.append(
             Track(
                 initial_mass=parsed.initial_mass,
@@ -174,10 +193,13 @@ def load_mist_track_set(
     if not tracks:
         raise ValueError(f"no MIST .track.eep tracks found in {source}")
     tracks.sort(key=lambda track: track.initial_mass)
-    return TrackSet(
-        tracks=tuple(tracks),
-        meta={"model": "MIST", "version": version, "source": str(source)},
-    )
+    meta: dict[str, object] = {
+        "model": "MIST",
+        "version": version,
+        "source": str(source),
+    }
+    meta.update(_mist_composition_meta(compositions))
+    return TrackSet(tracks=tuple(tracks), meta=meta)
 
 
 def load_parsec_track_set_fits(
@@ -222,6 +244,9 @@ def load_parsec_track_set_fits(
             "Z": header.get("Z"),
             "Y": header.get("Y"),
             "ROT": header.get("ROT"),
+            "z": header.get("Z"),
+            "y": header.get("Y"),
+            "rotation": header.get("ROT"),
             "EEDEF": header.get("EEDEF"),
             "EEMETRIC": header.get("EEMETRIC"),
             "source": str(source),

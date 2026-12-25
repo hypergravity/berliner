@@ -1,19 +1,19 @@
 """Multi-patch (mosaic) interpolation over locally regular sub-grids.
 
-This module provides :class:`PatchGridInterpolator`, which stitches a set of
+This module provides ``PatchGridInterpolator``, which stitches a set of
 locally regular rectilinear grids into one global interpolator.  Each
-:class:`Patch` stores its own axes, values, coordinate mapping and optional
-clamping rule; a :class:`WeightPolicy` decides which patch(es) a query point
+``Patch`` stores its own axes, values, coordinate mapping and optional
+clamping rule; a ``WeightPolicy`` decides which patch(es) a query point
 should use, and with which weights.
 
 The design separates two concerns:
 
-- :class:`Patch` and :class:`PatchGridInterpolator` only deal with geometry:
+- ``Patch`` and ``PatchGridInterpolator`` only deal with geometry:
   local multilinear interpolation and weighted accumulation.
-- :class:`WeightPolicy` encodes domain selection rules (for example the YBC
+- ``WeightPolicy`` encodes domain selection rules (for example the YBC
   library blending rules) and returns ``(patch_ids, weights)`` per query.
 
-Unlike :class:`~berliner.interpolation.regular_grid.RegularGridInterpolator`,
+Unlike ``RegularGridInterpolator``,
 the global domain does not need to be a complete rectilinear tensor product:
 patches may be non-overlapping, partially overlapping, or have different
 local axes and coordinate columns.
@@ -42,7 +42,7 @@ class WeightPolicy(Protocol):
     input_ndim)`` and returns two 2-D arrays of shape ``(n_points, k)``:
     ``patch_ids`` (integers, ``-1`` for unused terms) and ``weights``
     (non-negative floats).  Weights need not sum to one on input; they are
-    normalized per query row by :class:`PatchGridInterpolator`.
+    normalized per query row by ``PatchGridInterpolator``.
     """
 
     def select(self, points: NDArrayFloat) -> tuple[NDArrayInt, NDArrayFloat]:
@@ -62,8 +62,8 @@ class Patch:
         ``tuple(len(axis) for axis in axes) + value_shape``.
     patch_id : int, optional
         Non-negative integer identifier used by policies and
-        :meth:`PatchGridInterpolator.evaluate_weighted`.  IDs must be unique
-        within a :class:`PatchGridInterpolator`.
+        ``PatchGridInterpolator.evaluate_weighted``.  IDs must be unique
+        within a ``PatchGridInterpolator``.
     coord_indices : tuple[int, ...] | None, optional
         Column indices mapping local axes to columns of the global query
         points.  Defaults to ``tuple(range(len(axes)))``.

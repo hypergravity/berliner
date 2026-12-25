@@ -164,6 +164,8 @@ def test_load_parsec_track_set_fits(tmp_path):
     track_set = load_parsec_track_set_fits(path)
     assert len(track_set) == 2
     assert track_set.meta["model"] == "PARSECv1.2s"
+    assert track_set.meta["z"] == 0.014
+    assert track_set.meta["y"] == track_set.meta["Y"]
     first = track_set.tracks[0]
     assert first.initial_mass == 1.0
     assert np.allclose(first.columns["age"], [1e6, 1e9])
@@ -195,6 +197,9 @@ def test_load_mist_track_set_directory(tmp_path):
     track_set = load_mist_track_set(tmp_path)
     assert track_set.meta["model"] == "MIST"
     assert track_set.meta["version"] == "2.5"
+    assert track_set.meta["feh"] == 0.0
+    assert track_set.meta["afe"] == 0.0
+    assert track_set.meta["z"] == pytest.approx(0.0163577, rel=1e-5)
     assert len(track_set) == 2
     assert [track.initial_mass for track in track_set] == [1.0, 2.0]
     first = track_set.tracks[0]

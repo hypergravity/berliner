@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 02:43+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -23,12 +23,1132 @@ msgstr ""
 msgid "`berliner.observables`"
 msgstr "`berliner.observables`"
 
-#: berliner.observables:1 of
-msgid "Observable-space utilities."
-msgstr "观测空间工具。"
+#: ../../api/observables.md:3
+msgid ""
+"`berliner.observables` turns stellar surface properties into synthetic photometry and"
+" provides the single-star forward-model facade:"
+msgstr "`berliner.observables` 将恒星表面性质转换为合成测光，并提供单星正向建模门面："
 
-#: ../../api/observables.md:11
-#, python-brace-format
-msgid "This module is a planned placeholder. See {doc}`../concepts/observables` for the intended design."
-msgstr "该模块是计划中的占位模块。预期设计参见 {doc}`../concepts/observables`。"
+#: ../../api/observables.md:6
+msgid ""
+"`berliner.observables.bc`: bolometric-correction grids for YBC and MIST BC, including"
+" jam `.npz` loaders and interpolators;"
+msgstr "`berliner.observables.bc`：YBC 与 MIST BC 的热改正网格，包括 jam `.npz` 加载器与插值器；"
+
+#: ../../api/observables.md:8
+msgid ""
+"`berliner.observables.photometry`: photometric-system metadata, the "
+"`PhotometricSystem` wrapper, and absolute/apparent magnitude synthesis;"
+msgstr "`berliner.observables.photometry`：测光系统元数据、`PhotometricSystem` 封装以及绝对/视星等合成；"
+
+#: ../../api/observables.md:10
+msgid ""
+"`berliner.observables.forward`: `forward_star`, combining track interpolation, "
+"`age_to_eep` inversion and photometry."
+msgstr "`berliner.observables.forward`：`forward_star`，组合轨迹插值、`age_to_eep` 反演与测光。"
+
+#: berliner.observables.photometry:1 of
+msgid "Photometric-system metadata and synthetic magnitudes from BC grids."
+msgstr "测光系统元数据与基于 BC 网格的合成星等。"
+
+#: berliner.observables.photometry:3 of
+msgid ""
+"The module wraps the two bolometric-correction backends (``berliner.observables.bc``)"
+" behind one ``PhotometricSystem`` descriptor and converts stellar surface properties "
+"into absolute and apparent magnitudes:"
+msgstr ""
+"该模块将两个热改正后端（``berliner.observables.bc``）封装在统一的 ``PhotometricSystem`` "
+"描述对象下，并将恒星表面性质转换为绝对星等与视星等："
+
+#: berliner.observables.photometry:7 of
+msgid ""
+"M_{\\mathrm{bol}} = M_{\\mathrm{bol},\\odot} - 2.5 \\log_{10}(L / L_\\odot),\n"
+"\\qquad M_{\\mathrm{band}} = M_{\\mathrm{bol}} - BC_{\\mathrm{band}}."
+msgstr ""
+"M_{\\mathrm{bol}} = M_{\\mathrm{bol},\\odot} - 2.5 \\log_{10}(L / L_\\odot),\n"
+"\\qquad M_{\\mathrm{band}} = M_{\\mathrm{bol}} - BC_{\\mathrm{band}}."
+
+#: berliner.observables.photometry:12 of
+msgid ""
+"The ``Av`` coordinate of every BC grid already includes extinction in the band "
+"magnitudes; ``m_bol`` stays intrinsic.  Apparent magnitudes are obtained by adding "
+"the distance modulus ``mu = 5 log10(d / 10 pc)``."
+msgstr ""
+"每个 BC 网格的 ``Av`` 坐标都已包含波段星等中的消光；``m_bol`` 保持内禀。视星等通过加上距离模数 ``mu = 5 log10(d / 10 "
+"pc)`` 得到。"
+
+#: berliner.observables.photometry.PhotometricSystem:1 of
+msgid "A named band set backed by one bolometric-correction grid."
+msgstr "由一个热改正网格支撑的具名波段集。"
+
+#: ../../api/observables.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.observables.photometry.PhotometricSystem:3 of
+msgid "Photometric-system label, usually the BC filter-set name."
+msgstr "测光系统标签，通常为 BC 滤镜集名称。"
+
+#: berliner.observables.photometry.PhotometricSystem:5 of
+msgid "Bolometric-correction family of ``bc``."
+msgstr "``bc`` 所属的热改正族。"
+
+#: berliner.observables.photometry.PhotometricSystem:7 of
+msgid "Filter system name in the jam data layout."
+msgstr "jam 数据布局中的滤镜系统名称。"
+
+#: berliner.observables.photometry.PhotometricSystem:9 of
+msgid "Native band names exposed by this system; each must exist in ``bc.filter_names``."
+msgstr "该系统暴露的原生波段名；每个名称都必须存在于 ``bc.filter_names`` 中。"
+
+#: berliner.observables.photometry.PhotometricSystem:12 of
+msgid "Underlying bolometric-correction interpolator."
+msgstr "底层的热改正插值器。"
+
+#: berliner.observables.photometry.PhotometricSystem:14 of
+msgid "Solar bolometric magnitude used for absolute magnitudes."
+msgstr "用于绝对星等的太阳热星等。"
+
+#: berliner.observables.photometry.PhotometricSystem:16 of
+msgid "Release label for YBC jam products."
+msgstr "YBC jam 产物的版本标签。"
+
+#: berliner.observables.photometry.PhotometricSystem:18 of
+msgid "Version label for MIST BC jam products."
+msgstr "MIST BC jam 产物的版本标签。"
+
+#: berliner.observables.photometry.PhotometricSystem.n_bands:1 of
+msgid "Number of bands exposed by the system."
+msgstr "系统暴露的波段数量。"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:1 of
+msgid "Resolve requested band names to positions in ``bc.filter_names``."
+msgstr "将请求的波段名解析为 ``bc.filter_names`` 中的位置。"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:3 of
+msgid "Band subset.  ``None`` keeps all system bands."
+msgstr "波段子集。``None`` 保留系统的全部波段。"
+
+#: ../../api/observables.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:6 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]\\, \\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]\\, \\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]\\]`"
+
+#: ../../api/observables.md
+msgid "Returns"
+msgstr "返回"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:7 of
+msgid ""
+"* **names** (*tuple[str, ...]*) -- Selected band names in requested order. * "
+"**positions** (*tuple[int, ...]*) -- Positions of ``names`` along the trailing "
+"dimension of ``bc``."
+msgstr ""
+"* **names** (*tuple[str, ...]*) -- 按请求顺序排列的选中波段名。* **positions** (*tuple[int, ...]*) "
+"-- ``names`` 在 ``bc`` 尾部维度中的位置。"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:7 of
+msgid "**names** (*tuple[str, ...]*) -- Selected band names in requested order."
+msgstr "**names** (*tuple[str, ...]*) -- 按请求顺序排列的选中波段名。"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:8 of
+msgid ""
+"**positions** (*tuple[int, ...]*) -- Positions of ``names`` along the trailing "
+"dimension of ``bc``."
+msgstr "**positions** (*tuple[int, ...]*) -- ``names`` 在 ``bc`` 尾部维度中的位置。"
+
+#: ../../api/observables.md
+msgid "Raises"
+msgstr "异常"
+
+#: berliner.observables.photometry.PhotometricSystem.resolve_bands:10 of
+msgid "If a requested band is not part of this system or the selection is     empty."
+msgstr "请求的波段不属于该系统，或选择为空。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:1 of
+msgid "Evaluate bolometric corrections with a common metallicity input."
+msgstr "以统一的金属丰度输入计算热改正。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:3
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:3
+#: berliner.observables.forward.StarObservation:24
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:3
+#: berliner.observables.photometry.photometry:3 of
+msgid "Effective temperature in Kelvin."
+msgstr "有效温度，单位为开尔文。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:5
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:5
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:5
+#: berliner.observables.photometry.photometry:5 of
+msgid "Surface gravity in dex."
+msgstr "表面重力，单位为 dex。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:7 of
+msgid ""
+"Metallicity interpreted as ``[Fe/H]`` or total ``Z`` according to "
+"``metallicity_kind``."
+msgstr "根据 ``metallicity_kind`` 解释为 ``[Fe/H]`` 或总金属丰度 ``Z`` 的金属丰度。"
+
+#: berliner.observables.forward.forward_star:18
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:10
+#: berliner.observables.photometry.photometry:13 of
+msgid "Convention of ``metallicity``."
+msgstr "``metallicity`` 的约定。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:9
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:12 of
+msgid "V-band extinction in magnitudes."
+msgstr "V 波段消光，单位为星等。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:14 of
+msgid "Alpha-element enhancement ``[alpha/Fe]``; must be zero for YBC."
+msgstr "α 元素增丰 ``[alpha/Fe]``；对 YBC 必须为零。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:16 of
+msgid "Total-to-selective extinction ratio; only ``3.1`` is supported by YBC tables."
+msgstr "总选择消光比；YBC 表仅支持 ``3.1``。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:19 of
+msgid "Solar metallicity used to convert between ``[Fe/H]`` and ``Z``."
+msgstr "用于在 ``[Fe/H]`` 与 ``Z`` 之间换算的太阳金属丰度。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:21
+#: berliner.observables.photometry.photometry:27 of
+msgid "Optional band subset; defaults to all system bands."
+msgstr "可选的波段子集；默认为系统全部波段。"
+
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:24
+#: berliner.observables.photometry.PhotometryResult:5 of
+msgid "Bolometric corrections with shape ``broadcast_shape + (n_bands,)``."
+msgstr "形状为 ``broadcast_shape + (n_bands,)`` 的热改正。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:21
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:37
+#: berliner.observables.photometry.PhotometricSystem.bolometric_corrections:27
+#: berliner.observables.photometry.bolometric_magnitude:10
+#: berliner.observables.photometry.distance_modulus:8 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
+
+#: berliner.observables.photometry.PhotometryResult:1 of
+msgid "Synthetic magnitudes for one or more sets of surface properties."
+msgstr "一组或多组表面性质的合成星等。"
+
+#: berliner.observables.photometry.PhotometryResult:3 of
+msgid "Band names along the trailing ``bc`` dimension."
+msgstr "沿 ``bc`` 尾部维度的波段名称。"
+
+#: berliner.observables.photometry.PhotometryResult:7 of
+msgid "Intrinsic bolometric magnitudes with shape ``broadcast_shape``."
+msgstr "形状为 ``broadcast_shape`` 的内禀热星等。"
+
+#: berliner.observables.photometry.PhotometryResult:9 of
+msgid ""
+"Absolute band magnitudes keyed by band name.  Extinction from ``av`` is included "
+"through the BC grid."
+msgstr "按波段名索引的绝对星等。``av`` 造成的消光已通过 BC 网格包含在内。"
+
+#: berliner.observables.photometry.PhotometryResult:12 of
+msgid "Distance modulus in magnitudes when ``distance_pc`` was supplied."
+msgstr "提供 ``distance_pc`` 时的距离模数（星等）。"
+
+#: berliner.observables.photometry.PhotometryResult:14 of
+msgid "Apparent band magnitudes when ``distance_pc`` was supplied."
+msgstr "提供 ``distance_pc`` 时的视星等（逐波段）。"
+
+#: berliner.observables.photometry.list_bands:1 of
+msgid "List the native bands stored for one BC filter set without loading it."
+msgstr "在不加载网格的情况下列出某个 BC 滤镜集存储的原生波段。"
+
+#: berliner.observables.photometry.list_bands:3
+#: berliner.observables.photometry.load_photometric_system:3 of
+msgid "Filter system name, for example ``\"CSST\"`` or ``\"LSST\"``."
+msgstr "滤镜系统名称，例如 ``\"CSST\"`` 或 ``\"LSST\"``。"
+
+#: berliner.observables.photometry.list_bands:5 of
+msgid "BC family."
+msgstr "BC 族。"
+
+#: berliner.observables.photometry.list_bands:7 of
+msgid "MIST BC version; required when ``source=\"mist\"``."
+msgstr "MIST BC 版本；``source=\"mist\"`` 时必需。"
+
+#: berliner.observables.photometry.list_bands:9 of
+msgid "YBC release label."
+msgstr "YBC 版本标签。"
+
+#: berliner.observables.photometry.list_bands:11
+#: berliner.observables.photometry.load_photometric_system:13 of
+msgid "Explicit berliner data root."
+msgstr "显式指定的 berliner 数据根目录。"
+
+#: berliner.observables.photometry.list_bands:14 of
+msgid "Native band names in the order stored by the jam product."
+msgstr "按 jam 产物存储顺序排列的原生波段名。"
+
+#: berliner.observables.photometry.list_bands:16 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+
+#: berliner.observables.photometry.list_bands:18 of
+msgid "If ``source`` or ``version`` is invalid."
+msgstr "``source`` 或 ``version`` 无效时。"
+
+#: berliner.observables.photometry.list_bands:19 of
+msgid "If the jam archive does not exist."
+msgstr "jam 归档不存在时。"
+
+#: berliner.observables.photometry.load_photometric_system:1 of
+msgid "Load a jam bolometric-correction grid as a photometric system."
+msgstr "将 jam 热改正网格加载为测光系统。"
+
+#: berliner.observables.photometry.load_photometric_system:5 of
+msgid "Bolometric-correction family."
+msgstr "热改正族。"
+
+#: berliner.observables.photometry.load_photometric_system:7 of
+msgid "MIST BC version (for example ``\"2.5\"``); required for ``source=\"mist\"``."
+msgstr "MIST BC 版本（例如 ``\"2.5\"``）；``source=\"mist\"`` 时必需。"
+
+#: berliner.observables.photometry.load_photometric_system:9 of
+msgid "YBC release label (default ``20211014``)."
+msgstr "YBC 版本标签（默认 ``20211014``）。"
+
+#: berliner.observables.photometry.load_photometric_system:11 of
+msgid "Optional band subset to expose; defaults to all filters in the grid."
+msgstr "可选暴露的波段子集；默认为网格中的全部滤镜。"
+
+#: berliner.observables.photometry.load_photometric_system:15 of
+msgid "YBC library-selection mode."
+msgstr "YBC 库选择模式。"
+
+#: berliner.observables.photometry.load_photometric_system:18 of
+msgid "Descriptor carrying the BC interpolator and band metadata."
+msgstr "携带 BC 插值器与波段元数据的描述对象。"
+
+#: berliner.observables.photometry.load_photometric_system:20 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.photometry.PhotometricSystem\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.photometry.PhotometricSystem\\``"
+
+#: berliner.observables.photometry.load_photometric_system:22 of
+msgid "If the source, version, or requested bands are invalid."
+msgstr "source、version 或请求的波段无效时。"
+
+#: berliner.observables.photometry.load_photometric_system:23 of
+msgid "If the jam archive is missing."
+msgstr "jam 归档缺失时。"
+
+#: berliner.observables.photometry.bolometric_magnitude:1 of
+msgid "Convert ``log10(L / Lsun)`` to an intrinsic bolometric magnitude."
+msgstr "将 ``log10(L / Lsun)`` 转换为内禀热星等。"
+
+#: berliner.observables.photometry.bolometric_magnitude:3
+#: berliner.observables.photometry.photometry:7 of
+msgid "Logarithmic luminosity in solar units."
+msgstr "以太阳为单位的光度对数。"
+
+#: berliner.observables.photometry.bolometric_magnitude:5 of
+msgid "Solar bolometric magnitude."
+msgstr "太阳热星等。"
+
+#: berliner.observables.photometry.bolometric_magnitude:8 of
+msgid "Bolometric magnitude with the shape of ``log_l``."
+msgstr "与 ``log_l`` 形状相同的热星等。"
+
+#: berliner.observables.photometry.bolometric_magnitude:12 of
+msgid "If ``mbol_sun`` is not finite."
+msgstr "``mbol_sun`` 非有限时。"
+
+#: berliner.observables.photometry.distance_modulus:1 of
+msgid "Compute the distance modulus for distances in parsec."
+msgstr "计算以秒差距为单位的距离所对应的距离模数。"
+
+#: berliner.observables.photometry.distance_modulus:3 of
+msgid "Distance in parsec; must be finite and positive."
+msgstr "以秒差距为单位的距离；必须有限且为正。"
+
+#: berliner.observables.photometry.distance_modulus:6 of
+msgid "Distance modulus with the shape of ``distance_pc``."
+msgstr "与 ``distance_pc`` 形状相同的距离模数。"
+
+#: berliner.observables.photometry.distance_modulus:10 of
+msgid "If any distance is non-finite or non-positive."
+msgstr "任一距离非有限或非正时。"
+
+#: berliner.observables.photometry.photometry:1 of
+msgid "Compute synthetic absolute and apparent magnitudes from BC grids."
+msgstr "基于 BC 网格计算合成绝对星等与视星等。"
+
+#: berliner.observables.photometry.photometry:9 of
+msgid "Metallicity as ``[Fe/H]`` or ``Z`` according to ``metallicity_kind``."
+msgstr "根据 ``metallicity_kind`` 解释为 ``[Fe/H]`` 或 ``Z`` 的金属丰度。"
+
+#: berliner.observables.photometry.photometry:11 of
+msgid "Photometric system and BC grid used for the evaluation."
+msgstr "用于计算的测光系统与 BC 网格。"
+
+#: berliner.observables.photometry.photometry:15 of
+msgid ""
+"V-band extinction in magnitudes.  Extinction is already encoded in the BC grid, so "
+"``absolute_magnitudes`` include it."
+msgstr "V 波段消光（星等）。消光已编码在 BC 网格中，因此 ``absolute_magnitudes`` 已包含消光。"
+
+#: berliner.observables.photometry.photometry:18 of
+msgid "Alpha-element enhancement ``[alpha/Fe]``; must be zero for YBC grids."
+msgstr "α 元素增丰 ``[alpha/Fe]``；对 YBC 网格必须为零。"
+
+#: berliner.observables.photometry.photometry:20 of
+msgid "Total-to-selective extinction ratio (``3.1`` for YBC)."
+msgstr "总选择消光比（YBC 为 ``3.1``）。"
+
+#: berliner.observables.photometry.photometry:22 of
+msgid ""
+"Distance in parsec.  When supplied, apparent magnitudes and the distance modulus are "
+"returned."
+msgstr "距离（秒差距）。提供后会返回视星等与距离模数。"
+
+#: berliner.observables.forward.forward_star:32
+#: berliner.observables.photometry.photometry:25 of
+msgid "Solar metallicity used for ``[Fe/H]`` <-> ``Z`` conversion."
+msgstr "用于 ``[Fe/H]`` 与 ``Z`` 换算的太阳金属丰度。"
+
+#: berliner.observables.photometry.photometry:30 of
+msgid "Structured bolometric corrections and magnitudes."
+msgstr "结构化热改正与星等。"
+
+#: berliner.observables.photometry.photometry:32 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.photometry.PhotometryResult\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.photometry.PhotometryResult\\``"
+
+#: berliner.observables.photometry.photometry:34 of
+msgid ""
+"If inputs are non-finite, temperatures/metallicities/distances are     non-positive "
+"where required, or requested bands are unknown."
+msgstr "输入非有限、温度/金属丰度/距离在要求为正处非正，或请求的波段未知时。"
+
+#: berliner.observables.forward:1 of
+msgid "Single-star forward modeling from age, mass and metallicity."
+msgstr "基于年龄、质量和金属丰度的单星正向建模。"
+
+#: berliner.observables.forward:3 of
+msgid "The facade chains three steps while staying on the track EEP coordinate:"
+msgstr "门面在轨迹 EEP 坐标上串联三个步骤："
+
+#: berliner.observables.forward:5 of
+msgid "interpolate the enclosing tracks in ``log10(initial_mass)`` at fixed EEP;"
+msgstr "在固定 EEP 处按 ``log10(initial_mass)`` 对相邻轨迹插值；"
+
+#: berliner.observables.forward:6 of
+msgid ""
+"invert the resulting ``age(eep)`` relation with ``age_to_eep`` from "
+"``berliner.coordinates``;"
+msgstr "用 ``berliner.coordinates`` 中的 ``age_to_eep`` 反演得到的 ``age(eep)`` 关系；"
+
+#: berliner.observables.forward:8 of
+msgid ""
+"evaluate surface properties at that EEP and convert them to magnitudes through a "
+"``PhotometricSystem``."
+msgstr "在该 EEP 处计算表面性质，并通过 ``PhotometricSystem`` 转换为星等。"
+
+#: berliner.observables.forward.StarObservation:1 of
+msgid "Structured prediction of the single-star forward model."
+msgstr "单星正向模型的结构化预测结果。"
+
+#: berliner.observables.forward.StarObservation:3 of
+msgid ""
+"All array fields share the broadcast shape of the input parameters; scalar inputs "
+"produce zero-dimensional arrays."
+msgstr "所有数组字段共享输入参数的广播形状；标量输入产生零维数组。"
+
+#: berliner.observables.forward.StarObservation:6 of
+msgid "Requested ages in years."
+msgstr "请求的年龄（年）。"
+
+#: berliner.observables.forward.StarObservation:8 of
+msgid "Requested initial masses in solar masses."
+msgstr "请求的初始质量（太阳质量）。"
+
+#: berliner.observables.forward.StarObservation:10 of
+msgid "Requested metallicity values."
+msgstr "请求的金属丰度值。"
+
+#: berliner.observables.forward.StarObservation:12 of
+msgid "Interpretation of ``metallicity``."
+msgstr "``metallicity`` 的解释方式。"
+
+#: berliner.observables.forward.StarObservation:14 of
+msgid "Alpha-element enhancement used for the BC evaluation."
+msgstr "用于 BC 计算的 α 元素增丰。"
+
+#: berliner.observables.forward.StarObservation:16 of
+msgid "EEP coordinate located at the requested age."
+msgstr "目标年龄对应的 EEP 坐标。"
+
+#: berliner.observables.forward.StarObservation:18
+#: berliner.observables.forward.StarObservation:20
+#: berliner.observables.forward.StarObservation:22 of
+msgid "Logarithmic effective temperature, surface gravity and luminosity."
+msgstr "对数有效温度、表面重力和光度。"
+
+#: berliner.observables.forward.StarObservation:26 of
+msgid "Bolometric corrections and absolute/apparent magnitudes."
+msgstr "热改正以及绝对/视星等。"
+
+#: berliner.observables.forward.StarObservation.magnitudes:1 of
+msgid "Absolute band magnitudes keyed by band name."
+msgstr "按波段名索引的绝对星等。"
+
+#: berliner.observables.forward.StarObservation.apparent_magnitudes:1 of
+msgid "Apparent band magnitudes when a distance was supplied."
+msgstr "提供距离时的视星等（逐波段）。"
+
+#: berliner.observables.forward.forward_star:1 of
+msgid "Predict the observable state of a single star."
+msgstr "预测单颗恒星的可观测状态。"
+
+#: berliner.observables.forward.forward_star:3 of
+msgid "Age in years; must be positive."
+msgstr "年龄（年）；必须为正。"
+
+#: berliner.observables.forward.forward_star:5 of
+msgid "Initial mass in solar masses; must be positive and lie within the track grid."
+msgstr "初始质量（太阳质量）；必须为正且位于轨迹网格范围内。"
+
+#: berliner.observables.forward.forward_star:8 of
+msgid ""
+"Metallicity interpreted as ``[Fe/H]`` or total ``Z`` according to "
+"``metallicity_kind``.  When the track set carries composition metadata the value is "
+"validated against it and the native track composition is used for the BC grid."
+msgstr ""
+"根据 ``metallicity_kind`` 解释为 ``[Fe/H]`` 或总金属丰度 ``Z`` "
+"的金属丰度。当轨迹集带有成分元数据时，会与元数据校验并使用轨迹原生成分为 BC 网格计算。"
+
+#: berliner.observables.forward.forward_star:13 of
+msgid ""
+"EEP-resampled tracks sharing one composition.  Tracks must provide ``eep``, ``age``, "
+"``log_teff``, ``log_g`` and ``log_l`` columns."
+msgstr "共享同一成分的 EEP 重采样轨迹。轨迹必须提供 ``eep``、``age``、``log_teff``、``log_g`` 与 ``log_l`` 列。"
+
+#: berliner.observables.forward.forward_star:16 of
+msgid "Photometric system and BC grid for magnitude synthesis."
+msgstr "用于星等合成的测光系统与 BC 网格。"
+
+#: berliner.observables.forward.forward_star:20 of
+msgid ""
+"Alpha-element enhancement for the BC grid.  Defaults to the track metadata value when"
+" present, otherwise zero."
+msgstr "用于 BC 网格的 α 元素增丰。存在轨迹元数据时默认取该值，否则为零。"
+
+#: berliner.observables.forward.forward_star:23 of
+msgid "Band subset; defaults to all bands of ``photometry``."
+msgstr "波段子集；默认为 ``photometry`` 的全部波段。"
+
+#: berliner.observables.forward.forward_star:25 of
+msgid ""
+"V-band extinction in magnitudes; extinction is included in the BC grid so absolute "
+"magnitudes are extincted while ``m_bol`` stays intrinsic."
+msgstr "V 波段消光（星等）；消光已包含在 BC 网格中，因此绝对星等已消光而 ``m_bol`` 保持内禀。"
+
+#: berliner.observables.forward.forward_star:28 of
+msgid "Total-to-selective extinction ratio (``3.1`` for YBC grids)."
+msgstr "总选择消光比（YBC 网格为 ``3.1``）。"
+
+#: berliner.observables.forward.forward_star:30 of
+msgid "Distance in parsec; enables apparent magnitudes and distance modulus."
+msgstr "距离（秒差距）；启用视星等与距离模数。"
+
+#: berliner.observables.forward.forward_star:34 of
+msgid "Age interpolation mode for the EEP inversion."
+msgstr "EEP 反演使用的年龄插值模式。"
+
+#: berliner.observables.forward.forward_star:36 of
+msgid ""
+"Integer EEP interval searched; defaults to the shared MIST/PARSEC pre-TPAGB range "
+"``(1, 808)``.  Tracks shorter than the upper bound are used up to their last "
+"available EEP."
+msgstr "搜索的整数 EEP 区间；默认为 MIST/PARSEC 共享的 pre-TPAGB 范围 ``(1, 808)``。短于上限的轨迹使用到其最后一个可用 EEP。"
+
+#: berliner.observables.forward.forward_star:40 of
+msgid ""
+"If ``True``, raise ``ValueError`` when masses or ages fall outside the track grid; "
+"otherwise those entries return NaN."
+msgstr "若为 ``True``，质量或年龄超出轨迹网格时抛出 ``ValueError``；否则这些条目返回 NaN。"
+
+#: berliner.observables.forward.forward_star:44 of
+msgid "EEP coordinate, surface properties and synthetic magnitudes."
+msgstr "EEP 坐标、表面性质与合成星等。"
+
+#: berliner.observables.forward.forward_star:46 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.forward.StarObservation\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.forward.StarObservation\\``"
+
+#: berliner.observables.forward.forward_star:48 of
+msgid ""
+"If parameters are malformed, requested metallicity or ``alpha_feh``     conflicts "
+"with the track composition, or bounds are exceeded with     ``bounds_error=True``."
+msgstr "参数格式错误、请求的金属丰度或 ``alpha_feh`` 与轨迹成分冲突，或在 ``bounds_error=True`` 时超出边界。"
+
+#: berliner.observables.forward.forward_star:49 of
+msgid "If required track columns are missing."
+msgstr "缺少必需的轨迹列。"
+
+#: berliner.observables.bc:1 of
+msgid "Bolometric-correction grids and loaders."
+msgstr "热改正网格与加载器。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:1 of
+msgid "Multilinear interpolator for a jam MIST BC grid."
+msgstr "jam MIST BC 网格的多线性插值器。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:3 of
+msgid "MIST BC version, ``\"1.2\"`` or ``\"2.5\"``."
+msgstr "MIST BC 版本，``\"1.2\"`` 或 ``\"2.5\"``。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:5 of
+msgid "Filter names along the trailing output dimension."
+msgstr "沿末尾输出维度的滤镜名称。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:7
+#: berliner.observables.bc.mist.MISTBCInterpolator:9
+#: berliner.observables.bc.mist.MISTBCInterpolator:11
+#: berliner.observables.bc.mist.MISTBCInterpolator:13
+#: berliner.observables.bc.mist.MISTBCInterpolator:15
+#: berliner.observables.bc.mist.MISTBCInterpolator:17 of
+msgid "Explicit grid axes of the jam product (singleton axes are allowed)."
+msgstr "jam 产物的显式网格轴（允许单元素轴）。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:19 of
+msgid "Interpolator over the non-singleton axes."
+msgstr "在非单元素轴上的插值器。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:21 of
+msgid "Names of the non-singleton axes, in interpolator order."
+msgstr "非单元素轴的名称，按插值器顺序排列。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator:23 of
+msgid "Whether out-of-grid queries raise instead of returning ``fill_value``."
+msgstr "超出网格的查询是抛出异常还是返回 ``fill_value``。"
+
+#: berliner.observables.bc.MISTBCInterpolator.n_filters:1
+#: berliner.observables.bc.YBCInterpolator.n_filters:1
+#: berliner.observables.bc.mist.MISTBCInterpolator.n_filters:1
+#: berliner.observables.bc.ybc.YBCInterpolator.n_filters:1 of
+msgid "Number of filters in the trailing output dimension."
+msgstr "末尾输出维度中的滤镜数量。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:1 of
+msgid "Evaluate MIST bolometric corrections."
+msgstr "计算 MIST 热改正。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:7 of
+msgid "Metallicity ``[Fe/H]``."
+msgstr "金属丰度 ``[Fe/H]``。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:11 of
+msgid ""
+"Alpha-element enhancement ``[alpha/Fe]``.  Must be zero for v1.2 tables, which have "
+"no alpha axis."
+msgstr "α 元素增丰 ``[alpha/Fe]``。对于没有 alpha 轴的 v1.2 表，该值必须为零。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:14 of
+msgid "Total-to-selective extinction ratio.  Currently only ``3.1`` is tabulated."
+msgstr "总消光与选择消光之比。目前仅列出了 ``3.1``。"
+
+#: berliner.observables.bc.mist.MISTBCInterpolator.bc:18
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:34 of
+msgid "Bolometric corrections with shape ``broadcast_shape + (n_filters,)``."
+msgstr "热改正，形状为 ``broadcast_shape + (n_filters,)``。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:1 of
+msgid "Patch-grid interpolator for one YBC filter set."
+msgstr "单个 YBC 滤镜系统的 patch 网格插值器。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:3 of
+msgid "Mosaic interpolator over all YBC tables with the policy attached."
+msgstr "覆盖所有 YBC 表的镶嵌插值器，并附带权重策略。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:5 of
+msgid "Weight policy used by ``grid``."
+msgstr "``grid`` 使用的权重策略。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:7 of
+msgid "Filter names in the trailing output dimension."
+msgstr "末尾输出维度中的滤镜名称。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:9 of
+msgid "Av grid nodes stored in the tables."
+msgstr "表中存储的 Av 网格节点。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:11
+#: berliner.observables.bc.ybc.YBCInterpolator:13 of
+msgid "Solar constants read from the FITS headers."
+msgstr "从 FITS 头读取的太阳常数。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator:15 of
+msgid "Table version string from the FITS headers."
+msgstr "从 FITS 头读取的表版本字符串。"
+
+#: berliner.observables.bc.YBCInterpolator.patches:1
+#: berliner.observables.bc.ybc.YBCInterpolator.patches:1 of
+msgid "Patches making up the mosaic grid."
+msgstr "构成镶嵌网格的各个 patch。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:1 of
+msgid "Evaluate bolometric corrections."
+msgstr "计算热改正。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:7 of
+msgid "Total metallicity mass fraction."
+msgstr "总金属质量分数。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:9 of
+msgid ""
+"V-band extinction in magnitudes.  Values outside the tabulated Av range are clipped "
+"with a warning."
+msgstr "V 波段消光，单位为星等。超出表中 Av 范围的值会被截断并给出警告。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:12 of
+msgid ""
+"Mass-loss rate in solar masses per year.  Non-positive or missing values are treated "
+"as no wind."
+msgstr "质量损失率，单位为太阳质量每年。非正值或缺失值按无星风处理。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:15
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:18 of
+msgid ""
+"Hydrogen and helium mass fractions.  Defaults follow the solar-scaled PARSEC relation"
+" from ``z``."
+msgstr "氢和氦的质量分数。默认值遵循由 ``z`` 按太阳比例缩放的 PARSEC 关系。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:21
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:24
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:27 of
+msgid ""
+"Carbon, oxygen, and nitrogen mass fractions.  Defaults are scaled from ``z`` using "
+"the YBC C-code solar ratios."
+msgstr "碳、氧和氮的质量分数。默认值使用 YBC C 代码的太阳比例由 ``z`` 缩放得到。"
+
+#: berliner.observables.bc.ybc.YBCInterpolator.bc:30 of
+msgid ""
+"``log10`` transformed radius for PoWR stars.  Required only for points routed to the "
+"PoWR libraries."
+msgstr "PoWR 恒星的 ``log10`` 变换半径。仅对路由到 PoWR 库的点必需。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:1 of
+msgid "Metadata parsed from one entry of a YBC ``.list`` file."
+msgstr "从 YBC ``.list`` 文件的一条记录解析得到的元数据。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:3 of
+msgid "Position of the table in the list file; also the patch ID used by the weight policy."
+msgstr "该表在列表文件中的位置；同时也是权重策略使用的 patch ID。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:6 of
+msgid "Zero-based index of the library block in the list file."
+msgstr "该库块在列表文件中的零基索引。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:8 of
+msgid ""
+"YBC library label (``-2`` C stars, ``-1`` COMARCS M, ``0`` Phoenix, ``1`` ATLAS9, "
+"``2``/``3``/``4`` WM-basic with ``Mdot=1e-7/1e-6/1e-5``, ``5`` PoWR WN, ``6`` PoWR "
+"WC, ``10`` Koester)."
+msgstr ""
+"YBC 库标签（``-2`` C 星，``-1`` COMARCS M，``0`` Phoenix，``1`` ATLAS9，``2``/``3``/``4`` 对应 "
+"``Mdot=1e-7/1e-6/1e-5`` 的 WM-basic，``5`` PoWR WN，``6`` PoWR WC，``10`` Koester）。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:13 of
+msgid "FITS file name relative to the filter's ``regrid`` directory."
+msgstr "相对于该滤镜 ``regrid`` 目录的 FITS 文件名。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:15 of
+msgid "Nominal logTeff grid step listed in the block header."
+msgstr "块头中列出的标称 logTeff 网格步长。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:17 of
+msgid "Nominal logg or logRt grid step listed in the block header."
+msgstr "块头中列出的标称 logg 或 logRt 网格步长。"
+
+#: berliner.observables.bc.ybc.YBCTableInfo:19 of
+msgid ""
+"Chemical/grid parameters stored after the filename.  For ordinary libraries this is "
+"``(Z, [M/H], [alpha/Fe])``; for C stars ``(Z, [M/H], C/O, Cex)``; for PoWR ``(X, Y, "
+"C, N, O, Ne, Fe)``."
+msgstr ""
+"文件名之后存储的化学/网格参数。普通库为 ``(Z, [M/H], [alpha/Fe])``；C 星为 ``(Z, [M/H], C/O, Cex)``；PoWR 为 "
+"``(X, Y, C, N, O, Ne, Fe)``。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:1 of
+msgid "Patch-selection and blending policy for YBC tables."
+msgstr "YBC 表的 patch 选择与混合策略。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:3 of
+msgid "Metallicity-sorted tables for ordinary labels."
+msgstr "普通标签按金属丰度排序的表。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:5 of
+msgid "C-star table groups."
+msgstr "C 星表分组。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:7 of
+msgid "PoWR WN table groups in the order subsmc, smc, lmc, sol."
+msgstr "按 subsmc、smc、lmc、sol 顺序排列的 PoWR WN 表分组。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:9 of
+msgid "Table used for PoWR WC stars."
+msgstr "用于 PoWR WC 星的表。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:11 of
+msgid ""
+"Library-selection mode.  ``\"default\"`` applies the multi-library YBC transition "
+"rules; the other two restrict all stars to one library."
+msgstr "库选择模式。``\"default\"`` 应用多库 YBC 过渡规则；另外两种模式将所有恒星限制在单一库中。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy:14
+#: berliner.observables.bc.ybc.YBCWeightPolicy:16
+#: berliner.observables.bc.ybc.build_ybc_policy:9
+#: berliner.observables.bc.ybc.build_ybc_policy:11 berliner.observables.bc.ybc.load_ybc:13
+#: berliner.observables.bc.ybc.load_ybc:15 berliner.observables.bc.ybc.load_ybc_jam:7
+#: berliner.observables.bc.ybc.load_ybc_jam:9 of
+msgid "Phoenix/ATLAS9 transition boundaries in Kelvin."
+msgstr "Phoenix/ATLAS9 过渡边界，单位为开尔文。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy.select:1 of
+msgid "Compute patch IDs and weights for YBC query points."
+msgstr "为 YBC 查询点计算 patch ID 和权重。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy.select:3 of
+msgid "Array with shape ``(n_points, 11)`` in the column order given by ``YBC_COORDINATES``."
+msgstr "形状为 ``(n_points, 11)`` 的数组，列顺序由 ``YBC_COORDINATES`` 给出。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy.select:7 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.int64\\`\\]\\, "
+"\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.int64\\`\\]\\, "
+"\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]\\]`"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy.select:8 of
+msgid ""
+"* **patch_ids** (*NDArrayInt*) -- Patch IDs with shape ``(n_points, 4)``; unused "
+"slots are ``-1``. * **weights** (*NDArrayFloat*) -- Non-negative weights with shape "
+"``(n_points, 4)``."
+msgstr ""
+"* **patch_ids** (*NDArrayInt*) -- 形状为 ``(n_points, 4)`` 的 patch ID；未使用的槽位为 ``-1``。 * "
+"**weights** (*NDArrayFloat*) -- 形状为 ``(n_points, 4)`` 的非负权重。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy.select:8 of
+msgid ""
+"**patch_ids** (*NDArrayInt*) -- Patch IDs with shape ``(n_points, 4)``; unused slots "
+"are ``-1``."
+msgstr "**patch_ids** (*NDArrayInt*) -- 形状为 ``(n_points, 4)`` 的 patch ID；未使用的槽位为 ``-1``。"
+
+#: berliner.observables.bc.ybc.YBCWeightPolicy.select:9 of
+msgid "**weights** (*NDArrayFloat*) -- Non-negative weights with shape ``(n_points, 4)``."
+msgstr "**weights** (*NDArrayFloat*) -- 形状为 ``(n_points, 4)`` 的非负权重。"
+
+#: berliner.observables.bc.ybc.build_ybc_policy:1 of
+msgid "Build a YBC weight policy from parsed table metadata."
+msgstr "根据解析得到的表元数据构建 YBC 权重策略。"
+
+#: berliner.observables.bc.ybc.build_ybc_policy:3 of
+msgid ""
+"Table metadata parsed from a YBC ``.list`` file.  Patch IDs must be unique non-"
+"negative integers and should match the patches supplied to ``PatchGridInterpolator``."
+msgstr ""
+"从 YBC ``.list`` 文件解析得到的表元数据。patch ID 必须是唯一的非负整数，并应与传给 ``PatchGridInterpolator`` 的 "
+"patch 一致。"
+
+#: berliner.observables.bc.ybc.build_ybc_policy:7 of
+msgid "Library-selection mode."
+msgstr "库选择模式。"
+
+#: berliner.observables.bc.ybc.build_ybc_policy:14 of
+msgid "Policy with precomputed metallicity, C-star, and PoWR lookup tables."
+msgstr "带有预计算金属丰度、C 星和 PoWR 查找表的策略。"
+
+#: berliner.observables.bc.ybc.build_ybc_policy:16 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.bc.ybc.YBCWeightPolicy\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.bc.ybc.YBCWeightPolicy\\``"
+
+#: berliner.observables.bc.ybc.build_ybc_policy:18 of
+msgid ""
+"If unsupported labels occur, required parameters are malformed, or     PoWR tables "
+"cannot be grouped into four metallicity blocks."
+msgstr "出现不支持的标签、必需参数格式错误，或 PoWR 表无法分为四个金属丰度块时抛出。"
+
+#: berliner.observables.bc.mist.load_mist_bc:1 of
+msgid "Load a jam MIST BC grid."
+msgstr "加载 jam MIST BC 网格。"
+
+#: berliner.observables.bc.mist.load_mist_bc:3 of
+msgid "MIST BC version, ``\"1.2\"`` or ``\"2.5\"`` (leading ``\"v\"`` accepted)."
+msgstr "MIST BC 版本，``\"1.2\"`` 或 ``\"2.5\"``（可带前缀 ``\"v\"``）。"
+
+#: berliner.observables.bc.mist.load_mist_bc:5 of
+msgid "MIST filter system name."
+msgstr "MIST 滤镜系统名称。"
+
+#: berliner.observables.bc.mist.load_mist_bc:7 of
+msgid ""
+"Explicit path to a jam ``.npz`` file.  When omitted the path is resolved from "
+"``berliner.data.mist_bc_jam_path``."
+msgstr "jam ``.npz`` 文件的显式路径。省略时由 ``berliner.data.mist_bc_jam_path`` 解析路径。"
+
+#: berliner.observables.bc.mist.load_mist_bc:10 of
+msgid "Explicit data root used when ``path`` is omitted."
+msgstr "省略 ``path`` 时使用的显式数据根目录。"
+
+#: berliner.observables.bc.mist.load_mist_bc:12 of
+msgid "Optional subset/order of filters to keep."
+msgstr "可选：要保留的滤镜子集及其顺序。"
+
+#: berliner.observables.bc.mist.load_mist_bc:14
+#: berliner.observables.bc.mist.load_mist_bc:16 of
+msgid "Out-of-grid interpolation behaviour."
+msgstr "超出网格时的插值行为。"
+
+#: berliner.observables.bc.mist.load_mist_bc:18 of
+msgid ""
+"If ``True`` and the jam file is missing, try to build it from "
+"``<data_root>/raw/mist/v<version>/bc/<filter_set>.txz`` (or an extracted directory)."
+msgstr ""
+"若为 ``True`` 且 jam 文件缺失，则尝试从 "
+"``<data_root>/raw/mist/v<version>/bc/<filter_set>.txz``（或已解压目录）构建。"
+
+#: berliner.observables.bc.mist.load_mist_bc:23 of
+msgid "Interpolator over the requested jam MIST BC grid."
+msgstr "请求的 jam MIST BC 网格对应的插值器。"
+
+#: berliner.observables.bc.mist.load_mist_bc:25 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.bc.mist.MISTBCInterpolator\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.bc.mist.MISTBCInterpolator\\``"
+
+#: berliner.observables.bc.ybc.load_ybc:1 of
+msgid "Load a YBC filter set into a multi-patch interpolator."
+msgstr "将 YBC 滤镜系统加载为多 patch 插值器。"
+
+#: berliner.observables.bc.ybc.load_ybc:3 of
+msgid ""
+"Directory containing the YBC tables.  It may be either the directory that directly "
+"holds ``<filter_set>/`` and the ``.list`` file, or a parent containing a ``YBC/`` "
+"directory with that layout."
+msgstr "包含 YBC 表的目录。它可以是直接包含 ``<filter_set>/`` 和 ``.list`` 文件的目录，也可以是包含上述布局的 ``YBC/`` 目录的父目录。"
+
+#: berliner.observables.bc.ybc.load_ybc:7 of
+msgid "Filter system name, e.g. ``\"ubvrijhklm\"`` or ``\"CSST\"``."
+msgstr "滤镜系统名称，例如 ``\"ubvrijhklm\"`` 或 ``\"CSST\"``。"
+
+#: berliner.observables.bc.ybc.load_ybc:9 of
+msgid "Relative path of the YBC list file inside the YBC directory."
+msgstr "YBC 目录内列表文件的相对路径。"
+
+#: berliner.observables.bc.ybc.load_ybc:11 of
+msgid "Library selection mode passed to ``YBCWeightPolicy``."
+msgstr "传给 ``YBCWeightPolicy`` 的库选择模式。"
+
+#: berliner.observables.bc.ybc.load_ybc:18 of
+msgid "Overall interpolator with all YBC patches and the weight policy."
+msgstr "包含全部 YBC patch 与权重策略的总插值器。"
+
+#: berliner.observables.bc.ybc.load_ybc:20 berliner.observables.bc.ybc.load_ybc_jam:14 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.bc.ybc.YBCInterpolator\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.observables.bc.ybc.YBCInterpolator\\``"
+
+#: berliner.observables.bc.ybc.load_ybc_jam:1 of
+msgid "Load a jam YBC ``.npz`` product."
+msgstr "加载 jam YBC ``.npz`` 产物。"
+
+#: berliner.observables.bc.ybc.load_ybc_jam:3 of
+msgid "Jam ``.npz`` file produced by ``save_ybc_jam``."
+msgstr "由 ``save_ybc_jam`` 生成的 jam ``.npz`` 文件。"
+
+#: berliner.observables.bc.ybc.load_ybc_jam:5 of
+msgid "Library-selection mode for the weight policy."
+msgstr "权重策略的库选择模式。"
+
+#: berliner.observables.bc.ybc.load_ybc_jam:12 of
+msgid "Overall interpolator with patches and policy reconstructed."
+msgstr "重建出 patch 和权重策略的总插值器。"
+
+#: berliner.observables.bc.ybc.load_ybc_jam:16 of
+msgid "If ``path`` does not exist."
+msgstr "``path`` 不存在时抛出。"
+
+#: berliner.observables.bc.ybc.load_ybc_jam:17 of
+msgid "If the file schema or content is invalid."
+msgstr "文件 schema 或内容无效时抛出。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:1 of
+msgid "Convert a MIST BC archive/directory into one jam ``.npz`` grid."
+msgstr "将 MIST BC 归档/目录转换为单个 jam ``.npz`` 网格。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:3 of
+msgid "Either a ``.txz`` archive or an extracted directory with MIST BC text files."
+msgstr "``.txz`` 归档或包含 MIST BC 文本文件的解压目录。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:6
+#: berliner.observables.bc.ybc.save_ybc_jam:8 of
+msgid "Destination ``.npz`` path; parent directories are created."
+msgstr "目标 ``.npz`` 路径；会自动创建父目录。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:8 of
+msgid ""
+"MIST version (``\"1.2\"`` or ``\"2.5\"``).  If omitted it is inferred from ``source``"
+" path components or the file column layout."
+msgstr "MIST 版本（``\"1.2\"`` 或 ``\"2.5\"``）。省略时根据 ``source`` 路径组件或文件列布局推断。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:11 of
+msgid "Filter system name.  If omitted it is inferred from an archive name."
+msgstr "滤镜系统名称。省略时根据归档文件名推断。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:14
+#: berliner.observables.bc.ybc.save_ybc_jam:15 of
+msgid "The written jam file path."
+msgstr "写入的 jam 文件路径。"
+
+#: berliner.observables.bc.mist.save_mist_bc_jam:16
+#: berliner.observables.bc.ybc.save_ybc_jam:17 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\``"
+
+#: berliner.observables.bc.ybc.save_ybc_jam:1 of
+msgid "Convert raw YBC tables into one jam ``.npz`` product."
+msgstr "将原始 YBC 表转换为单个 jam ``.npz`` 产物。"
+
+#: berliner.observables.bc.ybc.save_ybc_jam:3 of
+msgid "Raw YBC directory, either containing ``YBC/`` or being that directory itself."
+msgstr "原始 YBC 目录，可以是包含 ``YBC/`` 的目录，或就是该目录本身。"
+
+#: berliner.observables.bc.ybc.save_ybc_jam:6 of
+msgid "Filter system name, e.g. ``\"CSST\"``."
+msgstr "滤镜系统名称，例如 ``\"CSST\"``。"
+
+#: berliner.observables.bc.ybc.save_ybc_jam:10 of
+msgid "Relative name of the YBC list file."
+msgstr "YBC 列表文件的相对名称。"
+
+#: berliner.observables.bc.ybc.save_ybc_jam:12 of
+msgid "Release label stored in the file metadata."
+msgstr "存储在文件元数据中的发布标签。"
+
+#: berliner.observables.bc.ybc:1 of
+msgid "YBC bolometric-correction tables as a multi-patch interpolator."
+msgstr "以多 patch 插值器形式提供的 YBC 热改正表。"
+
+#: berliner.observables.bc.ybc:3 of
+msgid ""
+"This module loads the publicly distributed YBC normal (non-rotating) tables (Chen et "
+"al. 2019, A&A 632, A105) and organises them into a ``PatchGridInterpolator``."
+msgstr ""
+"本模块加载公开分发的 YBC 常规（非旋转）表（Chen et al. 2019, A&A 632, A105），并将其组织为 "
+"``PatchGridInterpolator``。"
+
+#: berliner.observables.bc.ybc:7 of
+msgid ""
+"Each FITS table of a filter set becomes one ``Patch`` with local axes ``(logTeff, "
+"logg, Av)`` (``logRt`` replaces ``logg`` for PoWR tables) and a trailing filter axis."
+"  A ``YBCWeightPolicy`` implements the library selection and blending rules from the "
+"YBC interpolation code, including metallicity and Av interpolation, and is attached "
+"to the overall patch grid."
+msgstr ""
+"每个滤镜系统的每张 FITS 表都会成为一个 ``Patch``，局部轴为 ``(logTeff, logg, Av)``（PoWR 表用 ``logRt`` 替代 "
+"``logg``），并带有末尾滤镜轴。``YBCWeightPolicy`` 实现 YBC 插值代码中的库选择与混合规则（包括金属丰度和 Av 插值），并附加到整个 "
+"patch 网格上。"
+
+#: berliner.observables.bc.ybc:14 of
+msgid "Notes"
+msgstr "说明"
+
+#: berliner.observables.bc.ybc:15 of
+msgid ""
+"The public YBC C implementation contains a few known defects (for example the PoWR "
+"WN/WC and Koester hard-coded table offsets and the inverted WM-basic ``Mdot`` ramp "
+"direction).  The default policy here uses explicit label lookups and the physically "
+"intended ramp directions; it is not bug-for-bug compatible with that code snapshot."
+msgstr ""
+"公开的 YBC C 实现存在若干已知缺陷（例如 PoWR WN/WC 和 Koester 的硬编码表偏移，以及 WM-basic 的 ``Mdot`` "
+"斜坡方向相反）。这里的默认策略使用显式标签查找和物理上正确的斜坡方向，不与那份代码快照保持逐 bug 兼容。"
+
+#: berliner.observables.bc.mist:1 of
+msgid "MIST bolometric-correction tables as jam multi-dimensional grids."
+msgstr "以 jam 多维网格形式提供的 MIST 热改正表。"
+
+#: berliner.observables.bc.mist:3 of
+msgid ""
+"The MIST project distributes bolometric corrections as text tables for two "
+"generations:"
+msgstr "MIST 项目以文本表形式分发两代热改正数据："
+
+#: berliner.observables.bc.mist:6 of
+msgid ""
+"v1.2: one file per ``[Fe/H]`` with ``Teff`` (linear), ``logg``, ``Av``, ``Rv`` and "
+"filter magnitudes; no ``[alpha/Fe]`` axis."
+msgstr ""
+"v1.2：每个 ``[Fe/H]`` 一个文件，包含 ``Teff``（线性）、``logg``、``Av``、``Rv`` 和滤镜星等；没有 "
+"``[alpha/Fe]`` 轴。"
+
+#: berliner.observables.bc.mist:8 of
+msgid ""
+"v2.5: one file per ``([Fe/H], [alpha/Fe])`` pair with ``lgTef``, ``logg``, ``Fe_H``, "
+"``a_Fe``, ``Av``, ``Rv`` and filter magnitudes."
+msgstr ""
+"v2.5：每个 ``([Fe/H], [alpha/Fe])`` 对对应一个文件，包含 "
+"``lgTef``、``logg``、``Fe_H``、``a_Fe``、``Av``、``Rv`` 和滤镜星等。"
+
+#: berliner.observables.bc.mist:11 of
+msgid ""
+"This module converts either layout into one compressed jam ``.npz`` grid with "
+"explicit axes ``log_teff, log_g, feh, afe, av, rv`` and a trailing filter axis, and "
+"loads it as a ``MISTBCInterpolator``."
+msgstr ""
+"本模块将两种布局转换为一个压缩的 jam ``.npz`` 网格，显式轴为 ``log_teff, log_g, feh, afe, av, "
+"rv``，并带末尾滤镜轴，然后以 ``MISTBCInterpolator`` 加载。"
+
+#~ msgid "Observable-space utilities."
+#~ msgstr "观测空间工具。"
+
+#~ msgid ""
+#~ "This module is a planned placeholder. See "
+#~ "{doc}`../concepts/observables` for the intended design."
+#~ msgstr "该模块是计划中的占位模块。预期设计参见 {doc}`../concepts/observables`。"
+
+#~ msgid ""
+#~ "`berliner.observables.bc` implements bolometric-correction "
+#~ "grids and loaders for the YBC and MIST"
+#~ " BC families. Photometry and the `forward_star`"
+#~ " facade remain planned; see "
+#~ "{doc}`../concepts/observables` and {doc}`../data`."
+#~ msgstr ""
+#~ "`berliner.observables.bc` 为 YBC 和 MIST BC "
+#~ "两类数据实现了热改正网格和加载器。测光与 `forward_star` 门面仍在计划中；参见 "
+#~ "{doc}`../concepts/observables` 和 {doc}`../data`。"
+
+#~ msgid "Observable-space utilities: BC grids, photometric systems and forward modeling."
+#~ msgstr "可观测空间工具：热改正网格、测光系统与正向建模。"
 

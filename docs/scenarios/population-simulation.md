@@ -46,14 +46,15 @@ phases, so IMF weighting along the contour remains well behaved.
 | IMF evaluation, integration, CDF, sampling | `berliner.physics` | implemented |
 | Track loading (MIST and PARSEC EEP FITS) | `berliner.isochrones.loaders` | implemented |
 | Isochrone synthesis | `berliner.isochrones.synthesis` | implemented |
-| Single-star photometric forward model | `berliner.observables` | planned |
+| Bolometric corrections and photometry | `berliner.observables` | implemented for YBC and MIST BC |
+| Single-star forward model | `berliner.observables.forward` | `forward_star` implemented |
 | Population generator facade | future module | planned |
 | Selection / completeness / extinction layers | future module | planned |
 
-The IMF layer is already sufficient to draw initial masses. The missing piece
-for resolved populations is the photometric stage: bolometric corrections and
-filter integration. The structure of this scenario is fixed, but the
-observables layer is deliberately deferred until BC tables are available.
+The IMF layer is sufficient to draw initial masses, and `forward_star` maps
+each `(age, mass, metallicity)` draw to EEP, surface properties and synthetic
+magnitudes. The missing pieces for resolved populations are the batch
+population-generator facade and selection/completeness layers.
 
 ## Sketch of the intended API
 

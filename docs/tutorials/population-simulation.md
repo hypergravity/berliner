@@ -135,7 +135,7 @@ print("first weights:", np.round(weights[:5], 4))
 
 This is the classical isochrone-integration route for large populations.
 
-## 4. Resolved populations (planned photometric stage)
+## 4. Resolved populations
 
 For a resolved population catalog, each drawn mass is mapped through the
 single-star forward model:
@@ -144,6 +144,9 @@ single-star forward model:
 (age, mass_i, metallicity) -> observation_i
 ```
 
-The photometric stage is planned in `berliner.observables`; see
-{doc}`../scenarios/single-star-forward` and
+`forward_star` in `berliner.observables` implements this mapping on top of
+the bolometric-correction grids in `berliner.observables.bc`. A population
+generator facade that batches IMF draws through `forward_star` is still
+planned. See {doc}`../tutorials/single-star-forward`,
+{doc}`../scenarios/single-star-forward`, and
 {doc}`../scenarios/population-simulation`.

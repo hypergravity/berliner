@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-25 02:41+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,31 +19,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../index.md:8
+#: ../../index.md:9
 msgid "Getting started"
 msgstr "快速开始"
 
-#: ../../index.md:16
+#: ../../index.md:17
+msgid "Data"
+msgstr "数据"
+
+#: ../../index.md:24
 msgid "Scenarios"
 msgstr "场景"
 
-#: ../../index.md:23
+#: ../../index.md:31
 msgid "Concepts"
 msgstr "概念"
 
-#: ../../index.md:30
+#: ../../index.md:38
 msgid "Tutorials"
 msgstr "教程"
 
-#: ../../index.md:37
+#: ../../index.md:45
 msgid "Benchmarks and validation"
 msgstr "基准测试与验证"
 
-#: ../../index.md:44
+#: ../../index.md:52
 msgid "API reference"
 msgstr "API 参考"
 
-#: ../../index.md:51
+#: ../../index.md:59
 msgid "Development"
 msgstr "开发"
 
@@ -53,14 +57,14 @@ msgstr "berliner"
 
 #: ../../index.md:3
 msgid ""
-"**berliner** is a stellar model interpolation and population-modeling "
-"toolkit. It provides model-version-aware EEP coordinates, fast multi-"
-"dimensional interpolators, isochrone synthesis, IMF utilities, and "
-"standardized samplers, with a clean path toward single-star and stellar-"
-"population forward modeling."
+"**berliner** is a stellar model interpolation and population-modeling toolkit. It "
+"provides model-version-aware EEP coordinates, fast multi-dimensional interpolators, "
+"isochrone synthesis, synthetic photometry, single-star forward modeling, IMF "
+"utilities, and standardized samplers, with a clean path toward resolved stellar-"
+"population simulation."
 msgstr ""
-"**berliner** 是一个恒星模型插值与星族建模工具包。它提供能感知模型版本的 EEP 坐标、快速多维插值器、等龄线合成、IMF "
-"工具以及标准化采样器，并为单星与星族正向建模提供清晰的实现路径。"
+"**berliner** 是一个恒星模型插值与星族建模工具包。它提供能感知模型版本的 EEP 坐标、快速多维插值器、等龄线合成、合成测光、单星正向建模、IMF "
+"工具以及标准化采样器，并为分辨恒星族仿真提供清晰的实现路径。"
 
 #~ msgid "Concepts and scenarios"
 #~ msgstr "概念与场景"

@@ -2,8 +2,9 @@
 
 **berliner** is a stellar model interpolation and population-modeling toolkit.
 It provides model-version-aware EEP coordinates, fast multi-dimensional
-interpolators, isochrone synthesis, IMF utilities, and standardized samplers,
-with a clean path toward single-star and stellar-population forward modeling.
+interpolators, isochrone synthesis, synthetic photometry, single-star forward
+modeling, IMF utilities, and standardized samplers, with a clean path toward
+resolved stellar-population simulation.
 
 ```{toctree}
 :caption: Getting started
@@ -11,6 +12,13 @@ with a clean path toward single-star and stellar-population forward modeling.
 
 installation
 quickstart
+```
+
+```{toctree}
+:caption: Data
+:maxdepth: 2
+
+data
 ```
 
 ```{toctree}

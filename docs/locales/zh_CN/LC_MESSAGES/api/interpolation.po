@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-24 22:47+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -32,8 +32,12 @@ msgid "tensor-product Akima 分段三次插值器。"
 msgstr "tensor-product Akima 分段三次插值器。"
 
 #: berliner.interpolation.akima_grid.AkimaGridInterpolator:3 of
-msgid "Akima 斜率使用局部 6 点 stencil（对应原网格偏移 [-2, -1, 0, 1, 2, 3]）， 在维度上顺序降维；对长度小于 4 的轴退化为线性插值。"
-msgstr "Akima 斜率使用局部 6 点 stencil（对应原网格偏移 [-2, -1, 0, 1, 2, 3]）， 在维度上顺序降维；对长度小于 4 的轴退化为线性插值。"
+msgid ""
+"Akima 斜率使用局部 6 点 stencil（对应原网格偏移 [-2, -1, 0, 1, 2, 3]）， 在维度上顺序降维；对长度小于 4 "
+"的轴退化为线性插值。"
+msgstr ""
+"Akima 斜率使用局部 6 点 stencil（对应原网格偏移 [-2, -1, 0, 1, 2, 3]）， 在维度上顺序降维；对长度小于 4 "
+"的轴退化为线性插值。"
 
 #: ../../api/interpolation.md
 msgid "Parameters"
@@ -52,12 +56,26 @@ msgid "在分数 index 坐标上执行 cubic B-spline 插值。"
 msgstr "在分数 index 坐标上执行 cubic B-spline 插值。"
 
 #: berliner.interpolation.cubic_spline_grid.CubicSplineGridInterpolator:3 of
-msgid "该实现对应 ``scipy.ndimage.map_coordinates(order=3)`` 的快路径：构造时 预先计算 spline coefficients，查询时只做 index 坐标映射与查表。注意它 与 SciPy ``RegularGridInterpolator(method='cubic')`` 在非均匀物理轴上的 定义不完全相同：这里是 index-space spline，而不是物理坐标下的全局 tensor-product spline。"
-msgstr "该实现对应 ``scipy.ndimage.map_coordinates(order=3)`` 的快路径：构造时 预先计算 spline coefficients，查询时只做 index 坐标映射与查表。注意它 与 SciPy ``RegularGridInterpolator(method='cubic')`` 在非均匀物理轴上的 定义不完全相同：这里是 index-space spline，而不是物理坐标下的全局 tensor-product spline。"
+msgid ""
+"该实现对应 ``scipy.ndimage.map_coordinates(order=3)`` 的快路径：构造时 预先计算 spline "
+"coefficients，查询时只做 index 坐标映射与查表。注意它 与 SciPy "
+"``RegularGridInterpolator(method='cubic')`` 在非均匀物理轴上的 定义不完全相同：这里是 index-"
+"space spline，而不是物理坐标下的全局 tensor-product spline。"
+msgstr ""
+"该实现对应 ``scipy.ndimage.map_coordinates(order=3)`` 的快路径：构造时 预先计算 spline "
+"coefficients，查询时只做 index 坐标映射与查表。注意它 与 SciPy "
+"``RegularGridInterpolator(method='cubic')`` 在非均匀物理轴上的 定义不完全相同：这里是 index-"
+"space spline，而不是物理坐标下的全局 tensor-product spline。"
 
 #: berliner.interpolation.cubic_spline_grid.CubicSplineGridInterpolator:9 of
-msgid "缺失值方面，全局 spline 的系数会受 NaN 影响，无法像局部线性/PCHIP 那样 在查询点局部忽略缺失值；因此 ``nan_policy='ignore'`` 会直接拒绝含 NaN 的输入。需要缺失值容错时请使用 ``PchipGridInterpolator`` 或 ``CubicHermiteGridInterpolator``。"
-msgstr "缺失值方面，全局 spline 的系数会受 NaN 影响，无法像局部线性/PCHIP 那样 在查询点局部忽略缺失值；因此 ``nan_policy='ignore'`` 会直接拒绝含 NaN 的输入。需要缺失值容错时请使用 ``PchipGridInterpolator`` 或 ``CubicHermiteGridInterpolator``。"
+msgid ""
+"缺失值方面，全局 spline 的系数会受 NaN 影响，无法像局部线性/PCHIP 那样 在查询点局部忽略缺失值；因此 "
+"``nan_policy='ignore'`` 会直接拒绝含 NaN 的输入。需要缺失值容错时请使用 "
+"``PchipGridInterpolator`` 或 ``CubicHermiteGridInterpolator``。"
+msgstr ""
+"缺失值方面，全局 spline 的系数会受 NaN 影响，无法像局部线性/PCHIP 那样 在查询点局部忽略缺失值；因此 "
+"``nan_policy='ignore'`` 会直接拒绝含 NaN 的输入。需要缺失值容错时请使用 "
+"``PchipGridInterpolator`` 或 ``CubicHermiteGridInterpolator``。"
 
 #: berliner.interpolation.nearest_grid.NearestGridInterpolator:1 of
 msgid "规则网格最近邻插值器。"
@@ -74,16 +92,218 @@ msgstr "float32 存储与计算的 Numba 线性网格插值器。"
 
 #: berliner.interpolation.numba_grid_float32.NumbaRegularGridInterpolatorFloat32:3
 #: of
-msgid "该版本把 axes、values、points 和输出都转为 float32，以降低内存占用并 提升高维 dense grid 的随机访存吞吐。代价是相对 float64 的舍入误差； 如果对数值精度敏感，请使用 ``NumbaRegularGridInterpolator``。"
-msgstr "该版本把 axes、values、points 和输出都转为 float32，以降低内存占用并 提升高维 dense grid 的随机访存吞吐。代价是相对 float64 的舍入误差； 如果对数值精度敏感，请使用 ``NumbaRegularGridInterpolator``。"
+msgid ""
+"该版本把 axes、values、points 和输出都转为 float32，以降低内存占用并 提升高维 dense grid "
+"的随机访存吞吐。代价是相对 float64 的舍入误差； 如果对数值精度敏感，请使用 "
+"``NumbaRegularGridInterpolator``。"
+msgstr ""
+"该版本把 axes、values、points 和输出都转为 float32，以降低内存占用并 提升高维 dense grid "
+"的随机访存吞吐。代价是相对 float64 的舍入误差； 如果对数值精度敏感，请使用 "
+"``NumbaRegularGridInterpolator``。"
+
+#: berliner.interpolation.patch_grid.Patch:1 of
+msgid "A local rectilinear sub-grid."
+msgstr "局部直角子网格。"
+
+#: berliner.interpolation.patch_grid.Patch:3 of
+msgid "Monotonic 1-D axes of the local grid."
+msgstr "局部网格的单调 1-D 轴。"
+
+#: berliner.interpolation.patch_grid.Patch:5 of
+msgid ""
+"Grid values with shape ``tuple(len(axis) for axis in axes) + "
+"value_shape``."
+msgstr "网格值，形状为 ``tuple(len(axis) for axis in axes) + value_shape``。"
+
+#: berliner.interpolation.patch_grid.Patch:8 of
+msgid ""
+"Non-negative integer identifier used by policies and "
+"``PatchGridInterpolator.evaluate_weighted``.  IDs must be unique within a"
+" ``PatchGridInterpolator``."
+msgstr ""
+"供策略和 ``PatchGridInterpolator.evaluate_weighted`` 使用的非负整数标识符。ID 在单个 "
+"``PatchGridInterpolator`` 内必须唯一。"
+
+#: berliner.interpolation.patch_grid.Patch:12 of
+msgid ""
+"Column indices mapping local axes to columns of the global query points."
+"  Defaults to ``tuple(range(len(axes)))``."
+msgstr "将局部轴映射到全局查询点列的列索引。默认为 ``tuple(range(len(axes)))``。"
+
+#: berliner.interpolation.patch_grid.Patch:15 of
+msgid ""
+"If ``True``, local query coordinates are clamped to the local axes bounds"
+" before interpolation.  If ``False`` (default), out-of-bounds queries "
+"yield the local interpolator fill value (``NaN``)."
+msgstr ""
+"若为 ``True``，局部查询坐标在插值前会被截断到局部轴边界内。若为 "
+"``False``（默认），越界查询返回局部插值器的填充值（``NaN``）。"
+
+#: berliner.interpolation.Patch.ndim:1 of
+msgid "Number of local grid dimensions."
+msgstr "局部网格的维度数。"
+
+#: berliner.interpolation.Patch.value_shape:1 of
+msgid "Trailing shape of the patch values."
+msgstr "patch 值的末尾形状。"
+
+#: berliner.interpolation.Patch.max_coord_index:1 of
+msgid "Largest global coordinate column needed by this patch."
+msgstr "该 patch 所需的最大全局坐标列索引。"
+
+#: berliner.interpolation.Patch.bounds:1 of
+msgid "Local axis bounds as ``((low_0, high_0), ...)``."
+msgstr "局部轴边界，形式为 ``((low_0, high_0), ...)``。"
+
+#: berliner.interpolation.patch_grid.Patch.interpolate:1 of
+msgid "Interpolate the patch at global-coordinate points."
+msgstr "在全局坐标点处对 patch 插值。"
+
+#: berliner.interpolation.patch_grid.Patch.interpolate:3 of
+msgid ""
+"Array with shape ``(n_points, n_global_dims)`` in global coordinates.  "
+"Only the columns listed in ``coord_indices`` are used."
+msgstr "形状为 ``(n_points, n_global_dims)`` 的全局坐标数组。仅使用 ``coord_indices`` 中列出的列。"
+
+#: ../../api/interpolation.md
+msgid "Returns"
+msgstr "返回"
+
+#: berliner.interpolation.patch_grid.Patch.interpolate:8 of
+msgid "Interpolated values with shape ``(n_points,) + value_shape``."
+msgstr "插值结果，形状为 ``(n_points,) + value_shape``。"
+
+#: ../../api/interpolation.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.interpolation.curve.blend_curves:3
+#: berliner.interpolation.curve.cumulative_curve_length:3
+#: berliner.interpolation.curve.curve_segment_length:3
+#: berliner.interpolation.curve.resample_curve_by_length:3
+#: berliner.interpolation.patch_grid.Patch.interpolate:10
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate:9
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:13
+#: berliner.interpolation.regular_grid.RegularGridInterpolator.evaluate:6 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
+" \\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
+" \\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
+
+#: berliner.interpolation.patch_grid.Patch.contains:1 of
+msgid "Return a boolean mask of points inside the local axes bounds."
+msgstr "返回点是否位于局部轴边界内的布尔掩码。"
+
+#: berliner.interpolation.patch_grid.Patch.contains:3 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
+" \\\\\\[\\:py\\:class\\:\\`\\~numpy.bool\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\"
+" \\\\\\[\\:py\\:class\\:\\`\\~numpy.bool\\`\\]`"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:1 of
+msgid "Interpolator over a collection of local rectilinear sub-grids."
+msgstr "基于局部直角子网格集合的插值器。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:3 of
+msgid ""
+"Patches composing the interpolator.  Their ``value_shape`` must match, "
+"and their ``patch_id`` values must be unique."
+msgstr "组成插值器的各个 patch。它们的 ``value_shape`` 必须一致，且 ``patch_id`` 必须唯一。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:6 of
+msgid ""
+"Policy deciding patch membership and weights.  If omitted, the first "
+"patch (in sequence order) whose local bounds contain a query point is "
+"used; points outside all patches receive ``fill_value``."
+msgstr ""
+"决定 patch 归属和权重的策略。省略时，使用局部边界包含查询点的第一个 patch（按序列顺序）；不在任何 patch 内的点返回 "
+"``fill_value``。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:10 of
+msgid ""
+"Number of columns in global query points.  Defaults to the largest needed"
+" column index across all patches (plus one).  Specify this explicitly "
+"when a policy consumes extra columns not used by any patch."
+msgstr "全局查询点的列数。默认为所有 patch 所需最大列索引加一。当策略会使用任何 patch 都不使用的额外列时，需要显式指定。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:15 of
+msgid ""
+"If ``True``, raise ``ValueError`` when any query point has no patch with "
+"positive total weight."
+msgstr "若为 ``True``，当任何查询点没有总权重为正的 patch 时抛出 ``ValueError``。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:18 of
+msgid "Output value for query points with no contributing patch."
+msgstr "没有可用 patch 的查询点的输出值。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:22 of
+msgid "Notes"
+msgstr "说明"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator:23 of
+msgid ""
+"``patches`` values live only in the individual local grids; no dense "
+"global grid or ``NaN`` padding is allocated."
+msgstr "``patches`` 的值仅保存在各自的局部网格中；不会分配稠密全局网格或 ``NaN`` 填充。"
+
+#: berliner.interpolation.PatchGridInterpolator.ndim:1 of
+msgid "Number of global query point dimensions."
+msgstr "全局查询点的维度数。"
+
+#: berliner.interpolation.PatchGridInterpolator.value_shape:1 of
+msgid "Trailing shape of the interpolated values."
+msgstr "插值结果的末尾形状。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate:1 of
+msgid "Evaluate the mosaic interpolator."
+msgstr "计算镶嵌插值器。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate:3
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:3
+#: of
+msgid "Query points with shape ``(..., ndim)``."
+msgstr "形状为 ``(..., ndim)`` 的查询点。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate:6
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:10
+#: of
+msgid "Interpolated values with shape ``points.shape[:-1] + value_shape``."
+msgstr "插值结果，形状为 ``points.shape[:-1] + value_shape``。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:1
+#: of
+msgid "Evaluate with explicit patch IDs and weights."
+msgstr "使用显式 patch ID 和权重进行计算。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:5
+#: of
+msgid "Patch IDs with shape ``(n_points, k)`` or ``(n_points,)``."
+msgstr "形状为 ``(n_points, k)`` 或 ``(n_points,)`` 的 patch ID。"
+
+#: berliner.interpolation.patch_grid.PatchGridInterpolator.evaluate_weighted:7
+#: of
+msgid "Non-negative weights with the same shape as ``patch_ids``."
+msgstr "与 ``patch_ids`` 形状相同的非负权重。"
 
 #: berliner.interpolation.pchip_grid.PchipGridInterpolator:1 of
 msgid "tensor-product PCHIP 插值器。"
 msgstr "tensor-product PCHIP 插值器。"
 
 #: berliner.interpolation.pchip_grid.PchipGridInterpolator:3 of
-msgid "与 ``scipy.interpolate.PchipInterpolator`` 的斜率规则一致，但只在查询点 附近的 4^ndim 局部 stencil 上计算，因而不会像 SciPy 的 ``RegularGridInterpolator(method='pchip')`` 那样在 25M 级网格上构造 全量中间数组。``nan_policy`` 支持 ``propagate`` / ``ignore`` / ``raise``； ``ignore`` 在局部 stencil 含 NaN 时退化为有限角点上的线性插值。"
-msgstr "与 ``scipy.interpolate.PchipInterpolator`` 的斜率规则一致，但只在查询点 附近的 4^ndim 局部 stencil 上计算，因而不会像 SciPy 的 ``RegularGridInterpolator(method='pchip')`` 那样在 25M 级网格上构造 全量中间数组。``nan_policy`` 支持 ``propagate`` / ``ignore`` / ``raise``； ``ignore`` 在局部 stencil 含 NaN 时退化为有限角点上的线性插值。"
+msgid ""
+"与 ``scipy.interpolate.PchipInterpolator`` 的斜率规则一致，但只在查询点 附近的 4^ndim 局部 "
+"stencil 上计算，因而不会像 SciPy 的 ``RegularGridInterpolator(method='pchip')`` 那样在"
+" 25M 级网格上构造 全量中间数组。``nan_policy`` 支持 ``propagate`` / ``ignore`` / "
+"``raise``； ``ignore`` 在局部 stencil 含 NaN 时退化为有限角点上的线性插值。"
+msgstr ""
+"与 ``scipy.interpolate.PchipInterpolator`` 的斜率规则一致，但只在查询点 附近的 4^ndim 局部 "
+"stencil 上计算，因而不会像 SciPy 的 ``RegularGridInterpolator(method='pchip')`` 那样在"
+" 25M 级网格上构造 全量中间数组。``nan_policy`` 支持 ``propagate`` / ``ignore`` / "
+"``raise``； ``ignore`` 在局部 stencil 含 NaN 时退化为有限角点上的线性插值。"
 
 #: berliner.interpolation.rectified_grid.RectifiedGridInterpolator:1 of
 msgid "Linear interpolator on monotonic but not necessarily uniform axes."
@@ -102,7 +322,9 @@ msgid "Grid values with shape ``(len(axis0), len(axis1), ..., *value_shape)``."
 msgstr "网格值，形状为 ``(len(axis0), len(axis1), ..., *value_shape)``。"
 
 #: berliner.interpolation.regular_grid.RegularGridInterpolator:8 of
-msgid "If ``True``, querying outside the grid raises ``ValueError``. Otherwise out-of-bounds rows are filled with ``fill_value``."
+msgid ""
+"If ``True``, querying outside the grid raises ``ValueError``. Otherwise "
+"out-of-bounds rows are filled with ``fill_value``."
 msgstr "若为 ``True``，查询网格范围之外会抛出 ``ValueError``。否则越界行用 ``fill_value`` 填充。"
 
 #: berliner.interpolation.regular_grid.RegularGridInterpolator:11 of
@@ -117,21 +339,43 @@ msgstr "在查询点处插值。"
 msgid "Array with shape ``(..., n_dim)``."
 msgstr "形状为 ``(..., n_dim)`` 的数组。"
 
-#: ../../api/interpolation.md
-msgid "Return type"
-msgstr "返回类型"
-
-#: berliner.interpolation.curve.blend_curves:3
-#: berliner.interpolation.curve.cumulative_curve_length:3
-#: berliner.interpolation.curve.curve_segment_length:3
-#: berliner.interpolation.curve.resample_curve_by_length:3
-#: berliner.interpolation.regular_grid.RegularGridInterpolator.evaluate:6 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ \\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ \\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]`"
-
 #: berliner.interpolation.uniform_grid.UniformGridInterpolator:1 of
 msgid "Linear interpolator on evenly spaced axes."
 msgstr "等间距轴上的线性插值器。"
+
+#: berliner.interpolation.patch_grid.WeightPolicy:1 of
+msgid "Protocol for patch selection and blending policies."
+msgstr "patch 选择与混合策略的协议。"
+
+#: berliner.interpolation.patch_grid.WeightPolicy:3 of
+msgid ""
+"A policy receives a 2-D array of query points with shape ``(n_points, "
+"input_ndim)`` and returns two 2-D arrays of shape ``(n_points, k)``: "
+"``patch_ids`` (integers, ``-1`` for unused terms) and ``weights`` (non-"
+"negative floats).  Weights need not sum to one on input; they are "
+"normalized per query row by ``PatchGridInterpolator``."
+msgstr ""
+"策略接收形状为 ``(n_points, input_ndim)`` 的二维查询点数组，并返回两个形状为 ``(n_points, k)`` "
+"的二维数组：``patch_ids``（整数，未使用项为 ``-1``）和 ``weights``（非负浮点数）。输入权重不必和为 "
+"1；``PatchGridInterpolator`` 会按每个查询行归一化。"
+
+#: berliner.interpolation.patch_grid.WeightPolicy.select:1 of
+msgid "Return ``(patch_ids, weights)`` for the requested points."
+msgstr "为请求的点返回 ``(patch_ids, weights)``。"
+
+#: berliner.interpolation.patch_grid.WeightPolicy.select:3 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.int64\\`\\]\\, "
+"\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.int64\\`\\]\\, "
+"\\:py\\:obj\\:\\`\\~numpy.typing.NDArray\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~numpy.floating\\`\\]\\]`"
 
 #: berliner.interpolation.curve.blend_curves:1 of
 msgid "Blend multiple curves after resampling them on normalized arc length."

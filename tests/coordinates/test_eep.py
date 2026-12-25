@@ -7,6 +7,7 @@ from berliner.coordinates.eep import (
     MIST_V25_SPEC,
     PARSEC_V12S_SPEC,
     PARSEC_V20_SPEC,
+    age_to_eep,
     compute_metric_distance,
     detect_primary_events,
     events_from_header_anchors,
@@ -158,6 +159,46 @@ def test_mist_header_anchor_mapping():
     vlms = events_from_header_anchors([1, 202, 353, 454])
     assert vlms["TAMS"] == 453
     assert vlms["RGBTip"] == -1
+
+
+def test_age_to_eep_inverts_log_age_track() -> None:
+    eep = np.arange(1.0, 5.0)
+    age = 10.0 ** (6.0 + 0.5 * eep)
+    assert np.isclose(float(age_to_eep(eep, age, 10.0**7.25)), 2.5)
+
+    ages = np.vstack([age, age * 10.0])
+    out = age_to_eep(eep, ages, np.array([10.0**7.25, 10.0**7.75]))
+    assert out.shape == (2,)
+    np.testing.assert_allclose(out, [2.5, 1.5])
+
+
+def test_age_to_eep_modes_bounds_and_validation() -> None:
+    eep = np.array([1.0, 2.0, 3.0])
+    age = np.array([1.0e6, 2.0e6, 3.0e6])
+    assert np.isclose(
+        float(age_to_eep(eep, age, 1.5e6, interpolation="age")), 1.5
+    )
+    log_value = float(age_to_eep(eep, age, 1.5e6, interpolation="log_age"))
+    assert 1.5 < log_value < 2.0
+
+    assert np.isnan(float(age_to_eep(eep, age, 1.0)))
+    assert float(age_to_eep(eep, age, 1.0, fill_value=-1.0)) == -1.0
+    with pytest.raises(ValueError, match="outside"):
+        age_to_eep(eep, age, 1.0, bounds_error=True)
+    with pytest.raises(ValueError):
+        age_to_eep(eep, age, -1.0)
+    with pytest.raises(ValueError):
+        age_to_eep(eep, age, 1.5e6, interpolation="bad")
+    with pytest.raises(ValueError):
+        age_to_eep(eep[::-1], age, 1.5e6)
+    with pytest.raises(ValueError):
+        age_to_eep(eep, np.array([1.0e6, 3.0e6, 2.0e6]), 1.5e6)
+
+
+def test_age_to_eep_exact_duplicate_age_selects_first() -> None:
+    eep = np.array([1.0, 2.0, 3.0, 4.0])
+    age = np.array([1.0e6, 1.0e8, 1.0e8, 1.0e9])
+    assert np.isclose(float(age_to_eep(eep, age, 1.0e8)), 2.0)
 
 
 def test_validate_primary_events_detects_bad_tams():

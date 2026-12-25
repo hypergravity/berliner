@@ -12,7 +12,7 @@ src/berliner/
   physics/         IMF and other astrophysical ingredients
   sampling/        standardized samplers, proposals, SampleResult
   download/        independent online PARSEC and MIST downloaders
-  observables/     photometric layer (planned)
+  observables/     BC grids (YBC, MIST BC), photometry and forward_star
   diagnostics/     read-only analysis helpers (planned)
   legacy/          archived v1 code, isolated from the new API
 ```

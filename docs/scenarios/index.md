@@ -28,8 +28,8 @@ This is a first-class scenario in berliner, not a by-product of isochrone
 interpolation. The design intent is to answer "what would a star with these
 parameters look like?" at arbitrary parameter points, including points that
 fall between the discrete masses of an isochrone table. See
-{doc}`single-star-forward` for the intended pipeline and current
-implementation status.
+{doc}`single-star-forward` for the implemented `forward_star` pipeline and its
+contract.
 
 ## 2. Population simulation
 
@@ -82,7 +82,7 @@ tracks (MIST / PARSEC)
     -> interpolation   -> fast multi-dimensional grid evaluation
     -> isochrones      -> isochrone synthesis
     -> physics         -> IMF and population ingredients
-    -> observables     -> photometry / spectra (planned)
+    -> observables     -> BC grids, photometry and forward_star (implemented); spectra (planned)
     -> sampling        -> posterior sampling and population draws
 ```
 

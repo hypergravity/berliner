@@ -7,10 +7,12 @@ kernelspec:
 
 # Tutorial: single-star forward modeling
 
-This tutorial walks through the pieces that constitute the scenario
-`(age, mass, metallicity) -> observation`. The photometric stage is not yet
-implemented, so the walkthrough stops at surface properties and shows how the
-remaining layer plugs in.
+This tutorial walks through the full `(age, mass, metallicity) -> observation`
+path: `age_to_eep` inversion, track interpolation, bolometric corrections and
+the `forward_star` facade. It uses a small synthetic track set and a small
+synthetic BC jam grid so the notebook stays self-contained and fast; the same
+calls work with `load_mist_track_set`, `load_parsec_track_set_fits` and the
+jam products in the data root.
 
 ```{note}
 This page is an executable MyST Markdown notebook. The code cells run during
@@ -18,141 +20,212 @@ the documentation build, so the outputs and figures below are generated from
 the current `berliner` code.
 ```
 
-## 1. Interpolate a track grid
+## 1. Build a synthetic track set
 
-Load or construct a three-dimensional grid over `(log_mass, metallicity, eep)`
-with multiple observables. Here we build a small synthetic grid to keep the
-tutorial self-contained and fast:
+`forward_star` works on canonical EEP-resampled tracks. Here four tracks share
+the MIST-style pre-TPAGB EEP range `1..808`:
 
 ```{code-cell} python
+import tempfile
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
-from berliner.interpolation import NumbaRegularGridInterpolator
+from berliner.coordinates import age_to_eep
+from berliner.data import mist_bc_jam_path
+from berliner.isochrones import Track, TrackSet
+from berliner.observables import forward_star, load_photometric_system
 
-log_mass = np.linspace(-1.0, 1.0, 21)
-feh = np.linspace(-2.0, 0.5, 6)
-eep = np.linspace(1.0, 808.0, 81)
-
-# Toy surfaces used only to demonstrate multi-observable interpolation.
-lm = log_mass[:, None, None]
-f = feh[None, :, None]
-e = eep[None, None, :]
-log_teff = 3.8 + 0.10 * lm - 0.05 * f - 0.25 * (e / 808.0)
-log_g = 4.5 - 0.35 * lm - 0.30 * f - 1.50 * (e / 808.0)
-log_l = 0.5 * lm - 0.10 * f + 0.80 * (e / 808.0)
-
-# values.shape = (n_mass, n_feh, n_eep, n_observables)
-values = np.stack([log_teff, log_g, log_l], axis=-1)
-interp = NumbaRegularGridInterpolator(
-    (log_mass, feh, eep),
-    values,
-    bounds_error=False,
-    fill_value=np.nan,
-)
-
-print("grid shape: ", values.shape)
-print("observables:", values.shape[-1])
+eep_grid = np.arange(1.0, 809.0)
+tracks = []
+for mass in (0.8, 1.0, 1.5, 2.0):
+    log_m = np.log10(mass)
+    tracks.append(
+        Track(
+            initial_mass=mass,
+            columns={
+                "eep": eep_grid,
+                "age": 10.0 ** (6.0 + 4.0 * (eep_grid / 808.0) - 0.5 * log_m),
+                "log_teff": 3.95 - 0.25 * (eep_grid / 808.0) - 0.15 * log_m,
+                "log_g": 4.6 - 1.2 * (eep_grid / 808.0) - 0.3 * log_m,
+                "log_l": 2.5 * (eep_grid / 808.0) ** 1.5 + 2.0 * log_m,
+            },
+        )
+    )
+tracks = TrackSet(tracks=tuple(tracks), meta={"feh": 0.0, "afe": 0.0})
+print(len(tracks), "tracks with", eep_grid.size, "EEP steps")
 ```
 
-At this point `interp(points)` returns all observables for an array of
-parameter triples:
+## 2. Invert age to EEP
+
+Along a single track `age(eep)` is monotonic, so a target age maps to one EEP.
+`age_to_eep` performs the inversion in `log10(age)` by default:
 
 ```{code-cell} python
-points = np.array(
-    [
-        [np.log10(1.0), 0.0, 202.0],
-        [np.log10(2.0), -0.5, 454.0],
-    ]
-)
-properties = interp(points)
-print(np.round(properties, 4))
-```
-
-## 2. Find the EEP for a target age
-
-For a single star, `(age, mass, metallicity)` determines a point on a track.
-The track's `age(eep)` relation is monotonic, so the EEP can be found by
-inverting the relation along `eep`:
-
-```text
-eep_star = invert_age(track_like_curve, age)
-```
-
-In practice one interpolates between neighboring tracks first (in mass and
-metallicity) and then inverts `age(eep)` along the resulting track slice. The
-isochrone synthesizer already performs the inverse operation (mass for a given
-age at each EEP), and the single-star helper will expose the transposed
-operation.
-
-```{code-cell} python
-# Toy monotonic age(eep) relation for one star.
-eep_curve = np.linspace(1.0, 808.0, 400)
-age_curve = 10.0 ** (6.0 + 4.0 * (eep_curve / 808.0) ** 2)
+track_1msun = tracks.tracks[1]
 target_age = 1.0e9
 eep_star = float(
-    np.interp(np.log10(target_age), np.log10(age_curve), eep_curve)
-)
-print(f"target age: {target_age:.1e} yr -> EEP {eep_star:.1f}")
-```
-
-## 3. Evaluate surface properties
-
-```{code-cell} python
-point = np.array([[np.log10(1.0), 0.0, eep_star]])
-log_Teff, log_g, log_L = interp(point)[0]
-print(f"log_Teff = {log_Teff:.3f}")
-print(f"log_g    = {log_g:.3f}")
-print(f"log_L    = {log_L:.3f}")
-```
-
-To see what the grid contains, evaluate a slice at `[Fe/H] = 0` for several
-masses:
-
-```{code-cell} python
-eep_slice = np.linspace(1.0, 808.0, 200)
-fig, ax = plt.subplots(figsize=(6.5, 4.2))
-for mass in (0.5, 1.0, 2.0):
-    points = np.column_stack(
-        [
-            np.full_like(eep_slice, np.log10(mass)),
-            np.zeros_like(eep_slice),
-            eep_slice,
-        ]
+    age_to_eep(
+        track_1msun.columns["eep"],
+        track_1msun.columns["age"],
+        target_age,
     )
-    properties = interp(points)
-    ax.plot(properties[:, 0], properties[:, 2], label=f"{mass:g} Msun")
+)
+print(f"age {target_age:.1e} yr -> EEP {eep_star:.1f}")
+```
 
+`age_to_eep` also accepts arrays of target ages and batched track grids; the
+same helper is used inside `forward_star` after interpolating between the
+enclosing mass tracks.
+
+## 3. Load a photometric system
+
+A `PhotometricSystem` bundles a jam bolometric-correction grid with its band
+metadata. For this self-contained tutorial we write a tiny two-band MIST BC
+jam file into a temporary directory and load it through the public loader:
+
+```{code-cell} python
+tmp = tempfile.TemporaryDirectory()
+demo_root = Path(tmp.name)
+jam_path = mist_bc_jam_path("2.5", "DEMO", root=demo_root)
+jam_path.parent.mkdir(parents=True, exist_ok=True)
+
+log_teff = np.linspace(3.5, 4.0, 6)
+log_g = np.linspace(1.5, 5.0, 5)
+feh = np.array([-1.0, 0.0])
+afe = np.array([0.0])
+av = np.array([0.0, 1.0])
+rv = np.array([3.1])
+
+lt = log_teff[:, None, None, None, None, None]
+lg = log_g[None, :, None, None, None, None]
+fh = feh[None, None, :, None, None, None]
+avv = av[None, None, None, None, :, None]
+# Toy linear BC surfaces: only the API contract matters in this tutorial.
+bc_g = 0.5 * (lt - 3.76) + 0.1 * (lg - 4.4) - 0.1 * fh - 0.25 * avv - 0.30
+bc_r = bc_g - 0.45
+values = np.stack([bc_g, bc_r], axis=-1).astype(np.float32)
+
+np.savez_compressed(
+    jam_path,
+    schema_version=np.int64(1),
+    source=np.array("mist"),
+    version=np.array("2.5"),
+    filter_set=np.array("DEMO"),
+    filter_names=np.array(["g", "r"]),
+    log_teff=log_teff,
+    log_g=log_g,
+    feh=feh,
+    afe=afe,
+    av=av,
+    rv=rv,
+    values=values,
+)
+photometry = load_photometric_system(
+    "DEMO", source="mist", version="2.5", root=demo_root
+)
+print(photometry)
+```
+
+## 4. Run `forward_star`
+
+`forward_star` interpolates the enclosing tracks in `log10(initial_mass)` at
+fixed EEP, inverts `age(eep)`, evaluates the surface properties at that EEP,
+and converts them to magnitudes:
+
+```{code-cell} python
+obs = forward_star(
+    age=1.0e9,
+    initial_mass=1.0,
+    metallicity=0.0,
+    tracks=tracks,
+    photometry=photometry,
+    bands=("g", "r"),
+    av=0.0,
+    distance_pc=100.0,
+)
+print(
+    f"EEP={float(obs.eep):.1f}  Teff={float(obs.teff):.0f} K  "
+    f"log g={float(obs.log_g):.2f}  log L={float(obs.log_l):.2f}"
+)
+for band in obs.photometry.bands:
+    print(
+        f"{band}: M={float(obs.magnitudes[band]):.2f}  "
+        f"m={float(obs.apparent_magnitudes[band]):.2f}"
+    )
+```
+
+The result is a `StarObservation` with the EEP coordinate, surface
+properties, and a `PhotometryResult`. Pass `distance_pc` to obtain apparent
+magnitudes and the distance modulus; the `Av` coordinate of the BC grid
+already includes extinction in the band magnitudes while `m_bol` stays
+intrinsic.
+
+## 5. Batch broadcasting
+
+All parameters broadcast together, so a grid of ages and masses can be
+evaluated in one call:
+
+```{code-cell} python
+ages = np.array([[1.0e8], [1.0e9], [5.0e9]])
+masses = np.array([[1.0, 1.5, 2.0]])
+batch = forward_star(
+    ages,
+    masses,
+    0.0,
+    tracks=tracks,
+    photometry=photometry,
+    bands=("g", "r"),
+)
+print("broadcast shape:", batch.eep.shape)
+print(np.round(batch.eep, 1))
+```
+
+## 6. Trace a track with `forward_star`
+
+Evaluating `forward_star` over a sequence of ages traces the same track curve
+used by isochrone synthesis:
+
+```{code-cell} python
+age_curve = 10.0 ** np.linspace(7.0, 9.5, 80)
+hr = forward_star(
+    age_curve,
+    1.0,
+    0.0,
+    tracks=tracks,
+    photometry=photometry,
+    bands=("g", "r"),
+)
+
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+ax.plot(hr.log_teff, hr.log_l, label="1 Msun track")
+ax.scatter(
+    [float(obs.log_teff)],
+    [float(obs.log_l)],
+    color="tab:red",
+    zorder=5,
+    label="forward_star at 1 Gyr",
+)
 ax.invert_xaxis()
 ax.set_xlabel("log Teff")
 ax.set_ylabel("log L / Lsun")
-ax.set_title("Toy track slices at [Fe/H] = 0")
+ax.set_title("Synthetic track and single-star forward model")
 ax.legend()
 plt.show()
 ```
 
-## 4. Photometry (planned)
+## Using real model data
 
-Once `berliner.observables` provides bolometric corrections, the remaining
-step is:
+Replace the synthetic inputs with the real data products:
 
-```text
-log_L            -> M_bol
-(Teff, log_g, feh) + BC(band) -> M_band
-M_band + distance modulus + extinction -> m_band
-```
+- tracks: `load_mist_track_set(...)` (MIST v1.2/v2.5 track archives) or
+  `load_parsec_track_set_fits(...)` (PARSEC adapter FITS);
+- photometry: `load_photometric_system("CSST", source="ybc", root=...)` for
+  YBC, or `load_photometric_system("LSST", source="mist", version="2.5",
+  root=...)` for MIST BC;
+- metallicity: `[Fe/H]` by default, or `metallicity_kind="z"` with a total
+  `Z` value matching the track set.
 
-The bolometric correction lookup is itself a regular-grid interpolation with
-one trailing value per band, so it uses the same interpolator family.
-
-```{note}
-The bolometric corrections and filter integration live in the planned
-`berliner.observables` layer; see {doc}`../concepts/observables`.
-```
-
-## What exists today
-
-- track grid interpolation: `berliner.interpolation`
-- versioned EEP coordinates: `berliner.coordinates`
-- track reading for MIST and PARSEC: `berliner.adapters`
-- photometry / BCs: planned, see {doc}`../concepts/observables`
+See {doc}`../data` for the jam layout and filter systems, and
+{doc}`../scenarios/single-star-forward` for the full contract.

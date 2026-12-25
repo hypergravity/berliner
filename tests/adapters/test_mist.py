@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from berliner.adapters.mist import read_mist_eep_track, validate_mist_track
 from berliner.coordinates.eep import MIST_V12_SPEC, MIST_V25_SPEC, get_mist_spec
@@ -50,6 +51,11 @@ def test_read_mist_eep_track_and_validate(tmp_path):
     assert track.events["PostAGB"] == -1
     assert np.allclose(track.columns["star_age"], [1.0, 1e6, 1e9, 1e10, 1.1e10, 1.11e10, 1.12e10, 1.13e10])
     assert track.issues == ()
+    assert track.composition["y"] == pytest.approx(0.2703)
+    assert track.composition["z"] == pytest.approx(0.0163577, rel=1e-5)
+    assert track.composition["feh"] == 0.0
+    assert track.composition["afe"] == 0.0
+    assert track.composition["vvcrit"] == 0.0
     assert validate_mist_track(track) == []
 
 

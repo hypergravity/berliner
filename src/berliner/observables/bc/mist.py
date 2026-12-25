@@ -10,7 +10,7 @@ generations:
 
 This module converts either layout into one compressed jam ``.npz`` grid
 with explicit axes ``log_teff, log_g, feh, afe, av, rv`` and a trailing filter
-axis, and loads it as a :class:`MISTBCInterpolator`.
+axis, and loads it as a ``MISTBCInterpolator``.
 """
 
 from __future__ import annotations
@@ -580,7 +580,7 @@ def load_mist_bc(
         MIST filter system name.
     path : str | Path | None, optional
         Explicit path to a jam ``.npz`` file.  When omitted the path is
-        resolved from :func:`berliner.data.mist_bc_jam_path`.
+        resolved from ``berliner.data.mist_bc_jam_path``.
     root : str | Path | None, optional
         Explicit data root used when ``path`` is omitted.
     filters : Sequence[str] | None, optional

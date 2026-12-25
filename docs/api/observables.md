@@ -1,13 +1,46 @@
 # `berliner.observables`
 
+`berliner.observables` turns stellar surface properties into synthetic
+photometry and provides the single-star forward-model facade:
+
+- `berliner.observables.bc`: bolometric-correction grids for YBC and MIST BC,
+  including jam `.npz` loaders and interpolators;
+- `berliner.observables.photometry`: photometric-system metadata, the
+  `PhotometricSystem` wrapper, and absolute/apparent magnitude synthesis;
+- `berliner.observables.forward`: `forward_star`, combining track
+  interpolation, `age_to_eep` inversion and photometry.
+
 ```{eval-rst}
-.. automodule:: berliner.observables
+.. automodule:: berliner.observables.photometry
    :members:
    :undoc-members:
    :show-inheritance:
 ```
 
-```{note}
-This module is a planned placeholder. See
-{doc}`../concepts/observables` for the intended design.
+```{eval-rst}
+.. automodule:: berliner.observables.forward
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+```{eval-rst}
+.. automodule:: berliner.observables.bc
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+```{eval-rst}
+.. automodule:: berliner.observables.bc.ybc
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+```{eval-rst}
+.. automodule:: berliner.observables.bc.mist
+   :members:
+   :undoc-members:
+   :show-inheritance:
 ```

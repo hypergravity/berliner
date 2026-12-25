@@ -45,6 +45,7 @@ The IMF is the bridge between a population and its stellar content:
 - in isochrone weighting, it supplies the weight per isochrone point;
 - in inference, its parameters can be part of the fitted parameter vector.
 
-Bolometric corrections and filter bandpasses are the remaining ingredients
-needed for photometric population outputs; they belong to the planned
-`berliner.observables` layer ({doc}`observables`).
+Bolometric corrections, photometric systems and synthetic magnitudes are
+implemented in the `berliner.observables` layer ({doc}`observables`); a
+batch population generator that maps IMF draws through `forward_star` is the
+remaining photometric step for resolved populations.

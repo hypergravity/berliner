@@ -87,6 +87,8 @@ MIST EEP sequence.
 - `detect_primary_events(columns, spec=...)`
 - `detect_hb_events(columns, spec=...)`
 - `resample_to_eep(columns, events, spec=...)`
+- `age_to_eep(eep, age, target_age, ...)` for single-star `age -> EEP`
+  inversion
 - `get_eep_spec(model, version)`
 
 See {doc}`../api/coordinates` for signatures and docstrings.

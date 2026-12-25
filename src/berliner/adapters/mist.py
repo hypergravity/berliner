@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +30,7 @@ class MistTrack:
     phase_flag: str
     track_type: str
     issues: tuple[str, ...] = ()
+    composition: dict[str, float] = field(default_factory=dict)
 
 
 def _read_lines(source: str | Path | io.TextIOBase | io.BytesIO) -> list[str]:
@@ -45,6 +46,7 @@ def _parse_mist_header(lines: list[str]) -> dict[str, object]:
     version = None
     anchors: list[int] = []
     meta = {}
+    composition: dict[str, float] = {}
     column_names: list[str] | None = None
     column_line = None
 
@@ -53,6 +55,20 @@ def _parse_mist_header(lines: list[str]) -> dict[str, object]:
             version = line.split("=", 1)[1].strip()
         elif line.startswith("# EEPs:"):
             anchors = parse_mist_header_anchors(line)
+        elif line.startswith("#") and "Yinit" in line and "Zinit" in line:
+            if i + 1 < len(lines):
+                tokens = lines[i + 1].lstrip("#").split()
+                if len(tokens) >= 5:
+                    try:
+                        composition = {
+                            "y": float(tokens[0]),
+                            "z": float(tokens[1]),
+                            "feh": float(tokens[2]),
+                            "afe": float(tokens[3]),
+                            "vvcrit": float(tokens[4]),
+                        }
+                    except ValueError:
+                        composition = {}
         elif line.startswith("#") and "initial_mass" in line:
             if i + 1 < len(lines):
                 tokens = lines[i + 1].lstrip("#").split()
@@ -83,6 +99,7 @@ def _parse_mist_header(lines: list[str]) -> dict[str, object]:
         "version": version.lstrip("v"),
         "anchors": anchors,
         "meta": meta,
+        "composition": composition,
         "column_names": column_names,
         "column_line": column_line,
     }
@@ -132,6 +149,7 @@ def read_mist_eep_track(
         phase_flag=str(meta.get("phase_flag", "")),
         track_type=str(meta.get("track_type", "")),
         issues=issues,
+        composition=dict(header["composition"]),
     )
 
 

@@ -147,8 +147,10 @@ production.
   shared non-rotating HB grid and VLMS separation explicit.
 - `src/berliner/isochrones/synthesis.py`: `ModelGrid.synthesize` selects a cell
   and delegates to `synthesize_isochrone`; no duplicate synthesis logic.
-- `src/berliner/observables`: the planned forward API accepts native axes,
-  e.g. `(age, mass, metallicity, afe=..., vvcrit=..., rotation=...)`.
+- `src/berliner/observables`: the forward API accepts native axes, e.g.
+  `(age, mass, metallicity, afe=..., vvcrit=..., rotation=...)`;
+  `forward_star` currently takes one `TrackSet` composition and will read
+  cells from the grid container once it exists.
 - `src/berliner/repair`: repair reports attach to cells and preserve the native
   axis tuple.
 - `src/berliner/download`: MIST download already supports `afe` and `vvcrit`;
@@ -198,5 +200,4 @@ production.
 4. Implement `select` and `synthesize` with native-axis metadata propagation.
 5. Implement and validate optional `feh`/`afe` interpolation against held-out
    cells and official isochrones.
-6. Extend the planned `observables` API and population sampler to accept
-   native axes.
+6. Extend the `observables` API and population sampler to accept native axes.

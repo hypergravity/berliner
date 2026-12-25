@@ -72,8 +72,36 @@ age in initial mass across tracks, then interpolate stellar properties at that
 mass. This preserves rapid phases such as the IAMS–TAMS hook better than
 sampling only one point per track.
 
+## Forward-model a single star
+
+```python
+from berliner.isochrones import load_mist_track_set
+from berliner.observables import forward_star, load_photometric_system
+
+tracks = load_mist_track_set("/path/to/mist/tracks")
+photometry = load_photometric_system(
+    "LSST", source="mist", version="2.5", root="/path/to/berliner-data"
+)
+obs = forward_star(
+    age=1.0e9,
+    initial_mass=1.0,
+    metallicity=0.0,
+    tracks=tracks,
+    photometry=photometry,
+    bands=("LSST_g", "LSST_r", "LSST_i"),
+)
+print(obs.eep, obs.teff, obs.log_g, obs.magnitudes["LSST_g"])
+```
+
+`forward_star` combines track interpolation in `log10(initial_mass)`, the
+`age_to_eep` inversion in `berliner.coordinates`, and synthetic magnitudes
+from a `PhotometricSystem`. Inputs broadcast over arbitrary array shapes;
+see {doc}`scenarios/single-star-forward` and
+{doc}`tutorials/single-star-forward`.
+
 ## Where to go next
 
+- {doc}`data`: model data inventory, bolometric corrections, and filter systems
 - {doc}`scenarios/index`: overview of the four user scenarios
 - {doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`
 - {doc}`scenarios/population-simulation`: IMF + population parameters + N stars

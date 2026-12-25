@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-25 02:41+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,92 +29,256 @@ msgstr "这里包含什么"
 
 #: ../../concepts/observables.md:5
 msgid ""
-"`berliner.observables` is the transformation layer from stellar surface "
-"properties to observations:"
+"`berliner.observables` is the transformation layer from stellar surface properties to"
+" observations:"
 msgstr "`berliner.observables` 是从恒星表面性质到观测量的转换层："
 
 #: ../../concepts/observables.md:8
 msgid ""
-"bolometric corrections (BC) as functions of `Teff`, `log g`, `[Fe/H]`, and "
-"extinction;"
-msgstr "作为 `Teff`、`log g`、`[Fe/H]` 和消光函数的热改正（BC）；"
+"bolometric corrections (BC) as functions of `Teff`, `log g`, `[Fe/H]` (or `Z`), "
+"`[alpha/Fe]`, and extinction;"
+msgstr "作为 `Teff`、`log g`、`[Fe/H]`（或 `Z`）、`[alpha/Fe]` 和消光函数的热改正（BC）；"
 
 #: ../../concepts/observables.md:10
-msgid "filter bandpass integration;"
-msgstr "滤光片带通积分；"
+msgid "band sets and photometric-system metadata;"
+msgstr "波段集和测光系统元数据；"
 
 #: ../../concepts/observables.md:11
-msgid "synthetic magnitudes and colours;"
-msgstr "合成星等和颜色；"
+msgid "synthetic absolute and apparent magnitudes and colours;"
+msgstr "合成的绝对星等、视星等和颜色；"
 
 #: ../../concepts/observables.md:12
 msgid "observed-frame quantities (reddening, distance modulus, apparent magnitudes)."
 msgstr "观测系量（红化、距离模数、视星等）。"
 
 #: ../../concepts/observables.md:15
-msgid "Status"
-msgstr "状态"
-
-#: ../../concepts/observables.md:17
 msgid ""
-"The package is currently a placeholder. The interfaces and data files for "
-"bolometric corrections are not yet included. This page defines the intended "
-"structure so that the single-star and population scenarios have a stable "
-"target."
-msgstr "该包目前只是占位符。热改正的接口和数据文件尚未包含。本页定义了预期的结构，以便单星和星族场景有一个稳定的目标。"
+"Filter-bandpass integration from spectra is not part of the BC grids; the current "
+"photometric layer works directly from tabulated bolometric corrections."
+msgstr "从光谱进行滤光片带通积分不属于 BC 网格的职责；当前测光层直接基于表格化的热改正工作。"
 
-#: ../../concepts/observables.md:22
-msgid "Planned design"
-msgstr "计划中的设计"
+#: ../../concepts/observables.md:19
+msgid "Bolometric-correction grids"
+msgstr "热改正网格"
+
+#: ../../concepts/observables.md:21
+msgid ""
+"Bolometric corrections are implemented in `berliner.observables.bc` for two data "
+"families:"
+msgstr "热改正在 `berliner.observables.bc` 中为两类数据实现："
+
+#: ../../concepts/observables.md:24
+msgid ""
+"**YBC** (Chen et al. 2019): non-rotating tables loaded as a multi-patch "
+"`PatchGridInterpolator` with `YBCWeightPolicy` for library blending (Phoenix, ATLAS9,"
+" COMARCS, WM-basic, PoWR, Koester). Jam releases `20211014` (128 filter sets) and "
+"`20260309` (150 filter sets) are available."
+msgstr ""
+"**YBC**（Chen et al. 2019）：非旋转表，通过 `PatchGridInterpolator` 搭配 `YBCWeightPolicy` "
+"进行库混合（Phoenix、ATLAS9、COMARCS、WM-basic、PoWR、Koester）加载。提供 jam 版本 `20211014`（128 "
+"个滤镜系统）和 `20260309`（150 个滤镜系统）。"
+
+#: ../../concepts/observables.md:29
+msgid ""
+"**MIST BC**: multilinear grids over `(log Teff, log g, [Fe/H], [alpha/Fe], Av, Rv)` "
+"for v1.2 (no alpha axis) and v2.5, loaded through `MISTBCInterpolator`."
+msgstr ""
+"**MIST BC**：定义在 `(log Teff, log g, [Fe/H], [alpha/Fe], Av, Rv)` 上的多线性网格，覆盖 v1.2（无 "
+"alpha 轴）和 v2.5，通过 `MISTBCInterpolator` 加载。"
 
 #: ../../concepts/observables.md:33
-msgid "The layer should be built around a small set of composable pieces:"
-msgstr "该层应围绕一小组可组合的组件构建："
+#, python-brace-format
+msgid "See {doc}`../data` for the data inventory and filter systems."
+msgstr "数据清单与滤光片系统见 {doc}`../data`。"
 
 #: ../../concepts/observables.md:35
-msgid ""
-"**BC grid**: a `RegularGridInterpolator` over `(Teff, log g, Fe/H)` storing "
-"BC per band. This reuses the existing interpolation layer directly."
-msgstr ""
-"**BC 网格**：一个定义在 `(Teff, log g, Fe/H)` 上的 `RegularGridInterpolator`，按波段存储 "
-"BC。这直接复用了现有的插值层。"
+msgid "Photometric systems and magnitudes"
+msgstr "测光系统与星等"
 
 #: ../../concepts/observables.md:37
-msgid "**Band set**: a named collection of filters."
-msgstr "**波段集**：一组有名称的滤光片集合。"
-
-#: ../../concepts/observables.md:38
-msgid "**Photometry function**: maps a table of surface properties to magnitudes."
-msgstr "**测光函数**：将表面性质表映射为星等。"
-
-#: ../../concepts/observables.md:39
 msgid ""
-"**Forward-model facade**: `forward_star(age, mass, metallicity, ...)` "
-"combining EEP lookup, track interpolation, and photometry."
-msgstr "**正向建模门面**：`forward_star(age, mass, metallicity, ...)`，组合了 EEP 查找、轨迹插值和测光。"
+"`PhotometricSystem` bundles a jam BC interpolator with its band metadata (`name`, "
+"`source`, `filter_set`, `bands`, `mbol_sun`, `release`/`version`). "
+"`load_photometric_system` loads either backend into the same descriptor, and "
+"`list_bands` reads the available band names without loading the grid. Both YBC and "
+"MIST BC are first-class backends; the package does not choose a hidden default "
+"between them."
+msgstr ""
+"`PhotometricSystem` 将 jam BC "
+"插值器与其波段元数据（`name`、`source`、`filter_set`、`bands`、`mbol_sun`、`release`/`version`）封装在一起。`load_photometric_system`"
+" 可将任一后端加载为同一描述对象，`list_bands` 无需加载整个网格即可读取可用波段名。YBC 与 MIST BC 都是一等后端；包不会在两者之间隐式选择默认值。"
 
-#: ../../concepts/observables.md:42
+#: ../../concepts/observables.md:44
+msgid "The transformation from surface properties to magnitudes is:"
+msgstr "从表面性质到星等的转换关系为："
+
+#: ../../concepts/observables.md:54
+msgid ""
+"The `Av` coordinate of both BC grids already includes extinction in the band "
+"magnitudes: `absolute_magnitudes` are extincted, while `m_bol` stays intrinsic. "
+"`photometry(...)` returns a `PhotometryResult` with the BC values, intrinsic `m_bol`,"
+" absolute magnitudes per band, and optional distance modulus and apparent magnitudes "
+"when `distance_pc` is supplied. Inputs broadcast over arbitrary array shapes."
+msgstr ""
+"两个 BC 网格的 `Av` 坐标都已把消光包含在波段星等中：`absolute_magnitudes` 已消光，而 `m_bol` "
+"保持内禀。`photometry(...)` 返回 `PhotometryResult`，包含 BC 值、内禀 `m_bol`、逐波段绝对星等，以及提供 "
+"`distance_pc` 时的距离模数和视星等。输入可按任意数组形状广播。"
+
+#: ../../concepts/observables.md:61
+msgid ""
+"`metallicity` is interpreted as `[Fe/H]` or total `Z` through `metallicity_kind`. "
+"Converting between them uses `DEFAULT_Z_SUN = 0.01524` (Caffau et al. 2011, the "
+"PARSEC/YBC convention) unless `zsun` is given explicitly. YBC grids take `Z` and "
+"reject a non-zero `[alpha/Fe]` or `Rv != 3.1`; MIST grids take `[Fe/H]`, `[alpha/Fe]`"
+" and `Rv = 3.1`."
+msgstr ""
+"`metallicity` 通过 `metallicity_kind` 解释为 `[Fe/H]` 或总金属丰度 `Z`。若未显式给出 `zsun`，两者换算使用 "
+"`DEFAULT_Z_SUN = 0.01524`（Caffau et al. 2011，即 PARSEC/YBC 约定）。YBC 网格接收 `Z`，并拒绝非零 "
+"`[alpha/Fe]` 或 `Rv != 3.1`；MIST 网格接收 `[Fe/H]`、`[alpha/Fe]` 与 `Rv = 3.1`。"
+
+#: ../../concepts/observables.md:67
+msgid "Single-star forward model"
+msgstr "单星正向模型"
+
+#: ../../concepts/observables.md:69
+msgid ""
+"`forward_star(age, initial_mass, metallicity, ...)` combines `age_to_eep` from "
+"`berliner.coordinates`, track interpolation over `(log mass, EEP)`, and `photometry`."
+" It returns a `StarObservation` containing the EEP coordinate, surface properties, "
+"and the `PhotometryResult`."
+msgstr ""
+"`forward_star(age, initial_mass, metallicity, ...)` 组合了 `berliner.coordinates` 的 "
+"`age_to_eep`、`(log mass, EEP)` 上的轨迹插值以及 `photometry`。它返回 `StarObservation`，包含 EEP "
+"坐标、表面性质和 `PhotometryResult`。"
+
+#: ../../concepts/observables.md:74
+msgid "The implementation:"
+msgstr "实现方式："
+
+#: ../../concepts/observables.md:76
+msgid "interpolates the enclosing tracks in `log10(initial_mass)` at fixed EEP;"
+msgstr "在固定 EEP 处按 `log10(initial_mass)` 对相邻轨迹插值；"
+
+#: ../../concepts/observables.md:77
+msgid "inverts the resulting `age(eep)` relation with `age_to_eep`;"
+msgstr "用 `age_to_eep` 反演得到的 `age(eep)` 关系；"
+
+#: ../../concepts/observables.md:78
+msgid ""
+"validates the requested metallicity and `[alpha/Fe]` against track metadata when the "
+"`TrackSet` carries composition metadata, and uses the native track composition for "
+"the BC grid;"
+msgstr "当 `TrackSet` 带有成分元数据时，将请求的金属丰度和 `[alpha/Fe]` 与轨迹元数据校验，并使用轨迹原生成分计算 BC 网格；"
+
+#: ../../concepts/observables.md:81
+msgid ""
+"defaults to the shared pre-TPAGB range `eep_range=(1, 808)` and follows the track "
+"coverage for shorter tracks;"
+msgstr "默认使用共享的 pre-TPAGB 范围 `eep_range=(1, 808)`，较短轨迹按其实际覆盖范围处理；"
+
+#: ../../concepts/observables.md:83
+msgid ""
+"broadcasts scalar and array inputs, returning NaN (with a warning) for masses or ages"
+" outside the track domain unless `bounds_error=True`."
+msgstr "对标量和数组输入进行广播；除非 `bounds_error=True`，否则超出轨迹定义域的质量或年龄返回 NaN 并给出警告。"
+
+#: ../../concepts/observables.md:86
 #, python-brace-format
 msgid ""
-"The single-star forward model is documented separately in {doc}`../scenarios"
-"/single-star-forward`."
-msgstr "单星正向模型在 {doc}`../scenarios/single-star-forward` 中单独说明。"
+"Track sets currently represent one composition. Interpolating across metallicity, "
+"`[alpha/Fe]`, or rotation requires the native-dimension model grid described in "
+"{doc}`../development/native-dimensions`."
+msgstr ""
+"当前 `TrackSet` 仅表示单一成分。跨金属丰度、`[alpha/Fe]` 或旋转的插值依赖 {doc}`../development/native-"
+"dimensions` 中描述的原生维度模型网格。"
 
-#: ../../concepts/observables.md:45
+#: ../../concepts/observables.md:90
+#, python-brace-format
+msgid ""
+"The single-star scenario is documented in {doc}`../scenarios/single-star-forward`; "
+"the executable walkthrough is {doc}`../tutorials/single-star-forward`."
+msgstr ""
+"单星场景见 {doc}`../scenarios/single-star-forward`；可执行教程见 {doc}`../tutorials/single-star-"
+"forward`。"
+
+#: ../../concepts/observables.md:94
 msgid "Integration with the rest of the package"
 msgstr "与包内其余部分的集成"
 
-#: ../../concepts/observables.md:47
+#: ../../concepts/observables.md:96
 msgid ""
-"BC grids are multi-dimensional regular grids with multiple observables (one "
-"per band), which fits the trailing `value_shape` contract of "
-"`berliner.interpolation`."
-msgstr "BC 网格是带多个观测量（每个波段一个）的多维规则网格，符合 `berliner.interpolation` 的末尾 `value_shape` 约定。"
+"BC grids are multi-dimensional grids with multiple observables (one per band) along "
+"the trailing `value_shape` axis, which fits the contract of `berliner.interpolation`."
+msgstr "BC 网格是多维网格，沿末尾 `value_shape` 轴携带多个观测量（每个波段一个），符合 `berliner.interpolation` 的约定。"
 
-#: ../../concepts/observables.md:50
+#: ../../concepts/observables.md:99
 msgid ""
-"The same photometry function can be applied to a synthesized isochrone or to"
-" a sampled stellar population, guaranteeing consistency between the "
-"isochrone and resolved routes."
-msgstr "同一个测光函数既可应用于合成的等龄线，也可应用于采样的恒星族，从而保证等龄线路径与分辨路径之间的一致性。"
+"The same `photometry` function can be applied to a synthesized isochrone or to a "
+"sampled stellar population, guaranteeing consistency between the isochrone and "
+"resolved routes."
+msgstr "同一个 `photometry` 函数既可用于合成的等龄线，也可用于采样的恒星族，从而保证等龄线路径与分辨路径之间的一致性。"
+
+#~ msgid ""
+#~ "The package is currently a placeholder. The"
+#~ " interfaces and data files for bolometric "
+#~ "corrections are not yet included. This page"
+#~ " defines the intended structure so that the"
+#~ " single-star and population scenarios have "
+#~ "a stable target."
+#~ msgstr "该包目前只是占位符。热改正的接口和数据文件尚未包含。本页定义了预期的结构，以便单星和星族场景有一个稳定的目标。"
+
+#~ msgid "The layer should be built around a small set of composable pieces:"
+#~ msgstr "该层应围绕一小组可组合的组件构建："
+
+#~ msgid ""
+#~ "**BC grid**: a `RegularGridInterpolator` over "
+#~ "`(Teff, log g, Fe/H)` storing BC per "
+#~ "band. This reuses the existing interpolation "
+#~ "layer directly."
+#~ msgstr ""
+#~ "**BC 网格**：一个定义在 `(Teff, log g, Fe/H)` 上的 "
+#~ "`RegularGridInterpolator`，按波段存储 BC。这直接复用了现有的插值层。"
+
+#~ msgid "filter bandpass integration;"
+#~ msgstr "滤光片带通积分；"
+
+#~ msgid "Status"
+#~ msgstr "状态"
+
+#~ msgid ""
+#~ "See {doc}`../data` for the data inventory and"
+#~ " filter systems, and {doc}`../api/observables` for "
+#~ "the API. Still planned: bandpass integration "
+#~ "from spectra, synthetic colours, observed-frame "
+#~ "quantities, and the `forward_star` facade."
+#~ msgstr ""
+#~ "数据清单与滤镜系统参见 {doc}`../data`，API 参见 "
+#~ "{doc}`../api/observables`。仍计划中：从光谱进行带通积分、合成颜色、观测系量以及 `forward_star` "
+#~ "门面。"
+
+#~ msgid "Planned design"
+#~ msgstr "计划中的设计"
+
+#~ msgid "The BC layer provides the first composable piece:"
+#~ msgstr "BC 层提供了第一个可组合组件："
+
+#~ msgid ""
+#~ "**BC grid**: `YBCInterpolator` (multi-patch with "
+#~ "library blending) and `MISTBCInterpolator` (regular "
+#~ "grid with `Av` and `Rv` axes) store BC"
+#~ " per band. The remaining pieces are "
+#~ "planned:"
+#~ msgstr ""
+#~ "**BC 网格**：`YBCInterpolator`（带库混合的多 patch）和 "
+#~ "`MISTBCInterpolator`（带 `Av` 和 `Rv` 轴的正则网格）按波段存储 "
+#~ "BC。其余组件仍在计划中："
+
+#~ msgid "**Band set**: a named collection of filters."
+#~ msgstr "**波段集**：一组有名称的滤光片集合。"
+
+#~ msgid ""
+#~ "**Forward-model facade**: `forward_star(age, mass, "
+#~ "metallicity, ...)` combining EEP lookup, track "
+#~ "interpolation, and photometry."
+#~ msgstr "**正向建模门面**：`forward_star(age, mass, metallicity, ...)`，组合了 EEP 查找、轨迹插值和测光。"
 
