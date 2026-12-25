@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:41+0800\n"
+"POT-Creation-Date: 2026-12-25 14:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -102,124 +102,37 @@ msgid ""
 msgstr "该路径是大 N 以及与经典简单星族合成进行比较时的标准选择。`eep_contour` 合成能够分辨快速演化阶段，因此沿等值线的 IMF 加权保持良好性质。"
 
 #: ../../scenarios/population-simulation.md:42
-msgid "What is implemented today"
-msgstr "当前已实现的内容"
+msgid "Current status"
+msgstr "当前状态"
 
 #: ../../scenarios/population-simulation.md:44
-msgid "Component"
-msgstr "组件"
-
-#: ../../scenarios/population-simulation.md:44
-msgid "Module"
-msgstr "模块"
-
-#: ../../scenarios/population-simulation.md:44
-msgid "Status"
-msgstr "状态"
-
-#: ../../scenarios/population-simulation.md:46
-msgid "IMF evaluation, integration, CDF, sampling"
-msgstr "IMF 求值、积分、CDF、采样"
-
-#: ../../scenarios/population-simulation.md:46
-msgid "`berliner.physics`"
-msgstr "`berliner.physics`"
-
-#: ../../scenarios/population-simulation.md:46 ../../scenarios/population-simulation.md:47
-#: ../../scenarios/population-simulation.md:48
-msgid "implemented"
-msgstr "已实现"
-
-#: ../../scenarios/population-simulation.md:47
-msgid "Track loading (MIST and PARSEC EEP FITS)"
-msgstr "演化轨迹加载（MIST 与 PARSEC EEP FITS）"
-
-#: ../../scenarios/population-simulation.md:47
-msgid "`berliner.isochrones.loaders`"
-msgstr "`berliner.isochrones.loaders`"
-
-#: ../../scenarios/population-simulation.md:48
-msgid "Isochrone synthesis"
-msgstr "等龄线合成"
-
-#: ../../scenarios/population-simulation.md:48
-msgid "`berliner.isochrones.synthesis`"
-msgstr "`berliner.isochrones.synthesis`"
-
-#: ../../scenarios/population-simulation.md:49
-msgid "Bolometric corrections and photometry"
-msgstr "热改正与测光"
-
-#: ../../scenarios/population-simulation.md:49
-msgid "`berliner.observables`"
-msgstr "`berliner.observables`"
-
-#: ../../scenarios/population-simulation.md:49
-msgid "implemented for YBC and MIST BC"
-msgstr "已为 YBC 和 MIST BC 实现"
-
-#: ../../scenarios/population-simulation.md:50
-msgid "Single-star forward model"
-msgstr "单星正向模型"
-
-#: ../../scenarios/population-simulation.md:50
-msgid "`berliner.observables.forward`"
-msgstr "`berliner.observables.forward`"
-
-#: ../../scenarios/population-simulation.md:50
-msgid "`forward_star` implemented"
-msgstr "已实现 `forward_star`"
-
-#: ../../scenarios/population-simulation.md:51
-msgid "Population generator facade"
-msgstr "星族生成器门面"
-
-#: ../../scenarios/population-simulation.md:51 ../../scenarios/population-simulation.md:52
-msgid "future module"
-msgstr "未来模块"
-
-#: ../../scenarios/population-simulation.md:51 ../../scenarios/population-simulation.md:52
-msgid "planned"
-msgstr "计划中"
-
-#: ../../scenarios/population-simulation.md:52
-msgid "Selection / completeness / extinction layers"
-msgstr "选择 / 完备性 / 消光层"
-
-#: ../../scenarios/population-simulation.md:54
+#, python-brace-format
 msgid ""
-"The IMF layer is sufficient to draw initial masses, and `forward_star` maps each "
-"`(age, mass, metallicity)` draw to EEP, surface properties and synthetic magnitudes. "
-"The missing pieces for resolved populations are the batch population-generator facade"
-" and selection/completeness layers."
+"The IMF layer, track loading, isochrone synthesis, BC grids, photometry and "
+"`forward_star` are implemented; the tutorial builds the ingredients of both routes "
+"step by step ({doc}`../tutorials/population-simulation`). The batch population-"
+"generator facade and selection/completeness layers are planned. The intended call, "
+"given `masses` drawn from an IMF, is:"
 msgstr ""
-"IMF 层足以抽取初始质量；`forward_star` 将每个 `(age, mass, metallicity)` 抽样映射为 "
-"EEP、表面性质和合成星等。分辨星族仍缺少批量星族生成器门面以及选择函数/完备度层。"
+"IMF 层、轨迹加载、等龄线合成、BC 网格、测光与 `forward_star` 已实现；教程逐步构建两条路线的组成要素（{doc}`../tutorials"
+"/population-simulation`）。批处理星族生成 facade 和选择函数/完备度层尚在计划中。给定从 IMF 抽取的 `masses`，预期调用为："
 
-#: ../../scenarios/population-simulation.md:59
-msgid "Sketch of the intended API"
-msgstr "预期 API 概览"
-
-#: ../../scenarios/population-simulation.md:81
-msgid "For an IMF-weighted isochrone, the intended flow is:"
-msgstr "对于 IMF 加权的等龄线，预期流程为："
-
-#: ../../scenarios/population-simulation.md:88
+#: ../../scenarios/population-simulation.md:61
 msgid "Sampling and inference"
 msgstr "采样与推断"
 
-#: ../../scenarios/population-simulation.md:90
+#: ../../scenarios/population-simulation.md:63
 #, python-brace-format
 msgid ""
 "The sampling layer ({doc}`../concepts/sampling`) is relevant to population work in "
 "two ways:"
 msgstr "采样层（{doc}`../concepts/sampling`）在两个方面与星族工作相关："
 
-#: ../../scenarios/population-simulation.md:93
+#: ../../scenarios/population-simulation.md:66
 msgid "drawing masses or other parameters from arbitrary distributions;"
 msgstr "从任意分布中抽取质量或其他参数；"
 
-#: ../../scenarios/population-simulation.md:94
+#: ../../scenarios/population-simulation.md:67
 msgid ""
 "fitting population parameters (age, metallicity, IMF slope, ...) to observed "
 "photometry, where degeneracies and multiple modes are common. `SampleResult` "
@@ -229,51 +142,32 @@ msgstr ""
 "将星族参数（年龄、金属丰度、IMF 斜率等）拟合到观测测光数据，其中简并和多峰很常见。`SampleResult` 统一了 `emcee`、`dynesty` "
 "以及内置采样器的输出，使下游代码可以一致地处理它们。"
 
-#: ../../scenarios/population-simulation.md:99
+#: ../../scenarios/population-simulation.md:72
 msgid "Related pages"
 msgstr "相关页面"
 
-#: ../../scenarios/population-simulation.md:101
+#: ../../scenarios/population-simulation.md:74
 #, python-brace-format
 msgid "{doc}`../tutorials/population-simulation`: step-by-step tutorial"
 msgstr "{doc}`../tutorials/population-simulation`：分步教程"
 
-#: ../../scenarios/population-simulation.md:102
+#: ../../scenarios/population-simulation.md:75
 #, python-brace-format
 msgid "{doc}`single-star-forward`: single-star forward model used by Route A"
 msgstr "{doc}`single-star-forward`：路径 A 使用的单星正向模型"
 
-#: ../../scenarios/population-simulation.md:103
+#: ../../scenarios/population-simulation.md:76
 #, python-brace-format
 msgid "{doc}`../concepts/isochrones`: isochrone construction used by Route B"
 msgstr "{doc}`../concepts/isochrones`：路径 B 使用的等龄线构建"
 
-#: ../../scenarios/population-simulation.md:104
+#: ../../scenarios/population-simulation.md:77
 #, python-brace-format
 msgid "{doc}`../concepts/physics-imf`: IMF definitions and sampling"
 msgstr "{doc}`../concepts/physics-imf`：IMF 定义与采样"
 
-#: ../../scenarios/population-simulation.md:105
+#: ../../scenarios/population-simulation.md:78
 #, python-brace-format
 msgid "{doc}`../concepts/sampling`: standardized samplers"
 msgstr "{doc}`../concepts/sampling`：标准化采样器"
-
-#~ msgid ""
-#~ "The IMF layer is already sufficient to "
-#~ "draw initial masses. The missing piece for "
-#~ "resolved populations is the photometric stage: "
-#~ "bolometric corrections and filter integration. The"
-#~ " structure of this scenario is fixed, but"
-#~ " the observables layer is deliberately deferred"
-#~ " until BC tables are available."
-#~ msgstr "IMF 层已足以抽取初始质量。可分辨星族所缺少的部分是测光阶段：热改正与滤光片积分。该场景的结构已经确定，但可观测层被有意推迟，直到 BC 表可用为止。"
-
-#~ msgid ""
-#~ "The IMF layer is already sufficient to "
-#~ "draw initial masses, and the bolometric-"
-#~ "correction grids are available in "
-#~ "`berliner.observables.bc`. The missing piece for "
-#~ "resolved populations is the filter-integration "
-#~ "and single-star forward-model stage."
-#~ msgstr "IMF 层已足以抽取初始质量，热改正网格也已在 `berliner.observables.bc` 中提供。分辨星族所缺的是滤镜积分与单星正向模型阶段。"
 

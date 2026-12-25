@@ -57,11 +57,11 @@ Supported built-in IMFs include `salpeter1955`, `kroupa2001`,
 
 ```python
 from berliner.isochrones import (
-    load_mist_track_set,
+    load_mist_tracks,
     synthesize_isochrone,
 )
 
-tracks = load_mist_track_set("/path/to/mist/tracks")
+tracks = load_mist_tracks("/path/to/mist/tracks")
 iso = synthesize_isochrone(tracks, log_age=9.0)
 print(iso.keys())
 ```
@@ -75,10 +75,10 @@ sampling only one point per track.
 ## Forward-model a single star
 
 ```python
-from berliner.isochrones import load_mist_track_set
+from berliner.isochrones import load_mist_tracks
 from berliner.observables import forward_star, load_photometric_system
 
-tracks = load_mist_track_set("/path/to/mist/tracks")
+tracks = load_mist_tracks("/path/to/mist/tracks")
 photometry = load_photometric_system(
     "LSST", source="mist", version="2.5", root="/path/to/berliner-data"
 )
@@ -102,8 +102,7 @@ see {doc}`scenarios/single-star-forward` and
 ## Where to go next
 
 - {doc}`data`: model data inventory, bolometric corrections, and filter systems
-- {doc}`scenarios/index`: overview of the four user scenarios
 - {doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`
 - {doc}`scenarios/population-simulation`: IMF + population parameters + N stars
 - {doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions
-- {doc}`api/index`: full API reference
+- {doc}`api/isochrones` and {doc}`api/observables`: track/isochrone and photometry API

@@ -11,7 +11,7 @@ This tutorial walks through the full `(age, mass, metallicity) -> observation`
 path: `age_to_eep` inversion, track interpolation, bolometric corrections and
 the `forward_star` facade. It uses a small synthetic track set and a small
 synthetic BC jam grid so the notebook stays self-contained and fast; the same
-calls work with `load_mist_track_set`, `load_parsec_track_set_fits` and the
+calls work with `load_mist_tracks`, `load_parsec_tracks` and the
 jam products in the data root.
 
 ```{note}
@@ -34,7 +34,7 @@ import numpy as np
 
 from berliner.coordinates import age_to_eep
 from berliner.data import mist_bc_jam_path
-from berliner.isochrones import Track, TrackSet
+from berliner.isochrones import Track
 from berliner.observables import forward_star, load_photometric_system
 
 eep_grid = np.arange(1.0, 809.0)
@@ -51,9 +51,10 @@ for mass in (0.8, 1.0, 1.5, 2.0):
                 "log_g": 4.6 - 1.2 * (eep_grid / 808.0) - 0.3 * log_m,
                 "log_l": 2.5 * (eep_grid / 808.0) ** 1.5 + 2.0 * log_m,
             },
+            meta={"feh": 0.0, "afe": 0.0},
         )
     )
-tracks = TrackSet(tracks=tuple(tracks), meta={"feh": 0.0, "afe": 0.0})
+tracks = tuple(tracks)
 print(len(tracks), "tracks with", eep_grid.size, "EEP steps")
 ```
 
@@ -63,7 +64,7 @@ Along a single track `age(eep)` is monotonic, so a target age maps to one EEP.
 `age_to_eep` performs the inversion in `log10(age)` by default:
 
 ```{code-cell} python
-track_1msun = tracks.tracks[1]
+track_1msun = tracks[1]
 target_age = 1.0e9
 eep_star = float(
     age_to_eep(
@@ -219,13 +220,13 @@ plt.show()
 
 Replace the synthetic inputs with the real data products:
 
-- tracks: `load_mist_track_set(...)` (MIST v1.2/v2.5 track archives) or
-  `load_parsec_track_set_fits(...)` (PARSEC adapter FITS);
+- tracks: `load_mist_tracks(...)` (MIST v1.2/v2.5 track archives) or
+  `load_parsec_tracks(...)` (PARSEC adapter FITS);
 - photometry: `load_photometric_system("CSST", source="ybc", root=...)` for
   YBC, or `load_photometric_system("LSST", source="mist", version="2.5",
   root=...)` for MIST BC;
 - metallicity: `[Fe/H]` by default, or `metallicity_kind="z"` with a total
-  `Z` value matching the track set.
+  `Z` value matching the tracks.
 
 See {doc}`../data` for the jam layout and filter systems, and
 {doc}`../scenarios/single-star-forward` for the full contract.

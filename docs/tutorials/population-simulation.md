@@ -10,7 +10,7 @@ kernelspec:
 ```{note}
 This page is an executable MyST Markdown notebook. To keep the build fast and
 self-contained, it uses synthetic EEP tracks; replace them with
-`load_mist_track_set` or `load_parsec_track_set_fits` for real model grids.
+`load_mist_tracks` or `load_parsec_tracks` for real model grids.
 ```
 
 ## 1. Draw stellar masses from an IMF
@@ -19,7 +19,7 @@ self-contained, it uses synthetic EEP tracks; replace them with
 import matplotlib.pyplot as plt
 import numpy as np
 
-from berliner.isochrones import Track, TrackSet, synthesize_isochrone
+from berliner.isochrones import Track, synthesize_isochrone
 from berliner.physics import available_imfs, integrate_imf, sample_imf
 
 masses = sample_imf(
@@ -53,9 +53,9 @@ plt.show()
 
 ## 2. Build an isochrone at the population age
 
-For a real model grid, load tracks with `load_mist_track_set` or
-`load_parsec_track_set_fits` and call `synthesize_isochrone`. For this
-self-contained tutorial we construct a small synthetic track set:
+For a real model grid, load tracks with `load_mist_tracks` or
+`load_parsec_tracks` and call `synthesize_isochrone`. For this
+self-contained tutorial we construct a small synthetic track collection:
 
 ```{code-cell} python
 eep = np.arange(1.0, 81.0)
@@ -77,7 +77,7 @@ for mass in track_masses:
         )
     )
 
-tracks = TrackSet(tracks=tuple(tracks))
+tracks = tuple(tracks)
 iso = synthesize_isochrone(
     tracks,
     log_age=9.0,

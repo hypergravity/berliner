@@ -53,8 +53,16 @@ temperature and density when those columns are missing.
 ## MIST
 
 MIST tracks are read directly from `.track.eep` files (or tar/txz archives)
-through `load_mist_track_set`. `validate_mist_track` checks the EEP anchors
-declared in the header against the physical events detected in the data.
+through `load_mist_tracks`; the same loader reads the packed jam `.npz`
+products. `validate_mist_track` checks the EEP anchors declared in the header
+against the physical events detected in the data.
+
+The official MIST EEP resampling is kept unchanged when packing jam tracks:
+`save_mist_tracks_jam` streams one `_EEPS.txz` archive, stores the canonical
+columns with per-track row counts (`n_pts`) and composition metadata, and
+`build_track_jam.py` builds every v1.2 and v2.5 composition and writes
+`manifest.json` next to the `.npz` files. Use `--keys` for a pilot subset and
+`--overwrite` to rebuild existing files.
 
 ## Verification
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-25 14:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -30,8 +30,8 @@ msgstr "包布局"
 #: ../../development/architecture.md:20
 msgid ""
 "The source uses the `src` layout so that the installed package is always "
-"tested, never the repository directory by accident, and so that packaging "
-"does not pick up data or scratch files from the project root."
+"tested, never the repository directory by accident, and so that packaging"
+" does not pick up data or scratch files from the project root."
 msgstr "源码采用 `src` 布局，以确保测试的始终是已安装的软件包，而不会意外测试仓库目录，同时避免打包时误收项目根目录下的数据或临时文件。"
 
 #: ../../development/architecture.md:24
@@ -40,41 +40,43 @@ msgstr "分层规则"
 
 #: ../../development/architecture.md:26
 msgid ""
-"`coordinates` and `interpolation` do not import model adapters. They define "
-"the math and the coordinate conventions."
+"`coordinates` and `interpolation` do not import model adapters. They "
+"define the math and the coordinate conventions."
 msgstr "`coordinates` 和 `interpolation` 不导入模型适配器，它们定义数学方法与坐标约定。"
 
 #: ../../development/architecture.md:28
 msgid ""
-"`adapters` translate each model's native file format into canonical track "
-"arrays and apply the appropriate EEP spec."
+"`adapters` translate each model's native file format into canonical track"
+" arrays and apply the appropriate EEP spec."
 msgstr "`adapters` 将各模型的原生文件格式转换为规范的演化轨迹数组，并应用相应的 EEP 规范。"
 
 #: ../../development/architecture.md:30
 msgid ""
-"`isochrones`, `physics`, `observables`, and `sampling` build on those lower "
-"layers. They never parse native model files directly."
-msgstr "`isochrones`、`physics`、`observables` 和 `sampling` 构建在这些底层之上，它们从不直接解析原生模型文件。"
+"`isochrones`, `physics`, `observables`, and `sampling` build on those "
+"lower layers. They never parse native model files directly."
+msgstr ""
+"`isochrones`、`physics`、`observables` 和 `sampling` "
+"构建在这些底层之上，它们从不直接解析原生模型文件。"
 
 #: ../../development/architecture.md:32
 msgid ""
 "`repair` holds corrective track and isochrone operations with structured "
-"reports and provenance. Adapters parse native files, `coordinates` computes "
-"EEP geometry, and `diagnostics` performs read-only audits."
+"reports and provenance. Adapters parse native files, `coordinates` "
+"computes EEP geometry, and `diagnostics` performs read-only audits."
 msgstr ""
 "`repair` 负责带有结构化报告和溯源的校正性演化轨迹与等龄线操作。适配器解析原生文件，`coordinates` 计算 EEP "
 "几何，`diagnostics` 执行只读审计。"
 
 #: ../../development/architecture.md:35
 msgid ""
-"`download` is an independent online path: it returns Astropy tables and is "
-"not coupled to the offline adapter or isochrone stages."
+"`download` is an independent online path: it returns Astropy tables and "
+"is not coupled to the offline adapter or isochrone stages."
 msgstr "`download` 是独立的在线路径：它返回 Astropy 表格，且不与离线适配器或等龄线阶段耦合。"
 
 #: ../../development/architecture.md:37
 msgid ""
-"`legacy` is self-contained and imports only `berliner.interpolation` as a "
-"compatibility dependency. Importing `berliner` does not import `legacy`."
+"`legacy` is self-contained and imports only `berliner.interpolation` as a"
+" compatibility dependency. Importing `berliner` does not import `legacy`."
 msgstr ""
 "`legacy` 是自包含的，仅将 `berliner.interpolation` 作为兼容性依赖导入。导入 `berliner` 不会导入 "
 "`legacy`。"
@@ -87,30 +89,38 @@ msgstr "为何使用带版本的 EEP 规范"
 msgid ""
 "MIST and PARSEC differ in both anchor locations and in which columns are "
 "available for measuring evolutionary distance. A single hard-coded EEP "
-"definition would either reject valid data or silently produce wrong spacing."
-" `EEPSpec` makes the model and version explicit, and lets a degraded metric "
-"be requested rather than inferred."
+"definition would either reject valid data or silently produce wrong "
+"spacing. `EEPSpec` makes the model and version explicit, and lets a "
+"degraded metric be requested rather than inferred."
 msgstr ""
 "MIST 与 PARSEC 在锚点位置以及可用于度量演化距离的列上均存在差异。单一硬编码的 EEP "
 "定义要么会拒绝有效数据，要么会静默产生错误的间距。`EEPSpec` 使模型与版本显式化，并允许显式请求降级度量，而非依赖推断。"
 
 #: ../../development/architecture.md:48
-msgid "Data flow"
-msgstr "数据流"
+msgid "How the pieces connect"
+msgstr "各部分如何衔接"
 
-#: ../../development/architecture.md:61
+#: ../../development/architecture.md:65
+msgid ""
+"Single-star forward modeling and population simulation are the two top-"
+"level consumers of this stack. Both are designed to work from canonical "
+"tracks and EEP coordinates first, so they do not depend on pre-tabulated "
+"isochrones."
+msgstr "单星正向建模和星族仿真是该技术栈的两个顶层使用者。两者都设计为首先基于规范演化轨迹和 EEP 坐标工作，因此不依赖于预先制表的等龄线。"
+
+#: ../../development/architecture.md:69
 msgid "Testing"
 msgstr "测试"
 
-#: ../../development/architecture.md:63
+#: ../../development/architecture.md:71
 msgid "Tests are organized by module under `tests/`:"
 msgstr "测试按模块组织在 `tests/` 下："
 
-#: ../../development/architecture.md:77
+#: ../../development/architecture.md:85
 msgid ""
-"`pytest` is configured with `testpaths = [\"tests\"]` so archived `_test.py`"
-" files under `src/berliner/legacy/` are not collected."
+"`pytest` is configured with `testpaths = [\"tests\"]` so archived "
+"`_test.py` files under `src/berliner/legacy/` are not collected."
 msgstr ""
-"`pytest` 配置了 `testpaths = [\"tests\"]`，因此不会收集 `src/berliner/legacy/` 下归档的 "
-"`_test.py` 文件。"
+"`pytest` 配置了 `testpaths = [\"tests\"]`，因此不会收集 `src/berliner/legacy/` 下归档的"
+" `_test.py` 文件。"
 

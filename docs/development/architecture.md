@@ -8,7 +8,7 @@ src/berliner/
   coordinates/     versioned EEP definitions, event detection, resampling
   adapters/        model-specific readers (MIST, PARSEC) and track stitching
   repair/          track / isochrone repair and repair reports (planned)
-  isochrones/      canonical Track/TrackSet, loaders, isochrone synthesis
+  isochrones/      canonical Track (astropy Table subclass), loaders, isochrone synthesis
   physics/         IMF and other astrophysical ingredients
   sampling/        standardized samplers, proposals, SampleResult
   download/        independent online PARSEC and MIST downloaders
@@ -45,18 +45,26 @@ definition would either reject valid data or silently produce wrong spacing.
 `EEPSpec` makes the model and version explicit, and lets a degraded metric be
 requested rather than inferred.
 
-## Data flow
+## How the pieces connect
 
 ```text
-native files
-   |  adapters
-   v
-canonical tracks (mass, eep, age, log_Teff, log_g, ...)
-   |  repair (explicit corrections and reports)
-   |  isochrones / observables
-   v
-isochrones, single-star forward models, populations
+online model services
+    -> download        -> Astropy tables (independent path)
+
+tracks (MIST / PARSEC)
+    -> adapters        -> canonical tracks with EEP
+    -> repair          -> auditable corrections and repair reports (planned)
+    -> coordinates     -> EEP definitions, metric, resampling
+    -> interpolation   -> fast multi-dimensional grid evaluation
+    -> isochrones      -> isochrone synthesis
+    -> physics         -> IMF and population ingredients
+    -> observables     -> BC grids, photometry and forward_star (implemented); spectra (planned)
+    -> sampling        -> posterior sampling and population draws
 ```
+
+Single-star forward modeling and population simulation are the two top-level
+consumers of this stack. Both are designed to work from canonical tracks and
+EEP coordinates first, so they do not depend on pre-tabulated isochrones.
 
 ## Testing
 

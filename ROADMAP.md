@@ -2,12 +2,12 @@
 
 更新日期：2026-12-25
 
-> 状态备注：MIST v2.5 non-rotating 生产重跑已在 altair 上启动（结果尚未回传）；当前工作树含未提交的 docs/BC/forward_star 改动（WIP）。
+> 状态备注：MIST v1.2/v2.5 官方 EEP 轨迹已全量打包到 jam（30 + 168 文件 + manifest）并通过 track→isochrone 回归；MIST v2.5 non-rotating 生产重跑已在 altair 上启动（结果尚未回传）；当前工作树含未提交的 docs/BC/forward_star 改动（WIP）。
 
 ## 1. 评分口径
 
 - 百分比表示**面向用户可用的工程完成度**，综合考虑 API、实现、测试、文档和端到端集成，不等同于物理精度。
-- 当前仓库规模：非 legacy 源码约 10,700 行，legacy 归档约 7,433 行，145 个测试通过（27 个测试文件），文档 42 页（中英文双语，42 个 `.po` 文件）。
+- 当前仓库规模：非 legacy 源码约 10,700 行，legacy 归档约 7,433 行，151 个测试通过（28 个测试文件），文档 37 页（中英文双语，37 个 `.po` 文件）。
 - 原 `berliner-v1` 目录已清理；其运行代码归档在新仓库 `src/berliner/legacy`。
 - 状态标记：
   - `可用`：已经有清晰入口、测试和基本文档
@@ -31,7 +31,7 @@
 | --- | ---: | --- | --- | --- | --- |
 | `berliner.interpolation` | 94% | 可用 | 线性/最近邻/PCHIP/Cubic Hermite/Cubic Spline/Akima；Numba float64/float32；`Patch`/`PatchGridInterpolator`/`WeightPolicy` 多 patch 拼接；统一 shape；多 observables；`nan_policy`；flat 输入；测试与 benchmark | 缺少自动化 benchmark 回归；HPC/并行/内存布局优化未展开；API 细节仍可能调整 | 中 |
 | `berliner.coordinates`（EEP） | 82% | 可用 | 版本化 `EEPSpec`（MIST 1.2/2.5、PARSEC 1.2s/2.0）；primary/HB event；metric；resample；MIST header anchors 校验；单星 `age_to_eep` 反演（支持批处理） | `RGBTip -> ZACHeB` 仍为线性桥接；HB 年龄是拼接约定；post-AGB anchor 1409 之后/WDCS 未覆盖（重跑 validation 已确定止于 post-AGB）；真实数据回归测试少 | 高 |
-| `berliner.isochrones` | 68% | 可用 | `Track`/`TrackSet`；MIST/PARSEC loader；Dotter (2016) 风格 `eep_contour`；修复 IAMS–TAMS 直线问题；四模型对比图 | 缺少多金属丰度/多龄等龄线网格插值；缺少 IMF 加权等龄线接口；缺少性能基准与大规模测试；旧 `method="track"` 仍保留 | 高 |
+| `berliner.isochrones` | 70% | 可用 | `Track`（astropy `Table` 子类，`meta` 承载成分与 provenance）；MIST/PARSEC loader；MIST v1.2/v2.5 官方 EEP 全量 jam track（30 + 168 文件 + manifest）与 track→isochrone 回归；Dotter (2016) 风格 `eep_contour`；修复 IAMS–TAMS 直线问题；四模型对比图 | 缺少多金属丰度/多龄等龄线网格插值；缺少 IMF 加权等龄线接口；缺少性能基准与大规模测试；旧 `method="track"` 仍保留 | 高 |
 
 ### 3.2 单星正向建模方向
 
@@ -75,13 +75,13 @@
 
 | 模块 | 完成度 | 状态 | 已完成 | 主要缺口 | 优先级 |
 | --- | ---: | --- | --- | --- | --- |
-| 文档与 i18n | 94% | 可用 | Sphinx/MyST/sphinx-rtd-theme；42 页；新增数据清单 `data.md`、observables/BC 与 `forward_star` 场景/教程/API 文档；中英文 `.po` 翻译；英文/中文 0 warning 构建；RTD `latest`/`stable` 与中文翻译项目均构建成功；README 与安装文档更新 | 部分教程/场景仍以规划内容为主；新页 `data.md` 等需持续维护翻译；缺 changelog/发布说明 | 高 |
-| 工程化 / CI/CD | 88% | 可用 | `src` 布局；依赖 `==` 锁定；145 tests；Ruff 门禁（排除 legacy）；GitHub Actions（pytest 3.13/3.14、Ruff、双语文档 0 warning）；tag → build → PyPI trusted publishing；CalVer 版本（`2026.12.0`、`2026.12.1` 已发布） | 无 coverage 阈值；无类型检查 CI；无 pre-commit；无 benchmark 回归；无自动 changelog/release notes | 中 |
+| 文档与 i18n | 94% | 可用 | Sphinx/MyST/sphinx-rtd-theme；37 页；顶层 toctree 直接列出各 section 页面（无二级 landing page）；新增数据清单 `data.md`、observables/BC 与 `forward_star` 场景/教程/API 文档；中英文 `.po` 翻译；英文/中文 0 warning 构建；RTD `latest`/`stable` 与中文翻译项目均构建成功；README 与安装文档更新 | 部分教程/场景仍以规划内容为主；新页 `data.md` 等需持续维护翻译；缺 changelog/发布说明 | 高 |
+| 工程化 / CI/CD | 88% | 可用 | `src` 布局；依赖 `==` 锁定；151 tests；Ruff 门禁（排除 legacy）；GitHub Actions（pytest 3.13/3.14、Ruff、双语文档 0 warning）；tag → build → PyPI trusted publishing；CalVer 版本（`2026.12.0`、`2026.12.1` 已发布） | 无 coverage 阈值；无类型检查 CI；无 pre-commit；无 benchmark 回归；无自动 changelog/release notes | 中 |
 
 ### 完成度较高的部分
 
 - **插值层（94%）**：接口、算法、测试和 benchmark 最完整，是当前最扎实的基础层
-- **文档与 i18n（92%）**：42 页中英文文档、RTD `stable`/`latest` 与中文项目全部打通
+- **文档与 i18n（92%）**：37 页中英文文档、RTD `stable`/`latest` 与中文项目全部打通
 - **legacy 兼容（88%）**：归档完整、依赖已清理、不干扰新 API
 - **工程化/CI-CD（86%）**：测试、Ruff、双语文档与 tag→PyPI 发布闭环已建立
 - **download 模块（86%）**：PARSEC/MIST 单对象在线取数流程已打通，接口统一为 `Table`
@@ -92,15 +92,15 @@
 ## 4. 当前最薄弱的环节
 
 1. **端到端单星测光已打通，多成分与星族层仍缺**
-   - `observables.bc`、`PhotometricSystem`/`photometry`、`age_to_eep` 与 `forward_star` 已实现并有真实 MIST/PARSEC + BC jam 验证；但 `TrackSet` 仍是单一成分，多金属丰度/α/旋转网格插值和 `simulate_population(...)` 尚未实现。
+   - `observables.bc`、`PhotometricSystem`/`photometry`、`age_to_eep` 与 `forward_star` 已实现并有真实 MIST/PARSEC + BC jam 验证；但 `Track` 序列仍是单一成分，多金属丰度/α/旋转网格插值和 `simulate_population(...)` 尚未实现。
 2. **端到端公共 API 仍缺星族入口**
    - 单星入口 `forward_star(...)` 已具备；`simulate_population(...)` 尚未实现。
 3. **PARSEC 数据与 EEP 约定仍是临时方案**
    - `RGBTip -> ZACHeB` 线性桥接、HB 年龄拼接、VLMS、`M_TRGB` clamp、仅 Z=0.014 都需要在文档中定性并最好由用户确认科学口径。
 4. **测试与验证不平衡**
-   - 132 个测试主要覆盖插值、IMF、采样、BC 合成数据与 download mock；adapters/PARSEC 真实数据、端到端等龄线和真实 BC 回归仍薄；没有 coverage 阈值。
+   - 151 个测试主要覆盖插值、IMF、采样、BC 合成数据与 download mock；adapters/PARSEC 真实数据、端到端等龄线和真实 BC 回归仍薄；没有 coverage 阈值。
 5. **数据仓库的 manifest 与按需下载未完成**
-   - `berliner.data`、`raw/` + `jam/` 布局、raw 下载 manifests/checksums 与真实 BC jam 构建已落地（`jam/bc` 330 文件约 2.7 GB）；仍缺 jam 产物 manifest/schema、缺失时自动下载，以及自定义重跑版（`.npz` + 仿制 `.track.eep`）产品规范。
+   - `berliner.data`、`raw/` + `jam/` 布局、raw 下载 manifests/checksums 与真实 BC jam 构建已落地（`jam/bc` 330 文件约 2.7 GB）；MIST v1.2/v2.5 官方 EEP 轨迹已打包为 `jam/tracks/mist`（30 + 168 文件 + `manifest.json`，schema `berliner.tracks.mist.v1`）并用 `scripts/verify_track_jam.py` 验证全量 track→isochrone；仍缺 jam 产物 manifest/schema 规范统一、缺失时自动下载，以及自定义重跑版（`.npz` + 仿制 `.track.eep`）产品规范。
 6. **isochrone 高级能力不足**
    - 等龄线网格插值、多金属丰度、IMF 加权、SFH、性能评估都尚未规划到代码层。
 7. **工程门禁仍可加强**

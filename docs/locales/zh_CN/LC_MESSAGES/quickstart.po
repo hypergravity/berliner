@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:24+0800\n"
+"POT-Creation-Date: 2026-12-25 14:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -106,26 +106,21 @@ msgstr "{doc}`data`：模型数据清单、热改正与滤镜系统"
 
 #: ../../quickstart.md:105
 #, python-brace-format
-msgid "{doc}`scenarios/index`: overview of the four user scenarios"
-msgstr "{doc}`scenarios/index`：四个用户场景概览"
-
-#: ../../quickstart.md:106
-#, python-brace-format
 msgid "{doc}`scenarios/single-star-forward`: `(age, mass, metallicity) -> observation`"
 msgstr "{doc}`scenarios/single-star-forward`：`(age, mass, metallicity) -> observation`"
 
-#: ../../quickstart.md:107
+#: ../../quickstart.md:106
 #, python-brace-format
 msgid "{doc}`scenarios/population-simulation`: IMF + population parameters + N stars"
 msgstr "{doc}`scenarios/population-simulation`：IMF + 星族参数 + N 颗恒星"
 
-#: ../../quickstart.md:108
+#: ../../quickstart.md:107
 #, python-brace-format
 msgid "{doc}`concepts/eep-coordinates`: MIST/PARSEC EEP conventions and versions"
 msgstr "{doc}`concepts/eep-coordinates`：MIST/PARSEC EEP 约定与版本"
 
-#: ../../quickstart.md:109
+#: ../../quickstart.md:108
 #, python-brace-format
-msgid "{doc}`api/index`: full API reference"
-msgstr "{doc}`api/index`：完整 API 参考"
+msgid "{doc}`api/isochrones` and {doc}`api/observables`: track/isochrone and photometry API"
+msgstr "{doc}`api/isochrones` 和 {doc}`api/observables`：演化轨迹/等龄线与测光 API"
 

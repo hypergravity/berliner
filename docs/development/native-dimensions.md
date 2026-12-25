@@ -28,8 +28,9 @@ before any implementation.
 
 In scope:
 
-- a model-agnostic `ModelGrid` container with named axes and lazy cells;
-- native-axis metadata parsing for MIST and PARSEC adapters;
+- a model-agnostic `ModelGrid` container with named native axes and lazy
+  `Track` loading;
+- native-axis metadata on `Track.meta` for MIST and PARSEC;
 - explicit selection and interpolation semantics along each axis;
 - validation against official isochrones and against LACHESIS where a common
   slice exists.
@@ -37,9 +38,10 @@ In scope:
 Non-goals:
 
 - single-star fitting, priors, or Bayesian model averaging;
-- eager loading of all tracks or all grid cells;
+- eager loading of all tracks;
 - silent interpolation across discrete or physically non-linear axes;
-- changing `berliner.legacy` or the existing `TrackSet` contract.
+- redefining `berliner.legacy` or adding a separate public cell/track-set
+  container: one grid coordinate corresponds to one `Track`.
 
 ## Native axes inventory
 
@@ -60,14 +62,23 @@ a validity mask instead of filling them silently.
 
 ## Data model
 
+### `Track`
+
+`Track` is both the single grid unit and the canonical track container.  It
+subclasses `astropy.table.Table`: columns hold the track arrays and
+`track.meta` holds `initial_mass`, model/version, native composition
+coordinates (`feh`, `afe`, `vvcrit`, `z`, `rotation`, ...), EEP spec, source
+path and repair provenance.  Table slicing, copying, column access and
+serialization come for free.
+
 ### `GridAxis`
 
-A named axis with values, units, and an interpolation policy:
+A named axis with values, units and an interpolation policy:
 
 ```python
 @dataclass(frozen=True)
 class GridAxis:
-    name: str                      # "feh", "afe", "vvcrit", "rotation", "helium"
+    name: str                      # "feh", "afe", "vvcrit", "rotation", "mass"
     values: npt.NDArray[np.float64]
     unit: str = "dex"
     policy: str = "discrete"       # "discrete" or "continuous"
@@ -82,77 +93,72 @@ Policies:
 | `afe` | continuous, opt-in | alpha enhancement varies smoothly, but validate before enabling by default |
 | `vvcrit` | discrete | 0.0 and 0.4 are distinct physical regimes |
 | `rotation` | discrete | rotation is non-linear and PARSEC shares one non-rotating HB grid |
+| `mass` | continuous | smooth mass interpolation between tracks at fixed EEP |
 | `helium` | discrete, opt-in | sparse helium grids in current models |
-
-### `GridCell`
-
-One cell stores:
-
-- the exact axis key, derived from native metadata and validated against the
-  filename;
-- a lazy loader (archive member or FITS path) returning a `TrackSet` or an
-  isochrone grid;
-- provenance: source manifest entry, archive SHA-256, repair report identifier
-  if the cell was repaired;
-- optional cached object, populated only on demand.
 
 ### `ModelGrid`
 
 ```python
 grid = load_mist_grid(version="2.5", root="berliner-data/raw/mist/v2.5/tracks")
 grid.axes["afe"].values       # array([-0.2, 0.0, 0.2, 0.4, 0.6])
-grid.has(afe=0.4, vvcrit=0.0, feh=-1.0)
+grid.has(feh=-1.0, afe=0.4, vvcrit=0.0, initial_mass=1.0)
 
-tracks = grid.select(afe=0.4, vvcrit=0.0, feh=-1.0)      # exact cell
+track = grid.select(feh=-1.0, afe=0.4, vvcrit=0.0, initial_mass=1.0)
+tracks = grid.tracks(feh=-1.0, afe=0.4, vvcrit=0.0)     # mass-sorted sequence
 iso = grid.synthesize(log_age=9.0, afe=0.0, vvcrit=0.4, feh=0.0)
 ```
 
 Semantics:
 
+- `ModelGrid` owns `axes`, a validity mask, lazy per-point loaders and a cache
+  keyed by native coordinates.  There is no public `GridCell` layer; one grid
+  coordinate corresponds to one `Track`.
 - `select(**axes)` requires every axis named in the lookup, uses exact key
-  matching with a small numeric tolerance, and raises `ValueError` for missing
-  cells or unknown axes.
-- `synthesize(log_age, **axes)` selects a cell and delegates to the existing
-  `eep_contour` isochrone synthesis; the returned metadata records the native
-  axis tuple and cell provenance.
+  matching with a small numeric tolerance, and returns one `Track`; missing
+  coordinates or unknown axes raise `ValueError`.
+- `tracks(**axes)` returns the mass-sorted `Track` sequence for one
+  composition and is the input to isochrone synthesis and `forward_star`.
+- `synthesize(log_age, **axes)` selects a composition slice and delegates to
+  the existing `eep_contour` isochrone synthesis; the returned metadata records
+  the native axis tuple and source provenance.
 - `interp(**targets)` interpolates only along axes whose policy is
   `continuous`; a request on a `discrete` axis raises unless the caller passes
-  an explicit override. No extrapolation: out-of-range requests raise
+  an explicit override.  No extrapolation: out-of-range requests raise
   `ValueError`.
-- No operation silently drops an axis. A request that omits an axis with more
+- No operation silently drops an axis.  A request that omits an axis with more
   than one native value raises `ValueError` listing the available values.
 
-## Cell interpolation
+## Interpolation
 
-Exact-cell selection is the first milestone. Interpolation along continuous
-axes is a separate, validated step:
+Exact-coordinate selection is the first milestone.  Interpolation along
+continuous axes is a separate, validated step:
 
-1. interpolate within a `TrackSet` (existing track-level operations);
-2. interpolate between adjacent cells at fixed EEP, using the same EEP
-   coordinate for both cells;
-3. validate against held-out native cells before enabling by default.
+1. locate and lazily load the bracketing `Track` objects;
+2. interpolate their columns at fixed EEP onto the requested coordinate;
+3. return a `Track` whose `meta` records the requested native coordinates and
+   source tracks;
+4. validate against held-out native tracks before enabling by default.
 
-The new `isochrones` layer does not yet interpolate tracks across metallicity
-or alpha. This must be implemented and validated before `interp` is used in
-production.
+The new `isochrones` layer does not yet interpolate tracks across metallicity,
+alpha or rotation.  This must be implemented and validated before `interp` is
+used in production.
 
 ## Module integration
 
-- `src/berliner/isochrones/grid.py`: `GridAxis`, `GridCell`, `ModelGrid`, and
-  lazy loaders.
+- `src/berliner/isochrones/grid.py`: `GridAxis`, `ModelGrid`, and lazy loaders.
 - `src/berliner/adapters/mist.py`: parse `Yinit`, `Zinit`, `[Fe/H]`, `[a/Fe]`,
-  and `v/vcrit` from the track header; validate against filename tags; expose
-  them as cell metadata.
+  and `v/vcrit` from the track header; validate against filename tags; store
+  them in `Track.meta`.
 - `src/berliner/adapters/parsec.py`: expose `Z` and rotation axes; keep the
   shared non-rotating HB grid and VLMS separation explicit.
-- `src/berliner/isochrones/synthesis.py`: `ModelGrid.synthesize` selects a cell
+- `src/berliner/isochrones/synthesis.py`: `ModelGrid.synthesize` selects tracks
   and delegates to `synthesize_isochrone`; no duplicate synthesis logic.
 - `src/berliner/observables`: the forward API accepts native axes, e.g.
   `(age, mass, metallicity, afe=..., vvcrit=..., rotation=...)`;
-  `forward_star` currently takes one `TrackSet` composition and will read
-  cells from the grid container once it exists.
-- `src/berliner/repair`: repair reports attach to cells and preserve the native
-  axis tuple.
+  `forward_star` currently takes a `Track` or a sequence of tracks sharing one
+  composition and will accept `ModelGrid` selections once it exists.
+- `src/berliner/repair`: repair reports attach to tracks and preserve the
+  native axis tuple in `Track.meta`.
 - `src/berliner/download`: MIST download already supports `afe` and `vvcrit`;
   PARSEC rotation selection follows the same pattern later.
 
@@ -170,7 +176,7 @@ production.
 4. **LACHESIS cross-check**: compare the `afe=0.0`, `vvcrit=0.4` slice with the
    LACHESIS cube at the same `(feh, log age)`; LACHESIS has no equivalent at
    other alpha or rotation values.
-5. **Regression**: existing `TrackSet` and `eep_contour` results for the
+5. **Regression**: existing `Track` and `eep_contour` results for the
    `afe=0.0`, `vvcrit=0.4` slice must remain unchanged; all tests must pass
    without loading the full 27.6 GiB MIST v2.5 archive.
 
@@ -192,12 +198,13 @@ production.
 
 ## Implementation checklist
 
-1. Add `GridAxis`, `GridCell`, and `ModelGrid` with lazy cell loaders and unit
-   tests on synthetic cells.
+1. Add `GridAxis` and `ModelGrid` with lazy `Track` loaders and unit tests on
+   synthetic grids.
 2. Extend `adapters.mist` to parse and validate `feh`, `afe`, and `vvcrit`
    metadata; add the MIST v2.5 and v1.2 grid builders.
 3. Build the PARSEC v2.0 `Z` x rotation grid from the generated FITS files.
-4. Implement `select` and `synthesize` with native-axis metadata propagation.
-5. Implement and validate optional `feh`/`afe` interpolation against held-out
-   cells and official isochrones.
+4. Implement `select`, `tracks` and `synthesize` with native-axis metadata
+   propagation.
+5. Implement and validate optional `feh`/`afe`/mass interpolation against
+   held-out tracks and official isochrones.
 6. Extend the `observables` API and population sampler to accept native axes.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-25 14:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,169 +29,86 @@ msgstr "场景"
 
 #: ../../scenarios/data-repair.md:5
 msgid ""
-"EEP coordinates are the contract between stellar evolution tracks and "
-"everything built on top of them. Public grids are heterogeneous: files have "
-"different column sets, evolutionary phases, age conventions, and missing "
-"values. The scenario is to audit those inputs and apply explicit, traceable "
-"repairs before resampling onto versioned EEP coordinates:"
+"EEP coordinates are the contract between stellar evolution tracks and everything "
+"built on top of them. Public grids are heterogeneous: files have different column "
+"sets, evolutionary phases, age conventions, and missing values. The scenario is to "
+"audit those inputs and apply explicit, traceable repairs before resampling onto "
+"versioned EEP coordinates:"
 msgstr ""
-"EEP "
-"坐标是恒星演化轨迹与其上构建的一切之间的契约。公开网格是异构的：文件具有不同的列集合、演化阶段、年龄约定和缺失值。该场景旨在审计这些输入，并在重采样到带版本的"
-" EEP 坐标之前应用显式、可追踪的修复："
+"EEP 坐标是恒星演化轨迹与其上构建的一切之间的契约。公开网格是异构的：文件具有不同的列集合、演化阶段、年龄约定和缺失值。该场景旨在审计这些输入，并在重采样到带版本的 "
+"EEP 坐标之前应用显式、可追踪的修复："
 
 #: ../../scenarios/data-repair.md:19
-msgid "What is covered"
-msgstr "涵盖内容"
-
-#: ../../scenarios/data-repair.md:21
+#, python-brace-format
 msgid ""
-"model- and version-specific EEP definitions (`MIST 1.2`, `MIST 2.5`, `PARSEC"
-" 1.2s`, `PARSEC 2.0`);"
-msgstr "特定于模型和版本的 EEP 定义（`MIST 1.2`、`MIST 2.5`、`PARSEC 1.2s`、`PARSEC 2.0`）；"
+"Versioned EEP definitions (`MIST 1.2`, `MIST 2.5`, `PARSEC 1.2s`, `PARSEC 2.0`), "
+"configurable spacing metrics, and PARSEC TAB/HB stitching are already part of this "
+"contract; see {doc}`../concepts/eep-coordinates` and {doc}`../development/data-"
+"pipeline`."
+msgstr ""
+"带版本的 EEP 定义（`MIST 1.2`、`MIST 2.5`、`PARSEC 1.2s`、`PARSEC 2.0`）、可配置间距度量以及 PARSEC TAB/HB"
+" 拼接已属于该契约；见 {doc}`../concepts/eep-coordinates` 和 {doc}`../development/data-pipeline`。"
 
-#: ../../scenarios/data-repair.md:23
-msgid ""
-"configurable spacing metrics and explicit validation when data does not "
-"match assumptions;"
-msgstr "可配置的间距度量，以及当数据与假设不符时的显式校验；"
-
-#: ../../scenarios/data-repair.md:25
-msgid "PARSEC TAB/HB stitching into a MIST-like single grid;"
-msgstr "将 PARSEC TAB/HB 拼接为类似 MIST 的单一网格；"
+#: ../../scenarios/data-repair.md:24
+msgid "Current status"
+msgstr "当前状态"
 
 #: ../../scenarios/data-repair.md:26
-msgid "track and isochrone repairs with structured reports and provenance metadata."
-msgstr "带有结构化报告和溯源元数据的演化轨迹与等龄线修复。"
-
-#: ../../scenarios/data-repair.md:28
-msgid "What is implemented today"
-msgstr "当前已实现的内容"
-
-#: ../../scenarios/data-repair.md:30
-msgid "Component"
-msgstr "组件"
-
-#: ../../scenarios/data-repair.md:30
-msgid "Module"
-msgstr "模块"
-
-#: ../../scenarios/data-repair.md:30
-msgid "Status"
-msgstr "状态"
-
-#: ../../scenarios/data-repair.md:32
-msgid "EEP definitions and resampling"
-msgstr "EEP 定义与重采样"
-
-#: ../../scenarios/data-repair.md:32
-msgid "`berliner.coordinates`"
-msgstr "`berliner.coordinates`"
-
-#: ../../scenarios/data-repair.md:32
-msgid "implemented, versioned"
-msgstr "已实现，带版本"
-
-#: ../../scenarios/data-repair.md:33
-msgid "Native track readers"
-msgstr "原生演化轨迹读取器"
-
-#: ../../scenarios/data-repair.md:33
-msgid "`berliner.adapters`"
-msgstr "`berliner.adapters`"
-
-#: ../../scenarios/data-repair.md:33
-msgid "implemented for MIST and PARSEC"
-msgstr "已针对 MIST 和 PARSEC 实现"
-
-#: ../../scenarios/data-repair.md:34
-msgid "PARSEC TAB/HB stitching"
-msgstr "PARSEC TAB/HB 拼接"
-
-#: ../../scenarios/data-repair.md:34
-msgid "`berliner.adapters.parsec`"
-msgstr "`berliner.adapters.parsec`"
-
-#: ../../scenarios/data-repair.md:34
-msgid "implemented; planned to migrate into `berliner.repair.parsec`"
-msgstr "已实现；计划迁移到 `berliner.repair.parsec`"
-
-#: ../../scenarios/data-repair.md:35
-msgid "Read-only diagnostics"
-msgstr "只读诊断"
-
-#: ../../scenarios/data-repair.md:35
-msgid "`berliner.diagnostics`"
-msgstr "`berliner.diagnostics`"
-
-#: ../../scenarios/data-repair.md:35
-msgid "planned placeholder"
-msgstr "计划中的占位符"
-
-#: ../../scenarios/data-repair.md:36
-msgid "Repair framework and reports"
-msgstr "修复框架与报告"
-
-#: ../../scenarios/data-repair.md:36
-msgid "`berliner.repair`"
-msgstr "`berliner.repair`"
-
-#: ../../scenarios/data-repair.md:36
-msgid "placeholder, planned"
-msgstr "占位符，计划中"
-
-#: ../../scenarios/data-repair.md:39
+#, python-brace-format
 msgid ""
-"`berliner.repair` is reserved for corrective track and isochrone processing."
-" Adapters only parse native model files, `coordinates` computes EEP "
-"geometry, and `diagnostics` performs read-only audits. Repair operations "
-"live in `berliner.repair` so that corrective transformations stay explicit, "
-"traceable, and never modify inputs silently."
+"Versioned EEP definitions and resampling (`berliner.coordinates`) and native readers "
+"(`berliner.adapters`) are implemented; PARSEC TAB/HB stitching lives in "
+"`berliner.adapters.parsec` and is planned to migrate into `berliner.repair.parsec`. "
+"`berliner.repair` and `berliner.diagnostics` are placeholders. Module boundaries "
+"follow {doc}`../development/architecture`: adapters parse native files, `coordinates`"
+" computes EEP geometry, and repair operations stay explicit, traceable, and never "
+"modify inputs silently."
 msgstr ""
-"`berliner.repair` 预留给校正性的演化轨迹和等龄线处理。适配器只解析原生模型文件，`coordinates` 计算 EEP "
-"几何，`diagnostics` 执行只读审计。修复操作位于 `berliner.repair`，以确保校正变换保持显式、可追踪，并且从不静默修改输入。"
+"带版本的 EEP 定义和重采样（`berliner.coordinates`）以及原生读取器（`berliner.adapters`）已实现；PARSEC TAB/HB "
+"拼接位于 `berliner.adapters.parsec`，计划迁移到 `berliner.repair.parsec`。`berliner.repair` 和 "
+"`berliner.diagnostics` 目前为占位。模块边界遵循 {doc}`../development/architecture`：adapter "
+"解析原生文件，`coordinates` 计算 EEP 几何，修复操作保持显式、可追踪，且绝不静默修改输入。"
 
-#: ../../scenarios/data-repair.md:46
+#: ../../scenarios/data-repair.md:34
 msgid "Near-term repair work"
 msgstr "近期修复工作"
 
-#: ../../scenarios/data-repair.md:48
-msgid ""
-"model-agnostic track repairs: duplicate points, NaNs, monotonicity, and age "
-"resets;"
+#: ../../scenarios/data-repair.md:36
+msgid "model-agnostic track repairs: duplicate points, NaNs, monotonicity, and age resets;"
 msgstr "与模型无关的演化轨迹修复：重复点、NaN、单调性和年龄重置；"
 
-#: ../../scenarios/data-repair.md:50
+#: ../../scenarios/data-repair.md:38
 msgid "model-agnostic isochrone repairs;"
 msgstr "与模型无关的等龄线修复；"
 
-#: ../../scenarios/data-repair.md:51
+#: ../../scenarios/data-repair.md:39
 msgid "model-specific repair rules for MIST and PARSEC;"
 msgstr "针对 MIST 和 PARSEC 的模型专用修复规则；"
 
-#: ../../scenarios/data-repair.md:52
+#: ../../scenarios/data-repair.md:40
 msgid "structured `RepairReport` objects and provenance metadata."
 msgstr "结构化的 `RepairReport` 对象和溯源元数据。"
 
-#: ../../scenarios/data-repair.md:54
+#: ../../scenarios/data-repair.md:42
 msgid "Related pages"
 msgstr "相关页面"
 
-#: ../../scenarios/data-repair.md:56
+#: ../../scenarios/data-repair.md:44
 #, python-brace-format
 msgid "{doc}`../concepts/eep-coordinates`: EEP conventions and known limitations"
 msgstr "{doc}`../concepts/eep-coordinates`：EEP 约定与已知限制"
 
-#: ../../scenarios/data-repair.md:57
+#: ../../scenarios/data-repair.md:45
 #, python-brace-format
 msgid "{doc}`../development/data-pipeline`: PARSEC and MIST processing pipeline"
 msgstr "{doc}`../development/data-pipeline`：PARSEC 与 MIST 处理流程"
 
-#: ../../scenarios/data-repair.md:58
+#: ../../scenarios/data-repair.md:46
 #, python-brace-format
 msgid "{doc}`../api/coordinates`: EEP API reference"
 msgstr "{doc}`../api/coordinates`：EEP API 参考"
 
-#: ../../scenarios/data-repair.md:59
+#: ../../scenarios/data-repair.md:47
 #, python-brace-format
 msgid "{doc}`../api/repair`: repair module API (planned)"
 msgstr "{doc}`../api/repair`：修复模块 API（计划中）"

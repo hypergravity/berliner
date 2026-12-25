@@ -20,8 +20,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from berliner.isochrones import (
-    load_mist_track_set,
-    load_parsec_track_set_fits,
+    load_mist_tracks,
+    load_parsec_tracks,
     synthesize_isochrone,
 )
 
@@ -54,18 +54,18 @@ DEFAULT_SOURCES = {
 
 
 def build_isochrone(kind: str, path: Path, *, log_age: float, eep_max: float):
-    track_set = (
-        load_mist_track_set(path)
+    tracks = (
+        load_mist_tracks(path)
         if kind == "mist"
-        else load_parsec_track_set_fits(path)
+        else load_parsec_tracks(path)
     )
     iso = synthesize_isochrone(
-        track_set,
+        tracks,
         log_age=log_age,
         columns=["eep", "log_l", "log_teff", "log_g", "log_r", "mass"],
         eep_range=(1.0, eep_max),
     )
-    return track_set, iso
+    return tracks, iso
 
 
 def main() -> None:
@@ -95,12 +95,12 @@ def main() -> None:
 
     isochrones = {}
     for name, (kind, path, label) in DEFAULT_SOURCES.items():
-        track_set, iso = build_isochrone(
+        tracks, iso = build_isochrone(
             kind, path, log_age=args.log_age, eep_max=args.eep_max
         )
         isochrones[name] = (iso, label)
         print(
-            f"{name:14s}: n_tracks={len(track_set):3d}, "
+            f"{name:14s}: n_tracks={len(tracks):3d}, "
             f"n_points={len(iso['initial_mass']):3d}, "
             f"M=[{iso['initial_mass'].min():.2f}, {iso['initial_mass'].max():.2f}], "
             f"logL=[{iso['log_l'].min():.2f}, {iso['log_l'].max():.2f}], "

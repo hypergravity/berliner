@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:41+0800\n"
+"POT-Creation-Date: 2026-12-25 13:00+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -165,10 +165,10 @@ msgstr "用 `age_to_eep` 反演得到的 `age(eep)` 关系；"
 
 #: ../../concepts/observables.md:78
 msgid ""
-"validates the requested metallicity and `[alpha/Fe]` against track metadata when the "
-"`TrackSet` carries composition metadata, and uses the native track composition for "
-"the BC grid;"
-msgstr "当 `TrackSet` 带有成分元数据时，将请求的金属丰度和 `[alpha/Fe]` 与轨迹元数据校验，并使用轨迹原生成分计算 BC 网格；"
+"validates the requested metallicity and `[alpha/Fe]` against `Track.meta` when "
+"composition metadata is present, and uses the native track composition for the BC "
+"grid;"
+msgstr "当存在成分元数据时，将请求的金属丰度和 `[alpha/Fe]` 与 `Track.meta` 校验，并使用轨迹原生成分计算 BC 网格；"
 
 #: ../../concepts/observables.md:81
 msgid ""
@@ -185,12 +185,12 @@ msgstr "对标量和数组输入进行广播；除非 `bounds_error=True`，否�
 #: ../../concepts/observables.md:86
 #, python-brace-format
 msgid ""
-"Track sets currently represent one composition. Interpolating across metallicity, "
-"`[alpha/Fe]`, or rotation requires the native-dimension model grid described in "
+"A `Track` sequence currently represents one composition. Interpolating across "
+"metallicity, `[alpha/Fe]`, or rotation requires the `ModelGrid` described in "
 "{doc}`../development/native-dimensions`."
 msgstr ""
-"当前 `TrackSet` 仅表示单一成分。跨金属丰度、`[alpha/Fe]` 或旋转的插值依赖 {doc}`../development/native-"
-"dimensions` 中描述的原生维度模型网格。"
+"当前 `Track` 序列表示单一成分。跨金属丰度、`[alpha/Fe]` 或旋转的插值依赖 {doc}`../development/native-"
+"dimensions` 中描述的 `ModelGrid`。"
 
 #: ../../concepts/observables.md:90
 #, python-brace-format

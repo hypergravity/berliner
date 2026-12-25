@@ -39,36 +39,16 @@ This route is the standard choice for large N and for comparing with classical
 simple stellar population synthesis. `eep_contour` synthesis resolves rapid
 phases, so IMF weighting along the contour remains well behaved.
 
-## What is implemented today
+## Current status
 
-| Component | Module | Status |
-| --- | --- | --- |
-| IMF evaluation, integration, CDF, sampling | `berliner.physics` | implemented |
-| Track loading (MIST and PARSEC EEP FITS) | `berliner.isochrones.loaders` | implemented |
-| Isochrone synthesis | `berliner.isochrones.synthesis` | implemented |
-| Bolometric corrections and photometry | `berliner.observables` | implemented for YBC and MIST BC |
-| Single-star forward model | `berliner.observables.forward` | `forward_star` implemented |
-| Population generator facade | future module | planned |
-| Selection / completeness / extinction layers | future module | planned |
-
-The IMF layer is sufficient to draw initial masses, and `forward_star` maps
-each `(age, mass, metallicity)` draw to EEP, surface properties and synthetic
-magnitudes. The missing pieces for resolved populations are the batch
-population-generator facade and selection/completeness layers.
-
-## Sketch of the intended API
+The IMF layer, track loading, isochrone synthesis, BC grids, photometry and
+`forward_star` are implemented; the tutorial builds the ingredients of both
+routes step by step ({doc}`../tutorials/population-simulation`). The batch
+population-generator facade and selection/completeness layers are planned.
+The intended call, given `masses` drawn from an IMF, is:
 
 ```python
-from berliner.physics import sample_imf
 from berliner.observables import simulate_population
-
-masses = sample_imf(
-    n=10_000,
-    kind="kroupa2001",
-    mmin=0.1,
-    mmax=100.0,
-    seed=42,
-)
 
 population = simulate_population(
     masses=masses,
@@ -76,13 +56,6 @@ population = simulate_population(
     metallicity=0.014,
     bands=("G", "BP", "RP"),
 )
-```
-
-For an IMF-weighted isochrone, the intended flow is:
-
-```python
-iso = synthesize_isochrone(tracks, log_age=9.0)
-weights = ...  # IMF weight per isochrone point
 ```
 
 ## Sampling and inference

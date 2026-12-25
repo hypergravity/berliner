@@ -167,6 +167,33 @@ def ybc_jam_path(
     return jam_path("bc", "ybc", release, f"{filter_set}.npz", root=root)
 
 
+def mist_tracks_jam_path(
+    version: str,
+    name: str,
+    *,
+    root: str | Path | None = None,
+) -> Path:
+    """Return the jam MIST track artifact path for one grid composition.
+
+    Parameters
+    ----------
+    version : str
+        MIST version, e.g. ``"1.2"`` or ``"2.5"`` (leading ``"v"`` accepted).
+    name : str
+        Jam file stem or filename, e.g. ``"feh_p000_afe_p0_vvcrit0.4"``.
+    root : str | Path | None, optional
+        Explicit data root.
+
+    Returns
+    -------
+    Path
+        ``<data_root>/jam/tracks/mist/v<version>/<name>.npz``.
+    """
+    tag = f"v{str(version).lstrip('vV')}"
+    filename = name if name.endswith(".npz") else f"{name}.npz"
+    return jam_path("tracks", "mist", tag, filename, root=root)
+
+
 def mist_bc_jam_path(
     version: str,
     filter_set: str,

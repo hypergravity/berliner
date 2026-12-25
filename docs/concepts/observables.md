@@ -75,17 +75,17 @@ The implementation:
 
 - interpolates the enclosing tracks in `log10(initial_mass)` at fixed EEP;
 - inverts the resulting `age(eep)` relation with `age_to_eep`;
-- validates the requested metallicity and `[alpha/Fe]` against track metadata
-  when the `TrackSet` carries composition metadata, and uses the native track
-  composition for the BC grid;
+- validates the requested metallicity and `[alpha/Fe]` against `Track.meta`
+  when composition metadata is present, and uses the native track composition
+  for the BC grid;
 - defaults to the shared pre-TPAGB range `eep_range=(1, 808)` and follows the
   track coverage for shorter tracks;
 - broadcasts scalar and array inputs, returning NaN (with a warning) for
   masses or ages outside the track domain unless `bounds_error=True`.
 
-Track sets currently represent one composition. Interpolating across
-metallicity, `[alpha/Fe]`, or rotation requires the native-dimension model
-grid described in {doc}`../development/native-dimensions`.
+A `Track` sequence currently represents one composition. Interpolating across
+metallicity, `[alpha/Fe]`, or rotation requires the `ModelGrid` described in
+{doc}`../development/native-dimensions`.
 
 The single-star scenario is documented in
 {doc}`../scenarios/single-star-forward`; the executable walkthrough is

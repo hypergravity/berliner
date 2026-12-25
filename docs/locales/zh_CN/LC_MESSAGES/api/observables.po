@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:43+0800\n"
+"POT-Creation-Date: 2026-12-25 13:00+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -537,11 +537,11 @@ msgstr "初始质量（太阳质量）；必须为正且位于轨迹网格范围
 #: berliner.observables.forward.forward_star:8 of
 msgid ""
 "Metallicity interpreted as ``[Fe/H]`` or total ``Z`` according to "
-"``metallicity_kind``.  When the track set carries composition metadata the value is "
+"``metallicity_kind``.  When the tracks carry composition metadata the value is "
 "validated against it and the native track composition is used for the BC grid."
 msgstr ""
 "根据 ``metallicity_kind`` 解释为 ``[Fe/H]`` 或总金属丰度 ``Z`` "
-"的金属丰度。当轨迹集带有成分元数据时，会与元数据校验并使用轨迹原生成分为 BC 网格计算。"
+"的金属丰度。当轨迹带有成分元数据时，会与元数据校验并使用轨迹原生成分为 BC 网格计算。"
 
 #: berliner.observables.forward.forward_star:13 of
 msgid ""

@@ -6,8 +6,8 @@ An isochrone is the locus of stars with the same age and chemical composition
 but different initial masses. In berliner it is built from canonical EEP
 tracks:
 
-1. Load tracks for the relevant metallicity grid (`load_mist_track_set`,
-   `load_parsec_track_set_fits`).
+1. Load tracks for the relevant metallicity grid (`load_mist_tracks`,
+   `load_parsec_tracks`).
 2. For a target age, follow the EEP contour across the track grid.
 3. At each EEP step, interpolate the initial mass that reaches the target age.
 4. Interpolate all properties at that mass and EEP.
@@ -29,12 +29,13 @@ there.
 
 | Loader | Input |
 | --- | --- |
-| `load_mist_track_set` | MIST `.track.eep` file, directory, `.tar`, `.txz` |
-| `load_parsec_track_set_fits` | berliner PARSEC EEP FITS files |
+| `load_mist_tracks` | MIST `.track.eep` file, directory, `.tar`, `.txz` |
+| `load_parsec_tracks` | berliner PARSEC EEP FITS files |
 
-Both return a `TrackSet` of canonical `Track` objects with a common set of
-columns, including `initial_mass`, `eep`, `age`, `log_Teff`, `log_g`, and
-`log_L`.
+Both return a mass-sorted tuple of canonical `Track` objects.  `Track`
+subclasses `astropy.table.Table`; track arrays live in the columns (`eep`,
+`age`, `log_teff`, `log_g`, `log_l`, ...) and `Track.meta` stores
+`initial_mass`, model/version, native composition coordinates and provenance.
 
 ## Model comparison
 
@@ -50,5 +51,5 @@ The v1.2s PARSEC track layout and the MIST post-AGB EEP range differ, so the
 comparison is only meaningful on the shared EEP interval; this is why the
 versioned EEP specs exist.
 
-See {doc}`../api/isochrones` for the API and {doc}`../benchmarks/index` for
-validation figures.
+See {doc}`../api/isochrones` for the API and
+{doc}`../benchmarks/model-comparison` for validation figures.

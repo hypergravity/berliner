@@ -29,8 +29,8 @@ EEP definitions are versioned per model:
 
 ## Synthesizing and plotting
 
-1. Load each model's EEP tracks with `load_mist_track_set` or
-   `load_parsec_track_set_fits`.
+1. Load each model's EEP tracks with `load_mist_tracks` or
+   `load_parsec_tracks`.
 2. Call `synthesize_isochrone` at the same target `log_age`.
 3. Plot the resulting temperature–luminosity loci on the same axes.
 
@@ -38,7 +38,7 @@ EEP definitions are versioned per model:
 import matplotlib.pyplot as plt
 import numpy as np
 
-from berliner.isochrones import Track, TrackSet, synthesize_isochrone
+from berliner.isochrones import Track, synthesize_isochrone
 
 
 def make_toy_tracks(teff_shift=0.0, log_l_shift=0.0):
@@ -69,7 +69,7 @@ def make_toy_tracks(teff_shift=0.0, log_l_shift=0.0):
                 },
             )
         )
-    return TrackSet(tracks=tuple(tracks))
+    return tuple(tracks)
 
 
 model_a = make_toy_tracks()

@@ -11,14 +11,14 @@ The data root is resolved by `berliner.data.data_root` in this order:
 3. `[data] root` in `~/.config/berliner/config.toml`;
 4. `$XDG_DATA_HOME/berliner`.
 
-Path helpers `raw_path`, `jam_path`, `ybc_jam_path`, and `mist_bc_jam_path`
-construct paths below those two levels.
+Path helpers `raw_path`, `jam_path`, `ybc_jam_path`, `mist_bc_jam_path`, and
+`mist_tracks_jam_path` construct paths below those two levels.
 
 ## Repository layout
 
 ```text
 raw/          immutable upstream archives, one README per model/version
-jam/          normalized loader-ready products (currently bc/)
+jam/          normalized loader-ready products (bc/, tracks/)
 manifests/    machine-readable provenance and download manifests
 checksums/    SHA-256 checksum lists
 scripts/      reproducible data-pipeline scripts
@@ -28,8 +28,8 @@ scripts/      reproducible data-pipeline scripts
 
 | Model | Version | Raw data under `raw/` | Status in berliner |
 | --- | --- | --- | --- |
-| MIST | v1.2 | 30 EEP track archives (15 `[Fe/H]` x 2 `v/vcrit`); theoretical and synthetic-photometry isochrones | tracks, EEP specs, and isochrone synthesis supported; native rotation axis not yet exposed |
-| MIST | v2.5 | 168 EEP track archives (17 `[Fe/H]` x 5 `[alpha/Fe]` x 2 `v/vcrit`); theoretical and synthetic-photometry isochrones | tracks, EEP specs, and isochrone synthesis supported; native `[alpha/Fe]` and `v/vcrit` axes not yet exposed |
+| MIST | v1.2 | 30 EEP track archives (15 `[Fe/H]` x 2 `v/vcrit`); theoretical and synthetic-photometry isochrones | tracks packed to jam, EEP specs, and isochrone synthesis supported; native rotation axis not yet exposed |
+| MIST | v2.5 | 168 EEP track archives (17 `[Fe/H]` x 5 `[alpha/Fe]` x 2 `v/vcrit`); theoretical and synthetic-photometry isochrones | tracks packed to jam, EEP specs, and isochrone synthesis supported; native `[alpha/Fe]` and `v/vcrit` axes not yet exposed |
 | PARSEC | v1.2s | 15 track archives; 15 official CMD isochrones | tracks, EEP specs, and HB stitching supported |
 | PARSEC | v2.0 | 13 track archives (7 rotations per `Z`) plus VLMS; 19 official CMD isochrones | tracks, EEP specs, and HB stitching supported; full metallicity sweep pending |
 | Dartmouth (DSEP) | v2008, v2018 | isochrones and HB-AGB tracks | archived; adapter not implemented |
@@ -40,6 +40,46 @@ scripts/      reproducible data-pipeline scripts
 
 See {doc}`development/data-pipeline` for the PARSEC/MIST EEP processing
 pipeline.
+
+## Stellar tracks
+
+Official MIST EEP tracks are packed unchanged into compressed jam `.npz`
+files under `jam/tracks/mist/`:
+
+```text
+jam/tracks/mist/v1.2/<feh>_<afe>_<vvcrit>.npz   # 30 files: 15 [Fe/H] x 2 v/vcrit
+jam/tracks/mist/v2.5/<feh>_<afe>_<vvcrit>.npz   # 168 files: 17 [Fe/H] x 5 [alpha/Fe] x 2 v/vcrit
+jam/tracks/mist/v<version>/manifest.json
+```
+
+The official MIST EEP resampling is not redone: each file stores the canonical
+columns (`eep`, `age`, `mass`, `log_l`, `log_teff`, `log_g`, `log_r`, ...),
+per-track row counts, sorted `initial_mass`, and the header composition
+metadata (`y`, `z`, `feh`, `afe`, `vvcrit`) under schema
+`berliner.tracks.mist.v1`. Track lengths follow the official EEP coverage
+(for example 808 EEPs for high-mass tracks and 1721 for low-mass tracks up to
+WD cooling), so columns are padded with `NaN` along the EEP axis and `n_pts`
+records the valid length of each track.
+
+Load one composition and synthesize an isochrone:
+
+```python
+from berliner.data import mist_tracks_jam_path
+from berliner.isochrones import load_mist_tracks, synthesize_isochrone
+
+tracks = load_mist_tracks(
+    mist_tracks_jam_path("2.5", "feh_p000_afe_p0_vvcrit0.4", root=root)
+)
+iso = synthesize_isochrone(tracks, log_age=9.0)
+```
+
+`manifest.json` lists every jam file with track count, column names, row-count
+range, composition, and raw archive provenance. Pack or update the files from
+`raw/` with:
+
+```bash
+PYTHONPATH=../berliner/src python scripts/build_track_jam.py --root .
+```
 
 ## Bolometric corrections
 
@@ -112,10 +152,10 @@ for the BC contract and {doc}`api/observables` for the full API.
 To run the single-star forward model on real tracks and jam BC data:
 
 ```python
-from berliner.isochrones import load_parsec_track_set_fits
+from berliner.isochrones import load_parsec_tracks
 from berliner.observables import forward_star, load_photometric_system
 
-tracks = load_parsec_track_set_fits(
+tracks = load_parsec_tracks(
     "../MIST/docker/parsec_eep_v2.0/Z0.014_Y0.273/"
     "VAR_ROT0.00_SH_Z0.014_Y0.273.fits"
 )

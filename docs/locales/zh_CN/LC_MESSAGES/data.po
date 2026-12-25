@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 2026.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:41+0800\n"
+"POT-Creation-Date: 2026-12-25 13:51+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -54,9 +54,11 @@ msgstr "`$XDG_DATA_HOME/berliner`。"
 
 #: ../../data.md:14
 msgid ""
-"Path helpers `raw_path`, `jam_path`, `ybc_jam_path`, and `mist_bc_jam_path` construct"
-" paths below those two levels."
-msgstr "路径辅助函数 `raw_path`、`jam_path`、`ybc_jam_path` 和 `mist_bc_jam_path` 用于在这两层之下构造路径。"
+"Path helpers `raw_path`, `jam_path`, `ybc_jam_path`, `mist_bc_jam_path`, and "
+"`mist_tracks_jam_path` construct paths below those two levels."
+msgstr ""
+"路径辅助函数 `raw_path`、`jam_path`、`ybc_jam_path`、`mist_bc_jam_path` 和 "
+"`mist_tracks_jam_path` 用于在这两层之下构造路径。"
 
 #: ../../data.md:17
 msgid "Repository layout"
@@ -98,9 +100,9 @@ msgstr "30 个 EEP 演化轨迹归档（15 个 `[Fe/H]` × 2 个 `v/vcrit`）；
 
 #: ../../data.md:31
 msgid ""
-"tracks, EEP specs, and isochrone synthesis supported; native rotation axis not yet "
-"exposed"
-msgstr "支持轨迹、EEP 规范和等龄线合成；原生自转轴尚未暴露"
+"tracks packed to jam, EEP specs, and isochrone synthesis supported; native rotation "
+"axis not yet exposed"
+msgstr "轨迹已打包到 jam，支持 EEP 规范和等龄线合成；原生自转轴尚未暴露"
 
 #: ../../data.md:32
 msgid "v2.5"
@@ -114,9 +116,9 @@ msgstr "168 个 EEP 演化轨迹归档（17 个 `[Fe/H]` × 5 个 `[alpha/Fe]` �
 
 #: ../../data.md:32
 msgid ""
-"tracks, EEP specs, and isochrone synthesis supported; native `[alpha/Fe]` and "
-"`v/vcrit` axes not yet exposed"
-msgstr "支持轨迹、EEP 规范和等龄线合成；原生 `[alpha/Fe]` 和 `v/vcrit` 轴尚未暴露"
+"tracks packed to jam, EEP specs, and isochrone synthesis supported; native "
+"`[alpha/Fe]` and `v/vcrit` axes not yet exposed"
+msgstr "轨迹已打包到 jam，支持 EEP 规范和等龄线合成；原生 `[alpha/Fe]` 和 `v/vcrit` 轴尚未暴露"
 
 #: ../../data.md:33 ../../data.md:34
 msgid "PARSEC"
@@ -224,92 +226,127 @@ msgid "See {doc}`development/data-pipeline` for the PARSEC/MIST EEP processing p
 msgstr "PARSEC/MIST EEP 处理流程参见 {doc}`development/data-pipeline`。"
 
 #: ../../data.md:44
+msgid "Stellar tracks"
+msgstr "恒星轨迹"
+
+#: ../../data.md:46
+msgid ""
+"Official MIST EEP tracks are packed unchanged into compressed jam `.npz` files under "
+"`jam/tracks/mist/`:"
+msgstr "官方 MIST EEP 轨迹不做改动，直接打包为 `jam/tracks/mist/` 下的压缩 jam `.npz` 文件："
+
+#: ../../data.md:55
+msgid ""
+"The official MIST EEP resampling is not redone: each file stores the canonical "
+"columns (`eep`, `age`, `mass`, `log_l`, `log_teff`, `log_g`, `log_r`, ...), per-track"
+" row counts, sorted `initial_mass`, and the header composition metadata (`y`, `z`, "
+"`feh`, `afe`, `vvcrit`) under schema `berliner.tracks.mist.v1`. Track lengths follow "
+"the official EEP coverage (for example 808 EEPs for high-mass tracks and 1721 for "
+"low-mass tracks up to WD cooling), so columns are padded with `NaN` along the EEP "
+"axis and `n_pts` records the valid length of each track."
+msgstr ""
+"不重做官方 MIST EEP 重采样：每个文件存储规范列（`eep`、`age`、`mass`、`log_l`、`log_teff`、`log_g`、`log_r` "
+"等）、每条轨迹的行数、按质量排序的 `initial_mass`，以及头部的成分元数据（`y`、`z`、`feh`、`afe`、`vvcrit`），schema 为 "
+"`berliner.tracks.mist.v1`。轨迹长度遵循官方 EEP 覆盖范围（例如高质量轨迹为 808 个 EEP，低质量轨迹到 WD 冷却共 1721 "
+"个），因此列数组沿 EEP 轴用 `NaN` 填充，`n_pts` 记录每条轨迹的有效长度。"
+
+#: ../../data.md:64
+msgid "Load one composition and synthesize an isochrone:"
+msgstr "加载一个成分并合成等龄线："
+
+#: ../../data.md:76
+msgid ""
+"`manifest.json` lists every jam file with track count, column names, row-count range,"
+" composition, and raw archive provenance. Pack or update the files from `raw/` with:"
+msgstr "`manifest.json` 列出每个 jam 文件的轨迹数、列名、行数范围、成分和原始归档 provenance。可从 `raw/` 打包或更新这些文件："
+
+#: ../../data.md:84
 msgid "Bolometric corrections"
 msgstr "热改正"
 
-#: ../../data.md:46
+#: ../../data.md:86
 msgid ""
 "Bolometric-correction tables are converted into compressed jam `.npz` grids for the "
 "`berliner.observables.bc` loaders. Two families are available:"
 msgstr "热改正表会被转换为压缩的 jam `.npz` 网格，供 `berliner.observables.bc` 加载器使用。目前有两类数据："
 
-#: ../../data.md:49
+#: ../../data.md:89
 msgid "Family"
 msgstr "数据族"
 
-#: ../../data.md:49
+#: ../../data.md:89
 msgid "Release"
 msgstr "发布版本"
 
-#: ../../data.md:49
+#: ../../data.md:89
 msgid "Jam path"
 msgstr "Jam 路径"
 
-#: ../../data.md:49
+#: ../../data.md:89
 msgid "Coverage"
 msgstr "覆盖范围"
 
-#: ../../data.md:51
+#: ../../data.md:91
 msgid "YBC (Chen et al. 2019)"
 msgstr "YBC（Chen et al. 2019）"
 
-#: ../../data.md:51
+#: ../../data.md:91
 msgid "`20211014`"
 msgstr "`20211014`"
 
-#: ../../data.md:51
+#: ../../data.md:91
 msgid "`jam/bc/ybc/20211014/<filter_set>.npz`"
 msgstr "`jam/bc/ybc/20211014/<filter_set>.npz`"
 
-#: ../../data.md:51
+#: ../../data.md:91
 msgid "128 filter sets; 68 non-rotating tables per filter"
 msgstr "128 个滤镜系统；每个滤镜 68 张非旋转表"
 
-#: ../../data.md:52
+#: ../../data.md:92
 msgid "YBC (upstream git snapshot)"
 msgstr "YBC（上游 git 快照）"
 
-#: ../../data.md:52
+#: ../../data.md:92
 msgid "`20260309`"
 msgstr "`20260309`"
 
-#: ../../data.md:52
+#: ../../data.md:92
 msgid "`jam/bc/ybc/20260309/<filter_set>.npz`"
 msgstr "`jam/bc/ybc/20260309/<filter_set>.npz`"
 
-#: ../../data.md:52
+#: ../../data.md:92
 msgid "150 filter sets; same 68-table default list"
 msgstr "150 个滤镜系统；使用同一份 68 表默认列表"
 
-#: ../../data.md:53 ../../data.md:54
+#: ../../data.md:93 ../../data.md:94
 msgid "MIST BC"
 msgstr "MIST BC"
 
-#: ../../data.md:53
+#: ../../data.md:93
 msgid "`v1.2`"
 msgstr "`v1.2`"
 
-#: ../../data.md:53
+#: ../../data.md:93
 msgid "`jam/bc/mist/v1.2/<filter_set>.npz`"
 msgstr "`jam/bc/mist/v1.2/<filter_set>.npz`"
 
-#: ../../data.md:53
+#: ../../data.md:93
 msgid "24 filter archives; 18 `[Fe/H]` nodes (16 for `WFIRST`), no alpha axis"
 msgstr "24 个滤镜归档；18 个 `[Fe/H]` 节点（`WFIRST` 为 16 个），无 alpha 轴"
 
-#: ../../data.md:54
+#: ../../data.md:94
 msgid "`v2.5`"
 msgstr "`v2.5`"
 
-#: ../../data.md:54
+#: ../../data.md:94
 msgid "`jam/bc/mist/v2.5/<filter_set>.npz`"
 msgstr "`jam/bc/mist/v2.5/<filter_set>.npz`"
 
-#: ../../data.md:54
+#: ../../data.md:94
 msgid "28 filter archives; 15 `[Fe/H]` x 5 `[alpha/Fe]` nodes"
 msgstr "28 个滤镜归档；15 个 `[Fe/H]` × 5 个 `[alpha/Fe]` 节点"
 
-#: ../../data.md:56
+#: ../../data.md:96
 msgid ""
 "YBC jam products use the non-rotating `YBC/` tables only; the rotating `rYBC/` and "
 "limb-darkening `iYBC/` archives are not part of this pipeline. Each filter combines "
@@ -327,7 +364,7 @@ msgstr ""
 "23 个滤镜系统（例如 `Roman2024`、`lsstR1.9`、`lsstDP0`、`jpas`、`unions` 以及窄带 JWST 配置），移除了 "
 "`flux`，共有滤镜沿用相同的表文件；每个滤镜多出的 11 张 Tlusty 表尚未接入加载器。"
 
-#: ../../data.md:67
+#: ../../data.md:107
 msgid ""
 "MIST BC grids use the native columns `Teff`/`log Teff`, `logg`, `[Fe/H]`, "
 "`[alpha/Fe]`, `Av`, and `Rv` (`Rv = 3.1` only):"
@@ -335,23 +372,23 @@ msgstr ""
 "MIST BC 网格使用原生列 `Teff`/`log Teff`、`logg`、`[Fe/H]`、`[alpha/Fe]`、`Av` 和 `Rv`（仅 `Rv = "
 "3.1`）："
 
-#: ../../data.md:70
+#: ../../data.md:110
 msgid "v1.2: 70 `log Teff` x 26 `log g` x 13 `Av` nodes, 5 metadata columns;"
 msgstr "v1.2：70 个 `log Teff` × 26 个 `log g` × 13 个 `Av` 节点，5 个元数据列；"
 
-#: ../../data.md:71
+#: ../../data.md:111
 msgid "v2.5: 41 `log Teff` x 22 `log g` x 13 `Av` nodes, 6 metadata columns;"
 msgstr "v2.5：41 个 `log Teff` × 22 个 `log g` × 13 个 `Av` 节点，6 个元数据列；"
 
-#: ../../data.md:72
+#: ../../data.md:112
 msgid "both versions store one value per filter along the trailing axis."
 msgstr "两个版本都沿末尾轴为每个滤镜存储一个值。"
 
-#: ../../data.md:74
+#: ../../data.md:114
 msgid "Available MIST filter systems:"
 msgstr "可用的 MIST 滤镜系统："
 
-#: ../../data.md:87
+#: ../../data.md:127
 msgid ""
 "YBC filter systems are listed in `raw/ybc/tables/YBC/filters.list` (128) and "
 "`raw/ybc/YBC_tables/YBC/filters.list` (150)."
@@ -359,11 +396,11 @@ msgstr ""
 "YBC 滤镜系统列在 `raw/ybc/tables/YBC/filters.list`（128 个）和 "
 "`raw/ybc/YBC_tables/YBC/filters.list`（150 个）中。"
 
-#: ../../data.md:90
+#: ../../data.md:130
 msgid "Using BC jam products"
 msgstr "使用 BC jam 产物"
 
-#: ../../data.md:108
+#: ../../data.md:148
 #, python-brace-format
 msgid ""
 "Both interpolators return arrays with shape `query_shape + (n_filters,)`; the band "
@@ -373,19 +410,19 @@ msgstr ""
 "两个插值器返回的数组形状均为 `query_shape + (n_filters,)`；波段名保存在 `filter_names` 中。BC 约定参见 "
 "{doc}`concepts/observables`，完整 API 参见 {doc}`api/observables`。"
 
-#: ../../data.md:112
+#: ../../data.md:152
 msgid "To run the single-star forward model on real tracks and jam BC data:"
 msgstr "在真实轨迹与 jam BC 数据上运行单星正向模型："
 
-#: ../../data.md:135
+#: ../../data.md:175
 msgid "Building and provenance"
 msgstr "构建与溯源"
 
-#: ../../data.md:137
+#: ../../data.md:177
 msgid "Convert raw BC archives into jam products with the pipeline script:"
 msgstr "使用数据流程脚本将原始 BC 归档转换为 jam 产物："
 
-#: ../../data.md:145
+#: ../../data.md:185
 msgid ""
 "Source URLs, archive sizes, and SHA-256 checksums are tracked in `manifests/` and "
 "`checksums/` inside `berliner-data`, alongside per-folder README files for the raw "

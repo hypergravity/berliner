@@ -16,32 +16,20 @@ native tracks / isochrones
     -> canonical tracks / isochrones with provenance
 ```
 
-## What is covered
+Versioned EEP definitions (`MIST 1.2`, `MIST 2.5`, `PARSEC 1.2s`,
+`PARSEC 2.0`), configurable spacing metrics, and PARSEC TAB/HB stitching are
+already part of this contract; see {doc}`../concepts/eep-coordinates` and
+{doc}`../development/data-pipeline`.
 
-- model- and version-specific EEP definitions (`MIST 1.2`, `MIST 2.5`,
-  `PARSEC 1.2s`, `PARSEC 2.0`);
-- configurable spacing metrics and explicit validation when data does not
-  match assumptions;
-- PARSEC TAB/HB stitching into a MIST-like single grid;
-- track and isochrone repairs with structured reports and provenance metadata.
+## Current status
 
-## What is implemented today
-
-| Component | Module | Status |
-| --- | --- | --- |
-| EEP definitions and resampling | `berliner.coordinates` | implemented, versioned |
-| Native track readers | `berliner.adapters` | implemented for MIST and PARSEC |
-| PARSEC TAB/HB stitching | `berliner.adapters.parsec` | implemented; planned to migrate into `berliner.repair.parsec` |
-| Read-only diagnostics | `berliner.diagnostics` | planned placeholder |
-| Repair framework and reports | `berliner.repair` | placeholder, planned |
-
-```{note}
-`berliner.repair` is reserved for corrective track and isochrone processing.
-Adapters only parse native model files, `coordinates` computes EEP geometry,
-and `diagnostics` performs read-only audits. Repair operations live in
-`berliner.repair` so that corrective transformations stay explicit, traceable,
-and never modify inputs silently.
-```
+Versioned EEP definitions and resampling (`berliner.coordinates`) and native
+readers (`berliner.adapters`) are implemented; PARSEC TAB/HB stitching lives
+in `berliner.adapters.parsec` and is planned to migrate into
+`berliner.repair.parsec`. `berliner.repair` and `berliner.diagnostics` are
+placeholders. Module boundaries follow {doc}`../development/architecture`:
+adapters parse native files, `coordinates` computes EEP geometry, and repair
+operations stay explicit, traceable, and never modify inputs silently.
 
 ## Near-term repair work
 

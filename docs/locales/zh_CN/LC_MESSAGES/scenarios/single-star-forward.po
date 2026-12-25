@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:41+0800\n"
+"POT-Creation-Date: 2026-12-25 14:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -80,279 +80,80 @@ msgid ""
 msgstr "同一套 EEP 机制与等龄线合成共享，因此单星预测与合成的等龄线在构造上是一致的。"
 
 #: ../../scenarios/single-star-forward.md:45
-msgid "Implemented pipeline"
-msgstr "已实现的流程"
+msgid "What is implemented"
+msgstr "已实现内容"
 
-#: ../../scenarios/single-star-forward.md:56
-msgid "Each stage maps to a module:"
-msgstr "每个阶段对应一个模块："
-
-#: ../../scenarios/single-star-forward.md:58
-msgid "Stage"
-msgstr "阶段"
-
-#: ../../scenarios/single-star-forward.md:58
-msgid "Module"
-msgstr "模块"
-
-#: ../../scenarios/single-star-forward.md:58
-msgid "Status"
-msgstr "状态"
-
-#: ../../scenarios/single-star-forward.md:60
-msgid "Track reading and canonicalization"
-msgstr "演化轨迹读取与规范化"
-
-#: ../../scenarios/single-star-forward.md:60
-msgid "`berliner.adapters`"
-msgstr "`berliner.adapters`"
-
-#: ../../scenarios/single-star-forward.md:60
-msgid "implemented for MIST and PARSEC"
-msgstr "已针对 MIST 和 PARSEC 实现"
-
-#: ../../scenarios/single-star-forward.md:61
-msgid "EEP definitions and resampling"
-msgstr "EEP 定义与重采样"
-
-#: ../../scenarios/single-star-forward.md:61 ../../scenarios/single-star-forward.md:63
-msgid "`berliner.coordinates`"
-msgstr "`berliner.coordinates`"
-
-#: ../../scenarios/single-star-forward.md:61
-msgid "implemented, versioned"
-msgstr "已实现，带版本"
-
-#: ../../scenarios/single-star-forward.md:62
-msgid "Grid interpolation"
-msgstr "网格插值"
-
-#: ../../scenarios/single-star-forward.md:62
-msgid "`berliner.interpolation`"
-msgstr "`berliner.interpolation`"
-
-#: ../../scenarios/single-star-forward.md:62
-msgid "implemented, benchmarked"
-msgstr "已实现，已完成基准测试"
-
-#: ../../scenarios/single-star-forward.md:63
-msgid "Age to EEP mapping"
-msgstr "年龄到 EEP 的映射"
-
-#: ../../scenarios/single-star-forward.md:63
-msgid "`age_to_eep` implemented"
-msgstr "已实现 `age_to_eep`"
-
-#: ../../scenarios/single-star-forward.md:64
-msgid "Bolometric corrections"
-msgstr "热改正"
-
-#: ../../scenarios/single-star-forward.md:64
-msgid "`berliner.observables.bc`"
-msgstr "`berliner.observables.bc`"
-
-#: ../../scenarios/single-star-forward.md:64
-msgid "YBC and MIST BC jam grids implemented"
-msgstr "已实现 YBC 与 MIST BC jam 网格"
-
-#: ../../scenarios/single-star-forward.md:65
-msgid "Photometric systems and magnitudes"
-msgstr "测光系统与星等"
-
-#: ../../scenarios/single-star-forward.md:65
-msgid "`berliner.observables.photometry`"
-msgstr "`berliner.observables.photometry`"
-
-#: ../../scenarios/single-star-forward.md:65
-msgid "`PhotometricSystem`, `photometry` implemented"
-msgstr "已实现 `PhotometricSystem`、`photometry`"
-
-#: ../../scenarios/single-star-forward.md:66
-msgid "Forward-model facade"
-msgstr "正向模型门面"
-
-#: ../../scenarios/single-star-forward.md:66
-msgid "`berliner.observables.forward`"
-msgstr "`berliner.observables.forward`"
-
-#: ../../scenarios/single-star-forward.md:66
-msgid "`forward_star` implemented"
-msgstr "已实现 `forward_star`"
-
-#: ../../scenarios/single-star-forward.md:68
-msgid "Using `forward_star`"
-msgstr "使用 `forward_star`"
-
-#: ../../scenarios/single-star-forward.md:93
-msgid ""
-"The PARSEC v2.0 solar track FITS and YBC jam data follow the same path, with the "
-"native tracking metallicity passed as `Z`:"
-msgstr "PARSEC v2.0 太阳金属丰度轨迹 FITS 与 YBC jam 数据沿用同一路径，只需以 `Z` 传入轨迹的原生金属丰度："
-
-#: ../../scenarios/single-star-forward.md:113
-msgid ""
-"For the real PARSEC v2.0 `Z=0.014`, `ROT=0.00` FITS and YBC `CSST` jam release "
-"`20211014`, this example gives `EEP ≈ 352`, `Teff ≈ 5910 K`, `log g ≈ 4.42`, `M_g ≈ "
-"4.92`, and `M_r ≈ 4.52` at 4.57 Gyr; the MIST v2.5 `[Fe/H]=0`, `[alpha/Fe]=0` track "
-"archive with MIST BC v2.5 `LSST` gives `EEP ≈ 354`, `Teff ≈ 5834 K`, `log g ≈ 4.43`, "
-"`M_g ≈ 4.97`, and `M_r ≈ 4.55`."
-msgstr ""
-"对于真实的 PARSEC v2.0 `Z=0.014`、`ROT=0.00` FITS 与 YBC `CSST` jam 版本 `20211014`，该示例在 4.57 "
-"Gyr 给出 `EEP ≈ 352`、`Teff ≈ 5910 K`、`log g ≈ 4.42`、`M_g ≈ 4.92`、`M_r ≈ 4.52`；MIST v2.5"
-" `[Fe/H]=0`、`[alpha/Fe]=0` 轨迹包配合 MIST BC v2.5 `LSST` 给出 `EEP ≈ 354`、`Teff ≈ 5834 "
-"K`、`log g ≈ 4.43`、`M_g ≈ 4.97`、`M_r ≈ 4.55`。"
-
-#: ../../scenarios/single-star-forward.md:120
-msgid "Contract"
-msgstr "接口约定"
-
-#: ../../scenarios/single-star-forward.md:122
-msgid "`forward_star`:"
-msgstr "`forward_star`："
-
-#: ../../scenarios/single-star-forward.md:124
-msgid ""
-"accepts scalar or array-like parameters and broadcasts them together, including `av`,"
-" `distance_pc`, and an optional `alpha_feh`;"
-msgstr "接受标量或类数组参数并将它们一起广播，包括 `av`、`distance_pc` 和可选的 `alpha_feh`；"
-
-#: ../../scenarios/single-star-forward.md:126
-msgid "supports MIST and PARSEC EEP tracks through the canonical `TrackSet` interface;"
-msgstr "通过规范的 `TrackSet` 接口支持 MIST 和 PARSEC EEP 轨迹；"
-
-#: ../../scenarios/single-star-forward.md:128
-msgid "works in `eep` space internally so that age inversion is monotonic and auditable;"
-msgstr "内部在 `eep` 空间中工作，使年龄反演单调且可审计；"
-
-#: ../../scenarios/single-star-forward.md:130
-msgid ""
-"validates `metallicity` against track metadata when available and uses the native "
-"track composition for the BC grid;"
-msgstr "在轨迹元数据可用时校验 `metallicity`，并使用轨迹原生成分计算 BC 网格；"
-
-#: ../../scenarios/single-star-forward.md:132
-msgid ""
-"defaults to `eep_range=(1, 808)`, the shared MIST/PARSEC pre-TPAGB range, and returns"
-" NaN with a warning for out-of-domain masses or ages unless `bounds_error=True`;"
-msgstr ""
-"默认使用共享的 MIST/PARSEC pre-TPAGB 范围 `eep_range=(1, 808)`；除非 "
-"`bounds_error=True`，否则超出定义域的质量或年龄返回 NaN 并给出警告；"
-
-#: ../../scenarios/single-star-forward.md:135
-msgid ""
-"returns a `StarObservation` with the `eep`, surface properties (`log_teff`, `log_g`, "
-"`log_l`, `teff`), and a `PhotometryResult` (`m_bol`, per-band absolute magnitudes, "
-"and optional distance modulus and apparent magnitudes)."
-msgstr ""
-"返回 `StarObservation`，包含 `eep`、表面性质（`log_teff`、`log_g`、`log_l`、`teff`）以及 "
-"`PhotometryResult`（`m_bol`、逐波段绝对星等，以及可选的距离模数和视星等）。"
-
-#: ../../scenarios/single-star-forward.md:140
-msgid ""
-"The `Av` coordinate of the BC grids already encodes extinction in the band "
-"magnitudes; `m_bol` is intrinsic. `StarObservation.magnitudes` are absolute "
-"magnitudes, and `apparent_magnitudes` are present only when `distance_pc` is given."
-msgstr ""
-"BC 网格的 `Av` 坐标已经在波段星等中编码了消光；`m_bol` 为内禀量。`StarObservation.magnitudes` 是绝对星等，只有在提供 "
-"`distance_pc` 时才包含 `apparent_magnitudes`。"
-
-#: ../../scenarios/single-star-forward.md:145
+#: ../../scenarios/single-star-forward.md:47
 #, python-brace-format
 msgid ""
-"Track sets currently represent a single composition. Interpolating across metallicity"
-" or other native axes is planned for the native-dimension model grid described in "
-"{doc}`../development/native-dimensions`; for now load the `TrackSet` matching the "
-"requested composition."
+"The full chain is implemented: `load_mist_tracks` and `load_parsec_tracks` return "
+"canonical `Track` sequences, `age_to_eep` maps age to the EEP coordinate, and "
+"`forward_star` combines track interpolation with a `PhotometricSystem` built from YBC"
+" or MIST BC jam data. The result and domain contracts (broadcasting, bounds behavior,"
+" extinction semantics) are documented in {doc}`../concepts/observables`; see "
+"{doc}`../tutorials/single-star-forward` for an executable walkthrough."
 msgstr ""
-"当前 `TrackSet` 仅表示单一成分。跨金属丰度或其他原生轴的插值计划由 {doc}`../development/native-dimensions` "
-"描述的原生维度模型网格实现；目前请加载与请求成分匹配的 `TrackSet`。"
+"整条链路已实现：`load_mist_tracks` 和 `load_parsec_tracks` 返回规范 `Track` 序列，`age_to_eep` 将年龄映射到"
+" EEP 坐标，`forward_star` 结合轨迹插值与由 YBC 或 MIST BC jam 数据构建的 "
+"`PhotometricSystem`。结果与定义域约定（广播、越界行为、消光语义）见 {doc}`../concepts/observables`；可执行示例见 "
+"{doc}`../tutorials/single-star-forward`。"
 
-#: ../../scenarios/single-star-forward.md:150
+#: ../../scenarios/single-star-forward.md:55
+msgid "Real-data example"
+msgstr "真实数据示例"
+
+#: ../../scenarios/single-star-forward.md:57
+msgid ""
+"On the MIST v2.5 `[Fe/H]=0`, `[alpha/Fe]=0` track archive and MIST BC v2.5 `LSST`, "
+"`forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0, ...)` gives `EEP ≈ 354`,"
+" `Teff ≈ 5834 K`, `log g ≈ 4.43`, `M_g ≈ 4.97`, and `M_r ≈ 4.55`. On the PARSEC v2.0 "
+"`Z=0.014`, `ROT=0.00` track FITS and YBC `CSST` jam release `20211014`, the same star"
+" gives `EEP ≈ 352`, `Teff ≈ 5910 K`, `log g ≈ 4.42`, `M_g ≈ 4.92`, and `M_r ≈ 4.52`."
+msgstr ""
+"在 MIST v2.5 `[Fe/H]=0`、`[alpha/Fe]=0` 轨迹归档与 MIST BC v2.5 `LSST` "
+"上，`forward_star(age=4.57e9, initial_mass=1.0, metallicity=0.0, ...)` 给出 `EEP ≈ "
+"354`、`Teff ≈ 5834 K`、`log g ≈ 4.43`、`M_g ≈ 4.97` 和 `M_r ≈ 4.55`。在 PARSEC v2.0 "
+"`Z=0.014`、`ROT=0.00` 轨迹 FITS 与 YBC `CSST` jam 发布 `20211014` 上，同一颗恒星给出 `EEP ≈ "
+"352`、`Teff ≈ 5910 K`、`log g ≈ 4.42`、`M_g ≈ 4.92` 和 `M_r ≈ 4.52`。"
+
+#: ../../scenarios/single-star-forward.md:64
+#, python-brace-format
+msgid ""
+"`forward_star` currently requires a track sequence for one composition and "
+"`metallicity_kind=\"z\"` when total `Z` is passed instead of `[Fe/H]`. Cross-"
+"metallicity interpolation will come with the `ModelGrid` described in "
+"{doc}`../development/native-dimensions`."
+msgstr ""
+"`forward_star` 目前要求轨迹序列对应单一成分；当传入总 `Z` 而不是 `[Fe/H]` 时需设置 "
+"`metallicity_kind=\"z\"`。跨金属丰度插值将在 {doc}`../development/native-dimensions` 所述的 "
+"`ModelGrid` 中提供。"
+
+#: ../../scenarios/single-star-forward.md:69
 msgid "Related pages"
 msgstr "相关页面"
 
-#: ../../scenarios/single-star-forward.md:152
+#: ../../scenarios/single-star-forward.md:71
 #, python-brace-format
 msgid "{doc}`../tutorials/single-star-forward`: executable walkthrough"
 msgstr "{doc}`../tutorials/single-star-forward`：可执行教程"
 
-#: ../../scenarios/single-star-forward.md:153
+#: ../../scenarios/single-star-forward.md:72
+#, python-brace-format
+msgid "{doc}`../concepts/observables`: photometry and forward-model contract"
+msgstr "{doc}`../concepts/observables`：测光与正向建模契约"
+
+#: ../../scenarios/single-star-forward.md:73
 #, python-brace-format
 msgid "{doc}`../concepts/eep-coordinates`"
 msgstr "{doc}`../concepts/eep-coordinates`"
 
-#: ../../scenarios/single-star-forward.md:154
+#: ../../scenarios/single-star-forward.md:74
 #, python-brace-format
 msgid "{doc}`../concepts/interpolation`"
 msgstr "{doc}`../concepts/interpolation`"
 
-#: ../../scenarios/single-star-forward.md:155
-#, python-brace-format
-msgid "{doc}`../concepts/observables`"
-msgstr "{doc}`../concepts/observables`"
-
-#: ../../scenarios/single-star-forward.md:156
+#: ../../scenarios/single-star-forward.md:75
 #, python-brace-format
 msgid "{doc}`population-simulation`"
 msgstr "{doc}`population-simulation`"
-
-#~ msgid ""
-#~ "`berliner.observables` currently contains only an "
-#~ "empty package placeholder. The documentation "
-#~ "reserves the contract `(age, mass, metallicity) "
-#~ "-> observation` so that later photometric "
-#~ "layers plug into a stable interface rather "
-#~ "than changing the shape of the package."
-#~ msgstr ""
-#~ "`berliner.observables` 目前仅包含一个空的包占位符。文档保留了契约 `(age, mass, "
-#~ "metallicity) -> observation`，以便后续测光层接入稳定接口，而不是改变包的结构。"
-
-#~ msgid ""
-#~ "track-level interpolation implemented inside "
-#~ "isochrone synthesis; public single-star helper "
-#~ "planned"
-#~ msgstr "轨迹级插值已在等龄线合成内部实现；公开的单星辅助函数计划中"
-
-#~ msgid "`berliner.observables` / future module"
-#~ msgstr "`berliner.observables` / 未来模块"
-
-#~ msgid "planned"
-#~ msgstr "计划中"
-
-#~ msgid ""
-#~ "`berliner.observables.bc` already provides bolometric-"
-#~ "correction grids for YBC and MIST BC "
-#~ "(see {doc}`../data`). The photometry function and"
-#~ " the `forward_star` facade are still planned."
-#~ msgstr ""
-#~ "`berliner.observables.bc` 已经为 YBC 和 MIST BC "
-#~ "提供热改正网格（参见 {doc}`../data`）。测光函数与 `forward_star` 门面仍在计划中。"
-
-#~ msgid "Interface sketch"
-#~ msgstr "接口概览"
-
-#~ msgid ""
-#~ "The intended public contract, subject to "
-#~ "refinement when the photometric layer is "
-#~ "implemented:"
-#~ msgstr "预期的公开契约，在测光层实现时可能会细化："
-
-#~ msgid "The function should:"
-#~ msgstr "该函数应当："
-
-#~ msgid ""
-#~ "return a structured result containing the EEP"
-#~ " coordinate, surface properties, and magnitudes."
-#~ msgstr "返回包含 EEP 坐标、表面性质和星等的结构化结果。"
-
-#~ msgid ""
-#~ "Until that layer exists, the same computation"
-#~ " can be assembled manually from the "
-#~ "existing modules: load tracks, interpolate "
-#~ "properties over `(log_mass, metallicity, eep)`, and"
-#~ " solve for the EEP matching a target "
-#~ "age."
-#~ msgstr ""
-#~ "在该层存在之前，可以用现有模块手动组装相同的计算：加载演化轨迹，在 `(log_mass, metallicity, eep)`"
-#~ " 上插值性质，并求解与目标年龄匹配的 EEP。"
 

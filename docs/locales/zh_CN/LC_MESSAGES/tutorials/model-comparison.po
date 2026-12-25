@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 00:14+0800\n"
+"POT-Creation-Date: 2026-12-25 13:00+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -25,15 +25,14 @@ msgstr "教程：对比 MIST 与 PARSEC 等龄线"
 
 #: ../../tutorials/model-comparison.md:10
 msgid ""
-"berliner normalizes MIST and PARSEC tracks onto a common interface so that "
-"isochrones at the same age and composition can be compared directly."
+"berliner normalizes MIST and PARSEC tracks onto a common interface so that isochrones"
+" at the same age and composition can be compared directly."
 msgstr "berliner 将 MIST 和 PARSEC 演化轨迹归一化到统一接口，从而可以直接比较相同年龄和成分下的等龄线。"
 
 #: ../../tutorials/model-comparison.md:14
 msgid ""
-"This page is an executable MyST Markdown notebook. The plot below uses small"
-" synthetic track sets; the real four-model benchmark figure is shown at the "
-"end."
+"This page is an executable MyST Markdown notebook. The plot below uses small "
+"synthetic track sets; the real four-model benchmark figure is shown at the end."
 msgstr "本页是一个可执行的 MyST Markdown notebook。下面的图使用小型合成演化轨迹集合；真实的四模型基准图在末尾展示。"
 
 #: ../../tutorials/model-comparison.md:19
@@ -101,10 +100,8 @@ msgid "Synthesizing and plotting"
 msgstr "合成与绘图"
 
 #: ../../tutorials/model-comparison.md:32
-msgid ""
-"Load each model's EEP tracks with `load_mist_track_set` or "
-"`load_parsec_track_set_fits`."
-msgstr "使用 `load_mist_track_set` 或 `load_parsec_track_set_fits` 加载各模型的 EEP 演化轨迹。"
+msgid "Load each model's EEP tracks with `load_mist_tracks` or `load_parsec_tracks`."
+msgstr "使用 `load_mist_tracks` 或 `load_parsec_tracks` 加载各模型的 EEP 演化轨迹。"
 
 #: ../../tutorials/model-comparison.md:34
 msgid "Call `synthesize_isochrone` at the same target `log_age`."
@@ -116,9 +113,9 @@ msgstr "将得到的温度–光度轨迹绘制在同一坐标轴上。"
 
 #: ../../tutorials/model-comparison.md:108
 msgid ""
-"The repository script `scripts/compare_isochrones.py` performs the real "
-"comparison for `logAge=9, feh=0, afe=0, v/vcrit=0`, and the generated figure"
-" is `benchmark/results/isochrone_logage9_feh0_4models.png`:"
+"The repository script `scripts/compare_isochrones.py` performs the real comparison "
+"for `logAge=9, feh=0, afe=0, v/vcrit=0`, and the generated figure is "
+"`benchmark/results/isochrone_logage9_feh0_4models.png`:"
 msgstr ""
 "仓库脚本 `scripts/compare_isochrones.py` 针对 `logAge=9, feh=0, afe=0, v/vcrit=0` "
 "执行真实对比，生成的图为 `benchmark/results/isochrone_logage9_feh0_4models.png`："
@@ -129,28 +126,26 @@ msgstr "关注要点"
 
 #: ../../tutorials/model-comparison.md:132
 msgid ""
-"MIST v2.5 and MIST v1.2 share the same anchor scheme, so differences come "
-"from the underlying evolution models rather than the coordinate definition."
+"MIST v2.5 and MIST v1.2 share the same anchor scheme, so differences come from the "
+"underlying evolution models rather than the coordinate definition."
 msgstr "MIST v2.5 与 MIST v1.2 采用相同的锚点方案，因此差异来自底层的演化模型，而非坐标定义。"
 
 #: ../../tutorials/model-comparison.md:134
 msgid ""
-"PARSEC v2.0 tracks are stitched from TAB + non-rotating HB and resampled "
-"onto MIST-style EEPs."
+"PARSEC v2.0 tracks are stitched from TAB + non-rotating HB and resampled onto MIST-"
+"style EEPs."
 msgstr "PARSEC v2.0 演化轨迹由 TAB + 非旋转 HB 拼接而成，并重采样到 MIST 风格的 EEP 上。"
 
 #: ../../tutorials/model-comparison.md:136
 msgid ""
-"PARSEC v1.2s uses a degraded spacing metric because central structure "
-"columns are absent from parts of the data."
+"PARSEC v1.2s uses a degraded spacing metric because central structure columns are "
+"absent from parts of the data."
 msgstr "PARSEC v1.2s 使用降级间距度量，因为部分数据缺少中心结构列。"
 
 #: ../../tutorials/model-comparison.md:139
 #, python-brace-format
 msgid ""
-"See {doc}`../concepts/eep-coordinates` and {doc}`../concepts/isochrones` for"
-" details on the EEP construction."
-msgstr ""
-"EEP 构建的详细信息参见 {doc}`../concepts/eep-coordinates` 和 "
-"{doc}`../concepts/isochrones`。"
+"See {doc}`../concepts/eep-coordinates` and {doc}`../concepts/isochrones` for details "
+"on the EEP construction."
+msgstr "EEP 构建的详细信息参见 {doc}`../concepts/eep-coordinates` 和 {doc}`../concepts/isochrones`。"
 

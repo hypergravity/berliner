@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -103,6 +104,22 @@ def _parse_mist_header(lines: list[str]) -> dict[str, object]:
         "column_names": column_names,
         "column_line": column_line,
     }
+
+
+def parse_mist_eep_header(lines: Sequence[str]) -> dict[str, object]:
+    """Parse MIST ``.track.eep`` header metadata from text lines.
+
+    Parameters
+    ----------
+    lines : Sequence[str]
+        Header lines of a MIST EEP track file.
+
+    Returns
+    -------
+    dict[str, object]
+        Parsed version, anchors, composition, column names, and metadata.
+    """
+    return _parse_mist_header(list(lines))
 
 
 def read_mist_eep_track(

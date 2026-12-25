@@ -1,12 +1,4 @@
-# Benchmarks and validation
-
-```{toctree}
-:maxdepth: 2
-
-interpolation
-samplers
-model-comparison
-```
+# Benchmark artifacts
 
 Benchmark artifacts live in `benchmark/results/`:
 

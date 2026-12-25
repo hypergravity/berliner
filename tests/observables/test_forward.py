@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from berliner.data import mist_bc_jam_path
-from berliner.isochrones import Track, TrackSet
+from berliner.isochrones import Track
 from berliner.observables import (
     DEFAULT_MBOL_SUN,
     PhotometricSystem,
@@ -69,8 +69,9 @@ def _make_system(root: Path) -> PhotometricSystem:
     return load_photometric_system("TEST", source="mist", version="2.5", root=root)
 
 
-def _make_tracks(meta: dict[str, object] | None = None) -> TrackSet:
+def _make_tracks(meta: dict[str, object] | None = None) -> tuple[Track, ...]:
     eep = np.arange(1.0, 9.0)
+    track_meta = {"feh": 0.0, "afe": 0.0} if meta is None else dict(meta)
     tracks: list[Track] = []
     for mass in (0.5, 1.0, 2.0):
         log_m = np.log10(mass)
@@ -84,11 +85,10 @@ def _make_tracks(meta: dict[str, object] | None = None) -> TrackSet:
                     "log_g": 4.5 - 0.2 * eep - 0.1 * log_m,
                     "log_l": 0.5 * eep + 2.0 * log_m,
                 },
+                meta=dict(track_meta),
             )
         )
-    if meta is None:
-        meta = {"feh": 0.0, "afe": 0.0}
-    return TrackSet(tracks=tuple(tracks), meta=meta)
+    return tuple(tracks)
 
 
 def test_forward_star_scalar_exact_mass(tmp_path: Path) -> None:
@@ -312,30 +312,29 @@ def test_forward_star_partial_track_coverage(tmp_path: Path) -> None:
     system = _make_system(tmp_path)
     eep_long = np.arange(1.0, 9.0)
     eep_short = np.arange(1.0, 5.0)
-    tracks = TrackSet(
-        tracks=(
-            Track(
-                initial_mass=1.0,
-                columns={
-                    "eep": eep_long,
-                    "age": 10.0 ** (6.0 + 0.5 * eep_long),
-                    "log_teff": 3.9 - 0.05 * eep_long,
-                    "log_g": 4.5 - 0.2 * eep_long,
-                    "log_l": 0.5 * eep_long,
-                },
-            ),
-            Track(
-                initial_mass=2.0,
-                columns={
-                    "eep": eep_short,
-                    "age": 10.0 ** (6.0 + 0.5 * eep_short - np.log10(2.0)),
-                    "log_teff": 3.9 - 0.05 * eep_short + 0.1 * np.log10(2.0),
-                    "log_g": 4.5 - 0.2 * eep_short - 0.1 * np.log10(2.0),
-                    "log_l": 0.5 * eep_short + 2.0 * np.log10(2.0),
-                },
-            ),
+    tracks = (
+        Track(
+            initial_mass=1.0,
+            columns={
+                "eep": eep_long,
+                "age": 10.0 ** (6.0 + 0.5 * eep_long),
+                "log_teff": 3.9 - 0.05 * eep_long,
+                "log_g": 4.5 - 0.2 * eep_long,
+                "log_l": 0.5 * eep_long,
+            },
+            meta={"feh": 0.0, "afe": 0.0},
         ),
-        meta={"feh": 0.0, "afe": 0.0},
+        Track(
+            initial_mass=2.0,
+            columns={
+                "eep": eep_short,
+                "age": 10.0 ** (6.0 + 0.5 * eep_short - np.log10(2.0)),
+                "log_teff": 3.9 - 0.05 * eep_short + 0.1 * np.log10(2.0),
+                "log_g": 4.5 - 0.2 * eep_short - 0.1 * np.log10(2.0),
+                "log_l": 0.5 * eep_short + 2.0 * np.log10(2.0),
+            },
+            meta={"feh": 0.0, "afe": 0.0},
+        ),
     )
     mass = np.sqrt(2.0)
     weight = 0.5
@@ -397,18 +396,14 @@ def test_forward_star_invalid_inputs_and_missing_columns(tmp_path: Path) -> None
             eep_range=(8.0, 2.0),
         )
 
-    broken = TrackSet(
-        tracks=(
-            Track(
-                initial_mass=1.0,
-                columns={
-                    "eep": np.array([1.0, 2.0]),
-                    "age": np.array([1.0e6, 1.0e9]),
-                    "log_teff": np.array([3.8, 3.7]),
-                    "log_g": np.array([4.5, 4.0]),
-                },
-            ),
-        )
+    broken = Track(
+        initial_mass=1.0,
+        columns={
+            "eep": np.array([1.0, 2.0]),
+            "age": np.array([1.0e6, 1.0e9]),
+            "log_teff": np.array([3.8, 3.7]),
+            "log_g": np.array([4.5, 4.0]),
+        },
     )
     with pytest.raises(KeyError, match="log_l"):
         forward_star(age, 1.0, 0.0, tracks=broken, photometry=system)

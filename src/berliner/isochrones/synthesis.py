@@ -6,12 +6,14 @@ from typing import Sequence
 
 import numpy as np
 
-from .types import Track, TrackSet
+from .types import Track
+
+_AGE_MONOTONIC_RTOL = 1.0e-6
 
 
-def _as_tracks(tracks: TrackSet | Sequence[Track]) -> list[Track]:
-    if isinstance(tracks, TrackSet):
-        return list(tracks.tracks)
+def _as_tracks(tracks: Track | Sequence[Track]) -> list[Track]:
+    if isinstance(tracks, Track):
+        return [tracks]
     tracks_list = list(tracks)
     if not tracks_list:
         raise ValueError("empty track list")
@@ -51,10 +53,15 @@ def _sample_at_track_age(
         raise ValueError(
             f"track {track.initial_mass:g} has non-finite ages"
         )
-    if np.any(np.diff(ages) < 0.0):
+    steps = np.diff(ages)
+    tolerance = _AGE_MONOTONIC_RTOL * np.maximum(np.abs(ages[1:]), 1.0)
+    if np.any(steps < -tolerance):
         raise ValueError(
             f"track {track.initial_mass:g} has non-monotonic ages"
         )
+    if np.any(steps < 0.0):
+        # Official MIST EEP tracks have round-off level age reversals.
+        ages = np.maximum.accumulate(ages)
 
     if eep_range is not None:
         if "eep" not in track.columns:
@@ -314,7 +321,7 @@ def _synthesize_eep_contour(
 
 
 def synthesize_isochrone(
-    tracks: TrackSet | Sequence[Track],
+    tracks: Track | Sequence[Track],
     log_age: float | None = None,
     *,
     age: float | None = None,
@@ -396,7 +403,7 @@ def synthesize_isochrone(
 
 
 def synthesize_isochrones(
-    tracks: TrackSet | Sequence[Track],
+    tracks: Track | Sequence[Track],
     log_ages: Sequence[float],
     **kwargs,
 ) -> list[dict[str, np.ndarray]]:

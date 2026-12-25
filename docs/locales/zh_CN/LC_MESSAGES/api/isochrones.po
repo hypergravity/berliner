@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 13:51+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -31,56 +31,210 @@ msgstr "基于 MIST/PARSEC EEP 演化轨迹的等龄线合成。"
 msgid "One EEP-resampled stellar evolutionary track."
 msgstr "一条经 EEP 重采样的恒星演化轨迹。"
 
+#: berliner.isochrones.types.Track:3 of
+msgid ""
+"``Track`` is an ``astropy.table.Table`` subclass: columns are accessible "
+"through ``track[\"age\"]`` or ``track.columns[\"age\"]``, and metadata "
+"lives in ``track.meta``.  ``initial_mass`` is stored in ``track.meta`` "
+"and is also available as a property."
+msgstr ""
+"``Track`` 是 ``astropy.table.Table`` 的子类：列可通过 ``track[\"age\"]`` 或 "
+"``track.columns[\"age\"]`` 访问，元数据存放于 ``track.meta``。``initial_mass`` 存储在 "
+"``track.meta`` 中，同时也作为属性提供。"
+
 #: ../../api/isochrones.md
 msgid "Parameters"
 msgstr "参数"
 
-#: berliner.isochrones.types.TrackSet:1 of
-msgid "A collection of tracks sharing the same model/physics parameters."
-msgstr "共享相同模型/物理参数的一组演化轨迹。"
+#: berliner.isochrones.types.Track:8 of
+msgid ""
+"Column mapping or existing table used to build the track.  ``None`` is "
+"accepted internally by ``astropy.table.Table`` when slicing."
+msgstr "用于构建轨迹的列映射或已有表。``astropy.table.Table`` 在切片时会在内部接受 ``None``。"
 
-#: berliner.isochrones.loaders.load_mist_track_set:1 of
+#: berliner.isochrones.types.Track:11 of
+msgid ""
+"Initial mass in solar masses.  When omitted, ``meta[\"initial_mass\"]`` "
+"is used."
+msgstr "初始质量（太阳质量）。省略时使用 ``meta[\"initial_mass\"]``。"
+
+#: berliner.isochrones.types.Track:14 of
+msgid ""
+"Metadata stored on the track.  ``initial_mass`` is written into this "
+"mapping."
+msgstr "存储在轨迹上的元数据。``initial_mass`` 会写入该映射。"
+
+#: berliner.isochrones.types.Track:17 of
+msgid "Additional keyword arguments forwarded to ``astropy.table.Table``."
+msgstr "转发给 ``astropy.table.Table`` 的额外关键字参数。"
+
+#: ../../api/isochrones.md
+msgid "Raises"
+msgstr "异常"
+
+#: berliner.isochrones.types.Track:20 of
+msgid "If a non-empty track has no valid positive finite ``initial_mass``."
+msgstr "非空轨迹缺少有效、有限且为正的 ``initial_mass``。"
+
+#: berliner.isochrones.Track.initial_mass:1 of
+msgid "Initial mass in solar masses."
+msgstr "初始质量（太阳质量）。"
+
+#: berliner.isochrones.loaders.load_mist_tracks:1 of
 msgid "Load MIST ``.track.eep`` files from a tar, directory or single file."
 msgstr "从 tar 包、目录或单个文件加载 MIST ``.track.eep`` 文件。"
+
+#: berliner.isochrones.loaders.load_mist_tracks:3 of
+msgid "MIST track archive, directory, ``.track.eep`` file, or stream."
+msgstr "MIST 轨迹归档、目录、``.track.eep`` 文件或流。"
+
+#: berliner.isochrones.loaders.load_mist_tracks:5 of
+msgid "Whether to run physical anchor validation on each track."
+msgstr "是否对每条轨迹运行物理锚点校验。"
+
+#: berliner.isochrones.loaders.load_mist_tracks:7
+#: berliner.isochrones.loaders.load_parsec_tracks:5 of
+msgid "Additional raw column names to keep when present."
+msgstr "存在时保留的额外原始列名。"
+
+#: ../../api/isochrones.md
+msgid "Returns"
+msgstr "返回"
+
+#: berliner.isochrones.loaders.load_mist_tracks:10 of
+msgid ""
+"Canonical tracks sorted by initial mass.  Each track's ``meta`` contains "
+"model/version/spec/source and parsed composition keys (``y``, ``z``, "
+"``feh``, ``afe``, ``vvcrit``) when available."
+msgstr ""
+"按初始质量排序的规范轨迹。每条轨迹的 ``meta`` 在可用时包含 model/version/spec/source "
+"以及解析出的成分键（``y``、``z``、``feh``、``afe``、``vvcrit``）。"
 
 #: ../../api/isochrones.md
 msgid "Return type"
 msgstr "返回类型"
 
-#: berliner.isochrones.loaders.load_mist_track_set:3
-#: berliner.isochrones.loaders.load_parsec_track_set_fits:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.isochrones.types.TrackSet\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.isochrones.types.TrackSet\\``"
+#: berliner.isochrones.loaders.load_mist_tracks:14
+#: berliner.isochrones.loaders.load_parsec_tracks:12 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~berliner.isochrones.types.Track\\`\\, "
+"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~berliner.isochrones.types.Track\\`\\, "
+"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
 
-#: berliner.isochrones.loaders.load_parsec_track_set_fits:1 of
+#: berliner.isochrones.loaders.load_parsec_tracks:1 of
 msgid "Load flattened PARSEC EEP-track FITS produced by the PARSEC adapter."
 msgstr "加载由 PARSEC 适配器生成的扁平化 PARSEC EEP 演化轨迹 FITS 文件。"
+
+#: berliner.isochrones.loaders.load_parsec_tracks:3 of
+msgid "PARSEC EEP-track FITS file."
+msgstr "PARSEC EEP 轨迹 FITS 文件。"
+
+#: berliner.isochrones.loaders.load_parsec_tracks:8 of
+msgid ""
+"Canonical tracks sorted by initial mass.  Each track's ``meta`` contains "
+"model, ``z``, ``y``, ``rotation``, EEP spec labels, source, and FITS "
+"provenance."
+msgstr ""
+"按初始质量排序的规范轨迹。每条轨迹的 ``meta`` 包含 model、``z``、``y``、``rotation``、EEP "
+"规范标签、source 与 FITS 溯源信息。"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:1 of
+msgid "Pack one MIST EEP composition into a jam ``.npz`` track file."
+msgstr "将一组 MIST EEP 成分打包为 jam ``.npz`` 演化轨迹文件。"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:3 of
+msgid ""
+"The official EEP resampling is kept unchanged; only the canonical "
+"columns, per-track row counts and metadata are serialized so that jam "
+"loading avoids re-parsing text archives."
+msgstr "保持官方 EEP 重采样不变；只序列化规范列、每条轨迹的行数和元数据，使 jam 加载无需重新解析文本归档。"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:7 of
+msgid ""
+"MIST track archive (``.txz``/``.tar``), directory, or single "
+"``.track.eep`` file."
+msgstr "MIST 轨迹归档（``.txz``/``.tar``）、目录或单个 ``.track.eep`` 文件。"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:10 of
+msgid "Output jam ``.npz`` path."
+msgstr "输出的 jam ``.npz`` 路径。"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:13 of
+msgid "Path to the written jam file."
+msgstr "写入的 jam 文件路径。"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:15 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\``"
+
+#: berliner.isochrones.loaders.save_mist_tracks_jam:17 of
+msgid ""
+"If the source has no tracks, mixes versions/compositions, has     "
+"duplicate masses, or contains inconsistent track headers."
+msgstr "当源中没有轨迹、混合版本或成分、存在重复质量，或包含不一致的轨迹头时抛出。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:1 of
 msgid "Build an isochrone at one age from a set of EEP tracks."
 msgstr "从一组 EEP 演化轨迹构建单个年龄的等龄线。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:3 of
-msgid "The default ``eep_contour`` method traces the target-age contour on the ``(initial_mass, EEP)`` surface: for each EEP step it interpolates in initial mass between tracks whose ages bracket the target.  This preserves the fast post-MS phases (e.g. the hook from IAMS through TAMS and the RGB) that a one-point-per-track crossing would connect with a straight line."
-msgstr "默认的 ``eep_contour`` 方法在 ``(initial_mass, EEP)`` 曲面上追踪目标年龄等值线：对每个 EEP 步，在年龄跨越目标值的演化轨迹之间按初始质量插值。这样可以保留快速的后主序阶段（例如从 IAMS 经 TAMS 到 RGB 的钩状结构），而每条演化轨迹取一点的交叉方式会用直线连接这些阶段。"
+msgid ""
+"The default ``eep_contour`` method traces the target-age contour on the "
+"``(initial_mass, EEP)`` surface: for each EEP step it interpolates in "
+"initial mass between tracks whose ages bracket the target.  This "
+"preserves the fast post-MS phases (e.g. the hook from IAMS through TAMS "
+"and the RGB) that a one-point-per-track crossing would connect with a "
+"straight line."
+msgstr ""
+"默认的 ``eep_contour`` 方法在 ``(initial_mass, EEP)`` 曲面上追踪目标年龄等值线：对每个 EEP "
+"步，在年龄跨越目标值的演化轨迹之间按初始质量插值。这样可以保留快速的后主序阶段（例如从 IAMS 经 TAMS 到 RGB "
+"的钩状结构），而每条演化轨迹取一点的交叉方式会用直线连接这些阶段。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:9 of
-msgid "``method=\"track\"`` is the simpler one-point-per-track crossing, useful for small test sets that do not share a dense EEP grid."
+msgid ""
+"``method=\"track\"`` is the simpler one-point-per-track crossing, useful "
+"for small test sets that do not share a dense EEP grid."
 msgstr "``method=\"track\"`` 是更简单的每条演化轨迹取一点的交叉方式，适用于不共享稠密 EEP 网格的小型测试集。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:12 of
-msgid "``eep_range`` optionally restricts the EEP interval (e.g. ``(1, 808)`` for the pre-TPAGB coverage shared by MIST and PARSEC)."
-msgstr "``eep_range`` 可选地限制 EEP 区间（例如 ``(1, 808)`` 表示 MIST 与 PARSEC 共享的 TPAGB 之前覆盖范围）。"
+msgid ""
+"``eep_range`` optionally restricts the EEP interval (e.g. ``(1, 808)`` "
+"for the pre-TPAGB coverage shared by MIST and PARSEC)."
+msgstr ""
+"``eep_range`` 可选地限制 EEP 区间（例如 ``(1, 808)`` 表示 MIST 与 PARSEC 共享的 TPAGB "
+"之前覆盖范围）。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrone:15 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
 
 #: berliner.isochrones.synthesis.synthesize_isochrones:1 of
 msgid "Convenience helper to synthesize several ages."
 msgstr "用于合成多个年龄的便捷辅助函数。"
 
 #: berliner.isochrones.synthesis.synthesize_isochrones:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\,"
+" \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\,"
+" \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+
+#~ msgid "A collection of tracks sharing the same model/physics parameters."
+#~ msgstr "共享相同模型/物理参数的一组演化轨迹。"
+
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.isochrones.types.TrackSet\\``"
+#~ msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.isochrones.types.TrackSet\\``"
 

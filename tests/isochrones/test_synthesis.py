@@ -4,9 +4,8 @@ import pytest
 
 from berliner.isochrones import (
     Track,
-    TrackSet,
-    load_mist_track_set,
-    load_parsec_track_set_fits,
+    load_mist_tracks,
+    load_parsec_tracks,
     synthesize_isochrone,
 )
 
@@ -54,9 +53,7 @@ def test_synthesize_isochrone_basic():
             },
         ),
     ]
-    iso = synthesize_isochrone(
-        TrackSet(tracks=tuple(tracks)), log_age=9.0, method="track"
-    )
+    iso = synthesize_isochrone(tracks, log_age=9.0, method="track")
     assert np.allclose(iso["initial_mass"], [0.5, 1.0, 2.0])
     assert np.allclose(iso["age"], 1.0e9)
     assert np.allclose(iso["log_age"], 9.0)
@@ -139,7 +136,7 @@ def test_synthesize_isochrone_eep_contour_interpolates_mass():
     assert np.allclose(clipped["eep"], [9.0, 10.0, 11.0])
 
 
-def test_load_parsec_track_set_fits(tmp_path):
+def test_load_parsec_tracks_fits(tmp_path):
     from astropy.io import fits
 
     n = 4
@@ -158,15 +155,18 @@ def test_load_parsec_track_set_fits(tmp_path):
     hdu = fits.BinTableHDU.from_columns(cols, name="EEP_TRACKS")
     hdu.header["MODEL"] = "PARSECv1.2s"
     hdu.header["Z"] = 0.014
+    hdu.header["Y"] = 0.273
+    hdu.header["ROT"] = 0.0
     path = tmp_path / "test.fits"
     fits.HDUList([fits.PrimaryHDU(), hdu]).writeto(path)
 
-    track_set = load_parsec_track_set_fits(path)
-    assert len(track_set) == 2
-    assert track_set.meta["model"] == "PARSECv1.2s"
-    assert track_set.meta["z"] == 0.014
-    assert track_set.meta["y"] == track_set.meta["Y"]
-    first = track_set.tracks[0]
+    tracks = load_parsec_tracks(path)
+    assert len(tracks) == 2
+    first = tracks[0]
+    assert first.meta["model"] == "PARSECv1.2s"
+    assert first.meta["z"] == 0.014
+    assert first.meta["y"] == 0.273
+    assert first.meta["rotation"] == 0.0
     assert first.initial_mass == 1.0
     assert np.allclose(first.columns["age"], [1e6, 1e9])
     assert np.isclose(first.columns["log_r"][0], 0.0)
@@ -174,7 +174,7 @@ def test_load_parsec_track_set_fits(tmp_path):
     assert "center_h1" in first.columns
 
 
-def test_load_mist_track_set_directory(tmp_path):
+def test_load_mist_tracks_directory(tmp_path):
     header = """# MIST version number  = 2.5
 # MESA revision number =    11701
 # --------------------------------------------------------------------------------------
@@ -194,15 +194,43 @@ def test_load_mist_track_set_directory(tmp_path):
         (tmp_path / f"{int(mass * 100):05d}M.track.eep").write_text(
             header.format(mass=mass)
         )
-    track_set = load_mist_track_set(tmp_path)
-    assert track_set.meta["model"] == "MIST"
-    assert track_set.meta["version"] == "2.5"
-    assert track_set.meta["feh"] == 0.0
-    assert track_set.meta["afe"] == 0.0
-    assert track_set.meta["z"] == pytest.approx(0.0163577, rel=1e-5)
-    assert len(track_set) == 2
-    assert [track.initial_mass for track in track_set] == [1.0, 2.0]
-    first = track_set.tracks[0]
+    tracks = load_mist_tracks(tmp_path)
+    assert len(tracks) == 2
+    first = tracks[0]
+    assert first.meta["model"] == "MIST"
+    assert first.meta["version"] == "2.5"
+    assert first.meta["feh"] == 0.0
+    assert first.meta["afe"] == 0.0
+    assert first.meta["z"] == pytest.approx(0.0163577, rel=1e-5)
+    assert [track.initial_mass for track in tracks] == [1.0, 2.0]
     assert np.allclose(first.columns["eep"], [1.0, 2.0, 3.0])
     assert np.allclose(first.columns["age"], [1.0, 1.0e6, 1.0e9])
     assert np.isclose(first.columns["log_r"].max(), 0.2)
+
+
+def test_synthesize_isochrone_tolerates_roundoff_age_reversal():
+    ages = np.array([1.0e7, 1.0e9, 1.0e9 - 3.0, 1.0e10])
+    track = Track(
+        initial_mass=1.0,
+        columns={
+            "age": ages,
+            "log_l": np.array([0.0, 1.0, 1.5, 2.0]),
+            "log_teff": np.array([3.9, 3.8, 3.75, 3.6]),
+        },
+    )
+    iso = synthesize_isochrone([track], log_age=9.0, method="track")
+    assert np.isclose(iso["log_l"][0], 1.0)
+    assert np.isclose(iso["log_teff"][0], 3.8)
+
+
+def test_synthesize_isochrone_rejects_large_age_reversal():
+    track = Track(
+        initial_mass=1.0,
+        columns={
+            "age": np.array([1.0e7, 1.0e9, 1.0e8, 1.0e10]),
+            "log_l": np.array([0.0, 1.0, 1.5, 2.0]),
+            "log_teff": np.array([3.9, 3.8, 3.75, 3.6]),
+        },
+    )
+    with pytest.raises(ValueError, match="non-monotonic ages"):
+        synthesize_isochrone([track], log_age=9.0, method="track")

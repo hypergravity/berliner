@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-25 14:42+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -36,9 +36,9 @@ msgstr "等龄线是年龄和化学组成相同但初始质量不同的恒星所
 
 #: ../../concepts/isochrones.md:9
 msgid ""
-"Load tracks for the relevant metallicity grid (`load_mist_track_set`, "
-"`load_parsec_track_set_fits`)."
-msgstr "加载相关金属丰度网格的轨迹（`load_mist_track_set`、`load_parsec_track_set_fits`）。"
+"Load tracks for the relevant metallicity grid (`load_mist_tracks`, "
+"`load_parsec_tracks`)."
+msgstr "加载相关金属丰度网格的轨迹（`load_mist_tracks`、`load_parsec_tracks`）。"
 
 #: ../../concepts/isochrones.md:11
 msgid "For a target age, follow the EEP contour across the track grid."
@@ -93,16 +93,16 @@ msgid "Input"
 msgstr "输入"
 
 #: ../../concepts/isochrones.md:32
-msgid "`load_mist_track_set`"
-msgstr "`load_mist_track_set`"
+msgid "`load_mist_tracks`"
+msgstr "`load_mist_tracks`"
 
 #: ../../concepts/isochrones.md:32
 msgid "MIST `.track.eep` file, directory, `.tar`, `.txz`"
 msgstr "MIST `.track.eep` 文件、目录、`.tar`、`.txz`"
 
 #: ../../concepts/isochrones.md:33
-msgid "`load_parsec_track_set_fits`"
-msgstr "`load_parsec_track_set_fits`"
+msgid "`load_parsec_tracks`"
+msgstr "`load_parsec_tracks`"
 
 #: ../../concepts/isochrones.md:33
 msgid "berliner PARSEC EEP FITS files"
@@ -110,38 +110,41 @@ msgstr "berliner PARSEC EEP FITS 文件"
 
 #: ../../concepts/isochrones.md:35
 msgid ""
-"Both return a `TrackSet` of canonical `Track` objects with a common set "
-"of columns, including `initial_mass`, `eep`, `age`, `log_Teff`, `log_g`, "
-"and `log_L`."
+"Both return a mass-sorted tuple of canonical `Track` objects.  `Track` "
+"subclasses `astropy.table.Table`; track arrays live in the columns "
+"(`eep`, `age`, `log_teff`, `log_g`, `log_l`, ...) and `Track.meta` stores"
+" `initial_mass`, model/version, native composition coordinates and "
+"provenance."
 msgstr ""
-"两者都返回由规范 `Track` 对象组成的 `TrackSet`，具有一组公共列，包括 "
-"`initial_mass`、`eep`、`age`、`log_Teff`、`log_g` 和 `log_L`。"
+"两者都返回按质量排序的规范 `Track` 元组。`Track` 继承 "
+"`astropy.table.Table`；轨迹数组存放在列中（`eep`、`age`、`log_teff`、`log_g`、`log_l` "
+"等），`Track.meta` 存储 `initial_mass`、模型/版本、原生成分坐标与溯源信息。"
 
-#: ../../concepts/isochrones.md:39
+#: ../../concepts/isochrones.md:40
 msgid "Model comparison"
 msgstr "模型比较"
 
-#: ../../concepts/isochrones.md:41
+#: ../../concepts/isochrones.md:42
 msgid "A four-model comparison at `logAge=9, feh=0, afe=0, v/vcrit=0` compares:"
 msgstr "在 `logAge=9, feh=0, afe=0, v/vcrit=0` 处的四模型比较对比了："
 
-#: ../../concepts/isochrones.md:43
+#: ../../concepts/isochrones.md:44
 msgid "MIST v1.2"
 msgstr "MIST v1.2"
 
-#: ../../concepts/isochrones.md:44
+#: ../../concepts/isochrones.md:45
 msgid "MIST v2.5"
 msgstr "MIST v2.5"
 
-#: ../../concepts/isochrones.md:45
+#: ../../concepts/isochrones.md:46
 msgid "PARSEC v1.2s"
 msgstr "PARSEC v1.2s"
 
-#: ../../concepts/isochrones.md:46
+#: ../../concepts/isochrones.md:47
 msgid "PARSEC v2.0"
 msgstr "PARSEC v2.0"
 
-#: ../../concepts/isochrones.md:48
+#: ../../concepts/isochrones.md:49
 msgid ""
 "The generated figure is "
 "`benchmark/results/isochrone_logage9_feh0_4models.png`. The v1.2s PARSEC "
@@ -152,10 +155,12 @@ msgstr ""
 "生成的图为 `benchmark/results/isochrone_logage9_feh0_4models.png`。v1.2s PARSEC"
 " 的轨迹布局与 MIST 的后 AGB EEP 区间不同，因此比较仅在共享的 EEP 区间上有意义；这正是存在带版本 EEP 规范的原因。"
 
-#: ../../concepts/isochrones.md:53
+#: ../../concepts/isochrones.md:54
 #, python-brace-format
 msgid ""
-"See {doc}`../api/isochrones` for the API and {doc}`../benchmarks/index` "
-"for validation figures."
-msgstr "API 参见 {doc}`../api/isochrones`，验证图参见 {doc}`../benchmarks/index`。"
+"See {doc}`../api/isochrones` for the API and {doc}`../benchmarks/model-"
+"comparison` for validation figures."
+msgstr ""
+"API 参见 {doc}`../api/isochrones`，验证图参见 {doc}`../benchmarks/model-"
+"comparison`。"
 

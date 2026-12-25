@@ -20,7 +20,7 @@ import numpy as np
 import numpy.typing as npt
 
 from berliner.coordinates import age_to_eep
-from berliner.isochrones.types import Track, TrackSet
+from berliner.isochrones.types import Track
 
 from .photometry import (
     DEFAULT_Z_SUN,
@@ -106,8 +106,34 @@ def _meta_float(meta: Mapping[str, object], *keys: str) -> float | None:
     return None
 
 
+def _shared_track_meta(track_list: Sequence[Track]) -> dict[str, object]:
+    """Return composition metadata shared by every track in a stack."""
+    meta: dict[str, object] = {}
+    for key in ("feh", "z", "Z", "afe", "y", "rotation"):
+        values: list[object] = []
+        for track in track_list:
+            if key not in track.meta:
+                break
+            values.append(track.meta[key])
+        if len(values) != len(track_list):
+            continue
+        try:
+            numeric = [float(value) for value in values]
+        except (TypeError, ValueError):
+            continue
+        if not all(
+            np.isclose(value, numeric[0], rtol=0.0, atol=1.0e-12)
+            for value in numeric
+        ):
+            raise ValueError(
+                f"tracks have inconsistent {key!r} composition metadata"
+            )
+        meta[key] = numeric[0]
+    return meta
+
+
 def _prepare_track_grid(
-    tracks: TrackSet | Sequence[Track],
+    tracks: Track | Sequence[Track],
     eep_range: tuple[float, float],
 ) -> tuple[
     Mapping[str, object],
@@ -117,15 +143,14 @@ def _prepare_track_grid(
     npt.NDArray[np.int64],
 ]:
     """Align EEP tracks onto one axis for mass interpolation."""
-    if isinstance(tracks, TrackSet):
-        track_list = list(tracks.tracks)
-        meta: Mapping[str, object] = tracks.meta
+    if isinstance(tracks, Track):
+        track_list = [tracks]
     else:
         track_list = list(tracks)
-        meta = {}
     if not track_list:
         raise ValueError("tracks must contain at least one track")
     track_list.sort(key=lambda track: track.initial_mass)
+    meta = _shared_track_meta(track_list)
 
     masses = np.array([track.initial_mass for track in track_list], dtype=float)
     if np.any(~np.isfinite(masses)) or np.any(masses <= 0.0):
@@ -291,7 +316,7 @@ def forward_star(
     initial_mass: npt.ArrayLike,
     metallicity: npt.ArrayLike,
     *,
-    tracks: TrackSet | Sequence[Track],
+    tracks: Track | Sequence[Track],
     photometry: PhotometricSystem,
     metallicity_kind: MetallicityKind = "feh",
     alpha_feh: npt.ArrayLike | None = None,
@@ -315,10 +340,10 @@ def forward_star(
         track grid.
     metallicity : npt.ArrayLike
         Metallicity interpreted as ``[Fe/H]`` or total ``Z`` according to
-        ``metallicity_kind``.  When the track set carries composition metadata
-        the value is validated against it and the native track composition is
-        used for the BC grid.
-    tracks : TrackSet or Sequence[Track]
+        ``metallicity_kind``.  When the tracks carry composition metadata the
+        value is validated against it and the native track composition is used
+        for the BC grid.
+    tracks : Track or Sequence[Track]
         EEP-resampled tracks sharing one composition.  Tracks must provide
         ``eep``, ``age``, ``log_teff``, ``log_g`` and ``log_l`` columns.
     photometry : PhotometricSystem
