@@ -121,7 +121,7 @@ from berliner.isochrones import load_parsec_tracks
 from berliner.observables import forward_star, load_photometric_system
 
 tracks = load_parsec_tracks(
-    "../MIST/docker/parsec_eep_v2.0/Z0.014_Y0.273/"
+    "/path/to/processed/parsec/v2.0/Z0.014_Y0.273/"
     "VAR_ROT0.00_SH_Z0.014_Y0.273.fits"
 )
 csst = load_photometric_system("CSST", source="ybc", root=root)

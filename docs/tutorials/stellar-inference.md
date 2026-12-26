@@ -743,7 +743,9 @@ jam products:
 from berliner.isochrones import load_mist_tracks, load_parsec_tracks
 from berliner.observables import load_photometric_system
 
-tracks = load_mist_tracks("/path/to/jam/tracks/mist/v2.5/solar.npz")
+tracks = load_mist_tracks(
+    "/path/to/jam/model_grid/mist_v2.5/feh_p000_afe_p0_vvcrit0.4.npz"
+)
 photometric_system = load_photometric_system(
     "LSST", source="mist", version="2.5", root="/path/to/berliner-data"
 )

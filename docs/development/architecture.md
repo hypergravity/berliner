@@ -7,7 +7,7 @@ src/berliner/
   interpolation/   multi-dimensional grid interpolators and curve utilities
   coordinates/     versioned EEP definitions, event detection, resampling
   adapters/        model-specific readers (MIST, PARSEC) and track stitching
-  repair/          track / isochrone repair and repair reports (planned)
+  repair/          PARSEC track repair, repair reports and provenance
   isochrones/      canonical Track (astropy Table subclass), loaders, isochrone synthesis
   physics/         IMF and other astrophysical ingredients
   sampling/        standardized samplers, proposals, SampleResult
@@ -56,7 +56,7 @@ online model services
 
 tracks (MIST / PARSEC)
     -> adapters        -> canonical tracks with EEP
-    -> repair          -> auditable corrections and repair reports (planned)
+    -> repair          -> auditable corrections and repair reports
     -> coordinates     -> EEP definitions, metric, resampling
     -> interpolation   -> fast multi-dimensional grid evaluation
     -> isochrones      -> isochrone synthesis
@@ -79,9 +79,11 @@ tests/
   coordinates/
   adapters/
   isochrones/
+  repair/
   physics/
   sampling/
   download/
+  observables/
   legacy/
 ```
 

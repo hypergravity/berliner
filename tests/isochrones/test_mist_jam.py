@@ -63,6 +63,8 @@ def test_save_and_load_mist_tracks_jam(tmp_path: Path) -> None:
             np.testing.assert_allclose(packed.columns[key], raw.columns[key])
         assert packed.meta["model"] == "MIST"
         assert packed.meta["version"] == "2.5"
+        assert packed.meta["spec"] == "mist_v2.5"
+        assert packed.meta["eep_status"] == "native"
         assert packed.meta["feh"] == 0.0
         assert packed.meta["alpha_feh"] == 0.0
         assert packed.meta["vvcrit"] == 0.0

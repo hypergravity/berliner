@@ -6,6 +6,8 @@ from berliner.coordinates.eep import (
     MIST_V12_SPEC,
     MIST_V25_SPEC,
     PARSEC_V12S_SPEC,
+    PARSEC_V12S_R16_NATIVE_SPEC,
+    PARSEC_V12S_R16_SPEC,
     PARSEC_V20_SPEC,
     age_to_eep,
     compute_metric_distance,
@@ -92,14 +94,36 @@ def test_detect_primary_events_smoke():
 
 
 def test_eep_spec_registry_versions():
+    assert MIST_V12_SPEC.name == "mist_v1.2"
+    assert MIST_V25_SPEC.name == "mist_v2.5"
+    assert PARSEC_V12S_SPEC.name == "parsec_v1.2s_bln"
+    assert PARSEC_V20_SPEC.name == "parsec_v2.0_bln"
+    assert PARSEC_V12S_R16_SPEC.name == "parsec_v1.2s_r16_bln"
+    assert PARSEC_V12S_R16_NATIVE_SPEC.name == "parsec_v1.2s_r16"
     assert get_eep_spec("mist_v1.2") is MIST_V12_SPEC
     assert get_eep_spec("mist_v2.5") is MIST_V25_SPEC
+    assert get_eep_spec("mist_v1.2_bln") is MIST_V12_SPEC
+    assert get_eep_spec("mist_v2.5_bln") is MIST_V25_SPEC
+    assert get_eep_spec("parsec_v1.2s_bln") is PARSEC_V12S_SPEC
+    assert get_eep_spec("parsec_v2.0_bln") is PARSEC_V20_SPEC
+    assert get_eep_spec("parsec_v1.2s_r16_bln") is PARSEC_V12S_R16_SPEC
     assert get_eep_spec("parsec_v1.2s") is PARSEC_V12S_SPEC
     assert get_eep_spec("parsec_v2.0") is PARSEC_V20_SPEC
+    assert get_eep_spec("parsec_v1.2s_r16") is PARSEC_V12S_R16_NATIVE_SPEC
+    assert get_eep_spec("parsec_v12s_r16") is PARSEC_V12S_R16_SPEC
+    assert get_eep_spec("rosenfield2016") is PARSEC_V12S_R16_SPEC
+    assert get_eep_spec("rosenfield2016_native") is PARSEC_V12S_R16_NATIVE_SPEC
     assert MIST_V12_SPEC.anchors["WDCS"] == 1710
     assert MIST_V25_SPEC.anchors["END"] == 1721
     assert PARSEC_V12S_SPEC.metric.tc_scale == 0.0
     assert PARSEC_V12S_SPEC.metric.rhoc_scale == 0.0
+    assert PARSEC_V12S_R16_SPEC.anchors["TPAGB"] == 808
+    assert PARSEC_V12S_R16_SPEC.anchors["PostAGB"] == 1409
+    assert "END" not in PARSEC_V12S_R16_SPEC.anchors
+    assert PARSEC_V12S_R16_NATIVE_SPEC.anchors["TPAGB"] == 1731
+    assert PARSEC_V12S_R16_NATIVE_SPEC.anchors["PostAGB"] == 1930
+    assert PARSEC_V12S_R16_SPEC.metric.tc_scale == 0.0
+    assert PARSEC_V12S_R16_SPEC.metric.rhoc_scale == 0.0
     with pytest.raises(KeyError):
         get_eep_spec("mist_v9.9")
 

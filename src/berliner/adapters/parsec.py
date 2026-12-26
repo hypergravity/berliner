@@ -1,39 +1,32 @@
-"""PARSEC v1.2s/v2.0 track readers and MIST-style EEP grid construction.
+"""PARSEC v1.2s/v2.0 native track readers.
 
-The v2.0 implementation follows the PARSEC v2.0 convention described in
-Nguyen et al. (2022): low-mass He-burning evolution is computed from a separate
-ZAHB sequence, rotation is switched off beyond the ZAHB, and post-ZAHB models
-are selected by the RGB-tip mass M_TRGB.  The non-rotating HB grid is therefore
-shared by all rotation rates.
-
-PARSEC v1.2s (Chen et al. 2014, 2015; Bressan et al. 2012) uses ``.DAT`` files
-with 24 columns (no ``LOG_TC``/``LOG_RHC``) and provides low-mass HB tracks as
-separate ``.HB.DAT`` files.
+This module only parses the native PARSEC TAB/HB/DAT files and archive
+layouts.  EEP resampling, TAB/HB stitching and repair live in
+:mod:`berliner.repair.parsec`.
 """
 
 from __future__ import annotations
 
 import io
 import re
+import tarfile
 import zipfile
-from dataclasses import dataclass, replace
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
 
 import numpy as np
 
 from berliner.coordinates.eep import (
-    HB_GLOBAL_EEP_OFFSET,
+    G_CM3_G_S2_MSUN,
+    PARSEC_V12S_R16_NATIVE_SPEC,
+    PARSEC_V12S_R16_SPEC,
     PARSEC_V12S_SPEC,
     PARSEC_V20_SPEC,
-    EEPMetricConfig,
     EEPSpec,
-    detect_hb_events,
-    detect_primary_events,
-    resample_to_eep,
 )
 
-HB_LOCAL_ANCHOR_INDEX = {"ZACHeB": 1, "TACHeB": 77, "TPAGB": 178}
+ParsecColumns = dict[str, np.ndarray]
 
 _PARSEC_V20_NAME_RE = re.compile(
     r"^(?P<prefix>Z(?P<z>[0-9.]+)Y(?P<y>[0-9.]+)O_IN(?P<rot>[0-9.]+)OUT.*)"
@@ -43,10 +36,17 @@ _PARSEC_V12S_NAME_RE = re.compile(
     r"^(?P<prefix>Z(?P<z>[0-9.]+)Y(?P<y>[0-9.]+)OUT.*?)"
     r"_M(?P<mass>[0-9.]+)(?P<hb>\.HB)?\.DAT$"
 )
+_PARSEC_R16_NAME_RE = re.compile(
+    r"^(?P<prefix>match_Z(?P<z>[0-9.]+)Y(?P<y>[0-9.]+)OUT"
+    r"[A-Za-z0-9.]+_F7)_M(?P<mass>[0-9.]+)(?P<hb>\.HB)?\.dat$"
+)
+_ROTATION_DIR_RE = re.compile(r"VAR_ROT([0-9.]+)_SH")
 
 
 @dataclass(frozen=True)
 class ParsecFileInfo:
+    """Metadata parsed from one native PARSEC track filename."""
+
     name: str
     metallicity: float
     helium: float
@@ -58,10 +58,33 @@ class ParsecFileInfo:
 
     @property
     def key(self) -> float:
+        """Initial mass used as the track key."""
         return self.initial_mass
 
 
+def _is_ignored_member(name: str) -> bool:
+    """Return whether an archive entry is a macOS metadata artifact."""
+    path = Path(name)
+    return (
+        "__MACOSX" in path.parts
+        or path.name.startswith("._")
+        or path.name == ".DS_Store"
+    )
+
+
 def parse_parsec_filename(name: str) -> ParsecFileInfo | None:
+    """Parse one PARSEC TAB/HB/DAT filename.
+
+    Parameters
+    ----------
+    name : str
+        File name or path.
+
+    Returns
+    -------
+    ParsecFileInfo | None
+        Parsed metadata, or ``None`` for merge-only or unrelated files.
+    """
     base = Path(name).name
     # PARSEC v1.2s distributes ADD files used only to merge sections; ignore.
     if "ADD" in base:
@@ -90,11 +113,45 @@ def parse_parsec_filename(name: str) -> ParsecFileInfo | None:
             is_hb=match.group("hb") is not None,
             format_version="v1.2s",
         )
+    match = _PARSEC_R16_NAME_RE.match(base)
+    if match is not None:
+        return ParsecFileInfo(
+            name=base,
+            metallicity=float(match.group("z")),
+            helium=float(match.group("y")),
+            rotation=0.0,
+            initial_mass=float(match.group("mass")),
+            family=match.group("prefix"),
+            is_hb=match.group("hb") is not None,
+            format_version="rosenfield2016",
+        )
     return None
 
 
 def parsec_spec_from_version(version: str) -> EEPSpec:
+    """Return the versioned PARSEC EEP specification for a format version.
+
+    Parameters
+    ----------
+    version : str
+        PARSEC format version (``"v1.2s"``, ``"v2.0"``, or
+        ``"rosenfield2016"``).
+
+    Returns
+    -------
+    EEPSpec
+        Matching versioned EEP convention.  The released Rosenfield et al.
+        (2016) MATCH rows map to the native-row ``parsec_v1.2s_r16`` spec;
+        berliner's recalibrated grid uses ``parsec_v1.2s_r16_bln``.
+
+    Raises
+    ------
+    ValueError
+        If the version is unknown.
+    """
     key = version.lower()
+    if key in ("rosenfield2016", "v1.2s_r16", "1.2s_r16"):
+        return PARSEC_V12S_R16_NATIVE_SPEC
     if key == "v2.0":
         return PARSEC_V20_SPEC
     if key == "v1.2s":
@@ -102,503 +159,509 @@ def parsec_spec_from_version(version: str) -> EEPSpec:
     raise ValueError(f"unknown PARSEC format version {version!r}")
 
 
-def read_parsec_columns(source: str | Path | io.TextIOBase | io.BytesIO) -> dict[str, np.ndarray]:
-    """Read a PARSEC TAB/HB/DAT file into a dict of column arrays."""
+def _header_tokens(line: str) -> list[str]:
+    """Split a table header line, tolerating a leading ``#`` marker."""
+    tokens = line.split()
+    if tokens and tokens[0].startswith("#"):
+        tokens[0] = tokens[0].lstrip("#")
+        if not tokens[0]:
+            tokens = tokens[1:]
+    return tokens
+
+
+def read_parsec_columns(
+    source: str | Path | io.TextIOBase | io.BytesIO,
+) -> ParsecColumns:
+    """Read a PARSEC TAB/HB/DAT file into a column mapping.
+
+    Parameters
+    ----------
+    source : str | Path | io.TextIOBase | io.BytesIO
+        File path or text/binary stream.
+
+    Returns
+    -------
+    dict[str, np.ndarray]
+        Column arrays keyed by the native PARSEC header names.
+
+    Raises
+    ------
+    ValueError
+        If the data column count does not match the header.
+    """
     if isinstance(source, (str, Path)):
-        with open(source, "r") as f:
-            header = f.readline().split()
-            data = np.loadtxt(f)
+        with open(source, "r") as handle:
+            header = _header_tokens(handle.readline())
+            data = np.loadtxt(handle)
     else:
         raw = source.read()
         if isinstance(raw, bytes):
             raw = raw.decode()
         text = io.StringIO(raw)
-        header = text.readline().split()
+        header = _header_tokens(text.readline())
         data = np.loadtxt(text)
 
     data = np.atleast_2d(data)
     if data.shape[1] != len(header):
         raise ValueError(
-            f"PARSEC table has {data.shape[1]} columns but header has {len(header)}"
+            f"PARSEC table has {data.shape[1]} columns but header "
+            f"has {len(header)}"
         )
     return {name: data[:, i] for i, name in enumerate(header)}
 
 
-def read_parsec_table_file(path: Path) -> dict[str, np.ndarray]:
-    with path.open("r") as f:
-        return read_parsec_columns(f)
+def convert_rosenfield2016_columns(
+    raw: Mapping[str, np.ndarray],
+) -> ParsecColumns:
+    """Convert Rosenfield et al. (2016) MATCH columns to PARSEC columns.
 
+    Parameters
+    ----------
+    raw : Mapping[str, np.ndarray]
+        Native columns ``logAge``, ``Mass``, ``logTe``, ``Mbol``, ``logg`` and
+        ``C/O``.
 
-def load_parsec_rotation_grid(
-    source: str | Path,
-) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
-    """Load TAB and HB columns from a directory or a PARSEC zip file.
+    Returns
+    -------
+    dict[str, np.ndarray]
+        Physical columns ``MASS``, ``AGE``, ``LOG_L``, ``LOG_TE``, ``LOG_G``,
+        ``LOG_R`` (radius in cm) and ``C_OVER_O``.
 
-    Returns ``(tab_tracks, hb_tracks)`` keyed by filename.
+    Raises
+    ------
+    ValueError
+        If a required native column is missing.
     """
-    source = Path(source)
-    tabs: dict[str, np.ndarray] = {}
-    hbs: dict[str, np.ndarray] = {}
+    required = ("logAge", "Mass", "logTe", "Mbol", "logg", "C/O")
+    missing = [name for name in required if name not in raw]
+    if missing:
+        raise ValueError(
+            f"Rosenfield2016 track is missing columns {missing}"
+        )
+    mass = np.asarray(raw["Mass"], dtype=float)
+    log_age = np.asarray(raw["logAge"], dtype=float)
+    mbol = np.asarray(raw["Mbol"], dtype=float)
+    log_l = (4.77 - mbol) / 2.5
+    log_teff = np.asarray(raw["logTe"], dtype=float)
+    log_g = np.asarray(raw["logg"], dtype=float)
+    radius_cm = np.sqrt(
+        G_CM3_G_S2_MSUN * mass / np.power(10.0, log_g)
+    )
+    return {
+        "MASS": mass,
+        "AGE": np.power(10.0, log_age),
+        "LOG_L": log_l,
+        "LOG_TE": log_teff,
+        "LOG_G": log_g,
+        "LOG_R": np.log10(radius_cm),
+        "C_OVER_O": np.asarray(raw["C/O"], dtype=float),
+    }
 
-    if source.is_dir():
-        for path in sorted(source.iterdir()):
-            info = parse_parsec_filename(path.name)
+
+def read_parsec_table_file(path: Path) -> ParsecColumns:
+    """Read one PARSEC table file from disk.
+
+    Parameters
+    ----------
+    path : Path
+        Native PARSEC text file.
+
+    Returns
+    -------
+    dict[str, np.ndarray]
+        Column arrays keyed by native column name.
+    """
+    with path.open("r") as handle:
+        return read_parsec_columns(handle)
+
+
+def _read_zip_columns(
+    archive: zipfile.ZipFile,
+) -> tuple[dict[str, ParsecColumns], dict[str, ParsecColumns]]:
+    """Read all PARSEC TAB/HB members from an open rotation zip archive."""
+    tabs: dict[str, ParsecColumns] = {}
+    hbs: dict[str, ParsecColumns] = {}
+    for name in sorted(archive.namelist()):
+        if _is_ignored_member(name):
+            continue
+        base = Path(name).name
+        info = parse_parsec_filename(base)
+        if info is None:
+            continue
+        with archive.open(name) as handle:
+            columns = read_parsec_columns(io.BytesIO(handle.read()))
+        target = hbs if info.is_hb else tabs
+        target[base] = columns
+    return tabs, hbs
+
+
+def _is_tar_source(path: Path) -> bool:
+    """Return whether a path names a gzip/bzip/xz tar archive."""
+    name = path.name.lower()
+    return name.endswith((".tar.gz", ".tgz", ".tar.bz2", ".tar.xz"))
+
+
+def _read_tar_columns(
+    archive: tarfile.TarFile,
+    *,
+    include_tabs: bool,
+    include_hb: bool,
+) -> tuple[dict[str, ParsecColumns], dict[str, ParsecColumns]]:
+    """Read PARSEC TAB/HB members from an open tar archive."""
+    tabs: dict[str, ParsecColumns] = {}
+    hbs: dict[str, ParsecColumns] = {}
+    for member in sorted(archive.getmembers(), key=lambda item: item.name):
+        if not member.isfile() or _is_ignored_member(member.name):
+            continue
+        base = Path(member.name).name
+        info = parse_parsec_filename(base)
+        if info is None:
+            continue
+        if info.is_hb and not include_hb:
+            continue
+        if not info.is_hb and not include_tabs:
+            continue
+        handle = archive.extractfile(member)
+        if handle is None:
+            continue
+        columns = read_parsec_columns(io.BytesIO(handle.read()))
+        target = hbs if info.is_hb else tabs
+        target[base] = columns
+    return tabs, hbs
+
+
+def _load_parsec_columns(
+    source: str | Path,
+    *,
+    include_tabs: bool,
+    include_hb: bool,
+) -> tuple[dict[str, ParsecColumns], dict[str, ParsecColumns]]:
+    """Load selected track kinds from a single-rotation PARSEC source."""
+    path = Path(source)
+    if path.is_dir():
+        tabs: dict[str, ParsecColumns] = {}
+        hbs: dict[str, ParsecColumns] = {}
+        for child in sorted(path.iterdir()):
+            if not child.is_file() or _is_ignored_member(child.name):
+                continue
+            info = parse_parsec_filename(child.name)
             if info is None:
                 continue
-            cols = read_parsec_table_file(path)
-            if info.is_hb:
-                hbs[path.name] = cols
-            else:
-                tabs[path.name] = cols
+            if info.is_hb and not include_hb:
+                continue
+            if not info.is_hb and not include_tabs:
+                continue
+            columns = read_parsec_table_file(child)
+            target = hbs if info.is_hb else tabs
+            target[child.name] = columns
         return tabs, hbs
 
-    if source.suffix == ".zip":
-        with zipfile.ZipFile(source) as zf:
-            for name in sorted(zf.namelist()):
-                info = parse_parsec_filename(name)
-                if info is None:
-                    continue
-                with zf.open(name) as f:
-                    cols = read_parsec_columns(io.BytesIO(f.read()))
-                if info.is_hb:
-                    hbs[Path(name).name] = cols
-                else:
-                    tabs[Path(name).name] = cols
-        return tabs, hbs
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            if not (include_tabs and include_hb):
+                tabs = {}
+                hbs = {}
+                for name in sorted(archive.namelist()):
+                    if _is_ignored_member(name):
+                        continue
+                    base = Path(name).name
+                    info = parse_parsec_filename(base)
+                    if info is None:
+                        continue
+                    if info.is_hb and not include_hb:
+                        continue
+                    if not info.is_hb and not include_tabs:
+                        continue
+                    with archive.open(name) as handle:
+                        columns = read_parsec_columns(
+                            io.BytesIO(handle.read())
+                        )
+                    target = hbs if info.is_hb else tabs
+                    target[base] = columns
+                return tabs, hbs
+            return _read_zip_columns(archive)
+
+    if _is_tar_source(path):
+        with tarfile.open(path, "r:*") as archive:
+            return _read_tar_columns(
+                archive,
+                include_tabs=include_tabs,
+                include_hb=include_hb,
+            )
 
     raise FileNotFoundError(f"unsupported PARSEC source: {source}")
 
 
-class ParsecHBGrid:
-    """Non-rotating PARSEC HB grid resampled onto an HB-local EEP grid."""
+def load_parsec_rotation_grid(
+    source: str | Path,
+) -> tuple[dict[str, ParsecColumns], dict[str, ParsecColumns]]:
+    """Load TAB and HB columns from a rotation directory, zip or tar.
 
-    def __init__(
-        self,
-        hb_tracks: Mapping[str, Mapping[str, np.ndarray]],
-        *,
-        spec: EEPSpec = PARSEC_V20_SPEC,
-    ) -> None:
-        if not hb_tracks:
-            raise ValueError("no PARSEC HB tracks supplied")
-        hb_anchors = spec.hb_local_anchors
-        if hb_anchors is None:
-            raise ValueError(f"EEP spec {spec.name!r} has no HB anchors")
+    Parameters
+    ----------
+    source : str | Path
+        Directory, zip archive or tar archive containing a single rotation
+        grid.
 
-        prepared: list[tuple[float, dict[str, np.ndarray]]] = []
-        for name, cols in hb_tracks.items():
-            info = parse_parsec_filename(name)
-            if info is None:
-                continue
-            if len(next(iter(cols.values()))) < 30:
-                continue
-            if spec.metric.tc_scale != 0.0 and "LOG_TC" not in cols:
-                continue
-            events = detect_hb_events(cols, spec=spec)
-            if events["TACHeB"] < 0:
-                continue
-            if events["TPAGB"] < 0:
-                events["TPAGB"] = len(next(iter(cols.values()))) - 1
-            resampled = resample_to_eep(
-                cols,
-                events,
-                anchor_index=hb_anchors,
-                metric=spec.metric,
-                spec=spec,
-            )
-            mass_key = "MASS" if "MASS" in cols else "star_mass"
-            zahb_mass = float(np.asarray(cols[mass_key])[0])
-            prepared.append((zahb_mass, resampled))
+    Returns
+    -------
+    tuple[dict[str, dict[str, np.ndarray]], dict[str, dict[str, np.ndarray]]]
+        ``(tab_tracks, hb_tracks)`` keyed by base filename.
 
-        if len(prepared) < 2:
-            raise ValueError("need at least two valid HB tracks")
-
-        prepared.sort(key=lambda item: item[0])
-        self.spec = spec
-        self.mass = np.array([item[0] for item in prepared], dtype=float)
-        self.columns = tuple(prepared[0][1].keys())
-        self.n_eep = len(prepared[0][1]["eep"])
-        self.eep_local = np.asarray(prepared[0][1]["eep"], dtype=float)
-        self.grid: dict[str, np.ndarray] = {}
-        for key in self.columns:
-            self.grid[key] = np.stack(
-                [np.asarray(item[1][key], dtype=float) for item in prepared],
-                axis=0,
-            )
-
-    def interpolate_at_mass(self, mass: float) -> dict[str, np.ndarray]:
-        mass = float(mass)
-        lo = float(self.mass[0])
-        hi = float(self.mass[-1])
-        tol = 0.05
-        if mass < lo - tol or mass > hi + tol:
-            raise ValueError(
-                f"M_TRGB={mass:.6f} outside HB ZAHB mass range [{lo:.6f}, {hi:.6f}]"
-            )
-        if mass < lo:
-            print(f"warning: clamping M_TRGB={mass:.6f} to HB ZAHB min {lo:.6f}")
-            mass = lo
-        elif mass > hi:
-            print(f"warning: clamping M_TRGB={mass:.6f} to HB ZAHB max {hi:.6f}")
-            mass = hi
-        out = {}
-        for key in self.columns:
-            vals = np.empty(self.n_eep, dtype=float)
-            for j in range(self.n_eep):
-                vals[j] = np.interp(mass, self.mass, self.grid[key][:, j])
-            out[key] = vals
-        return out
-
-
-def _is_standard_v20(cols: Mapping[str, np.ndarray]) -> bool:
-    return "LOG_TC" in cols and "LOG_RHC" in cols
-
-
-def _has_standard_columns(cols: Mapping[str, np.ndarray], spec: EEPSpec) -> bool:
-    if spec.family == "parsec" and spec.version == "2.0":
-        return _is_standard_v20(cols)
-    required = ("MASS", "AGE", "LOG_L", "LOG_TE", "LOG_R")
-    if spec.version == "1.2s":
-        required += ("H_CEN", "HE_CEN", "M_CORE_HE", "M_CORE_C")
-    return all(key in cols for key in required)
-
-
-def _eep_resample_tab_until(
-    cols: Mapping[str, np.ndarray],
-    events: Mapping[str, int],
-    stop_event: str,
-    metric: EEPMetricConfig,
-    spec: EEPSpec,
-) -> dict[str, np.ndarray]:
-    from berliner.coordinates.eep import STRICT_ORDER
-
-    stop_index = STRICT_ORDER.index(stop_event)
-    allowed = set(STRICT_ORDER[: stop_index + 1])
-    subset = {name: idx for name, idx in events.items() if name in allowed}
-    return resample_to_eep(
-        cols,
-        subset,
-        anchor_index=spec.anchors,
-        metric=metric,
-        spec=spec,
-    )
-
-
-def build_eep_track(
-    tab_cols: Mapping[str, np.ndarray],
-    hb_grid: ParsecHBGrid | None,
-    *,
-    spec: EEPSpec = PARSEC_V20_SPEC,
-    metric: EEPMetricConfig | None = None,
-) -> dict[str, np.ndarray]:
-    """Build one MIST-style EEP track from a PARSEC TAB track.
-
-    Current output runs from EEP 1 through the TPAGB anchor (808).  For
-    low-mass tracks ending at RGBTip, the shared non-rotating HB track is
-    interpolated at M_TRGB and attached; the 26-EEP RGBTip->ZACHeB interval is
-    linearly bridged because PARSEC interrupts the track during the helium
-    flash.
+    Raises
+    ------
+    FileNotFoundError
+        If the source is neither a directory nor an archive.
     """
-    metric = metric or spec.metric
-    events = detect_primary_events(tab_cols, spec=spec)
-    if events["ZAMS"] < 0 or events["TAMS"] < 0 or events["RGBTip"] < 0:
-        raise ValueError("failed to detect ZAMS/TAMS/RGBTip on PARSEC track")
-
-    has_he_burning = events["TACHeB"] >= 0
-    if not has_he_burning:
-        if hb_grid is None:
-            raise ValueError("low-mass PARSEC track requires an HB grid")
-        tab_eep = _eep_resample_tab_until(
-            tab_cols, events, "RGBTip", metric, spec
-        )
-        rgb_idx = events["RGBTip"]
-        mass_trgb = float(np.asarray(tab_cols["MASS"])[rgb_idx])
-        hb_cols = hb_grid.interpolate_at_mass(mass_trgb)
-
-        tab_age_end = float(tab_eep["AGE"][-1])
-        hb_age = np.asarray(hb_cols["AGE"], dtype=float)
-        hb_cols = dict(hb_cols)
-        hb_cols["AGE"] = hb_age - hb_age[0] + tab_age_end
-
-        eep_rgbtip = int(spec.anchors["RGBTip"])
-        eep_zacheb = int(spec.anchors["ZACHeB"])
-        bridge_eep = np.arange(
-            eep_rgbtip + 1,
-            eep_zacheb,
-            dtype=float,
-        )
-        result: dict[str, np.ndarray] = {}
-        for key, tab_vals in tab_eep.items():
-            if key == "eep":
-                continue
-            hb_vals = np.asarray(hb_cols[key], dtype=float)
-            bridge = np.interp(
-                bridge_eep,
-                [eep_rgbtip, eep_zacheb],
-                [tab_vals[-1], hb_vals[0]],
-            )
-            result[key] = np.concatenate((tab_vals, bridge, hb_vals))
-
-        offset = spec.hb_global_offset
-        if offset is None:
-            offset = HB_GLOBAL_EEP_OFFSET
-        hb_eep = hb_grid.eep_local + offset
-        result["eep"] = np.concatenate(
-            (
-                np.asarray(tab_eep["eep"], dtype=float),
-                bridge_eep,
-                hb_eep,
-            )
-        )
-        return result
-
-    if events["TPAGB"] < 0:
-        events = dict(events)
-        events["TPAGB"] = len(next(iter(tab_cols.values()))) - 1
-    return resample_to_eep(
-        tab_cols,
-        events,
-        anchor_index=spec.anchors,
-        metric=metric,
-        spec=spec,
+    return _load_parsec_columns(
+        source,
+        include_tabs=True,
+        include_hb=True,
     )
 
 
-def write_eep_tracks_fits(
-    path: str | Path,
-    tracks: list[tuple[float, Mapping[str, np.ndarray]]],
-    metadata: Mapping[str, object],
+def load_parsec_hb_tracks(source: str | Path) -> dict[str, ParsecColumns]:
+    """Load only HB-track columns from a PARSEC rotation source.
+
+    Parameters
+    ----------
+    source : str | Path
+        PARSEC directory, zip archive or tar archive.
+
+    Returns
+    -------
+    dict[str, dict[str, np.ndarray]]
+        HB columns keyed by base filename.  TAB files are not parsed, which
+        avoids loading large grids when only HB anchors are needed.
+    """
+    _, hbs = _load_parsec_columns(
+        source,
+        include_tabs=False,
+        include_hb=True,
+    )
+    return hbs
+
+
+def _collect_rotation_names(
+    names: Iterable[str],
+    grouped: dict[float, list[str]],
 ) -> None:
-    """Write flattened EEP tracks to a compact FITS binary table."""
-    from astropy.io import fits
-
-    if not tracks:
-        raise ValueError("no tracks to write")
-    tracks = sorted(tracks, key=lambda item: item[0])
-    n_mass = len(tracks)
-    n_eep = len(tracks[0][1]["eep"])
-    if any(len(track["eep"]) != n_eep for _, track in tracks):
-        raise ValueError("all tracks must share the same EEP length")
-
-    keys = [key for key in tracks[0][1].keys() if key != "eep"]
-    initial_mass = np.repeat(
-        np.array([mass for mass, _ in tracks], dtype=float), n_eep
-    )
-    eep = np.concatenate([np.asarray(track["eep"], dtype=np.int32) for _, track in tracks])
-
-    columns = [
-        fits.Column(name="INITIAL_MASS", format="D", array=initial_mass),
-        fits.Column(name="EEP", format="J", array=eep),
-    ]
-    for key in keys:
-        values = np.concatenate(
-            [np.asarray(track[key], dtype=float).reshape(-1) for _, track in tracks]
-        )
-        columns.append(fits.Column(name=key, format="D", array=values))
-
-    hdu = fits.BinTableHDU.from_columns(columns, name="EEP_TRACKS")
-    hdu.header["N_MASS"] = int(n_mass)
-    hdu.header["N_EEP"] = int(n_eep)
-    for key, value in metadata.items():
-        hdu.header[str(key)] = value
-
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fits.HDUList([fits.PrimaryHDU(), hdu]).writeto(path, overwrite=True)
-
-
-def write_raw_tracks_fits(
-    path: str | Path,
-    tracks: list[tuple[float, Mapping[str, np.ndarray]]],
-    metadata: Mapping[str, object],
-) -> None:
-    """Write raw PARSEC (e.g. VLMS) tracks as a flattened FITS binary table."""
-    from astropy.io import fits
-
-    if not tracks:
-        return
-    tracks = sorted(tracks, key=lambda item: item[0])
-    keys = list(tracks[0][1].keys())
-    lengths = [len(track[keys[0]]) for _, track in tracks]
-    initial_mass = np.concatenate(
-        [
-            np.full(length, float(mass), dtype=float)
-            for (mass, _), length in zip(tracks, lengths)
-        ]
-    )
-    columns = [fits.Column(name="INITIAL_MASS", format="D", array=initial_mass)]
-    for key in keys:
-        values = np.concatenate(
-            [np.asarray(track[key], dtype=float).reshape(-1) for _, track in tracks]
-        )
-        columns.append(fits.Column(name=key, format="D", array=values))
-
-    hdu = fits.BinTableHDU.from_columns(columns, name="RAW_TRACKS")
-    hdu.header["N_MASS"] = int(len(tracks))
-    for key, value in metadata.items():
-        hdu.header[str(key)] = value
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fits.HDUList([fits.PrimaryHDU(), hdu]).writeto(path, overwrite=True)
-
-
-def _metric_label(metric: EEPMetricConfig) -> str:
-    return (
-        f"Teff{metric.teff_scale:g}_logL{metric.logl_scale:g}_"
-        f"age{metric.age_scale:g}_Tc{metric.tc_scale:g}_Rhoc{metric.rhoc_scale:g}"
-    )
-
-
-def _infer_parsec_spec(tabs: Mapping[str, Mapping[str, np.ndarray]]) -> EEPSpec:
-    for name in tabs:
-        info = parse_parsec_filename(name)
-        if info is None:
+    """Collect native track names into rotation groups."""
+    for name in names:
+        if _is_ignored_member(name):
             continue
-        return parsec_spec_from_version(info.format_version)
-    raise ValueError("no recognizable PARSEC TAB/DAT tracks found")
+        base = Path(name).name
+        info = parse_parsec_filename(base)
+        if info is not None:
+            grouped.setdefault(info.rotation, []).append(base)
 
 
-def process_parsec_z_grid(
-    parsec_dir: str | Path,
-    out_dir: str | Path,
-    *,
-    metric: EEPMetricConfig | None = None,
-) -> dict[str, object]:
-    """Process PARSEC grids for one metallicity.
+def _rotation_from_tables(
+    tabs: dict[str, ParsecColumns],
+    hbs: dict[str, ParsecColumns],
+) -> float:
+    """Infer the rotation value from loaded PARSEC table names."""
+    for mapping in (tabs, hbs):
+        for name in mapping:
+            info = parse_parsec_filename(name)
+            if info is not None:
+                return info.rotation
+    raise ValueError("no recognizable PARSEC tracks in rotation source")
 
-    ``parsec_dir`` may be a directory of ``VAR_ROT*.zip``/extracted rotation
-    grids (PARSEC v2.0), or a single grid directory/zip (PARSEC v1.2s).
+
+def list_parsec_rotation_files(
+    source: str | Path,
+) -> dict[float, tuple[str, ...]]:
+    """List native track filenames grouped by rotation without parsing data.
+
+    Supports a single rotation directory/zip, an extracted multi-rotation
+    directory, and the official nested ``ALL_ROT_Z...zip`` archives.
+
+    Parameters
+    ----------
+    source : str | Path
+        PARSEC track source.
+
+    Returns
+    -------
+    dict[float, tuple[str, ...]]
+        Sorted native track filenames for each rotation value.
+
+    Raises
+    ------
+    FileNotFoundError
+        If the source does not exist or has an unsupported layout.
     """
-    source = Path(parsec_dir)
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    path = Path(source)
+    grouped: dict[float, list[str]] = {}
 
-    by_rot: dict[float, Path] = {}
-    if source.is_dir():
-        for path in source.iterdir():
-            match = re.search(r"VAR_ROT([0-9.]+)_SH", path.name)
-            if match is None:
-                continue
-            if not (path.is_dir() or path.suffix == ".zip"):
-                continue
-            rot = float(match.group(1))
-            if path.is_dir() or rot not in by_rot:
-                by_rot[rot] = path
-
-    multi_rot = bool(by_rot)
-    if multi_rot:
-        sources = [by_rot[rot] for rot in sorted(by_rot)]
-        nonrot_source = by_rot.get(0.0)
-        if nonrot_source is None:
-            raise FileNotFoundError("non-rotating PARSEC source not found")
+    if path.is_dir():
+        rotation_children = _rotation_children(path)
+        if rotation_children:
+            for child in rotation_children:
+                for rotation, names in list_parsec_rotation_files(child).items():
+                    grouped.setdefault(rotation, []).extend(names)
+        else:
+            for child in sorted(path.iterdir()):
+                if child.is_file():
+                    _collect_rotation_names([child.name], grouped)
+    elif path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            names = archive.namelist()
+            inner = [
+                name
+                for name in names
+                if name.lower().endswith(".zip")
+                and not _is_ignored_member(name)
+            ]
+            if inner:
+                for inner_name in sorted(inner):
+                    data = archive.read(inner_name)
+                    with zipfile.ZipFile(io.BytesIO(data)) as nested:
+                        _collect_rotation_names(nested.namelist(), grouped)
+            else:
+                _collect_rotation_names(names, grouped)
+    elif _is_tar_source(path):
+        with tarfile.open(path, "r:*") as archive:
+            names = [
+                member.name
+                for member in archive.getmembers()
+                if member.isfile() and not _is_ignored_member(member.name)
+            ]
+        _collect_rotation_names(names, grouped)
     else:
-        sources = [source]
+        raise FileNotFoundError(f"unsupported PARSEC source: {source}")
 
-    shared_hb_grid: ParsecHBGrid | None = None
-    shared_spec: EEPSpec | None = None
-    manifest: dict[str, object] = {
-        "parsec_dir": str(parsec_dir),
-        "out_dir": str(out_dir),
-        "hb_zahb_mass_min": None,
-        "hb_zahb_mass_max": None,
-        "rotations": {},
+    return {
+        rotation: tuple(sorted(set(names)))
+        for rotation, names in sorted(grouped.items())
     }
 
-    if multi_rot:
-        nonrot_tabs, nonrot_hbs = load_parsec_rotation_grid(nonrot_source)
-        shared_spec = _infer_parsec_spec(nonrot_tabs)
-        if metric is not None:
-            shared_spec = replace(shared_spec, metric=metric)
-        shared_hb_grid = ParsecHBGrid(nonrot_hbs, spec=shared_spec)
-        manifest["spec"] = shared_spec.name
-        manifest["hb_zahb_mass_min"] = float(shared_hb_grid.mass[0])
-        manifest["hb_zahb_mass_max"] = float(shared_hb_grid.mass[-1])
 
-    for grid_source in sources:
-        tabs, hbs = load_parsec_rotation_grid(grid_source)
-        if not tabs:
-            if multi_rot:
-                continue
-            raise FileNotFoundError(f"no PARSEC tracks found in {grid_source}")
+def _child_rotation(path: Path) -> float:
+    """Return the rotation value encoded in a rotation child path."""
+    match = _ROTATION_DIR_RE.search(path.name)
+    if match is None:
+        return float("inf")
+    return float(match.group(1))
 
-        info0 = next(
-            info
-            for info in (parse_parsec_filename(name) for name in tabs)
-            if info is not None
-        )
-        if multi_rot and shared_spec is not None:
-            spec = shared_spec
-            hb_grid = shared_hb_grid
-        else:
-            spec = _infer_parsec_spec(tabs)
-            if metric is not None:
-                spec = replace(spec, metric=metric)
-            hb_grid = ParsecHBGrid(hbs, spec=spec) if hbs else None
-            manifest["spec"] = spec.name
-            if hb_grid is not None:
-                manifest["hb_zahb_mass_min"] = float(hb_grid.mass[0])
-                manifest["hb_zahb_mass_max"] = float(hb_grid.mass[-1])
 
-        rot = info0.rotation
-        eep_tracks: list[tuple[float, dict[str, np.ndarray]]] = []
-        raw_tracks: list[tuple[float, dict[str, np.ndarray]]] = []
+def _member_rotation(name: str) -> float:
+    """Return the rotation value encoded in an outer zip member name."""
+    match = _ROTATION_DIR_RE.search(Path(name).name)
+    if match is None:
+        return float("inf")
+    return float(match.group(1))
 
-        for name, cols in sorted(
-            tabs.items(),
-            key=lambda item: parse_parsec_filename(item[0]).initial_mass,
-        ):
-            info = parse_parsec_filename(name)
-            if info is None:
-                continue
-            if not _has_standard_columns(cols, spec):
-                raw_tracks.append((info.initial_mass, dict(cols)))
-                continue
-            try:
-                eep = build_eep_track(cols, hb_grid, spec=spec, metric=spec.metric)
-            except ValueError as exc:
-                if "failed to detect" in str(exc):
-                    raw_tracks.append((info.initial_mass, dict(cols)))
+
+def _rotation_children(path: Path) -> list[Path]:
+    """Return rotation child paths sorted by rotation, preferring directories."""
+    by_rotation: dict[float, Path] = {}
+    for child in path.iterdir():
+        if not _ROTATION_DIR_RE.search(child.name):
+            continue
+        if not (child.is_dir() or child.suffix == ".zip"):
+            continue
+        rotation = _child_rotation(child)
+        existing = by_rotation.get(rotation)
+        if existing is None or (child.is_dir() and not existing.is_dir()):
+            by_rotation[rotation] = child
+    return [by_rotation[rotation] for rotation in sorted(by_rotation)]
+
+
+def _rotation_selected(
+    rotation: float,
+    rotations: Sequence[float] | None,
+) -> bool:
+    """Return whether a rotation should be yielded."""
+    if rotations is None:
+        return True
+    return any(abs(rotation - float(value)) < 1.0e-6 for value in rotations)
+
+
+def iter_parsec_rotation_grids(
+    source: str | Path,
+    *,
+    rotations: Sequence[float] | None = None,
+) -> Iterator[
+    tuple[
+        float,
+        dict[str, ParsecColumns],
+        dict[str, ParsecColumns],
+    ]
+]:
+    """Iterate over rotation grids in a PARSEC source.
+
+    Yields one rotation at a time so large nested archives are not loaded into
+    memory simultaneously.
+
+    Parameters
+    ----------
+    source : str | Path
+        Single rotation directory/zip, extracted multi-rotation directory, or
+        official nested ``ALL_ROT_Z...zip`` archive.
+    rotations : Sequence[float] | None, optional
+        Optional subset of rotation values to load.
+
+    Yields
+    ------
+    tuple[float, dict[str, dict[str, np.ndarray]], dict[str, dict[str, np.ndarray]]]
+        ``(rotation, tab_tracks, hb_tracks)``.
+
+    Raises
+    ------
+    FileNotFoundError
+        If the source does not exist or has an unsupported layout.
+    """
+    path = Path(source)
+    if path.is_dir():
+        rotation_children = _rotation_children(path)
+        if rotation_children:
+            for child in rotation_children:
+                rotation = _child_rotation(child)
+                if not _rotation_selected(rotation, rotations):
                     continue
-                raise
-            eep_tracks.append((info.initial_mass, eep))
+                tabs, hbs = load_parsec_rotation_grid(child)
+                yield _rotation_from_tables(tabs, hbs), tabs, hbs
+            return
+        tabs, hbs = load_parsec_rotation_grid(path)
+        rotation = _rotation_from_tables(tabs, hbs)
+        if _rotation_selected(rotation, rotations):
+            yield rotation, tabs, hbs
+        return
 
-        stem = f"VAR_ROT{rot:.2f}_SH_Z{info0.metallicity:g}_Y{info0.helium:g}"
-        fits_path = out_dir / f"{stem}.fits"
-        metadata = {
-            "MODEL": f"PARSECv{spec.version}",
-            "Z": float(info0.metallicity),
-            "Y": float(info0.helium),
-            "ROT": float(rot),
-            "EEDEF": spec.name,
-            "EEMETRIC": _metric_label(spec.metric),
-            "HBSRC": "ROT0.00",
-        }
-        write_eep_tracks_fits(fits_path, eep_tracks, metadata)
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            names = archive.namelist()
+            inner = [
+                name
+                for name in names
+                if name.lower().endswith(".zip")
+                and not _is_ignored_member(name)
+            ]
+            if inner:
+                for inner_name in sorted(inner, key=_member_rotation):
+                    rotation = _member_rotation(inner_name)
+                    if not _rotation_selected(rotation, rotations):
+                        continue
+                    data = archive.read(inner_name)
+                    with zipfile.ZipFile(io.BytesIO(data)) as nested:
+                        tabs, hbs = _read_zip_columns(nested)
+                    if not tabs and not hbs:
+                        continue
+                    yield _rotation_from_tables(tabs, hbs), tabs, hbs
+                return
+            tabs, hbs = _read_zip_columns(archive)
+            rotation = _rotation_from_tables(tabs, hbs)
+            if _rotation_selected(rotation, rotations):
+                yield rotation, tabs, hbs
+            return
 
-        vlms_path = None
-        if raw_tracks:
-            vlms_path = out_dir / f"VLMS_ROT{rot:.2f}_SH_Z{info0.metallicity:g}_Y{info0.helium:g}.fits"
-            write_raw_tracks_fits(
-                vlms_path,
-                raw_tracks,
-                {
-                    "MODEL": f"PARSECv{spec.version}",
-                    "Z": float(info0.metallicity),
-                    "Y": float(info0.helium),
-                    "ROT": float(rot),
-                    "NOTE": "VLMS/legacy tracks; no MIST EEP defined",
-                },
-            )
+    if _is_tar_source(path):
+        tabs, hbs = load_parsec_rotation_grid(path)
+        rotation = _rotation_from_tables(tabs, hbs)
+        if _rotation_selected(rotation, rotations):
+            yield rotation, tabs, hbs
+        return
 
-        manifest["rotations"][f"{rot:.2f}"] = {
-            "source": str(grid_source),
-            "n_eep_tracks": len(eep_tracks),
-            "n_vlms_tracks": len(raw_tracks),
-            "fits": str(fits_path),
-            "vlms_fits": str(vlms_path) if vlms_path else None,
-        }
-        print(
-            f"ROT {rot:.2f}: eep_tracks={len(eep_tracks)}, "
-            f"vlms_tracks={len(raw_tracks)} -> {fits_path}"
-        )
-
-    return manifest
+    raise FileNotFoundError(f"unsupported PARSEC source: {source}")

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 16:48+0800\n"
+"POT-Creation-Date: 2026-12-26 05:17+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -26,12 +26,10 @@ msgstr "数据管线：PARSEC 与 MIST EEP 演化轨迹"
 #: ../../development/data-pipeline.md:3
 #, python-brace-format
 msgid ""
-"This page covers the stellar-evolution EEP pipeline. For the complete "
-"model and bolometric-correction data inventory, see {doc}`../data/tracks`"
-" and {doc}`../data/bc`."
-msgstr ""
-"本页介绍恒星演化 EEP 数据流程。完整的模型与热改正数据清单参见 {doc}`../data/tracks` 和 "
-"{doc}`../data/bc`。"
+"This page covers the stellar-evolution EEP pipeline. For the complete model "
+"and bolometric-correction data inventory, see {doc}`../data/tracks` and "
+"{doc}`../data/bc`."
+msgstr "本页介绍恒星演化 EEP 数据流程。完整的模型与热改正数据清单参见 {doc}`../data/tracks` 和 {doc}`../data/bc`。"
 
 #: ../../development/data-pipeline.md:7
 msgid "PARSEC v2.0 rotation grids"
@@ -44,16 +42,16 @@ msgstr "源数据（示例，Z=0.014）："
 #: ../../development/data-pipeline.md:18
 msgid ""
 "Each rotation directory contains TAB tracks and a shared non-rotating HB "
-"file. The rotation grid intentionally has no per-rotation `.TAB.HB`. Per "
-"the PARSEC papers, rotation is switched off at the ZAHB and the "
-"horizontal branch uses the non-rotating ZAHB grid."
+"file. The rotation grid intentionally has no per-rotation `.TAB.HB`. Per the"
+" PARSEC papers, rotation is switched off at the ZAHB and the horizontal "
+"branch uses the non-rotating ZAHB grid."
 msgstr ""
-"每个自转目录包含 TAB 演化轨迹和一个共享的非自转 HB 文件。该自转网格有意不提供按自转区分的 `.TAB.HB`。根据 PARSEC "
-"论文，自转在 ZAHB 处关闭，水平分支使用非自转 ZAHB 网格。"
+"每个自转目录包含 TAB 演化轨迹和一个共享的非自转 HB 文件。该自转网格有意不提供按自转区分的 `.TAB.HB`。根据 PARSEC 论文，自转在"
+" ZAHB 处关闭，水平分支使用非自转 ZAHB 网格。"
 
 #: ../../development/data-pipeline.md:23
-msgid "`process_parsec_z_grid` performs:"
-msgstr "`process_parsec_z_grid` 执行以下操作："
+msgid "`repair_parsec_grid` performs:"
+msgstr "`repair_parsec_grid` 执行以下操作："
 
 #: ../../development/data-pipeline.md:25
 msgid "parse rotation and metallicity from directory/file names;"
@@ -65,12 +63,12 @@ msgstr "读取 TAB 演化轨迹并构建非自转 HB ZAHB 网格（`ParsecHBGrid
 
 #: ../../development/data-pipeline.md:27
 msgid ""
-"for low-mass tracks (`M_TRGB` below the high-mass threshold), locate the "
-"RGB tip, take `M_TRGB`, interpolate an HB track from the ZAHB grid, "
-"offset HB ages to `TAB_end_age`, and stitch;"
+"for low-mass tracks (`M_TRGB` below the high-mass threshold), locate the RGB"
+" tip, take `M_TRGB`, interpolate an HB track from the ZAHB grid, offset HB "
+"ages to `TAB_end_age`, and stitch;"
 msgstr ""
-"对于低质量演化轨迹（`M_TRGB` 低于高质量阈值），定位 RGB 顶端，取 `M_TRGB`，从 ZAHB 网格插值得到 HB 演化轨迹，将 "
-"HB 年龄偏移至 `TAB_end_age`，然后拼接；"
+"对于低质量演化轨迹（`M_TRGB` 低于高质量阈值），定位 RGB 顶端，取 `M_TRGB`，从 ZAHB 网格插值得到 HB 演化轨迹，将 HB "
+"年龄偏移至 `TAB_end_age`，然后拼接；"
 
 #: ../../development/data-pipeline.md:30
 msgid ""
@@ -79,166 +77,345 @@ msgid ""
 msgstr "对于 TAB 已包含核心氦燃烧的高质量演化轨迹，直接重采样；"
 
 #: ../../development/data-pipeline.md:32
-msgid "resample onto the MIST-style EEP anchors using `PARSEC_V20_SPEC`;"
-msgstr "使用 `PARSEC_V20_SPEC` 重采样到 MIST 风格的 EEP 锚点；"
-
-#: ../../development/data-pipeline.md:33
 msgid ""
-"write one compact FITS binary table per rotation, plus a separate FITS "
-"file for VLMS tracks."
+"resample onto the MIST-style EEP anchors using `PARSEC_V20_SPEC` "
+"(`parsec_v2.0_bln`);"
+msgstr "使用 `PARSEC_V20_SPEC`（`parsec_v2.0_bln`）重采样到 MIST 风格的 EEP 锚点；"
+
+#: ../../development/data-pipeline.md:34
+msgid ""
+"write one compact FITS binary table per rotation, plus a separate FITS file "
+"for VLMS tracks."
 msgstr "为每个自转写入一个紧凑的 FITS 二进制表，并为 VLMS 演化轨迹单独写入一个 FITS 文件。"
 
-#: ../../development/data-pipeline.md:36
-msgid "Outputs are written under `docker/parsec_eep_v2.0/Z0.014_Y0.273/`."
-msgstr "输出写入 `docker/parsec_eep_v2.0/Z0.014_Y0.273/` 下。"
+#: ../../development/data-pipeline.md:37
+msgid ""
+"Outputs are written under `processed/parsec/v2.0/Z0.014_Y0.273/` (repaired "
+"FITS files plus `repair_report.json`), and one jam `.npz` per metallicity is"
+" written to `jam/model_grid/parsec_v2.0_bln/`."
+msgstr ""
+"输出写入 `processed/parsec/v2.0/Z0.014_Y0.273/`（已修复的 FITS 文件及 "
+"`repair_report.json`），同时每个金属丰度写一个 jam `.npz` 到 "
+"`jam/model_grid/parsec_v2.0_bln/`。"
 
-#: ../../development/data-pipeline.md:38
+#: ../../development/data-pipeline.md:41
 msgid "Edge cases and current conventions"
 msgstr "边界情况与当前约定"
 
-#: ../../development/data-pipeline.md:40
+#: ../../development/data-pipeline.md:43
 msgid "Case"
 msgstr "情况"
 
-#: ../../development/data-pipeline.md:40
+#: ../../development/data-pipeline.md:43
 msgid "Handling"
 msgstr "处理方式"
 
-#: ../../development/data-pipeline.md:42
+#: ../../development/data-pipeline.md:45
 msgid "`M_TRGB` slightly above the HB ZAHB grid maximum"
 msgstr "`M_TRGB` 略高于 HB ZAHB 网格最大值"
 
-#: ../../development/data-pipeline.md:42
+#: ../../development/data-pipeline.md:45
 msgid "clamp within 0.05 Msun and emit a warning"
 msgstr "在 0.05 Msun 范围内截断并发出警告"
 
-#: ../../development/data-pipeline.md:43
+#: ../../development/data-pipeline.md:46
 msgid "VLMS 0.09–0.7 Msun, 22-column format, no `LOG_TC`/`LOG_RHC`"
 msgstr "VLMS 0.09–0.7 Msun，22 列格式，无 `LOG_TC`/`LOG_RHC`"
 
-#: ../../development/data-pipeline.md:43
+#: ../../development/data-pipeline.md:46
 msgid "kept in separate `VLMS_*.fits`, not resampled to EEP"
 msgstr "保存在单独的 `VLMS_*.fits` 中，不重采样到 EEP"
 
-#: ../../development/data-pipeline.md:44
+#: ../../development/data-pipeline.md:47
 msgid "`RGBTip -> ZACHeB`"
 msgstr "`RGBTip -> ZACHeB`"
 
-#: ../../development/data-pipeline.md:44
+#: ../../development/data-pipeline.md:47
 msgid "linear bridge (EEP 606–630)"
 msgstr "线性桥接（EEP 606–630）"
 
-#: ../../development/data-pipeline.md:45
+#: ../../development/data-pipeline.md:48
 msgid "HB age"
 msgstr "HB 年龄"
 
-#: ../../development/data-pipeline.md:45
+#: ../../development/data-pipeline.md:48
 msgid "`TAB_end_age + (HB_age - HB_age[0])`"
 msgstr "`TAB_end_age + (HB_age - HB_age[0])`"
 
-#: ../../development/data-pipeline.md:46
+#: ../../development/data-pipeline.md:49
 msgid "Post-AGB / WD"
 msgstr "Post-AGB / WD"
 
-#: ../../development/data-pipeline.md:46
-msgid "not populated; PARSEC data stops at `TPAGB=808`"
-msgstr "未填充；PARSEC 数据止于 `TPAGB=808`"
+#: ../../development/data-pipeline.md:49
+msgid "not populated; PARSEC v1.2s/v2.0 data stops at `TPAGB=808`"
+msgstr "未填充；PARSEC v1.2s/v2.0 数据止于 `TPAGB=808`"
 
-#: ../../development/data-pipeline.md:48
+#: ../../development/data-pipeline.md:51
 msgid "PARSEC v1.2s"
 msgstr "PARSEC v1.2s"
 
-#: ../../development/data-pipeline.md:50
+#: ../../development/data-pipeline.md:53
 msgid ""
-"PARSEC v1.2s uses `.DAT` and `.HB.DAT` files. `process_parsec_z_grid` "
-"supports the older naming and uses `PARSEC_V12S_SPEC`, whose metric omits"
-" central temperature and density when those columns are missing."
+"PARSEC v1.2s uses `.DAT` and `.HB.DAT` files. `inspect_parsec_grid` and "
+"`repair_parsec_grid` support the older naming and use `PARSEC_V12S_SPEC` "
+"(`parsec_v1.2s_bln`), whose metric omits central temperature and density "
+"when those columns are missing."
 msgstr ""
-"PARSEC v1.2s 使用 `.DAT` 和 `.HB.DAT` 文件。`process_parsec_z_grid` "
-"支持较旧的命名方式，并使用 `PARSEC_V12S_SPEC`；当缺少中心温度和密度列时，该规范的度量会省略这两项。"
+"PARSEC v1.2s 使用 `.DAT` 和 `.HB.DAT` 文件。`inspect_parsec_grid` 和 "
+"`repair_parsec_grid` 支持较旧的命名方式，并使用 "
+"`PARSEC_V12S_SPEC`（`parsec_v1.2s_bln`）；当缺少中心温度和密度列时，该规范的度量会省略这两项。"
 
-#: ../../development/data-pipeline.md:54
+#: ../../development/data-pipeline.md:58
+msgid "PARSEC v1.2s + COLIBRI PR16"
+msgstr "PARSEC v1.2s + COLIBRI PR16"
+
+#: ../../development/data-pipeline.md:60
+msgid ""
+"The Rosenfield et al. (2016) `padova_tracks` v2.0 release supplies PARSEC "
+"v1.2s upper main-sequence/RGB tracks spliced with COLIBRI TP-AGB tracks at "
+"15 metallicities. Each MATCH track file has six columns (`logAge Mass logTe "
+"Mbol logg C/O`); file names end in `_M<mass>.dat` for TAB, massive, and "
+"COLIBRI tracks and `_M<mass>.HB.dat` for HB tracks. `berliner` derives "
+"`LOG_L = (4.77 - Mbol) / 2.5`, keeps `logg` as `LOG_G`, infers `LOG_R` from "
+"`LOG_G` and the current mass, and carries `C_OVER_O`."
+msgstr ""
+"Rosenfield et al. (2016) 的 `padova_tracks` v2.0 发布版本在 15 个金属丰度上提供与 COLIBRI "
+"TP-AGB 轨迹拼接的 PARSEC v1.2s 上主序/RGB 轨迹。每个 MATCH 轨迹文件有六列（`logAge Mass logTe "
+"Mbol logg C/O`）；文件名对 TAB、大质量和 COLIBRI 轨迹以 `_M<mass>.dat` 结尾，对 HB 轨迹以 "
+"`_M<mass>.HB.dat` 结尾。`berliner` 推导 `LOG_L = (4.77 - Mbol) / 2.5`，将 `logg` 作为"
+" `LOG_G`，从 `LOG_G` 与当前质量推断 `LOG_R`，并保留 `C_OVER_O`。"
+
+#: ../../development/data-pipeline.md:68
+msgid ""
+"`build_parsec_rosenfield2016_native_grid` keeps the released rows unchanged "
+"under `parsec_v1.2s_r16` (`eep` = 1-based row number `1..N`, 600-row HB "
+"tracks in a separate `hb_` group, VLMS in `vlms_`). "
+"`repair_parsec_rosenfield2016_grid` recalibrates the rows onto "
+"`PARSEC_V12S_R16_SPEC` (`parsec_v1.2s_r16_bln`), which uses the standard "
+"anchors `1..808` plus `PostAGB = 1409`:"
+msgstr ""
+"`build_parsec_rosenfield2016_native_grid` 在 `parsec_v1.2s_r16` "
+"下保持发布行不变（`eep` = 从 1 开始的行号 `1..N`，600 行的 HB 轨迹保存在单独的 `hb_` 分组中，VLMS 保存在 "
+"`vlms_` 中）。`repair_parsec_rosenfield2016_grid` 将这些行重新标定到 "
+"`PARSEC_V12S_R16_SPEC`（`parsec_v1.2s_r16_bln`），该规范使用标准锚点 `1..808` 再加 "
+"`PostAGB = 1409`："
+
+#: ../../development/data-pipeline.md:74
+msgid "Rows"
+msgstr "行数"
+
+#: ../../development/data-pipeline.md:74
+msgid "Role"
+msgstr "角色"
+
+#: ../../development/data-pipeline.md:74
+msgid "Mapping"
+msgstr "映射"
+
+#: ../../development/data-pipeline.md:76 ../../development/data-pipeline.md:78
+msgid "600"
+msgstr "600"
+
+#: ../../development/data-pipeline.md:76
+msgid "VLMS regular (0.1–0.7 Msun)"
+msgstr "VLMS 常规（0.1–0.7 Msun）"
+
+#: ../../development/data-pipeline.md:76
+msgid "kept as separate VLMS tracks, not resampled"
+msgstr "保留为单独的 VLMS 轨迹，不重采样"
+
+#: ../../development/data-pipeline.md:77
+msgid "1100"
+msgstr "1100"
+
+#: ../../development/data-pipeline.md:77
+msgid "low-mass TAB (ends at RGB tip)"
+msgstr "低质量 TAB（止于 RGB 尖端）"
+
+#: ../../development/data-pipeline.md:77
+msgid "`RGBTip` = last row; stitched to the shared HB grid and resampled to `1..808`"
+msgstr "`RGBTip` = 最后一行；与共享 HB 网格拼接后重采样到 `1..808`"
+
+#: ../../development/data-pipeline.md:78
+msgid "HB (`ZAHB` to end of PARSEC HB)"
+msgstr "HB（从 `ZAHB` 到 PARSEC HB 末尾）"
+
+#: ../../development/data-pipeline.md:78
+msgid ""
+"`TACHeB` at row 500; `TPAGB` age taken from the matching PARSEC v1.2s HB "
+"track"
+msgstr "`TACHeB` 在第 500 行；`TPAGB` 年龄取自对应的 PARSEC v1.2s HB 轨迹"
+
+#: ../../development/data-pipeline.md:79
+msgid "1730"
+msgstr "1730"
+
+#: ../../development/data-pipeline.md:79
+msgid "massive (ends at `TPAGB_BEG`)"
+msgstr "大质量（止于 `TPAGB_BEG`）"
+
+#: ../../development/data-pipeline.md:79
+msgid ""
+"`RGBTip` 1100, `ZACHeB` 1130, `TACHeB` 1630, `TPAGB` 1729; resampled to "
+"`1..808`"
+msgstr "`RGBTip` 1100、`ZACHeB` 1130、`TACHeB` 1630、`TPAGB` 1729；重采样到 `1..808`"
+
+#: ../../development/data-pipeline.md:80
+msgid "1930"
+msgstr "1930"
+
+#: ../../development/data-pipeline.md:80
+msgid "intermediate mass with COLIBRI TP-AGB"
+msgstr "含 COLIBRI TP-AGB 的中等质量"
+
+#: ../../development/data-pipeline.md:80
+msgid "`TPAGB` 1730, `FIN`/`PostAGB` 1929; resampled to `1..1409`"
+msgstr "`TPAGB` 1730、`FIN`/`PostAGB` 1929；重采样到 `1..1409`"
+
+#: ../../development/data-pipeline.md:82
+msgid ""
+"The low-mass HB stitching uses the PARSEC v1.2s HB grid because the six-"
+"column release files do not contain core masses, and the HB `TPAGB` anchor "
+"is mapped by age from the matching raw PARSEC v1.2s HB track. The `PostAGB ="
+" 1409` anchor is anchored on the MIST v2.5 EEP scale: for all 24 common "
+"masses 1.95–6.0 Msun near solar metallicity the R16 final state's closest "
+"MIST EEP in 808–1409 is EEP 1409, and MIST enters the WD cooling sequence "
+"immediately after 1409. The six-column files lack core masses, so the Dotter"
+" (2016) `(C+O core)/mass >= 0.8` PostAGB criterion cannot be evaluated "
+"directly."
+msgstr ""
+"低质量 HB 拼接使用 PARSEC v1.2s HB 网格，因为六列发布文件不包含核心质量；HB 的 `TPAGB` 锚点通过年龄从对应的原始 "
+"PARSEC v1.2s HB 轨迹映射得到。`PostAGB = 1409` 锚点建立在 MIST v2.5 EEP 尺度上：在近太阳金属丰度的 "
+"1.95–6.0 Msun 共 24 个共有质量上，R16 终态在 808–1409 中最接近的 MIST EEP 均为 EEP 1409，而 MIST"
+" 在 1409 之后立即进入 WD 冷却序列。六列文件缺少核心质量，因此无法直接计算 Dotter (2016) 的 `(C+O core)/mass "
+">= 0.8` PostAGB 判据。"
+
+#: ../../development/data-pipeline.md:91
+msgid ""
+"At `Z = 0.04` the released COLIBRI tracks start at 2.6 Msun (the 2.4 Msun "
+"track has 1730 rows), while the CMD COLIBRI isochrone places TP-AGB stars "
+"near 2.385 Msun at `log_age = 9`. This coverage difference is recorded in "
+"the validation reports."
+msgstr ""
+"在 `Z = 0.04` 处，发布的 COLIBRI 轨迹从 2.6 Msun 开始（2.4 Msun 轨迹为 1730 行），而 CMD "
+"COLIBRI 等龄线在 `log_age = 9` 时将 TP-AGB 恒星置于约 2.385 Msun 处。该覆盖差异记录在验证报告中。"
+
+#: ../../development/data-pipeline.md:96
+msgid ""
+"Validation against the CMD COLIBRI reference isochrones at `log_age = 9.0` "
+"(`linear`) gives solar RMS residuals of 0.0016 (`log_teff`), 0.0193 "
+"(`log_l`), and 0.0255 (`log_g`) over EEP 1–808, and median full-range "
+"residuals of 0.0025 (`log_teff`) and 0.016 (`log_l`) over EEP 1–1409. "
+"Outputs are written to `processed/parsec/rosenfield2016/Z<z>_Y<y>/` "
+"(recalibrated), `processed/parsec/rosenfield2016_native/Z<z>_Y<y>/` (raw "
+"rows), `jam/model_grid/parsec_v1.2s_r16_bln/`, and "
+"`jam/model_grid/parsec_v1.2s_r16/`."
+msgstr ""
+"在 `log_age = 9.0`（`linear`）下与 CMD COLIBRI 参考等龄线验证，EEP 1–808 的太阳残差 RMS 为 "
+"0.0016（`log_teff`）、0.0193（`log_l`）和 0.0255（`log_g`），EEP 1–1409 全段中位残差为 "
+"0.0025（`log_teff`）和 0.016（`log_l`）。输出写入 "
+"`processed/parsec/rosenfield2016/Z<z>_Y<y>/`（重新标定）、`processed/parsec/rosenfield2016_native/Z<z>_Y<y>/`（原始行）、`jam/model_grid/parsec_v1.2s_r16_bln/`"
+" 和 `jam/model_grid/parsec_v1.2s_r16/`。"
+
+#: ../../development/data-pipeline.md:104
+msgid ""
+"PARSEC tracks do not print surface gravity, so every berliner PARSEC product"
+" adds `log_g = log10(G * M / R^2)` from `RSTAR` (v2.0) or `LOG_R` (v1.2s) "
+"and the current mass; the raw R16 MATCH files already carry `logg` and are "
+"kept as released."
+msgstr ""
+"PARSEC 轨迹不输出表面重力，因此每个 berliner PARSEC 产物都会根据 `RSTAR`（v2.0）或 "
+"`LOG_R`（v1.2s）及当前质量计算 `log_g = log10(G * M / R^2)`；原始 R16 MATCH 文件已自带 "
+"`logg`，按发布值保留。"
+
+#: ../../development/data-pipeline.md:109
 msgid "MIST"
 msgstr "MIST"
 
-#: ../../development/data-pipeline.md:56
+#: ../../development/data-pipeline.md:111
 msgid ""
-"MIST tracks are read directly from `.track.eep` files (or tar/txz "
-"archives) through `load_mist_tracks`; the same loader reads the packed "
-"jam `.npz` products. `validate_mist_track` checks the EEP anchors "
-"declared in the header against the physical events detected in the data."
+"MIST tracks are read directly from `.track.eep` files (or tar/txz archives) "
+"through `load_mist_tracks`; the same loader reads the packed jam `.npz` "
+"products. `validate_mist_track` checks the EEP anchors declared in the "
+"header against the physical events detected in the data."
 msgstr ""
-"MIST 轨迹可直接从 `.track.eep` 文件（或 tar/txz 归档）通过 `load_mist_tracks` 读取；同一 "
-"loader 也读取打包好的 jam `.npz` 产物。`validate_mist_track` 检查头部声明的 EEP "
-"锚点与数据中检测到的物理事件是否一致。"
+"MIST 轨迹可直接从 `.track.eep` 文件（或 tar/txz 归档）通过 `load_mist_tracks` 读取；同一 loader "
+"也读取打包好的 jam `.npz` 产物。`validate_mist_track` 检查头部声明的 EEP 锚点与数据中检测到的物理事件是否一致。"
 
-#: ../../development/data-pipeline.md:61
+#: ../../development/data-pipeline.md:116
 msgid ""
-"The official MIST EEP resampling is kept unchanged when packing jam "
-"tracks: `save_mist_tracks_jam` streams one `_EEPS.txz` archive, stores "
-"the canonical columns with per-track row counts (`n_pts`) and composition"
-" metadata (`alpha_feh` in `Track.meta` and in the manifest axes), and "
-"`build_track_jam.py` builds every v1.2 and v2.5 composition and writes "
-"`manifest.json` next to the `.npz` files. Use `--keys` for a pilot subset"
-" and `--overwrite` to rebuild existing files; `--n-jobs auto` sizes a "
-"joblib worker pool from the idle CPUs. `verify_track_jam.py` accepts "
-"`--interpolation pchip` (default) or `linear` and the same `--n-jobs "
-"auto` option."
+"The official MIST EEP resampling is kept unchanged when packing jam tracks, "
+"so the MIST specs stay native (`mist_v1.2`, `mist_v2.5`, no `_bln` suffix): "
+"`save_mist_tracks_jam` streams one `_EEPS.txz` archive, stores the canonical"
+" columns with per-track row counts (`n_pts`), composition metadata "
+"(`alpha_feh` in `Track.meta` and in the manifest axes), and the EEP "
+"provenance fields (`spec`, `eep_status=\"native\"`, "
+"`eep_origin=\"native_mist_header_anchors\"`), and `build_track_jam.py` "
+"builds every v1.2 and v2.5 composition into `jam/model_grid/mist_v1.2/` and "
+"`jam/model_grid/mist_v2.5/` and writes `manifest.json` next to the `.npz` "
+"files. Use `--keys` for a pilot subset and `--overwrite` to rebuild existing"
+" files; `--n-jobs auto` sizes a joblib worker pool from the idle CPUs. "
+"`verify_track_jam.py` accepts `--interpolation pchip` (default) or `linear` "
+"and the same `--n-jobs auto` option."
 msgstr ""
-"打包 jam 轨迹时保持官方 MIST EEP 重采样不变：`save_mist_tracks_jam` 流式读取一个 `_EEPS.txz` "
-"归档，存储规范列、每条轨迹的行数（`n_pts`）和成分元数据（`Track.meta` 与 manifest 轴中的 "
-"`alpha_feh`）；`build_track_jam.py` 构建全部 v1.2 和 v2.5 成分，并在 `.npz` 文件旁写入 "
-"`manifest.json`。使用 `--keys` 构建 pilot 子集，使用 `--overwrite` 重建已有文件；`--n-jobs"
-" auto` 根据空闲 CPU 数设置 joblib 工作进程池。`verify_track_jam.py` 接受 "
-"`--interpolation pchip`（默认）或 `linear`，以及同样的 `--n-jobs auto` 选项。"
+"打包 jam 轨迹时保持官方 MIST EEP 重采样不变，因此 MIST 规范保持原生（`mist_v1.2`、`mist_v2.5`，不带 "
+"`_bln` 后缀）：`save_mist_tracks_jam` 流式读取一个 `_EEPS.txz` "
+"归档，存储规范列、每条轨迹的行数（`n_pts`）、成分元数据（`Track.meta` 与 manifest 轴中的 `alpha_feh`）以及 "
+"EEP "
+"溯源字段（`spec`、`eep_status=\"native\"`、`eep_origin=\"native_mist_header_anchors\"`）；`build_track_jam.py`"
+" 将全部 v1.2 和 v2.5 成分构建到 `jam/model_grid/mist_v1.2/` 和 "
+"`jam/model_grid/mist_v2.5/`，并在 `.npz` 文件旁写入 `manifest.json`。使用 `--keys` 构建 "
+"pilot 子集，使用 `--overwrite` 重建已有文件；`--n-jobs auto` 根据空闲 CPU 数设置 joblib "
+"工作进程池。`verify_track_jam.py` 接受 `--interpolation pchip`（默认）或 `linear`，以及同样的 "
+"`--n-jobs auto` 选项。"
 
-#: ../../development/data-pipeline.md:72
+#: ../../development/data-pipeline.md:130
 msgid "Verification"
 msgstr "验证"
 
-#: ../../development/data-pipeline.md:74
+#: ../../development/data-pipeline.md:132
 msgid "Stored output tracks are checked for:"
 msgstr "对存储的输出演化轨迹检查以下内容："
 
-#: ../../development/data-pipeline.md:76
-msgid "EEP values `1..808` present;"
-msgstr "存在 EEP 值 `1..808`；"
+#: ../../development/data-pipeline.md:134
+msgid ""
+"EEP values `1..808` present (COLIBRI tracks in the Rosenfield2016 grid "
+"extend to `1..1409`);"
+msgstr "存在 EEP 值 `1..808`（Rosenfield2016 网格中的 COLIBRI 轨迹延伸到 `1..1409`）；"
 
-#: ../../development/data-pipeline.md:77
+#: ../../development/data-pipeline.md:136
 msgid "all finite values;"
 msgstr "所有值均为有限值；"
 
-#: ../../development/data-pipeline.md:78
+#: ../../development/data-pipeline.md:137
 msgid "monotonically increasing `AGE` and `MASS`."
 msgstr "`AGE` 和 `MASS` 单调递增。"
 
-#: ../../development/data-pipeline.md:80
+#: ../../development/data-pipeline.md:139
 msgid "Remaining decisions"
 msgstr "待定事项"
 
-#: ../../development/data-pipeline.md:82
+#: ../../development/data-pipeline.md:141
 msgid ""
 "whether the `RGBTip -> ZACHeB` linear bridge is acceptable or should be "
 "replaced by a physical interpolation;"
 msgstr "`RGBTip -> ZACHeB` 线性桥接是否可以接受，还是应替换为物理插值；"
 
-#: ../../development/data-pipeline.md:84
+#: ../../development/data-pipeline.md:143
 msgid ""
 "whether the HB age offset convention should be documented as a berliner "
 "convention or revisited;"
 msgstr "HB 年龄偏移约定应作为 berliner 的约定加以记录，还是重新审视；"
 
-#: ../../development/data-pipeline.md:86
-msgid ""
-"whether the tiny `M_TRGB` overshoot should be clamped or the track "
-"flagged;"
+#: ../../development/data-pipeline.md:145
+msgid "whether the tiny `M_TRGB` overshoot should be clamped or the track flagged;"
 msgstr "微小的 `M_TRGB` 超出应被截断，还是标记该演化轨迹；"
 
-#: ../../development/data-pipeline.md:87
+#: ../../development/data-pipeline.md:146
 msgid "whether VLMS should receive a simplified EEP sequence;"
 msgstr "VLMS 是否应使用简化的 EEP 序列；"
 
-#: ../../development/data-pipeline.md:88
+#: ../../development/data-pipeline.md:147
 msgid "whether to download and process the full metallicity set."
 msgstr "是否下载并处理完整的金属丰度集合。"
 

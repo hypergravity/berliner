@@ -12,6 +12,7 @@ from berliner.data import (
     jam_path,
     mist_bc_jam_path,
     mist_tracks_jam_path,
+    model_grid_jam_path,
     raw_path,
     ybc_jam_path,
 )
@@ -79,14 +80,22 @@ def test_jam_path_helpers(tmp_path: Path) -> None:
     assert mist_bc_jam_path("v1.2", "LSST", root=tmp_path) == (
         tmp_path / "jam" / "bc" / "mist" / "v1.2" / "LSST.npz"
     )
+    assert model_grid_jam_path(
+        "mist_v2.5", "feh_p000.npz", root=tmp_path
+    ) == (
+        tmp_path
+        / "jam"
+        / "model_grid"
+        / "mist_v2.5"
+        / "feh_p000.npz"
+    )
     assert mist_tracks_jam_path(
         "2.5", "feh_p000_afe_p0_vvcrit0.4", root=tmp_path
     ) == (
         tmp_path
         / "jam"
-        / "tracks"
-        / "mist"
-        / "v2.5"
+        / "model_grid"
+        / "mist_v2.5"
         / "feh_p000_afe_p0_vvcrit0.4.npz"
     )
     assert mist_tracks_jam_path(
@@ -94,8 +103,7 @@ def test_jam_path_helpers(tmp_path: Path) -> None:
     ) == (
         tmp_path
         / "jam"
-        / "tracks"
-        / "mist"
-        / "v1.2"
+        / "model_grid"
+        / "mist_v1.2"
         / "feh_p0.00_afe_p0.0_vvcrit0.4.npz"
     )

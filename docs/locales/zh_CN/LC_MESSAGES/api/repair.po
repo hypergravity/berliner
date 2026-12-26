@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:46+0800\n"
+"POT-Creation-Date: 2026-12-26 05:00+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -28,26 +28,22 @@ msgid "Track and isochrone repair toolkit."
 msgstr "演化轨迹与等龄线修复工具包。"
 
 #: berliner.repair:3 of
-msgid "This package is reserved for corrective track/isochrone processing:"
-msgstr "该包预留用于校正性的演化轨迹/等龄线处理："
+msgid "This package contains corrective track/isochrone processing:"
+msgstr "该包包含校正性的演化轨迹/等龄线处理："
 
 #: berliner.repair:5 of
-msgid "model-agnostic track repairs (duplicates, NaNs, monotonicity, age resets)"
-msgstr "与模型无关的演化轨迹修复（重复点、NaN、单调性、年龄重置）"
+msgid "model-agnostic repair primitives;"
+msgstr "与模型无关的修复原语；"
 
 #: berliner.repair:6 of
-msgid "model-agnostic isochrone repairs"
-msgstr "与模型无关的等龄线修复"
+msgid "PARSEC TAB/HB stitching and EEP resampling;"
+msgstr "PARSEC TAB/HB 拼接与 EEP 重采样；"
 
 #: berliner.repair:7 of
-msgid "model-specific repair rules for MIST and PARSEC"
-msgstr "针对 MIST 和 PARSEC 的模型专用修复规则"
+msgid "structured ``RepairReport`` objects and provenance metadata."
+msgstr "结构化的 ``RepairReport`` 对象与溯源元数据。"
 
-#: berliner.repair:8 of
-msgid "structured repair reports and provenance metadata"
-msgstr "结构化的修复报告与溯源元数据"
-
-#: berliner.repair:10 of
+#: berliner.repair:9 of
 msgid ""
 "Adapters parse native model files, ``coordinates`` computes EEP geometry, "
 "and ``diagnostics`` performs read-only audits; repair lives here so "
@@ -56,13 +52,672 @@ msgstr ""
 "适配器解析原生模型文件，``coordinates`` 计算 EEP 几何，``diagnostics`` "
 "执行只读审计；修复逻辑放在这里，使校正变换保持显式且可审计。"
 
+#: berliner.repair.parsec.ParsecGridArchive:1 of
+msgid "One PARSEC Z grid loaded from a jam ``.npz`` archive."
+msgstr "从 jam ``.npz`` 归档加载的一个 PARSEC Z 网格。"
+
+#: ../../api/repair.md
+msgid "Parameters"
+msgstr "参数"
+
+#: berliner.repair.parsec.ParsecGridCoverage:1 of
+msgid "Native coverage of one PARSEC metallicity grid."
+msgstr "一个 PARSEC 金属丰度网格的原生覆盖范围。"
+
+#: berliner.repair.ParsecGridCoverage.rotation_values:1 of
+msgid "Rotation values present in the grid."
+msgstr "网格中包含的旋转值。"
+
+#: berliner.repair.ParsecGridCoverage.initial_mass_range:1 of
+msgid "Minimum and maximum native initial masses over all rotations."
+msgstr "所有旋转下的最小与最大原始初始质量。"
+
+#: berliner.repair.parsec.ParsecGridCoverage.to_dict:1
+#: berliner.repair.parsec.ParsecRotationCoverage.to_dict:1
+#: berliner.repair.report.RepairIssue.to_dict:1 of
+msgid "Return a JSON-serializable dictionary."
+msgstr "返回可 JSON 序列化的字典。"
+
+#: ../../api/repair.md
+msgid "Return type"
+msgstr "返回类型"
+
+#: berliner.repair.parsec.ParsecGridCoverage.to_dict:3
+#: berliner.repair.parsec.ParsecRotationCoverage.to_dict:3
+#: berliner.repair.parsec.ParsecTrackRepair.details:3
+#: berliner.repair.parsec.compare_parsec_isochrone:10
+#: berliner.repair.report.RepairIssue.to_dict:3
+#: berliner.repair.report.RepairReport.summary:3
+#: berliner.repair.report.RepairReport.to_dict:3 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:data\\:\\`\\~typing.Any\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:data\\:\\`\\~typing.Any\\`\\]`"
+
+#: berliner.repair.parsec.ParsecHBGrid:1 of
+msgid "Non-rotating PARSEC HB grid resampled onto HB-local EEPs."
+msgstr "重采样到 HB 局部 EEP 的非旋转 PARSEC HB 网格。"
+
+#: berliner.repair.parsec.ParsecHBGrid:3 of
+msgid "Native PARSEC HB tracks keyed by filename."
+msgstr "以文件名为键的原生 PARSEC HB 轨迹。"
+
+#: berliner.repair.parsec.ParsecHBGrid:5
+#: berliner.repair.parsec.ParsecHBGrid.from_resampled:5
+#: berliner.repair.parsec.repair_parsec_track:7 of
+msgid "Versioned PARSEC EEP specification."
+msgstr "带版本的 PARSEC EEP 规范。"
+
+#: berliner.repair.parsec.ParsecHBGrid.from_resampled:1 of
+msgid "Build an HB grid from tracks already resampled in HB-local EEPs."
+msgstr "从已重采样到 HB 局部 EEP 的轨迹构建 HB 网格。"
+
+#: berliner.repair.parsec.ParsecHBGrid.from_resampled:3 of
+msgid "HB-local EEP tracks keyed by ZAHB mass."
+msgstr "以 ZAHB 质量（太阳质量）为键的 HB 局部 EEP 轨迹。"
+
+#: ../../api/repair.md
+msgid "Returns"
+msgstr "返回"
+
+#: berliner.repair.parsec.ParsecHBGrid.from_resampled:8 of
+msgid "Grid ready for clamping and interpolation."
+msgstr "可用于截断（clamping）与插值的网格。"
+
+#: berliner.repair.parsec.ParsecHBGrid.from_resampled:10 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecHBGrid\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecHBGrid\\``"
+
+#: ../../api/repair.md
+msgid "Raises"
+msgstr "异常"
+
+#: berliner.repair.parsec.ParsecHBGrid.from_resampled:12 of
+msgid ""
+"If fewer than two tracks are supplied, the spec has no HB anchors,     or "
+"masses are not strictly increasing."
+msgstr "提供的轨迹少于两条、规范没有 HB 锚点，或质量不是严格递增时抛出。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:1 of
+msgid "Validate and clamp an ``M_TRGB`` mass against the HB grid range."
+msgstr "根据 HB 网格范围校验并截断 ``M_TRGB`` 质量。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:3 of
+msgid "Mass at the RGB tip."
+msgstr "RGB 尖端处的质量。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:5 of
+msgid "Report to receive a clamping warning."
+msgstr "用于记录截断警告的报告。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:7 of
+msgid "Rotation context for the report."
+msgstr "用于报告的旋转上下文。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:9 of
+msgid "Initial mass context for the report."
+msgstr "用于报告的初始质量上下文。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:12 of
+msgid "Clamped mass inside the HB ZAHB range."
+msgstr "截断到 HB ZAHB 范围内的质量。"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:14 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+
+#: berliner.repair.parsec.ParsecHBGrid.clamp_mass:16 of
+msgid ""
+"If ``mass`` is more than ``HB_MASS_CLAMP_TOLERANCE`` Msun outside     the HB"
+" grid."
+msgstr "``mass`` 超出 HB 网格超过 ``HB_MASS_CLAMP_TOLERANCE`` 太阳质量时抛出。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:1 of
+msgid "Interpolate the HB EEP grid at a ZAHB mass."
+msgstr "在给定 ZAHB 质量处插值 HB EEP 网格。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:3 of
+msgid "ZAHB mass in solar masses."
+msgstr "ZAHB 质量（太阳质量）。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:5 of
+msgid "Report for clamping warnings."
+msgstr "用于记录截断警告的报告。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:7 of
+msgid "Rotation context."
+msgstr "旋转上下文。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:9 of
+msgid "Initial mass context."
+msgstr "初始质量上下文。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:12 of
+msgid "Interpolated HB track columns."
+msgstr "插值得到的 HB 轨迹列。"
+
+#: berliner.repair.parsec.ParsecHBGrid.interpolate_at_mass:14
+#: berliner.repair.parsec.parse_parsec_cmd_isochrone:11 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+
+#: berliner.repair.parsec.ParsecRepairError:1 of
+msgid "Error raised when a PARSEC track cannot be repaired."
+msgstr "无法修复 PARSEC 轨迹时抛出的错误。"
+
+#: berliner.repair.parsec.ParsecRepairResult:1 of
+msgid "Complete repair result for one PARSEC metallicity grid."
+msgstr "一个 PARSEC 金属丰度网格的完整修复结果。"
+
+#: berliner.repair.parsec.ParsecRepairResult.rotation:1 of
+msgid "Return the repaired rotation matching ``value``."
+msgstr "返回与 ``value`` 匹配的已修复旋转。"
+
+#: berliner.repair.parsec.ParsecRepairResult.rotation:3 of
+msgid "Rotation value."
+msgstr "旋转值。"
+
+#: berliner.repair.parsec.ParsecRepairResult.rotation:6 of
+msgid "Matching rotation result."
+msgstr "匹配的旋转结果。"
+
+#: berliner.repair.parsec.ParsecRepairResult.rotation:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecRotationRepairResult\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecRotationRepairResult\\``"
+
+#: berliner.repair.parsec.ParsecRepairResult.rotation:10 of
+msgid "If the rotation is not present."
+msgstr "旋转不存在时抛出。"
+
+#: berliner.repair.parsec.ParsecRotationCoverage:1 of
+msgid "Native track coverage for one PARSEC rotation."
+msgstr "一个 PARSEC 旋转的原生轨迹覆盖范围。"
+
+#: berliner.repair.ParsecRotationCoverage.n_tracks:1 of
+msgid "Number of native TAB tracks."
+msgstr "原生 TAB 轨迹的数量。"
+
+#: berliner.repair.ParsecRotationCoverage.n_hb_tracks:1 of
+msgid "Number of native HB tracks."
+msgstr "原生 HB 轨迹的数量。"
+
+#: berliner.repair.ParsecRotationCoverage.initial_mass_range:1 of
+msgid "Minimum and maximum native TAB initial masses."
+msgstr "原生 TAB 初始质量的最小值与最大值。"
+
+#: berliner.repair.ParsecRotationCoverage.has_hb:1 of
+msgid "Whether native HB files are present for this rotation."
+msgstr "该旋转是否存在原生 HB 文件。"
+
+#: berliner.repair.parsec.ParsecRotationRepairResult:1 of
+msgid "Repaired tracks and provenance for one PARSEC rotation."
+msgstr "一个 PARSEC 旋转的已修复轨迹与溯源信息。"
+
+#: berliner.repair.parsec.ParsecTrackRepair:1 of
+msgid "Repair result for one PARSEC track."
+msgstr "单条 PARSEC 轨迹的修复结果。"
+
+#: berliner.repair.parsec.ParsecTrackRepair.details:1 of
+msgid "Return a JSON-serializable summary of the repair route."
+msgstr "返回修复路线的可 JSON 序列化摘要。"
+
+#: berliner.repair.report.RepairIssue:1 of
+msgid "One traceable repair action or data-quality finding."
+msgstr "一个可追踪的修复动作或数据质量发现。"
+
+#: berliner.repair.report.RepairIssue:3
+#: berliner.repair.report.RepairReport.add_issue:3 of
+msgid "Severity of the finding."
+msgstr "发现的严重程度。"
+
+#: berliner.repair.report.RepairIssue:5
+#: berliner.repair.report.RepairReport.add_issue:5 of
+msgid "Stable machine-readable issue code."
+msgstr "稳定的机器可读问题代码。"
+
+#: berliner.repair.report.RepairIssue:7
+#: berliner.repair.report.RepairReport.add_issue:7 of
+msgid "Human-readable description."
+msgstr "人类可读的描述。"
+
+#: berliner.repair.report.RepairIssue:9 of
+msgid "Additional structured context such as rotation, initial mass or clamped mass."
+msgstr "附加的结构化上下文，例如旋转、初始质量或被截断的质量。"
+
+#: berliner.repair.report.RepairReport:1 of
+msgid "Structured audit trail for one repair operation."
+msgstr "一次修复操作的结构化审计记录。"
+
+#: berliner.repair.report.RepairReport:3 of
+msgid "Name of the repair operation."
+msgstr "修复操作的名称。"
+
+#: berliner.repair.report.RepairReport:5 of
+msgid "Model family name."
+msgstr "模型族名称。"
+
+#: berliner.repair.report.RepairReport:7 of
+msgid "Model version label."
+msgstr "模型版本标签。"
+
+#: berliner.repair.report.RepairReport:9 of
+msgid "Input source identifier."
+msgstr "输入数据源标识。"
+
+#: berliner.repair.report.RepairReport:11 of
+msgid "Collected issues."
+msgstr "收集到的问题。"
+
+#: berliner.repair.report.RepairReport:13 of
+msgid "Structured details such as grid coverage or per-rotation summaries."
+msgstr "结构化细节，例如网格覆盖范围或每个旋转的摘要。"
+
+#: berliner.repair.report.RepairReport.add_issue:1 of
+msgid "Append an issue and return it."
+msgstr "追加一个问题并返回它。"
+
+#: berliner.repair.report.RepairReport.add_issue:9 of
+msgid "Structured context stored in the issue."
+msgstr "存储在该问题中的结构化上下文。"
+
+#: berliner.repair.report.RepairReport.add_issue:12 of
+msgid "The appended issue."
+msgstr "被追加的问题。"
+
+#: berliner.repair.report.RepairReport.add_issue:14 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.report.RepairIssue\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.report.RepairIssue\\``"
+
+#: berliner.repair.report.RepairReport.extend_issues:1 of
+msgid "Append multiple issues."
+msgstr "追加多个问题。"
+
+#: berliner.repair.report.RepairReport.extend_issues:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+
+#: berliner.repair.report.RepairReport.summary:1 of
+msgid "Return issue counts by severity and code."
+msgstr "按严重程度和问题代码返回问题计数。"
+
+#: berliner.repair.report.RepairReport.to_dict:1 of
+msgid "Return a JSON-serializable dictionary of the report."
+msgstr "返回报告的可 JSON 序列化字典。"
+
+#: berliner.repair.report.RepairReport.write_json:1 of
+msgid "Write the report to a JSON file."
+msgstr "将报告写入 JSON 文件。"
+
+#: berliner.repair.report.RepairReport.write_json:3 of
+msgid "Output JSON path."
+msgstr "输出 JSON 路径。"
+
+#: berliner.repair.parsec.write_parsec_grid_npz:13
+#: berliner.repair.report.RepairReport.write_json:6 of
+msgid "Written path."
+msgstr "写入的路径。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:12
+#: berliner.repair.parsec.write_parsec_grid_npz:15
+#: berliner.repair.report.RepairReport.write_json:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\``"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:1 of
+msgid "Build the unchanged native-row Rosenfield et al. (2016) grid."
+msgstr "构建保持原始行不变的 Rosenfield et al. (2016) 网格。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:3 of
+msgid ""
+"Unlike ``repair_parsec_rosenfield2016_grid``, this keeps every released "
+"MATCH track as shipped: ``eep`` is the 1-based data row number (``1..N``) "
+"with no stitching or recalibration.  Low-mass TAB tracks therefore end at "
+"the RGB tip, the 600-row HB tracks stay in a separate ``hb_`` group, and the"
+" 600-row VLMS tracks stay in ``vlms_``.  The resulting grid coexists with "
+"the berliner-recalibrated ``parsec_v1.2s_r16_bln`` grid."
+msgstr ""
+"与 ``repair_parsec_rosenfield2016_grid`` 不同，本函数将每条发布的 MATCH 轨迹按原样保留：``eep`` "
+"为从 1 开始的数据行号（``1..N``），不做拼接或重新标定。因此低质量 TAB 轨迹止于 RGB 尖端，600 行的 HB 轨迹保存在单独的 "
+"``hb_`` 分组中，600 行的 VLMS 轨迹保存在 ``vlms_`` 中。所得网格与 berliner 重新标定的 "
+"``parsec_v1.2s_r16_bln`` 网格共存。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:10
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:10 of
+msgid "Rosenfield2016 per-metallicity ``Z<z>Y<y>.tar.gz`` archive."
+msgstr "Rosenfield2016 的每个金属丰度 ``Z<z>Y<y>.tar.gz`` 归档。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:12 of
+msgid "Native EEP spec; defaults to ``PARSEC_V12S_R16_NATIVE_SPEC``."
+msgstr "原生 EEP 规范；默认为 ``PARSEC_V12S_R16_NATIVE_SPEC``。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:14 of
+msgid "Optional directory for a native EEP FITS product when ``write`` is true."
+msgstr "``write`` 为 true 时原生 EEP FITS 产物的可选输出目录。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:17 of
+msgid "Whether to write native FITS products when ``out_dir`` is given."
+msgstr "给定 ``out_dir`` 时是否写出原生 FITS 产物。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:20 of
+msgid "Coverage, native-row track groups and report metadata."
+msgstr "覆盖范围、原行号轨迹分组与报告元数据。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:22
+#: berliner.repair.parsec.repair_parsec_grid:24
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:29 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecRepairResult\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecRepairResult\\``"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:24 of
+msgid ""
+"If the source is not a non-rotating Rosenfield2016 grid with unique     Z/Y "
+"metadata or tracks with duplicate masses."
+msgstr "数据源不是非旋转的 Rosenfield2016 网格、Z/Y 元数据不唯一或轨迹存在重复质量时抛出。"
+
+#: berliner.repair.parsec.build_parsec_rosenfield2016_native_grid:25 of
+msgid "If a released track has an unsupported layout."
+msgstr "发布的轨迹布局不受支持时抛出。"
+
+#: berliner.repair.parsec.compare_parsec_isochrone:1 of
+msgid "Compare synthesized and published isochrones on the common mass range."
+msgstr "在共同质量范围内比较合成等龄线与已发布等龄线。"
+
+#: berliner.repair.parsec.compare_parsec_isochrone:3 of
+msgid "Synthesized isochrone columns."
+msgstr "合成的等龄线列。"
+
+#: berliner.repair.parsec.compare_parsec_isochrone:5 of
+msgid "Published isochrone columns."
+msgstr "已发布的等龄线列。"
+
+#: berliner.repair.parsec.compare_parsec_isochrone:8 of
+msgid "Point count, common mass range and residual metrics."
+msgstr "点数、共同质量范围与残差指标。"
+
+#: berliner.repair.parsec.compare_parsec_isochrone:12 of
+msgid "If the two isochrones do not overlap."
+msgstr "两条等龄线没有重叠时抛出。"
+
+#: berliner.repair.parsec.inspect_parsec_grid:1 of
+msgid "Inspect native PARSEC grid coverage without loading track arrays."
+msgstr "在不加载轨迹数组的情况下检查原生 PARSEC 网格覆盖范围。"
+
+#: berliner.repair.parsec.inspect_parsec_grid:3 of
+msgid ""
+"Single rotation directory/zip, extracted multi-rotation directory, or "
+"official nested ``ALL_ROT_Z...zip`` archive."
+msgstr "单个旋转的目录/zip、已解压的多旋转目录，或官方嵌套 ``ALL_ROT_Z...zip`` 归档。"
+
+#: berliner.repair.parsec.inspect_parsec_grid:7 of
+msgid "Coverage of rotations and initial masses."
+msgstr "旋转与初始质量的覆盖范围。"
+
+#: berliner.repair.parsec.inspect_parsec_grid:9 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecGridCoverage\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecGridCoverage\\``"
+
+#: berliner.repair.parsec.inspect_parsec_grid:11 of
+msgid "If no PARSEC tracks are found or metadata are inconsistent."
+msgstr "未找到 PARSEC 轨迹或元数据不一致时抛出。"
+
+#: berliner.repair.parsec.load_parsec_grid_npz:1 of
+msgid "Load one PARSEC jam ``.npz`` grid archive."
+msgstr "加载一个 PARSEC jam ``.npz`` 网格归档。"
+
+#: berliner.repair.parsec.load_parsec_grid_npz:3 of
+msgid "Jam archive path."
+msgstr "jam 归档路径。"
+
+#: berliner.repair.parsec.load_parsec_grid_npz:6 of
+msgid "Metadata and reconstructed ``(rotation, initial_mass, columns)`` tracks."
+msgstr "元数据及重建的 ``(rotation, initial_mass, columns)`` 轨迹。"
+
+#: berliner.repair.parsec.load_parsec_grid_npz:9 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecGridArchive\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecGridArchive\\``"
+
+#: berliner.repair.parsec.load_parsec_grid_npz:11 of
+msgid "If the archive schema or array shapes are invalid."
+msgstr "归档 schema 或数组形状无效时抛出。"
+
+#: berliner.repair.parsec.parse_parsec_cmd_isochrone:1 of
+msgid "Parse one age block from an official PARSEC CMD isochrone file."
+msgstr "从官方 PARSEC CMD 等龄线文件中解析一个年龄块。"
+
+#: berliner.repair.parsec.parse_parsec_cmd_isochrone:3 of
+msgid "Official PARSEC CMD text output."
+msgstr "官方 PARSEC CMD 文本输出。"
+
+#: berliner.repair.parsec.parse_parsec_cmd_isochrone:5 of
+msgid "Target ``log10(age / yr)`` block."
+msgstr "目标 ``log10(age / yr)`` 块。"
+
+#: berliner.repair.parsec.parse_parsec_cmd_isochrone:8 of
+msgid ""
+"Columns ``initial_mass``, ``log_teff``, ``log_l``, ``log_g``, ``log_age`` "
+"and, when present in the CMD output, ``label``."
+msgstr ""
+"列 ``initial_mass``、``log_teff``、``log_l``、``log_g``、``log_age``，以及 CMD "
+"输出中存在时的 ``label``。"
+
+#: berliner.repair.parsec.parse_parsec_cmd_isochrone:13 of
+msgid "If no isochrone block is found."
+msgstr "未找到等龄线块时抛出。"
+
+#: berliner.repair.parsec.repair_parsec_grid:1 of
+msgid "Repair a PARSEC metallicity grid and optionally validate it."
+msgstr "修复一个 PARSEC 金属丰度网格，并可选地进行验证。"
+
+#: berliner.repair.parsec.repair_parsec_grid:3 of
+msgid "PARSEC track source (single rotation, extracted grid, or nested zip)."
+msgstr "PARSEC 轨迹数据源（单旋转、已解压网格或嵌套 zip）。"
+
+#: berliner.repair.parsec.repair_parsec_grid:5
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:14 of
+msgid "Output directory for repaired FITS files and ``repair_report.json``."
+msgstr "已修复 FITS 文件与 ``repair_report.json`` 的输出目录。"
+
+#: berliner.repair.parsec.repair_parsec_grid:7 of
+msgid "EEP specification; inferred from the source when omitted."
+msgstr "EEP 规范；省略时根据数据源推断。"
+
+#: berliner.repair.parsec.repair_parsec_grid:9 of
+msgid "Optional metric override."
+msgstr "可选的度量覆盖配置。"
+
+#: berliner.repair.parsec.repair_parsec_grid:11 of
+msgid "Subset of rotations to repair; all rotations by default."
+msgstr "要修复的旋转子集；默认修复全部旋转。"
+
+#: berliner.repair.parsec.repair_parsec_grid:13
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:18 of
+msgid "Whether to write repaired FITS products when ``out_dir`` is given."
+msgstr "给定 ``out_dir`` 时是否写出已修复的 FITS 产物。"
+
+#: berliner.repair.parsec.repair_parsec_grid:15 of
+msgid "Directory of official PARSEC CMD isochrones for acceptance tests."
+msgstr "用于验收测试的官方 PARSEC CMD 等龄线目录。"
+
+#: berliner.repair.parsec.repair_parsec_grid:17
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:22 of
+msgid "Isochrone age for official validation."
+msgstr "用于官方验证的等龄线年龄。"
+
+#: berliner.repair.parsec.repair_parsec_grid:19
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:24 of
+msgid "Isochrone contour interpolation default."
+msgstr "等龄线轮廓插值的默认方式。"
+
+#: berliner.repair.parsec.repair_parsec_grid:22 of
+msgid "Coverage, repaired rotations, report and optional validation metrics."
+msgstr "覆盖范围、已修复旋转、修复报告以及可选的验证指标。"
+
+#: berliner.repair.parsec.repair_parsec_grid:26 of
+msgid "If the source cannot be inspected or no rotations are repaired."
+msgstr "无法检查数据源或没有旋转被修复时抛出。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:1 of
+msgid "Repair Rosenfield et al. (2016) PARSEC v1.2S + COLIBRI tracks."
+msgstr "修复 Rosenfield et al. (2016) 的 PARSEC v1.2S + COLIBRI 轨迹。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:3 of
+msgid ""
+"The released tracks are MATCH EEP tracks with six native columns already "
+"spliced from PARSEC v1.2S and COLIBRI PR16.  This routine converts them back"
+" to physical columns, maps the R16 EEP boundaries to the PARSEC primary "
+"anchors (TPAGB onset and PostAGB end of the COLIBRI segment; using PARSEC "
+"v1.2s HB TPAGB ages for the HB subset) and resamples them onto "
+"``PARSEC_V12S_R16_SPEC``."
+msgstr ""
+"发布的轨迹是已由 PARSEC v1.2S 与 COLIBRI PR16 拼接而成的 MATCH EEP 轨迹，含六个原生列。本函数将其转换回物理列，将"
+" R16 的 EEP 边界映射到 PARSEC 主要锚点（COLIBRI 段的 TPAGB 起点与 PostAGB 终点；HB 子集使用 PARSEC "
+"v1.2s HB 的 TPAGB 年龄），并重采样到 ``PARSEC_V12S_R16_SPEC``。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:12 of
+msgid "Matching PARSEC v1.2s track archive providing HB TPAGB ages."
+msgstr "提供 HB TPAGB 年龄的对应 PARSEC v1.2s 轨迹归档。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:16 of
+msgid "EEP specification; defaults to ``PARSEC_V12S_R16_SPEC``."
+msgstr "EEP 规范；默认为 ``PARSEC_V12S_R16_SPEC``。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:20 of
+msgid "Directory of CMD v1.2s + COLIBRI PR16 isochrones for validation."
+msgstr "用于验证的 CMD v1.2s + COLIBRI PR16 等龄线目录。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:27 of
+msgid "Coverage, repaired rotation, report and optional validation metrics."
+msgstr "覆盖范围、已修复旋转、修复报告以及可选的验证指标。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:31 of
+msgid ""
+"If the source is not a Rosenfield2016 grid, metadata are inconsistent,     "
+"or no tracks are repaired."
+msgstr "数据源不是 Rosenfield2016 网格、元数据不一致或没有轨迹被修复时抛出。"
+
+#: berliner.repair.parsec.repair_parsec_rosenfield2016_grid:32 of
+msgid "If HB resampling or track recalibration fails."
+msgstr "HB 重采样或轨迹重新标定失败时抛出。"
+
+#: berliner.repair.parsec.repair_parsec_track:1 of
+msgid "Repair and EEP-resample one PARSEC TAB track."
+msgstr "修复并 EEP 重采样一条 PARSEC TAB 轨迹。"
+
+#: berliner.repair.parsec.repair_parsec_track:3 of
+msgid "Native PARSEC TAB columns."
+msgstr "原生 PARSEC TAB 列。"
+
+#: berliner.repair.parsec.repair_parsec_track:5 of
+msgid "Shared non-rotating HB grid used for low-mass tracks."
+msgstr "用于低质量轨迹的共享非旋转 HB 网格。"
+
+#: berliner.repair.parsec.repair_parsec_track:9 of
+msgid "EEP metric; defaults to ``spec.metric``."
+msgstr "EEP 度量；默认为 ``spec.metric``。"
+
+#: berliner.repair.parsec.repair_parsec_track:11 of
+msgid "Initial mass for report context."
+msgstr "用于报告上下文的初始质量。"
+
+#: berliner.repair.parsec.repair_parsec_track:13 of
+msgid "Rotation for report context."
+msgstr "用于报告上下文的旋转。"
+
+#: berliner.repair.parsec.repair_parsec_track:16 of
+msgid "Repaired columns, route and issues."
+msgstr "修复后的列、路线与问题。"
+
+#: berliner.repair.parsec.repair_parsec_track:18 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecTrackRepair\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.repair.parsec.ParsecTrackRepair\\``"
+
+#: berliner.repair.parsec.repair_parsec_track:20 of
+msgid "If primary events cannot be detected or required HB data are missing."
+msgstr "无法检测主要事件或缺少所需 HB 数据时抛出。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:1 of
+msgid "Write flattened repaired EEP tracks to a FITS binary table."
+msgstr "将展平的已修复 EEP 轨迹写入 FITS 二值表。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:3
+#: berliner.repair.parsec.write_raw_tracks_fits:3 of
+msgid "Output FITS path."
+msgstr "输出 FITS 路径。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:5 of
+msgid "``(initial_mass, columns)`` pairs sharing one EEP length."
+msgstr "共享同一 EEP 长度的 ``(initial_mass, columns)`` 对。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:7
+#: berliner.repair.parsec.write_raw_tracks_fits:7 of
+msgid "FITS header metadata."
+msgstr "FITS 表头元数据。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:10 of
+msgid "Written FITS path."
+msgstr "写入的 FITS 路径。"
+
+#: berliner.repair.parsec.write_eep_tracks_fits:14 of
+msgid "If tracks are empty or have inconsistent EEP lengths."
+msgstr "轨迹为空或 EEP 长度不一致时抛出。"
+
+#: berliner.repair.parsec.write_parsec_grid_npz:1 of
+msgid "Write one repaired PARSEC Z grid to a compact jam ``.npz`` archive."
+msgstr "将一个已修复的 PARSEC Z 网格写入紧凑的 jam ``.npz`` 归档。"
+
+#: berliner.repair.parsec.write_parsec_grid_npz:3 of
+msgid "Repaired grid result."
+msgstr "已修复的网格结果。"
+
+#: berliner.repair.parsec.write_parsec_grid_npz:5 of
+msgid "Output ``.npz`` path."
+msgstr "输出 ``.npz`` 路径。"
+
+#: berliner.repair.parsec.write_parsec_grid_npz:7 of
+msgid "Whether to include VLMS tracks in a separate group."
+msgstr "是否将 VLMS 轨迹包含在单独的分组中。"
+
+#: berliner.repair.parsec.write_parsec_grid_npz:9 of
+msgid "Whether to include the non-rotating HB grid in a separate ``hb_`` group."
+msgstr "是否将非旋转 HB 网格包含在单独的 ``hb_`` 分组中。"
+
+#: berliner.repair.parsec.write_raw_tracks_fits:1 of
+msgid "Write raw PARSEC tracks (for example VLMS) to a FITS table."
+msgstr "将原始 PARSEC 轨迹（例如 VLMS）写入 FITS 表。"
+
+#: berliner.repair.parsec.write_raw_tracks_fits:5 of
+msgid "``(initial_mass, columns)`` pairs with potentially different lengths."
+msgstr "长度可能不同的 ``(initial_mass, columns)`` 对。"
+
+#: berliner.repair.parsec.write_raw_tracks_fits:10 of
+msgid "Written path, or ``None`` when there are no raw tracks."
+msgstr "写入的路径；没有原始轨迹时为 ``None``。"
+
+#: berliner.repair.parsec.write_raw_tracks_fits:12 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\` \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pathlib.Path\\` \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+
 #: ../../api/repair.md:11
 #, python-brace-format
 msgid ""
-"This module is a planned placeholder for corrective track and isochrone "
-"processing. See {doc}`../scenarios/data-repair` for the intended scope and "
+"PARSEC grid repair and Rosenfield et al. (2016) recalibration are "
+"implemented; model-agnostic and MIST-specific repairs are planned. See "
+"{doc}`../scenarios/data-repair` for the intended scope and "
 "{doc}`../development/data-pipeline` for current PARSEC/MIST handling."
 msgstr ""
-"该模块是用于校正性演化轨迹和等龄线处理的计划占位符。预期范围见 {doc}`../scenarios/data-repair`，当前 "
-"PARSEC/MIST 处理方式见 {doc}`../development/data-pipeline`。"
+"PARSEC 网格修复与 Rosenfield et al. (2016) 重新标定已实现；与模型无关的修复和 MIST 专用修复尚在计划中。预期范围见"
+" {doc}`../scenarios/data-repair`，当前 PARSEC/MIST 处理方式见 {doc}`../development"
+"/data-pipeline`。"
 

@@ -61,6 +61,7 @@ _PARSEC_COLUMN_ALIASES = {
     "center_he4": ("XHE4_CEN", "HE_CEN"),
     "he_core_mass": ("M_CORE_HE",),
     "c_core_mass": ("M_CORE_C",),
+    "c_over_o": ("C_OVER_O", "C/O"),
 }
 
 
@@ -316,6 +317,8 @@ def save_mist_tracks_jam(
         "model": "MIST",
         "version": spec.version,
         "spec": spec.name,
+        "eep_status": "native",
+        "eep_origin": "native_mist_header_anchors",
         **composition,
         "schema": MIST_TRACK_JAM_SCHEMA,
     }

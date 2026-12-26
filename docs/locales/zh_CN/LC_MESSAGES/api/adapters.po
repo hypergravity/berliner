@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:41+0800\n"
+"POT-Creation-Date: 2026-12-26 04:54+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -35,60 +35,233 @@ msgstr "一个 MIST ``.track.eep`` 文件及其解析后的头部元数据。"
 msgid "Parameters"
 msgstr "参数"
 
-#: berliner.adapters.parsec.ParsecHBGrid:1 of
-msgid "Non-rotating PARSEC HB grid resampled onto an HB-local EEP grid."
-msgstr "重采样到 HB 局部 EEP 网格上的非旋转 PARSEC HB 网格。"
+#: berliner.adapters.parsec.ParsecFileInfo:1 of
+msgid "Metadata parsed from one native PARSEC track filename."
+msgstr "从一个原生 PARSEC 轨迹文件名解析出的元数据。"
+
+#: berliner.adapters.ParsecFileInfo.key:1 of
+msgid "Initial mass used as the track key."
+msgstr "用作轨迹键的初始质量。"
+
+#: berliner.adapters.parsec.convert_rosenfield2016_columns:1 of
+msgid "Convert Rosenfield et al. (2016) MATCH columns to PARSEC columns."
+msgstr "将 Rosenfield et al. (2016) MATCH 列转换为 PARSEC 列。"
+
+#: berliner.adapters.parsec.convert_rosenfield2016_columns:3 of
+msgid ""
+"Native columns ``logAge``, ``Mass``, ``logTe``, ``Mbol``, ``logg`` and "
+"``C/O``."
+msgstr "原生列 ``logAge``、``Mass``、``logTe``、``Mbol``、``logg`` 和 ``C/O``。"
+
+#: ../../api/adapters.md
+msgid "Returns"
+msgstr "返回"
+
+#: berliner.adapters.parsec.convert_rosenfield2016_columns:7 of
+msgid ""
+"Physical columns ``MASS``, ``AGE``, ``LOG_L``, ``LOG_TE``, ``LOG_G``, "
+"``LOG_R`` (radius in cm) and ``C_OVER_O``."
+msgstr ""
+"物理列 ``MASS``、``AGE``、``LOG_L``、``LOG_TE``、``LOG_G``、``LOG_R``（半径，单位 cm）和 "
+"``C_OVER_O``。"
 
 #: ../../api/adapters.md
 msgid "Return type"
 msgstr "返回类型"
 
-#: berliner.adapters.parsec.ParsecHBGrid.interpolate_at_mass:1
-#: berliner.adapters.parsec.build_eep_track:9
-#: berliner.adapters.parsec.read_parsec_columns:3
-#: berliner.adapters.parsec.read_parsec_table_file:1 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+#: berliner.adapters.parsec.convert_rosenfield2016_columns:10
+#: berliner.adapters.parsec.read_parsec_columns:8
+#: berliner.adapters.parsec.read_parsec_table_file:8 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]`"
 
-#: berliner.adapters.parsec.build_eep_track:1 of
-msgid "Build one MIST-style EEP track from a PARSEC TAB track."
-msgstr "从一条 PARSEC TAB 演化轨迹构建一条 MIST 风格的 EEP 演化轨迹。"
+#: ../../api/adapters.md
+msgid "Raises"
+msgstr "异常"
 
-#: berliner.adapters.parsec.build_eep_track:3 of
-msgid "Current output runs from EEP 1 through the TPAGB anchor (808).  For low-mass tracks ending at RGBTip, the shared non-rotating HB track is interpolated at M_TRGB and attached; the 26-EEP RGBTip->ZACHeB interval is linearly bridged because PARSEC interrupts the track during the helium flash."
-msgstr "当前输出从 EEP 1 延伸到 TPAGB 锚点（808）。对于终止于 RGBTip 的低质量演化轨迹，会在 M_TRGB 处对共享的非旋转 HB 演化轨迹进行插值并拼接；由于 PARSEC 在氦闪期间中断了演化轨迹，26 个 EEP 的 RGBTip->ZACHeB 区间采用线性桥接。"
+#: berliner.adapters.parsec.convert_rosenfield2016_columns:12 of
+msgid "If a required native column is missing."
+msgstr "缺少必需的原始列时抛出。"
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids:1 of
+msgid "Iterate over rotation grids in a PARSEC source."
+msgstr "遍历 PARSEC 数据源中的各旋转网格。"
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids:3 of
+msgid ""
+"Yields one rotation at a time so large nested archives are not loaded into "
+"memory simultaneously."
+msgstr "一次产出一个旋转，避免将大型嵌套归档同时载入内存。"
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids:6 of
+msgid ""
+"Single rotation directory/zip, extracted multi-rotation directory, or "
+"official nested ``ALL_ROT_Z...zip`` archive."
+msgstr "单个旋转的目录/zip、已解压的多旋转目录，或官方嵌套 ``ALL_ROT_Z...zip`` 归档。"
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids:9 of
+msgid "Optional subset of rotation values to load."
+msgstr "可选：只加载指定子集的旋转值。"
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids of
+msgid "Yields"
+msgstr "产出"
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids:12 of
+msgid ""
+"*tuple[float, dict[str, dict[str, np.ndarray]], dict[str, dict[str, "
+"np.ndarray]]]* -- ``(rotation, tab_tracks, hb_tracks)``."
+msgstr ""
+"*tuple[float, dict[str, dict[str, np.ndarray]], dict[str, dict[str, "
+"np.ndarray]]]* -- ``(rotation, tab_tracks, hb_tracks)``."
+
+#: berliner.adapters.parsec.iter_parsec_rotation_grids:14
+#: berliner.adapters.parsec.list_parsec_rotation_files:13 of
+msgid "If the source does not exist or has an unsupported layout."
+msgstr "数据源不存在或布局不受支持时抛出。"
+
+#: berliner.adapters.parsec.list_parsec_rotation_files:1 of
+msgid "List native track filenames grouped by rotation without parsing data."
+msgstr "不解析数据，只按旋转分组列出原生轨迹文件名。"
+
+#: berliner.adapters.parsec.list_parsec_rotation_files:3 of
+msgid ""
+"Supports a single rotation directory/zip, an extracted multi-rotation "
+"directory, and the official nested ``ALL_ROT_Z...zip`` archives."
+msgstr "支持单个旋转的目录/zip、已解压的多旋转目录，以及官方嵌套 ``ALL_ROT_Z...zip`` 归档。"
+
+#: berliner.adapters.parsec.list_parsec_rotation_files:6 of
+msgid "PARSEC track source."
+msgstr "PARSEC 轨迹数据源。"
+
+#: berliner.adapters.parsec.list_parsec_rotation_files:9 of
+msgid "Sorted native track filenames for each rotation value."
+msgstr "每个旋转值对应的、已排序的原生轨迹文件名列表。"
+
+#: berliner.adapters.parsec.list_parsec_rotation_files:11 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]\\]`"
+
+#: berliner.adapters.parsec.load_parsec_hb_tracks:1 of
+msgid "Load only HB-track columns from a PARSEC rotation source."
+msgstr "仅从 PARSEC 旋转数据源加载 HB 轨迹列。"
+
+#: berliner.adapters.parsec.load_parsec_hb_tracks:3 of
+msgid "PARSEC directory, zip archive or tar archive."
+msgstr "PARSEC 目录、zip 归档或 tar 归档。"
+
+#: berliner.adapters.parsec.load_parsec_hb_tracks:6 of
+msgid ""
+"HB columns keyed by base filename.  TAB files are not parsed, which avoids "
+"loading large grids when only HB anchors are needed."
+msgstr "以基础文件名为键的 HB 列。不会解析 TAB 文件，从而在只需要 HB 锚点时避免加载大型网格。"
+
+#: berliner.adapters.parsec.load_parsec_hb_tracks:9 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`dict\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
 
 #: berliner.adapters.parsec.load_parsec_rotation_grid:1 of
-msgid "Load TAB and HB columns from a directory or a PARSEC zip file."
-msgstr "从目录或 PARSEC zip 文件中加载 TAB 和 HB 列。"
+msgid "Load TAB and HB columns from a rotation directory, zip or tar."
+msgstr "从旋转目录、zip 或 tar 中加载 TAB 与 HB 列。"
 
 #: berliner.adapters.parsec.load_parsec_rotation_grid:3 of
-msgid "Returns ``(tab_tracks, hb_tracks)`` keyed by filename."
-msgstr "返回以文件名为键的 ``(tab_tracks, hb_tracks)``。"
+msgid "Directory, zip archive or tar archive containing a single rotation grid."
+msgstr "包含单个旋转网格的目录、zip 归档或 tar 归档。"
 
-#: berliner.adapters.parsec.load_parsec_rotation_grid:5 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\, \\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ \\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\, \\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]`"
+#: berliner.adapters.parsec.load_parsec_rotation_grid:7 of
+msgid "``(tab_tracks, hb_tracks)`` keyed by base filename."
+msgstr "以基础文件名为键的 ``(tab_tracks, hb_tracks)``。"
+
+#: berliner.adapters.parsec.load_parsec_rotation_grid:9 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]\\, "
+"\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]\\, "
+"\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+"\\:py\\:class\\:\\`\\~numpy.ndarray\\`\\]\\]\\]`"
+
+#: berliner.adapters.parsec.load_parsec_rotation_grid:11 of
+msgid "If the source is neither a directory nor an archive."
+msgstr "数据源既不是目录也不是归档时抛出。"
 
 #: berliner.adapters.parsec.parse_parsec_filename:1 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.parsec.ParsecFileInfo\\` \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.parsec.ParsecFileInfo\\` \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgid "Parse one PARSEC TAB/HB/DAT filename."
+msgstr "解析一个 PARSEC TAB/HB/DAT 文件名。"
+
+#: berliner.adapters.parsec.parse_parsec_filename:3 of
+msgid "File name or path."
+msgstr "文件名或路径。"
+
+#: berliner.adapters.parsec.parse_parsec_filename:6 of
+msgid "Parsed metadata, or ``None`` for merge-only or unrelated files."
+msgstr "解析得到的元数据；对于仅用于合并或无关的文件返回 ``None``。"
+
+#: berliner.adapters.parsec.parse_parsec_filename:8 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.parsec.ParsecFileInfo\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.parsec.ParsecFileInfo\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 
 #: berliner.adapters.parsec.parsec_spec_from_version:1 of
+msgid "Return the versioned PARSEC EEP specification for a format version."
+msgstr "返回给定格式版本对应的带版本 PARSEC EEP 规范。"
+
+#: berliner.adapters.parsec.parsec_spec_from_version:3 of
+msgid ""
+"PARSEC format version (``\"v1.2s\"``, ``\"v2.0\"``, or "
+"``\"rosenfield2016\"``)."
+msgstr "PARSEC 格式版本（``\"v1.2s\"``、``\"v2.0\"`` 或 ``\"rosenfield2016\"``）。"
+
+#: berliner.adapters.parsec.parsec_spec_from_version:7 of
+msgid ""
+"Matching versioned EEP convention.  The released Rosenfield et al. (2016) "
+"MATCH rows map to the native-row ``parsec_v1.2s_r16`` spec; berliner's "
+"recalibrated grid uses ``parsec_v1.2s_r16_bln``."
+msgstr ""
+"对应的带版本 EEP 约定。发布的 Rosenfield et al. (2016) MATCH 行对应原行号规范 "
+"``parsec_v1.2s_r16``；berliner 重新标定的网格使用 ``parsec_v1.2s_r16_bln``。"
+
+#: berliner.adapters.parsec.parsec_spec_from_version:11 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.coordinates.eep.EEPSpec\\``"
 
-#: berliner.adapters.parsec.process_parsec_z_grid:1 of
-msgid "Process PARSEC grids for one metallicity."
-msgstr "处理单个金属丰度的 PARSEC 网格。"
-
-#: berliner.adapters.parsec.process_parsec_z_grid:3 of
-msgid "``parsec_dir`` may be a directory of ``VAR_ROT*.zip``/extracted rotation grids (PARSEC v2.0), or a single grid directory/zip (PARSEC v1.2s)."
-msgstr "``parsec_dir`` 可以是包含 ``VAR_ROT*.zip``/已解压旋转网格的目录（PARSEC v2.0），也可以是单个网格目录/zip 文件（PARSEC v1.2s）。"
-
-#: berliner.adapters.parsec.process_parsec_z_grid:6 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`object\\`\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`object\\`\\]`"
+#: berliner.adapters.parsec.parsec_spec_from_version:13 of
+msgid "If the version is unknown."
+msgstr "版本未知时抛出。"
 
 #: berliner.adapters.mist.read_mist_eep_track:1 of
 msgid "Read a MIST ``.track.eep`` file and parse its EEP header anchors."
@@ -99,14 +272,42 @@ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.m
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~berliner.adapters.mist.MistTrack\\``"
 
 #: berliner.adapters.parsec.read_parsec_columns:1 of
-msgid "Read a PARSEC TAB/HB/DAT file into a dict of column arrays."
-msgstr "将 PARSEC TAB/HB/DAT 文件读入列数组字典。"
+msgid "Read a PARSEC TAB/HB/DAT file into a column mapping."
+msgstr "将 PARSEC TAB/HB/DAT 文件读入列映射。"
+
+#: berliner.adapters.parsec.read_parsec_columns:3 of
+msgid "File path or text/binary stream."
+msgstr "文件路径或文本/二进制流。"
+
+#: berliner.adapters.parsec.read_parsec_columns:6 of
+msgid "Column arrays keyed by the native PARSEC header names."
+msgstr "以原生 PARSEC 表头名为键的列数组。"
+
+#: berliner.adapters.parsec.read_parsec_columns:10 of
+msgid "If the data column count does not match the header."
+msgstr "数据列数与表头不匹配时抛出。"
+
+#: berliner.adapters.parsec.read_parsec_table_file:1 of
+msgid "Read one PARSEC table file from disk."
+msgstr "从磁盘读取一个 PARSEC 表格文件。"
+
+#: berliner.adapters.parsec.read_parsec_table_file:3 of
+msgid "Native PARSEC text file."
+msgstr "原生 PARSEC 文本文件。"
+
+#: berliner.adapters.parsec.read_parsec_table_file:6 of
+msgid "Column arrays keyed by native column name."
+msgstr "以原始列名为键的列数组。"
 
 #: berliner.adapters.mist.validate_mist_track:1 of
 msgid "Re-run physical anchor validation for a parsed MIST track."
 msgstr "对已解析的 MIST 演化轨迹重新执行物理锚点校验。"
 
 #: berliner.adapters.mist.validate_mist_track:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+msgstr ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
 

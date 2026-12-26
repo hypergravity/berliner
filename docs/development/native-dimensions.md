@@ -49,8 +49,9 @@ Non-goals:
 | --- | --- | --- | --- | --- |
 | MIST | v2.5 | `feh`, `alpha_feh`, `vvcrit` | 17 `[Fe/H]`, 5 `[alpha/Fe]` (-0.2 to +0.6), 2 `vvcrit` (0.0, 0.4); 168 archives (2 `alpha_feh=+0.6` cells absent) | `raw/mist/v2.5/tracks/` |
 | MIST | v1.2 | `feh`, `vvcrit` | 15 `[Fe/H]`, 2 `v/vcrit`; `[alpha/Fe]` fixed at 0 | `raw/mist/v1.2/tracks/` |
-| PARSEC | v2.0 | `Z`, `rotation` | 13 `Z`; 7 rotations at solar `Z` (0.0, 0.3, 0.6, 0.8, 0.9, 0.95, 0.99) | `raw/parsec/v2.0/tracks/`, FITS under `docker/parsec_eep_v2.0/` |
+| PARSEC | v2.0 | `Z`, `rotation` | 13 `Z`; 7 rotations at solar `Z` (0.0, 0.3, 0.6, 0.8, 0.9, 0.95, 0.99) | `raw/parsec/v2.0/tracks/`, repaired FITS under `processed/parsec/v2.0/` |
 | PARSEC | v1.2s | `Z` | 15 `Z` | `raw/parsec/v1.2s/tracks/` |
+| PARSEC + COLIBRI | v1.2s + PR16 | `Z` | 15 `Z`; COLIBRI TP-AGB to `PostAGB = 1409` | `raw/parsec/rosenfield2016/` |
 | Dartmouth | TBD | `feh`, `alpha_feh` (TBD) | not downloaded | planned |
 | BaSTI | v2 | `feh`, `alpha_feh` (TBD) | not downloaded | planned |
 | YaPSI | 2017 | `feh`, helium `Y` | 19 `[Fe/H]`, `Y=0.28` bundle | planned; source URL unavailable on 2026-12-24 |

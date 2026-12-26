@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berliner 2026.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:18+0800\n"
+"POT-Creation-Date: 2026-12-26 04:54+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -25,11 +25,10 @@ msgstr "数据根目录与仓库布局"
 
 #: ../../data/repository.md:3
 msgid ""
-"berliner keeps large model products outside the package in a configurable"
-" data root, maintained as the `berliner-data` repository. Upstream "
-"archives are kept under `raw/`, normalized loader-ready products live "
-"under `jam/`, and provenance material lives under `manifests/` and "
-"`checksums/`."
+"berliner keeps large model products outside the package in a configurable "
+"data root, maintained as the `berliner-data` repository. Upstream archives "
+"are kept under `raw/`, normalized loader-ready products live under `jam/`, "
+"and provenance material lives under `manifests/` and `checksums/`."
 msgstr ""
 "berliner 将大型模型产物放在包外可配置的数据根目录中，由 `berliner-data` 仓库维护。上游归档保存在 `raw/` "
 "下，归一化、可直接加载的产物放在 `jam/` 下，provenance 材料放在 `manifests/` 和 `checksums/` 下。"
@@ -40,8 +39,8 @@ msgstr "从 raw 归档到 jam 产物再到 berliner loader"
 
 #: ../../data/repository.md:12
 msgid ""
-"The offline data flow: immutable `raw/` archives are converted by "
-"pipeline scripts into `jam/` products that the package loaders consume."
+"The offline data flow: immutable `raw/` archives are converted by pipeline "
+"scripts into `jam/` products that the package loaders consume."
 msgstr "离线数据流：不可变的 `raw/` 归档经流程脚本转换为 `jam/` 产物，供包内 loader 使用。"
 
 #: ../../data/repository.md:16
@@ -70,9 +69,8 @@ msgstr "`$XDG_DATA_HOME/berliner`。"
 
 #: ../../data/repository.md:25
 msgid ""
-"The cache root follows the same pattern with `BERLINER_CACHE_DIR`, "
-"`[cache] dir`, and `$XDG_CACHE_HOME/berliner` through "
-"`berliner.data.cache_root`."
+"The cache root follows the same pattern with `BERLINER_CACHE_DIR`, `[cache] "
+"dir`, and `$XDG_CACHE_HOME/berliner` through `berliner.data.cache_root`."
 msgstr ""
 "缓存根目录遵循相同模式：`BERLINER_CACHE_DIR`、`[cache] dir` 和 "
 "`$XDG_CACHE_HOME/berliner`，通过 `berliner.data.cache_root` 访问。"
@@ -142,49 +140,55 @@ msgid "`jam/bc/mist/v<version>/<filter_set>.npz`"
 msgstr "`jam/bc/mist/v<version>/<filter_set>.npz`"
 
 #: ../../data/repository.md:41
+msgid "`model_grid_jam_path(spec, *parts, root=None)`"
+msgstr "`model_grid_jam_path(spec, *parts, root=None)`"
+
+#: ../../data/repository.md:41
+msgid "`jam/model_grid/<spec>/...`"
+msgstr "`jam/model_grid/<spec>/...`"
+
+#: ../../data/repository.md:42
 msgid "`mist_tracks_jam_path(version, name, root=None)`"
 msgstr "`mist_tracks_jam_path(version, name, root=None)`"
 
-#: ../../data/repository.md:41
-msgid "`jam/tracks/mist/v<version>/<name>.npz`"
-msgstr "`jam/tracks/mist/v<version>/<name>.npz`"
+#: ../../data/repository.md:42
+msgid "`jam/model_grid/mist_v<version>/<name>.npz`"
+msgstr "`jam/model_grid/mist_v<version>/<name>.npz`"
 
-#: ../../data/repository.md:59
+#: ../../data/repository.md:60
 msgid "Repository layout"
 msgstr "仓库布局"
 
-#: ../../data/repository.md:72
+#: ../../data/repository.md:73
 msgid ""
-"`raw/` is never modified by berliner code. Each model/version folder has "
-"a README with exact source URLs, archive sizes, SHA-256 and download "
-"status."
+"`raw/` is never modified by berliner code. Each model/version folder has a "
+"README with exact source URLs, archive sizes, SHA-256 and download status."
 msgstr "`raw/` 不会被 berliner 代码修改。每个模型/版本目录都有 README，列出确切的源 URL、归档大小、SHA-256 和下载状态。"
 
-#: ../../data/repository.md:74
+#: ../../data/repository.md:75
 #, python-brace-format
 msgid ""
-"`jam/` is produced only by scripts under `scripts/`; it contains "
-"`jam/bc/` (see {doc}`bc`) and `jam/tracks/` (see {doc}`tracks`)."
+"`jam/` is produced only by scripts under `scripts/`; it contains `jam/bc/` "
+"(see {doc}`bc`) and `jam/model_grid/<eep_spec>/` (see {doc}`tracks`)."
 msgstr ""
-"`jam/` 只由 `scripts/` 下的脚本生成；其中包含 `jam/bc/`（见 {doc}`bc`）和 `jam/tracks/`（见 "
-"{doc}`tracks`）。"
+"`jam/` 只由 `scripts/` 下的脚本生成；其中包含 `jam/bc/`（见 {doc}`bc`）和 "
+"`jam/model_grid/<eep_spec>/`（见 {doc}`tracks`）。"
 
-#: ../../data/repository.md:76
+#: ../../data/repository.md:77
 msgid ""
-"`manifests/` stores JSON records: `download_manifest.json` plus per-model"
-" manifests such as `mist_bc_manifest.json`, `mist_rerun_manifest.json`, "
+"`manifests/` stores JSON records: `download_manifest.json` plus per-model "
+"manifests such as `mist_bc_manifest.json`, `mist_rerun_manifest.json`, "
 "`ybc_manifest.json`, `parsec_isochrones_manifest.json`, "
-"`dartmouth_manifest.json`, `basti_manifest.json`, `bhac15_manifest.json`,"
-" `lachesis_grids_manifest.json`, and `yapsi_manifest.json`. Records carry"
-" `updated_at`, source page, and per-target URL/path/size/checksum/status "
+"`dartmouth_manifest.json`, `basti_manifest.json`, `bhac15_manifest.json`, "
+"`lachesis_grids_manifest.json`, and `yapsi_manifest.json`. Records carry "
+"`updated_at`, source page, and per-target URL/path/size/checksum/status "
 "fields."
 msgstr ""
 "`manifests/` 存储 JSON 记录：`download_manifest.json` 以及按模型划分的 manifest，例如 "
 "`mist_bc_manifest.json`、`mist_rerun_manifest.json`、`ybc_manifest.json`、`parsec_isochrones_manifest.json`、`dartmouth_manifest.json`、`basti_manifest.json`、`bhac15_manifest.json`、`lachesis_grids_manifest.json`"
-" 和 `yapsi_manifest.json`。记录包含 `updated_at`、来源页面以及每个目标的 "
-"URL/路径/大小/校验和/状态字段。"
+" 和 `yapsi_manifest.json`。记录包含 `updated_at`、来源页面以及每个目标的 URL/路径/大小/校验和/状态字段。"
 
-#: ../../data/repository.md:83
+#: ../../data/repository.md:84
 msgid ""
 "`checksums/` holds SHA-256 lists: the aggregate `SHA256SUMS` for raw "
 "archives plus per-source files such as `MIST_BC_SHA256SUMS`, "
@@ -196,47 +200,45 @@ msgstr ""
 "`MIST_BC_SHA256SUMS`、`PARSEC_ISOCHRONES_SHA256SUMS`、`YBC_SHA256SUMS`、`BASTI_SHA256SUMS`、`DARTMOUTH_SHA256SUMS`、`BHAC15_SHA256SUMS`"
 " 和 `LACHESIS_GRIDS_SHA256SUMS`。"
 
-#: ../../data/repository.md:88
+#: ../../data/repository.md:89
 #, python-brace-format
 msgid ""
 "`scripts/` contains the acquisition and build scripts described in "
 "{doc}`provenance`."
 msgstr "`scripts/` 包含 {doc}`provenance` 中介绍的数据获取与构建脚本。"
 
-#: ../../data/repository.md:91
+#: ../../data/repository.md:92
 msgid "Raw sources and references"
 msgstr "原始数据来源与参考文献"
 
-#: ../../data/repository.md:93
+#: ../../data/repository.md:94
 #, python-brace-format
 msgid ""
-"Source pages, download locations, and reference publications for the "
-"stellar model grids are collected in {doc}`tracks`, and the bolometric-"
-"correction sources are in {doc}`bc`. Every `raw/` folder also carries a "
-"`README.md` with the exact per-file source URL, size, SHA-256, and "
-"download status (for example `raw/mist/v2.5/bc/README.md`)."
+"Source pages, download locations, and reference publications for the stellar"
+" model grids are collected in {doc}`tracks`, and the bolometric-correction "
+"sources are in {doc}`bc`. Every `raw/` folder also carries a `README.md` "
+"with the exact per-file source URL, size, SHA-256, and download status (for "
+"example `raw/mist/v2.5/bc/README.md`)."
 msgstr ""
-"恒星模型网格的来源页面、下载位置与参考文献汇集在 {doc}`tracks` 中，热改正数据来源见 {doc}`bc`。每个 `raw/` "
-"目录也带有 `README.md`，记录逐文件的来源 URL、大小、SHA-256 和下载状态（例如 "
-"`raw/mist/v2.5/bc/README.md`）。"
+"恒星模型网格的来源页面、下载位置与参考文献汇集在 {doc}`tracks` 中，热改正数据来源见 {doc}`bc`。每个 `raw/` 目录也带有 "
+"`README.md`，记录逐文件的来源 URL、大小、SHA-256 和下载状态（例如 `raw/mist/v2.5/bc/README.md`）。"
 
-#: ../../data/repository.md:99
+#: ../../data/repository.md:100
 msgid "Online download path"
 msgstr "在线下载路径"
 
-#: ../../data/repository.md:101
+#: ../../data/repository.md:102
 #, python-brace-format
 msgid ""
-"The offline data root is complemented by `berliner.download`, an "
-"independent online module for PARSEC CMD isochrones and MIST "
-"isochrone/track downloads. It returns Astropy `Table` objects and raises "
-"`WebDownloadError` on network or parsing failures; it is not coupled to "
-"the offline adapter or isochrone stages. See {doc}`../api/download` for "
-"the function signatures and {doc}`../development/architecture` for the "
-"layering rules."
+"The offline data root is complemented by `berliner.download`, an independent"
+" online module for PARSEC CMD isochrones and MIST isochrone/track downloads."
+" It returns Astropy `Table` objects and raises `WebDownloadError` on network"
+" or parsing failures; it is not coupled to the offline adapter or isochrone "
+"stages. See {doc}`../api/download` for the function signatures and "
+"{doc}`../development/architecture` for the layering rules."
 msgstr ""
 "离线数据根目录由 `berliner.download` 补充，这是一个独立的在线模块，用于下载 PARSEC CMD 等龄线和 MIST "
-"等龄线/演化轨迹。它返回 Astropy `Table` 对象，网络或解析失败时抛出 `WebDownloadError`；它不与离线 "
-"adapter 或等龄线阶段耦合。函数签名见 {doc}`../api/download`，分层规则见 "
+"等龄线/演化轨迹。它返回 Astropy `Table` 对象，网络或解析失败时抛出 `WebDownloadError`；它不与离线 adapter "
+"或等龄线阶段耦合。函数签名见 {doc}`../api/download`，分层规则见 "
 "{doc}`../development/architecture`。"
 

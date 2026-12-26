@@ -22,14 +22,17 @@ EEP definitions are versioned per model:
 
 | Model | Version | Spec |
 | --- | --- | --- |
-| MIST | 1.2 | `MIST_V12_SPEC` |
-| MIST | 2.5 | `MIST_V25_SPEC` |
-| PARSEC | 1.2s | `PARSEC_V12S_SPEC` |
-| PARSEC | 2.0 | `PARSEC_V20_SPEC` |
+| MIST | 1.2 | `mist_v1.2` |
+| MIST | 2.5 | `mist_v2.5` |
+| PARSEC | 1.2s | `parsec_v1.2s_bln` |
+| PARSEC | 2.0 | `parsec_v2.0_bln` |
 
-The models do not cover the same EEP extent: MIST tracks extend beyond
-`TPAGB = 808` into post-AGB/WD-cooling indices, while the current PARSEC
-products stop at 808. Comparisons therefore use the shared `1–808` interval:
+The PARSEC v1.2s + COLIBRI PR16 grid (`parsec_v1.2s_r16_bln`) extends the
+PARSEC sequence to `PostAGB = 1409`; the raw released MATCH grid is
+`parsec_v1.2s_r16` (`eep = 1..N` row number). The models do not cover the same
+EEP extent: MIST tracks extend beyond `TPAGB = 808` into post-AGB/WD-cooling
+indices, while the PARSEC v1.2s and v2.0 products stop at 808. Comparisons
+therefore use the shared `1–808` interval:
 
 ```{code-cell} python
 import matplotlib.pyplot as plt

@@ -38,7 +38,8 @@ The cache root follows the same pattern with `BERLINER_CACHE_DIR`,
 | `jam_path(*parts, root=None)` | `<data_root>/jam/...` |
 | `ybc_jam_path(filter_set, release=..., root=None)` | `jam/bc/ybc/<release>/<filter_set>.npz` |
 | `mist_bc_jam_path(version, filter_set, root=None)` | `jam/bc/mist/v<version>/<filter_set>.npz` |
-| `mist_tracks_jam_path(version, name, root=None)` | `jam/tracks/mist/v<version>/<name>.npz` |
+| `model_grid_jam_path(spec, *parts, root=None)` | `jam/model_grid/<spec>/...` |
+| `mist_tracks_jam_path(version, name, root=None)` | `jam/model_grid/mist_v<version>/<name>.npz` |
 
 ```python
 from berliner.data import mist_tracks_jam_path, raw_path
@@ -60,7 +61,7 @@ track_file = mist_tracks_jam_path(
 
 ```text
 raw/          immutable upstream archives, one README per model/version
-jam/          normalized loader-ready products (bc/, tracks/)
+jam/          normalized loader-ready products (bc/, model_grid/)
 manifests/    machine-readable provenance and download manifests
 checksums/    SHA-256 checksum lists
 scripts/      reproducible data-pipeline scripts
@@ -72,7 +73,7 @@ manuscript/   paper draft and task status
 - `raw/` is never modified by berliner code. Each model/version folder has a
   README with exact source URLs, archive sizes, SHA-256 and download status.
 - `jam/` is produced only by scripts under `scripts/`; it contains `jam/bc/`
-  (see {doc}`bc`) and `jam/tracks/` (see {doc}`tracks`).
+  (see {doc}`bc`) and `jam/model_grid/<eep_spec>/` (see {doc}`tracks`).
 - `manifests/` stores JSON records: `download_manifest.json` plus per-model
   manifests such as `mist_bc_manifest.json`, `mist_rerun_manifest.json`,
   `ybc_manifest.json`, `parsec_isochrones_manifest.json`,

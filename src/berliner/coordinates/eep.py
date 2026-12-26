@@ -4,12 +4,21 @@ The module separates the generic EEP algorithms (primary-anchor detection,
 secondary-EEP spacing metric and resampling) from model/version-specific
 knowledge (column names, primary-anchor layout, metric configuration).
 
-Supported conventions:
+The ``_bln`` suffix marks berliner canonical EEP definitions that berliner
+itself derives or recalibrates; grids shipped with the released EEP rows
+unchanged (MIST ``.track.eep`` and the Rosenfield et al. 2016 MATCH rows) keep
+their native name without the suffix:
 
-* ``mist_v1.2`` -- MIST v1.2 EEP tracks
-* ``mist_v2.5`` -- MIST v2.5 EEP tracks
-* ``parsec_v1.2s`` -- PARSEC v1.2s tracks (degraded metric: no LOG_TC/LOG_RHC)
-* ``parsec_v2.0`` -- PARSEC v2.0 tracks
+* ``mist_v1.2`` -- MIST v1.2 tracks (native header anchors)
+* ``mist_v2.5`` -- MIST v2.5 tracks (native header anchors)
+* ``parsec_v1.2s_r16`` -- Rosenfield et al. (2016) MATCH rows kept as shipped
+  (EEP = 1-based row number ``1..N``)
+* ``parsec_v1.2s_bln`` -- PARSEC v1.2s tracks (derived; degraded metric:
+  no LOG_TC/LOG_RHC)
+* ``parsec_v2.0_bln`` -- PARSEC v2.0 tracks (derived)
+* ``parsec_v1.2s_r16_bln`` -- PARSEC v1.2S + COLIBRI PR16 tracks from
+  Rosenfield et al. (2016), re-calibrated onto PARSEC anchors with the
+  COLIBRI TP-AGB segment spanning TPAGB (808) to PostAGB (1409)
 """
 
 from __future__ import annotations
@@ -150,6 +159,23 @@ _PARSEC_V12S_COLUMNS = {
 _PARSEC_HB_LOCAL_ANCHORS = {"ZACHeB": 1, "TACHeB": 77, "TPAGB": 178}
 HB_GLOBAL_EEP_OFFSET = 630  # local EEP 1 -> global MIST EEP 631
 
+# Rosenfield et al. (2016) tracks add a COLIBRI TP-AGB segment after the
+# PARSEC TPAGB anchor.  The released COLIBRI track ends at FIN in the same
+# physical state as the MIST v2.5 PostAGB anchor, so the R16 convention keeps
+# the standard primary anchors and extends TPAGB -> PostAGB (808 -> 1409).
+_PARSEC_R16_ANCHORS = {**BASE_ANCHOR_INDEX, "PostAGB": 1409}
+_PARSEC_R16_COLUMNS = {
+    "mass": ("MASS", "Mass"),
+    "age": ("AGE",),
+    "log_l": ("LOG_L",),
+    "log_teff": ("LOG_TE",),
+    "log_g": ("LOG_G",),
+    "log_radius": ("LOG_R",),
+    "c_over_o": ("C_OVER_O", "C/O"),
+}
+
+# MIST tracks ship with their native EEP rows; berliner has not re-derived
+# them yet, so the spec keeps the native name without the ``_bln`` suffix.
 MIST_V12_SPEC = EEPSpec(
     name="mist_v1.2",
     family="mist",
@@ -172,8 +198,33 @@ MIST_V25_SPEC = EEPSpec(
     reads_header_anchors=True,
 )
 
+# Rosenfield et al. (2016) MATCH tracks ship as equally spaced EEP rows; the
+# native grid keeps them unchanged with EEP = 1-based row number (1..N).
+PARSEC_V12S_R16_NATIVE_ANCHORS = {
+    "PreMS": 1,
+    "ZAMS": 201,
+    "IAMS": 401,
+    "TAMS": 601,
+    "RGBTip": 1101,
+    "ZACHeB": 1131,
+    "TACHeB": 1631,
+    "TPAGB": 1731,
+    "PostAGB": 1930,
+}
+PARSEC_V12S_R16_NATIVE_SPEC = EEPSpec(
+    name="parsec_v1.2s_r16",
+    family="parsec",
+    version="1.2s_r16",
+    columns=_PARSEC_R16_COLUMNS,
+    anchors=PARSEC_V12S_R16_NATIVE_ANCHORS,
+    metric=PARSEC_V12S_METRIC,
+    iams_xc_threshold=0.30,
+    hb_local_anchors=_PARSEC_HB_LOCAL_ANCHORS,
+    hb_global_offset=HB_GLOBAL_EEP_OFFSET,
+)
+
 PARSEC_V12S_SPEC = EEPSpec(
-    name="parsec_v1.2s",
+    name="parsec_v1.2s_bln",
     family="parsec",
     version="1.2s",
     columns=_PARSEC_V12S_COLUMNS,
@@ -185,7 +236,7 @@ PARSEC_V12S_SPEC = EEPSpec(
 )
 
 PARSEC_V20_SPEC = EEPSpec(
-    name="parsec_v2.0",
+    name="parsec_v2.0_bln",
     family="parsec",
     version="2.0",
     columns=_PARSEC_V20_COLUMNS,
@@ -196,24 +247,53 @@ PARSEC_V20_SPEC = EEPSpec(
     hb_global_offset=HB_GLOBAL_EEP_OFFSET,
 )
 
+PARSEC_V12S_R16_SPEC = EEPSpec(
+    name="parsec_v1.2s_r16_bln",
+    family="parsec",
+    version="1.2s_r16",
+    columns=_PARSEC_R16_COLUMNS,
+    anchors=_PARSEC_R16_ANCHORS,
+    metric=PARSEC_V12S_METRIC,
+    iams_xc_threshold=0.30,
+    hb_local_anchors=_PARSEC_HB_LOCAL_ANCHORS,
+    hb_global_offset=HB_GLOBAL_EEP_OFFSET,
+)
+
 _EEP_SPECS = {
     spec.name: spec
-    for spec in (MIST_V12_SPEC, MIST_V25_SPEC, PARSEC_V12S_SPEC, PARSEC_V20_SPEC)
+    for spec in (
+        MIST_V12_SPEC,
+        MIST_V25_SPEC,
+        PARSEC_V12S_R16_NATIVE_SPEC,
+        PARSEC_V12S_SPEC,
+        PARSEC_V20_SPEC,
+        PARSEC_V12S_R16_SPEC,
+    )
 }
 
+# Legacy alias spellings resolve to the native specs; canonical berliner
+# outputs are the ``*_bln`` names, and the raw R16 grid keeps ``parsec_v1.2s_r16``.
 _EEP_SPEC_ALIASES = {
-    "mist_v1.2": MIST_V12_SPEC,
     "mist_1.2": MIST_V12_SPEC,
     "mistv1.2": MIST_V12_SPEC,
-    "mist_v2.5": MIST_V25_SPEC,
+    "mist_v1.2_bln": MIST_V12_SPEC,
     "mist_2.5": MIST_V25_SPEC,
     "mistv2.5": MIST_V25_SPEC,
+    "mist_v2.5_bln": MIST_V25_SPEC,
     "parsec_v1.2s": PARSEC_V12S_SPEC,
     "parsec_1.2s": PARSEC_V12S_SPEC,
     "parsecv1.2s": PARSEC_V12S_SPEC,
     "parsec_v2.0": PARSEC_V20_SPEC,
     "parsec_2.0": PARSEC_V20_SPEC,
     "parsecv2.0": PARSEC_V20_SPEC,
+    "parsec_v1.2s_r16_bln": PARSEC_V12S_R16_SPEC,
+    "parsec_v12s_r16": PARSEC_V12S_R16_SPEC,
+    "parsec_1.2s_r16": PARSEC_V12S_R16_SPEC,
+    "parsec_r16": PARSEC_V12S_R16_SPEC,
+    "rosenfield2016": PARSEC_V12S_R16_SPEC,
+    "rosenfield2016_native": PARSEC_V12S_R16_NATIVE_SPEC,
+    "parsec_v1.2s_r16_native": PARSEC_V12S_R16_NATIVE_SPEC,
+    "parsec_v1.2s_r16": PARSEC_V12S_R16_NATIVE_SPEC,
 }
 
 # Raw column-name union used only for legacy calls that do not pass a spec.
@@ -239,7 +319,7 @@ def get_eep_spec(name: str) -> EEPSpec:
 
 def get_mist_spec(version: str) -> EEPSpec:
     """Return the MIST EEP convention for a version string (e.g. ``"1.2"``)."""
-    key = f"mist_v{str(version).strip().lstrip('v')}"
+    key = f"mist_v{str(version).strip().lstrip('vV')}"
     return get_eep_spec(key)
 
 

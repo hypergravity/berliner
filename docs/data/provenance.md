@@ -11,8 +11,9 @@ are the only supported way to regenerate data products.
 | `download_grid.py`, `download_parsec_isochrones.py`, `download_mist_bc.py`, `download_ybc.py` | primary model, isochrone, and BC downloads |
 | `download_dartmouth.py`, `download_basti.py`, `download_bhac15.py`, `download_lachesis_grids.py` | additional model archive downloads |
 | `build_bc_jam.py` | convert raw YBC and MIST BC archives into `jam/bc/` |
-| `build_track_jam.py` | pack official MIST EEP tracks into `jam/tracks/mist/` |
+| `build_track_jam.py` | pack official MIST EEP tracks into `jam/model_grid/mist_v<version>/` |
 | `verify_track_jam.py` | validate jam tracks and run the track-to-isochrone chain |
+| `repair_parsec_grids.py`, `repair_parsec_grid.py` | repair PARSEC v1.2s, v2.0, and Rosenfield2016 grids into `processed/parsec/` and `jam/model_grid/parsec_*_bln/` plus the raw R16 grid `parsec_v1.2s_r16` |
 | `make_doc_figures.py` | regenerate the static figures in the documentation |
 
 ## Download manifests and checksums
@@ -47,13 +48,25 @@ One MIST track jam file (`berliner.tracks.mist.v1`) stores:
 | `n_pts` | valid row count of each track |
 | `columns` | padded `(n_tracks, max_pts, n_columns)` float array |
 | `column_names` | ordered canonical column names |
-| `meta_json` | model, version, EEP spec, composition, schema |
+| `meta_json` | model, version, EEP spec (`spec`), `eep_status`, `eep_origin`, composition, schema |
 
 The accompanying `manifest.json` (`berliner.tracks.jam.manifest.v1`) stores
-the model/version, native `axes`, `column_names`, `n_files`, `n_raw_files`,
-`missing`, and one entry per file with `file`, `n_tracks`, `n_columns`,
-`column_names`, `n_pts_min`, `n_pts_max`, `composition`, `raw_file`,
-`raw_size_bytes`, and `raw_sha256`.
+the model/version, `eep_spec`, `eep_status`, `eep_origin`, native `axes`,
+`column_names`, `n_files`, `n_raw_files`, `missing`, and one entry per file
+with `file`, `n_tracks`, `n_columns`, `column_names`, `n_pts_min`, `n_pts_max`,
+`composition`, `raw_file`, `raw_size_bytes`, and `raw_sha256`.
+
+One PARSEC track jam file (`berliner.tracks.parsec.grid.v1`) stores
+`meta_json` (model, version, `eep_spec`, `eep_status`, `eep_origin`,
+`source_eep` when the EEP was recalibrated, provenance, coverage, repair
+report, validation) plus flattened track arrays (`data`, `track_start`,
+`track_n_pts`, `track_initial_mass`, `track_rotation`, `column_names`) and a
+separate `vlms_` set of arrays for the very-low-mass tracks. The raw
+Rosenfield2016 grid (`parsec_v1.2s_r16`) also carries an `hb_` group for the
+600-row HB tracks. The accompanying manifest
+(`berliner.tracks.parsec.manifest.v1`) records the `z` and `rotation` axes,
+`eep_spec`, `eep_status`, `eep_origin`, and per-file `n_eep_tracks`,
+`n_vlms_tracks`, `n_hb_tracks` (when present), `sha256`, and `size_bytes`.
 
 ### Bolometric corrections
 
@@ -93,6 +106,21 @@ worker pool from the currently idle CPUs (`os.sched_getaffinity` minus the
 URLs, archive sizes, and SHA-256 checksums are tracked in `manifests/` and
 `checksums/` alongside the per-folder README files.
 
+Repair the PARSEC grids and write the canonical FITS and jam products:
+
+```bash
+PYTHONPATH=../berliner/src python scripts/repair_parsec_grids.py --root . \
+  --versions v2.0,v1.2s,rosenfield2016 --n-jobs auto
+```
+
+The script writes repaired FITS files plus `repair_report.json` under
+`processed/parsec/<version>/Z<z>_Y<y>/` and one jam `.npz` per metallicity
+under `jam/model_grid/parsec_v1.2s_bln/`, `jam/model_grid/parsec_v2.0_bln/`,
+and `jam/model_grid/parsec_v1.2s_r16_bln/`, each with its `manifest.json`.
+The Rosenfield2016 input also produces the unchanged native-row grid
+`jam/model_grid/parsec_v1.2s_r16/` (with `eep_status="native"`) and native
+FITS products under `processed/parsec/rosenfield2016_native/Z<z>_Y<y>/`.
+
 ## Validation checks
 
 - every MIST jam archive loads through `load_mist_tracks`, with sorted
@@ -103,5 +131,11 @@ URLs, archive sizes, and SHA-256 checksums are tracked in `manifests/` and
   `eep_contour` and `track` at the requested ages;
 - MIST jam packing preserves official EEP values bit-for-bit (raw `.txz` vs
   jam regression gives zero column difference);
+- PARSEC and Rosenfield2016 jam files match their manifest checksums, store
+  `eep_spec` equal to the containing directory, and report zero repair errors
+  (the raw R16 grid reports `eep_status="native"`);
+- PARSEC repaired grids are compared against official PARSEC CMD isochrones
+  and, for the Rosenfield2016 grid, against the CMD COLIBRI reference
+  isochrones at `log_age = 9.0`;
 - BC jam grids are regression-checked against raw tables (YBC random-point
   comparison and MIST BC grid-node comparison).

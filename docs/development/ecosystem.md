@@ -97,7 +97,7 @@ without a distinct data and repair story, the overlap criticism would be fair.
 | Model | Version | Tracks | Native EEP | Official isochrones | Status in berliner | Priority |
 | --- | --- | --- | --- | --- | --- | --- |
 | MIST | v1.2, v2.5 | yes | yes | yes | supported; alpha and rotation axes not yet exposed | keep |
-| PARSEC | v1.2s, v2.0 | yes | no (phase labels) | yes (CMD) | supported at Z=0.014; rotation axis and full Z sweep pending | high |
+| PARSEC | v1.2s, v2.0 | yes | no (phase labels) | yes (CMD) | all `Z` packed to jam; rotation axis not yet exposed | high |
 | Dartmouth (DSEP) | Dotter 2008 | yes | EEP column, not homologous | yes (web generator) | not supported | high |
 | BaSTI | v2 (Hidalgo 2018) | yes | no (mass-sorted key points) | yes (~2100 points) | not supported | medium |
 | YaPSI | Spada 2017 | yes (FITS track bundles) | no (rebuilt from tracks) | yes | not supported | medium |

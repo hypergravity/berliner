@@ -167,6 +167,30 @@ def ybc_jam_path(
     return jam_path("bc", "ybc", release, f"{filter_set}.npz", root=root)
 
 
+def model_grid_jam_path(
+    spec: str,
+    *parts: str,
+    root: str | Path | None = None,
+) -> Path:
+    """Return a path under ``<data_root>/jam/model_grid/<spec>``.
+
+    Parameters
+    ----------
+    spec : str
+        EEP spec name, e.g. ``"mist_v2.5"`` or ``"parsec_v2.0_bln"``.
+    *parts : str
+        Further relative path components below the spec directory.
+    root : str | Path | None, optional
+        Explicit data root.
+
+    Returns
+    -------
+    Path
+        Path below ``<data_root>/jam/model_grid/<spec>/``.
+    """
+    return jam_path("model_grid", spec, *parts, root=root)
+
+
 def mist_tracks_jam_path(
     version: str,
     name: str,
@@ -187,11 +211,11 @@ def mist_tracks_jam_path(
     Returns
     -------
     Path
-        ``<data_root>/jam/tracks/mist/v<version>/<name>.npz``.
+        ``<data_root>/jam/model_grid/mist_v<version>/<name>.npz``.
     """
-    tag = f"v{str(version).lstrip('vV')}"
+    spec_name = f"mist_v{str(version).lstrip('vV')}"
     filename = name if name.endswith(".npz") else f"{name}.npz"
-    return jam_path("tracks", "mist", tag, filename, root=root)
+    return model_grid_jam_path(spec_name, filename, root=root)
 
 
 def mist_bc_jam_path(

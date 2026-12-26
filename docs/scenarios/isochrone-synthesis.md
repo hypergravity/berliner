@@ -27,8 +27,8 @@ from `method="track"` are described in {doc}`../concepts/isochrones`. The
 four-model comparison is produced by `scripts/compare_isochrones.py`; the
 published-data EEP convention and official-isochrone validation are produced
 by `benchmark/benchmark_eep_isochrones.py` and summarized in
-{doc}`../benchmarks/model-comparison`; repair support is planned in
-`berliner.repair`.
+{doc}`../benchmarks/model-comparison`; track repair and EEP recalibration
+live in `berliner.repair`.
 
 ## Related pages
 
